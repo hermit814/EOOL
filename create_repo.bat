@@ -16,7 +16,7 @@ git branch -M main
 
 echo.
 echo Creating repository on GitHub and pushing files...
-gh repo create "%REPO_NAME%" --%VISIBILITY% --source=. --remote=origin --push
+gh repo create EOOL --public --source=. --remote=origin --push
 git remote -v
 echo.
 echo Done!
