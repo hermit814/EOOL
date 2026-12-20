@@ -1,4 +1,0 @@
-elf2dol.exe ratsgc_d.elf ratsgc_d.dol
-elf2dol.exe ratsgc_m.elf ratsgc_m.dol
-elf2dol.exe ratsgc_md.elf ratsgc_md.dol
-elf2dol.exe ratsgc_r.elf ratsgc_r.dol
