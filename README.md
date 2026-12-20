@@ -1,4 +1,4 @@
-# EvilEngine
+# EOOL (Evil Oriented Object Lisp)
 
 [![Build Status]][actions] [![Shared engine]][treemap] [![Incredibles-specific]][treemap]
 [![RotU-specific]][treemap] [![Rat-specific]][treemap]
@@ -11,9 +11,8 @@
 [Rat-specific]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fevilengine%2Frat-specific.json
 [treemap]: https://seilc.github.io/evilengine/treemap.png
 
-A decompilation of [EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' game engine for the
-PlayStation 2, GameCube, and Xbox. The modding community named the engine after Heavy Iron's internal level editor,
-EvilEditor. One source tree builds three of Heavy Iron's games so far, and each build that has an original executable
+A modified version of @seilc's decompilation of [EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' game engine for the
+PlayStation 2, GameCube, and Xbox, that includes native support for Crash Bandicoot PSX Data. One source tree builds three of Heavy Iron's games so far, and each build that has an original executable
 matches it byte for byte.
 
 The tree started as a copy of the [Ratatouille prototype](https://github.com/seilc/rat) decompilation. Code from the
