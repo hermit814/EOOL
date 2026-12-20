@@ -18,6 +18,8 @@ private:
     xCounter* counter;
 };
 
+#if RAT || ROTU
 extern char sceneBaseImage[32];
+#endif
 
 #endif

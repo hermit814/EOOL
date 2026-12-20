@@ -55,7 +55,7 @@ void zMovePointSetup(zMovePoint* mvpt, zScene* scn)
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("MOVP", "zMovePoint Find Failed for Asset ID %d\n");
+DECOMP_FORCEACTIVE("MOVP", "zMovePoint Find Failed for Asset ID %d\n")
 #endif
 
 void zMovePointSave(zMovePoint* ent, xSerial* s)
@@ -94,7 +94,9 @@ void zMovePointEventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32)
         m->on = 0;
         break;
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         zMovePointReset(m);
         break;
     }
@@ -105,7 +107,7 @@ xVec3* zMovePointGetPos(const zMovePoint* m)
     return xMovePointGetPos(m);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 zMovePoint* zMovePointGetPoint(const zMovePoint* m, U16 n)
 {
     return (zMovePoint*)xMovePointGetPoint(m, n);

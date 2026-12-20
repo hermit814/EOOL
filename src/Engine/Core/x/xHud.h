@@ -24,7 +24,11 @@ struct holder;
 class block_allocator
 {
 public:
+#if RAT || ROTU
     void create(S32 block_size, S32 max_blocks, U32 memtag);
+#else
+    void create(S32 block_size, S32 max_blocks);
+#endif
     void* alloc();
     void free(void* mem);
     void reset();
@@ -35,6 +39,12 @@ private:
     holder* head;
     void* buffer;
 };
+
+#if RAT || ROTU
+#define block_allocator_create(alloc, block_size, max_blocks, memtag) (alloc).create(block_size, max_blocks, memtag) // ALIAS (evilengine)
+#else
+#define block_allocator_create(alloc, block_size, max_blocks, memtag) (alloc).create(block_size, max_blocks) // ALIAS (evilengine)
+#endif
 
 struct render_context
 {
@@ -62,11 +72,59 @@ struct font_context
     xColor drop_c;
 };
 
+// GUESSED NAMES
 typedef bool(*motive_update_callback)(widget&, motive&, F32);
 typedef bool(*motive_finish_callback)(widget&, motive&);
 
 struct motive
 {
+#if IN_JUL19
+    F32* value;
+    F32 delta;
+    F32 start_delta;
+    F32 max_offset;
+    F32 offset;
+    F32 accel;
+    motive_update_callback fp_update;
+    void* context;
+    F32 elapsed;
+    F32 period;
+    bool hold;
+    bool inverse;
+
+    motive(F32* value, F32 delta, F32 max_offset, F32 accel, motive_update_callback fp_update, void* context,
+           F32 _period, bool _hold, bool _inverse)
+        : value(value)
+        , delta(delta)
+        , start_delta(delta)
+        , max_offset(max_offset)
+        , offset(0.0f)
+        , accel(accel)
+        , fp_update(fp_update)
+        , context(context)
+        , elapsed(0.0f)
+        , period(_period)
+        , hold(_hold)
+        , inverse(_inverse)
+    {
+    }
+
+    motive(const motive& c)
+        : value(c.value)
+        , delta(c.delta)
+        , start_delta(c.start_delta)
+        , max_offset(c.max_offset)
+        , offset(c.offset)
+        , accel(c.accel)
+        , fp_update(c.fp_update)
+        , context(c.context)
+        , elapsed(c.elapsed)
+        , period(c.period)
+        , hold(c.hold)
+        , inverse(c.inverse)
+    {
+    }
+#else
     union
     {
         F32* value;
@@ -124,7 +182,7 @@ struct motive
     bool inverse;
 
     motive(F32* value, F32 delta, F32 max_offset, F32 accel, motive_update_callback fp_update, void* context,
-           F32 _period, bool _hold, bool _inverse, motive_finish_callback finish)
+           F32 _period, bool _hold, bool _inverse, motive_finish_callback finish = NULL)
         : value(value)
         , delta(delta)
         , max_offset(max_offset)
@@ -140,7 +198,6 @@ struct motive
         , inverse(_inverse)
     {
     }
-
     motive(const motive& c)
         : value(c.value)
         , delta(c.delta)
@@ -158,14 +215,58 @@ struct motive
     {
     }
 
-    inline motive(F32*, F32, F32, F32, F32, F32, motive_update_callback, motive_finish_callback); // UNUSED
+    motive(F32* value, F32 delta, F32 begin_scale, F32 final_scale, F32 begin_alpha, F32 end_alpha,
+           motive_update_callback fp_update, motive_finish_callback finish)
+        : value(value)
+        , delta(delta)
+        , begin_scale(begin_scale)
+        , final_scale(final_scale)
+        , begin_alpha(begin_alpha)
+        , end_alpha(end_alpha)
+        , elapsed(0.0f)
+        , current_scale(0.0f)
+        , fp_update(fp_update)
+        , fp_finish(finish)
+        , start_delta(0.0f)
+        , hold(false)
+        , inverse(false)
+    {
+    }
+
+    motive(F32 time_to_blink, F32 start_blink_period, F32 end_blink_period, F32 fade_blink_time,
+           xColor on_blink_color, xColor off_blink_color, bool _hold, motive_update_callback fp_update,
+           motive_finish_callback finish)
+        : time_to_blink(time_to_blink)
+        , start_blink_period(start_blink_period)
+        , end_blink_period(end_blink_period)
+        , fade_blink_time(fade_blink_time)
+        , on_blink_color(on_blink_color)
+        , off_blink_color(off_blink_color)
+        , elapsed(0.0f)
+        , current_blink_time(0.0f)
+        , fp_update(fp_update)
+        , fp_finish(finish)
+        , period_blink_time(0.0f)
+        , hold(_hold)
+        , inverse(false)
+    {
+    }
+#endif
 
     bool update(widget& w, F32 dt)
     {
         xASSERT_L(226, fp_update != 0);
         return fp_update(w, *this, dt);
     }
-
+#if IN_JUL19
+    void finish()
+    {
+        if (value) {
+            *value += max_offset - offset;
+        }
+        offset = max_offset;
+    }
+#else
     void finish(widget& w)
     {
         bool finish = true;
@@ -179,8 +280,9 @@ struct motive
             offset = max_offset;
         }
     }
+#endif
 
-    bool active(); // UNUSED
+    bool active() { return elapsed > 0.0f; }
 
     bool update_time(F32 dt)
     {
@@ -229,7 +331,7 @@ public:
 
     widget(const asset& a);
 
-    // UNUSED: needed to match (speculative code)
+    // UNUSED (reconstruction)
     ~widget() {}
 
     static void init_base(xBase& data, const xBaseAsset& asset, size_t chunk_size);
@@ -261,8 +363,8 @@ public:
     void delay_hide_widget(move_direction d, F32 time); // UNUSED
     void add_motive(const motive& m);
     void clear_motives();
-    void clear_motives(motive_update_callback fp_update, void* context); // UNUSED
-    bool active(); // UNUSED
+    void clear_motives(motive_update_callback fp_update, void* context);
+    bool active();
     bool enabled() const { return flag.enabled; }
     bool visible() const { return flag.visible && enabled(); }
 
@@ -290,6 +392,11 @@ private:
     motive_node* _motive_top;
     motive_node* _motive_temp;
     motive_node** _motive_temp_tail;
+};
+
+struct widget_chunk : xBase
+{
+    widget w;
 };
 
 void init();

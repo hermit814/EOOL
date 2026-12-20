@@ -5,6 +5,7 @@
 #include "zCommonPlayer.h"
 #include "zInteraction.h"
 
+// GUESSED NAMES
 enum ezCommonPlayerActions
 {
     ezCommonPlayerActions_Idle,
@@ -14,8 +15,9 @@ enum ezCommonPlayerActions
     ezCommonPlayerActions_Slip,
     ezCommonPlayerActions_Jump,
 #if RAT
-    ezCommonPlayerActions_DoubleJump,
+    ezCommonPlayerActions_DoubleJump, // GUESSED NAME
 #endif
+    // GUESSED NAMES
     ezCommonPlayerActions_Fall,
     ezCommonPlayerActions_Land,
     ezCommonPlayerActions_Triggered,
@@ -25,14 +27,15 @@ enum ezCommonPlayerActions
     ezCommonPlayerActions_Launch,
     ezCommonPlayerActions_Defeated,
 #if RAT
-    ezCommonPlayerActions_FallToDeath,
+    ezCommonPlayerActions_FallToDeath, // GUESSED NAME
 #endif
-    ezCommonPlayerActions_Punch,
+    ezCommonPlayerActions_Punch, // GUESSED NAME
 #if ROTU
-    ezCommonPlayerActions_Nuke,
+    ezCommonPlayerActions_Nuke, // GUESSED NAME
 #endif
-    ezCommonPlayerActions_SwitchLever,
+    ezCommonPlayerActions_SwitchLever, // GUESSED NAME
 #if RAT
+    // GUESSED NAMES
     ezCommonPlayerActions_Tightrope,
     ezCommonPlayerActions_PoleSwing,
     ezCommonPlayerActions_Trampoline,
@@ -50,7 +53,7 @@ enum ezCommonPlayerActions
     ezCommonPlayerActions_Dash,
     ezCommonPlayerActions_WalkStart,
 #endif
-    ezCommonPlayerActions_Cheat
+    ezCommonPlayerActions_Cheat // GUESSED NAME
 };
 
 class zCommonPlayerAction : public zPlayerAction
@@ -464,7 +467,6 @@ class zPlayerHit : public zPlayerAction
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
     virtual U32 GetID() { return ezCommonPlayerActions_Hit; }
-
     PLAYER_ACTION_DEST_CHECK(zPlayerHit, HitFrontCheck)
     PLAYER_ACTION_DEST_CHECK(zPlayerHit, HitBackCheck)
 
@@ -480,7 +482,6 @@ public:
     virtual void AddStandardTransitionsFrom(xAnimTable* table, const char* fromStates);
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
     virtual U32 GetID() { return ezCommonPlayerActions_Launch; }
-
     PLAYER_ACTION_DEST_CHECK(zPlayerLaunch, LaunchFrontCheck)
     PLAYER_ACTION_DEST_CHECK(zPlayerLaunch, LaunchBackCheck)
     PLAYER_ACTION_CHECK_L(zPlayerLaunch, HitLandCB, 417)
@@ -530,6 +531,7 @@ public:
     PLAYER_ACTION_CHECK(zPlayerDefeated, EndCB)
 
 protected:
+    // GUESSED NAMES
     F32 recoverTimer;
     F32 switchTimer;
     bool canStandUp;
@@ -570,7 +572,6 @@ public:
 #endif
 
     PLAYER_ACTION_DEST_CHECK(zPlayerCheat, CheatBeginCheck)
-
     PLAYER_ACTION_STATE_CHECK(zPlayerCheat, CheatEndCheck)
 };
 

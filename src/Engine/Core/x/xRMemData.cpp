@@ -13,14 +13,16 @@
 static U32 g_total_alloc = 0;
 #endif
 
-void* RyzMemData::operator new(size_t amt, S32 who, xMEMTAG(U32 memtag,) RyzMemGrow* growCtxt)
+#if RAT || ROTU
+void* RyzMemData::operator new(size_t amt, S32 who, U32 memtag, RyzMemGrow* growCtxt)
+#else
+void* RyzMemData::operator new(size_t amt, S32 who, RyzMemGrow* growCtxt)
+#endif
 {
     void* mem = NULL;
 
     xVALIDATE_L(87, who);
-
     if (!who) who = 'RMEM';
-
     xASSERT_MSG_L(89, (amt>1), "Don't be shy");
 
     S32 dogrow = TRUE;
@@ -30,22 +32,11 @@ void* RyzMemData::operator new(size_t amt, S32 who, xMEMTAG(U32 memtag,) RyzMemG
 
     if (dogrow) {
         xASSERT_MSG_L(99, growCtxt->ptr, "Missing base address");
-
-        xOutInfo("RyzMemData",
-                 "RMemGrow (0x%08X [0x%08X]) base 0x%08x add (0x%08X) %d\n",
-                 growCtxt->user,
-                 growCtxt->user ? growCtxt->user->id : 0,
-                 growCtxt->ptr,
-                 who,
-                 amt);
-
+        xOutInfo("RyzMemData", "RMemGrow (0x%08X [0x%08X]) base 0x%08x add (0x%08X) %d\n",
+                 growCtxt->user, growCtxt->user ? growCtxt->user->id : 0, growCtxt->ptr, who, amt);
         mem = xMEMGROWALLOC(amt, memtag);
     } else {
-        xOutInfo("RyzMemData",
-                 "RMemAlloc for [0x%08X] size %d\n",
-                 who,
-                 amt);
-
+        xOutInfo("RyzMemData", "RMemAlloc for [0x%08X] size %d\n", who, amt);
         mem = xMEMALLOC_L(amt, 0, memtag, who, 112);
     }
 
@@ -75,7 +66,7 @@ DECOMP_FORCEACTIVE(
     "RMemGrow (0x%08X [0x%08X]) base 0x%08X start\n"
 )
 
-// UNUSED: needed to match (code from TSSM GC, BFBB GC)
+// UNUSED (code from TSSM GC, BFBB GC)
 RyzMemGrow* RyzMemGrow::Resume(xBase* growuser)
 {
     xASSERT_MSG(growuser && (growuser == this->user_last), "Under New Mgmt?");
@@ -86,23 +77,17 @@ RyzMemGrow* RyzMemGrow::Resume(xBase* growuser)
     this->user = this->user_last;
     this->flg_grow = 0x3;
 
-    xOutInfo("RyzMemData",
-             "RMemGrow (0x%08X [0x%08X]) base 0x%08X resume\n",
-             this->user,
-             this->user ? this->user->id : 0,
-             this->ptr);
+    xOutInfo("RyzMemData", "RMemGrow (0x%08X [0x%08X]) base 0x%08X resume\n", this->user,
+             this->user ? this->user->id : 0, this->ptr);
 
     return this;
 }
 
-// UNUSED: needed to match (code from TSSM GC, BFBB GC)
+// UNUSED (code from TSSM GC, BFBB GC)
 void RyzMemGrow::Done()
 {
-    xOutInfo("RyzMemData",
-             "RMemGrow (0x%08X [0x%08X]) base 0x%08X end\n",
-             this->user,
-             this->user ? this->user->id : 0,
-             this->ptr);
+    xOutInfo("RyzMemData", "RMemGrow (0x%08X [0x%08X]) base 0x%08X end\n", this->user,
+             this->user ? this->user->id : 0, this->ptr);
 
     xASSERT(this->flg_grow & RMEM_GROW_ENABLED);
     xASSERT(this->amt==RMEM_GROWSTUB_SIZE);

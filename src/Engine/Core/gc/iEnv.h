@@ -48,7 +48,13 @@ extern bool iEnvAllJSPSActive;
 extern bool debugNoJspsRendering;
 #endif
 
+#if RAT || ROTU
 void iEnvStartup();
+#else
+inline void iEnvStartup()
+{
+}
+#endif
 void iEnvLoadBegin(iEnv* env, S32 dataType, S32 count);
 bool iEnvLoadJSP(iEnv* env, U32 aid, const void* data, U32, S32 dataType, S32 index);
 void iEnvJSPVisibilityInc(iEnv* env, xJSPHeader* jsp);
@@ -89,6 +95,11 @@ inline bool iEnvIsJSPVisible(const iEnv* env, S32 which)
 #else
     return env->jsp_visibilityCount[which] > 0;
 #endif
+}
+
+inline const RwBBox* const iEnvGetBBox(const iEnv* env)
+{
+    return RpWorldGetBBox(env->world);
 }
 
 #endif

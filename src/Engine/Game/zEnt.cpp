@@ -17,11 +17,17 @@
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zHashes.h"
-#include "zNPCBaseIN2.h"
 #include "zPlayer.h"
 #include "zScene.h"
 #if RAT
 #include "zICompNPCEntity.h"
+#endif
+#if RAT || ROTU
+#include "zNPCBaseIN2.h"
+#else
+#include "zMain.h"
+#include "zNPC.h"
+#include "zNPCTypes.h"
 #endif
 
 #include "decomp.h"
@@ -32,6 +38,7 @@
 
 enum
 {
+    // GUESSED NAMES, except XENT_ANIM_IDLE, XENT_ANIM_NOMORE
     XENT_ANIM_IDLE,
     XENT_ANIM_ANIM02,
     XENT_ANIM_ANIM03,
@@ -54,7 +61,6 @@ inline void checkpoint_collision_hack(zEnt* ent)
     if (ent->asset->modelInfoID != model_id) {
         return;
     }
-
     static xTWEAKABLE F32 xlower = -0.5f, xupper = 0.5f;
     static xTWEAKABLE F32 ylower = 0.0f, yupper = 5.0f;
     xBound& bound = ent->bound;
@@ -85,6 +91,7 @@ void zEntInit(zEnt* ent, xEntAsset* asset, U32 type)
 
     ent->update = (xEntUpdateCallback)zEntUpdate;
 
+#if RAT || ROTU
     switch (type) {
     case 'PLYR':
         ent->collType = k_XENT_COLLTYPE_PC;
@@ -211,6 +218,115 @@ void zEntInit(zEnt* ent, xEntAsset* asset, U32 type)
         xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 308 : 307, "unrecognized entity asset type!");
         break;
     }
+#else
+    if (type == 'PLYR') {
+        ent->collType = k_XENT_COLLTYPE_PC;
+        ent->collLev = k_XENT_COLLLEV_BOUND;
+        ent->bound.type = k_XBOUNDTYPE_SPHERE;
+        zEntParseModelInfo(ent, asset->modelInfoID);
+    } else if (type == 'VIL ') {
+        ent->collType = k_XENT_COLLTYPE_NPC;
+        ent->collLev = k_XENT_COLLLEV_BOUND;
+        ent->bound.type = k_XBOUNDTYPE_SPHERE;
+        ent->moreFlags |= k_MORE_FLAGS_HITTABLE;
+        zEntParseModelInfo(ent, asset->modelInfoID);
+    } else if (type == 'ITEM') {
+        ent->collType = k_XENT_COLLTYPE_STAT;
+        ent->collLev = k_XENT_COLLLEV_BOUND;
+        ent->bound.type = k_XBOUNDTYPE_SPHERE;
+        ent->eventFunc = NULL;
+        zEntParseModelInfo(ent, asset->modelInfoID);
+    } else if (type == 'PKUP') {
+        ent->collType = k_XENT_COLLTYPE_NONE;
+        ent->bound.type = k_XBOUNDTYPE_NONE;
+    } else if (type == 'ZLIN') {
+        ent->collType = k_XENT_COLLTYPE_DYN;
+        zEntParseModelInfo(ent, asset->modelInfoID);
+        ent->bound.type = k_XBOUNDTYPE_OBB;
+        ent->bound.mat = (xMat4x3*)ent->model->Mat;
+    } else if (type == 'PLAT') {
+        ent->collType = k_XENT_COLLTYPE_DYN;
+        if (asset->moreFlags & k_MORE_FLAGS_MODEL_COLL) {
+            ent->collLev = k_XENT_COLLLEV_MODEL;
+        } else {
+            ent->collLev = k_XENT_COLLLEV_BOUND;
+        }
+        zEntParseModelInfo(ent, asset->modelInfoID);
+        ent->bound.type = k_XBOUNDTYPE_OBB;
+        ent->bound.mat = (xMat4x3*)ent->model->Mat;
+    } else if (type == 'PEND') {
+        ent->collType = k_XENT_COLLTYPE_DYN;
+        if (asset->moreFlags & k_MORE_FLAGS_MODEL_COLL) {
+            ent->collLev = k_XENT_COLLLEV_MODEL;
+        } else {
+            ent->collLev = k_XENT_COLLLEV_BOUND;
+        }
+        zEntParseModelInfo(ent, asset->modelInfoID);
+        ent->bound.type = k_XBOUNDTYPE_OBB;
+        ent->bound.mat = (xMat4x3*)ent->model->Mat;
+    } else if (type == 'TRIG') {
+        ent->collType = k_XENT_COLLTYPE_TRIG;
+        ent->bound.type = k_XBOUNDTYPE_NONE;
+    } else if (type == 'HANG') {
+        ent->collType = k_XENT_COLLTYPE_DYN;
+        ent->collLev = k_XENT_COLLLEV_BOUND;
+        ent->bound.type = k_XBOUNDTYPE_SPHERE;
+        zEntParseModelInfo(ent, asset->modelInfoID);
+    } else if (type == 'SIMP' || type == 'TRCK') {
+        ent->collType = k_XENT_COLLTYPE_STAT;
+        ent->collType = k_XENT_COLLTYPE_DYN;
+        if (asset->moreFlags & k_MORE_FLAGS_MODEL_COLL) {
+            ent->collLev = k_XENT_COLLLEV_MODEL;
+        } else {
+            ent->collLev = k_XENT_COLLLEV_BOUND;
+        }
+        ent->bound.type = k_XBOUNDTYPE_OBB;
+        zEntParseModelInfo(ent, asset->modelInfoID);
+        if (!ent->model) {
+            return;
+        }
+        ent->bound.mat = (xMat4x3*)ent->model->Mat;
+    } else if (type == 'UI  ') {
+    } else if (type == 'BUTN') {
+        ent->collType = k_XENT_COLLTYPE_DYN;
+        if (asset->moreFlags & k_MORE_FLAGS_MODEL_COLL) {
+            ent->collLev = k_XENT_COLLLEV_MODEL;
+        } else {
+            ent->collLev = k_XENT_COLLLEV_BOUND;
+        }
+        ent->bound.type = k_XBOUNDTYPE_OBB;
+        ent->moreFlags |= k_MORE_FLAGS_HITTABLE;
+        zEntParseModelInfo(ent, asset->modelInfoID);
+        ent->bound.mat = (xMat4x3*)ent->model->Mat;
+    } else if (type == 'DSTR') {
+        ent->collType = k_XENT_COLLTYPE_DYN;
+        if (asset->moreFlags & k_MORE_FLAGS_MODEL_COLL) {
+            ent->collLev = k_XENT_COLLLEV_MODEL;
+        } else {
+            ent->collLev = k_XENT_COLLLEV_BOUND;
+        }
+        ent->bound.type = k_XBOUNDTYPE_OBB;
+        ent->moreFlags |= k_MORE_FLAGS_HITTABLE;
+        zEntParseModelInfo(ent, asset->modelInfoID);
+        ent->bound.mat = (xMat4x3*)ent->model->Mat;
+    } else if (type == 'EGEN') {
+        ent->collType = k_XENT_COLLTYPE_DYN;
+        if (asset->moreFlags & k_MORE_FLAGS_MODEL_COLL) {
+            ent->collLev = k_XENT_COLLLEV_MODEL;
+        } else {
+            ent->collLev = k_XENT_COLLLEV_BOUND;
+        }
+        ent->bound.type = k_XBOUNDTYPE_OBB;
+        zEntParseModelInfo(ent, asset->modelInfoID);
+        ent->bound.mat = (xMat4x3*)ent->model->Mat;
+    } else if (type == 'TBOX') {
+        ent->collType = k_XENT_COLLTYPE_STAT;
+        ent->collLev = k_XENT_COLLLEV_MODEL;
+        ent->bound.type = k_XBOUNDTYPE_OBB;
+        zEntParseModelInfo(ent, asset->modelInfoID);
+        ent->bound.mat = (xMat4x3*)ent->model->Mat;
+    }
+#endif
 
     if (asset->animListID) {
         S32 num_used = zAnimListGetNumUsed(asset->animListID);
@@ -273,14 +389,18 @@ void zEntReset(zEnt* ent)
         xAnimState* ast = xAnimTableGetState(ent->atbl, "idle");
         if (ast) {
             xASSERT_DESIGN_L(RT_FIRST_PLAYABLE ? 415 : 414, ent->model->Anim, "Bad Anim on 0x%08X (%s)\n", ent->id, xSTAssetName(ent->id));
+#if !IN_JUL19
             if (ent->model->Anim) {
+#endif
                 xAnimSingle* single = ent->model->Anim->Single;
                 xASSERT_L(RT_FIRST_PLAYABLE ? 419 : 418, single);
                 single->State = ast;
                 single->Time = 0.0f;
                 single->CurrentSpeed = 1.0f;
                 xModelEval(ent->model);
+#if !IN_JUL19
             }
+#endif
         }
     }
 
@@ -365,7 +485,9 @@ xModelInstance* zEntRecurseModelInfo(void* info, xEnt* ent)
                 }
             } else {
                 tempInst[i] = xModelInstanceAlloc(imodel, ent, zinst[i].Flags, zinst[i].Bone);
+#if RAT || ROTU
                 xModelInstanceSetID_L(RT_FIRST_PLAYABLE ? 594 : 592, tempInst[i], zinst[i].ModelID);
+#endif
                 xModelInstanceAttach(tempInst[i], tempInst[zinst[i].Parent]);
 
                 while ((imodel = iModelFile_RWMultiAtomic(imodel)) != NULL) {
@@ -383,21 +505,39 @@ xModelInstance* zEntRecurseModelInfo(void* info, xEnt* ent)
     return tempInst[0];
 }
 
+#if ALLGAMES_SUPPORT && CRASH_SUPPORT
+RpAtomic* gZEntFallbackModel; // ADDED (evilengine, --allgames --crash)
+#endif
+#line 508
 void zEntParseModelInfo(xEnt* ent, U32 assetID)
 {
     U32 bufsize;
     void* info = xSTFindAsset(assetID, &bufsize);
     const char* cs = NULL;
 
+#if ALLGAMES_SUPPORT && CRASH_SUPPORT
+    // ADDED (evilengine, --allgames --crash): an entity without a model of its own takes this one (Crash's stand-in).
+    // It's a lone atomic in no clump, so it's made into an instance directly: xEntLoadModel would look through its
+    // clump for more atomics
+    if (!info && gZEntFallbackModel) {
+        ent->model = xModelInstanceAlloc(gZEntFallbackModel, ent, 0);
+        return;
+    }
+#endif
+#line 514
     if (info) {
         if (*(U32*)info == 'FNIM') {
             ent->model = zEntRecurseModelInfo(info, ent);
         } else {
             xEntLoadModel(ent, (RpAtomic*)info);
 
+#if RAT || ROTU
             if (ent->model) {
                 ent->model->modelID = assetID;
             }
+#else
+            ent->model->modelID = assetID;
+#endif
         }
     }
 }
@@ -446,7 +586,6 @@ void zEntAnimEventCore(xModelInstance* model, xAnimTable* atbl, U32 animEvent, c
                     } else {
                         sprintf(name, "stop%d", anum);
                     }
-
                     xAnimState* ast = xAnimTableGetState(atbl, name);
                     xVALIDATE_L(718, ast);
                     if (ast) {
@@ -505,7 +644,11 @@ void zEntAnimEventCore(xModelInstance* model, xAnimTable* atbl, U32 animEvent, c
                 if (atbl) {
                     S32 anum = anum1 + (S32)xrand_RandomInt32() % (anum2 - anum1 + 1);
                     char name[12];
+#if RAT || ROTU
                     // BUG: name is never filled in
+#else
+                    sprintf(name, "stop%d", anum);
+#endif
                     xAnimState* ast = xAnimTableGetState(atbl, name);
                     xVALIDATE_L(789, ast);
                     if (ast) {
@@ -536,7 +679,11 @@ void zEntAnimEventCore(xModelInstance* model, xAnimTable* atbl, U32 animEvent, c
                 xVALIDATE_L(815, atbl);
                 if (atbl) {
                     char name[12];
+#if RAT || ROTU
                     // BUG: name is never filled in
+#else
+                    sprintf(name, "stop%d", anum);
+#endif
                     xAnimState* ast = xAnimTableGetState(atbl, name);
                     xVALIDATE_L(820, ast);
                     if (ast) {
@@ -566,14 +713,14 @@ void zEntAnimEvent(zEnt* ent, U32 animEvent, const F32* animParam)
 }
 
 U32 g_hash_xentanim[XENT_ANIM_NOMORE] = { 0 };
-// UNUSED: needed to match (code from TSSM GC, BFBB GC, BFBB PS2)
+// UNUSED (code from TSSM GC, BFBB GC, BFBB PS2)
 char* g_strz_xentanim[XENT_ANIM_NOMORE] = { "Idle01", "Anim02", "Anim03", "Anim04", "Anim05" };
 
 #if DEBUG
-DECOMP_FORCEACTIVE("il == ir", "XENT_ANIM_IDLE==0");
+DECOMP_FORCEACTIVE("il == ir", "XENT_ANIM_IDLE==0")
 #endif
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("i==1", "deftran");
+DECOMP_FORCEACTIVE("i==1", "deftran")
 #endif
 
 void zEntAnimEvent_AutoAnim(zEnt* ent, U32 animEvent, const F32* animParam)
@@ -670,9 +817,12 @@ void zEntAnimEvent_AutoAnim(zEnt* ent, U32 animEvent, const F32* animParam)
         S32 anum1 = (S32)animParam[0] - 1;
         S32 anum2 = (S32)animParam[1] - 1;
 
-        xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1043 : 1041, (anum1>=0)&&(anum2>=0), "%s bad anim event - play random %d %d", xSceneID2Name(xglobals->sceneCur, ent->id), anum1, anum2);
-        xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1046 : 1044, (anum1 <= anum2), "%s bad anim event - play random %d %d", xSceneID2Name(xglobals->sceneCur, ent->id), anum1, anum2);
-        xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1049 : 1047, (anum2 < ZANIMLIST_NUM), "%s bad anim event - play random %d %d", xSceneID2Name(xglobals->sceneCur, ent->id), anum1, anum2);
+        xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1043 : 1041, (anum1>=0)&&(anum2>=0),
+                      "%s bad anim event - play random %d %d", xSceneID2Name(xglobals->sceneCur, ent->id), anum1, anum2);
+        xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1046 : 1044, (anum1 <= anum2),
+                      "%s bad anim event - play random %d %d", xSceneID2Name(xglobals->sceneCur, ent->id), anum1, anum2);
+        xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1049 : 1047, (anum2 < ZANIMLIST_NUM),
+                      "%s bad anim event - play random %d %d", xSceneID2Name(xglobals->sceneCur, ent->id), anum1, anum2);
 
         if (anum1 < 0) break;
         if (anum2 < 0) break;
@@ -683,7 +833,8 @@ void zEntAnimEvent_AutoAnim(zEnt* ent, U32 animEvent, const F32* animParam)
 
         S32 anum = anum1 + (S32)xrand_RandomInt32() % (anum2 - anum1 + 1);
 
-        xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1061 : 1059, (ent->model->Anim->Table), "%s bad anim table", xSceneID2Name(xglobals->sceneCur, ent->id));
+        xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1061 : 1059, (ent->model->Anim->Table),
+                      "%s bad anim table", xSceneID2Name(xglobals->sceneCur, ent->id));
         xAnimTable* tab = ent->model->Anim->Table;
         if (!tab) {
             break;
@@ -735,7 +886,6 @@ xModelAssetParam* zEntGetModelParams(U32 assetID, U16* size)
     } else {
         *size = 0;
     }
-
     return NULL;
 }
 
@@ -754,7 +904,6 @@ char* zParamGetString(xModelAssetParam* param, U32 size, const char* tok, const 
 {
     return zParamGetString(param, size, (char*)tok, (char*)def);
 }
-
 char* zParamGetString(xModelAssetParam* param, U32 size, char* tok, char* def)
 {
     U32 testhash = xStrHash(tok);
@@ -762,7 +911,6 @@ char* zParamGetString(xModelAssetParam* param, U32 size, char* tok, char* def)
         if (param->HashID == testhash) {
             return (char*)param->String;
         }
-
         size -= param->WordLength * 4 + 8;
         param = (xModelAssetParam*)((U8*)param + param->WordLength * 4 + 8);
     }
@@ -773,18 +921,15 @@ S32 zParamGetInt(xModelAssetParam* param, U32 size, const char* tok, S32 def)
 {
     return zParamGetInt(param, size, (char*)tok, def);
 }
-
 S32 zParamGetInt(xModelAssetParam* param, U32 size, char* tok, S32 def)
 {
     char* str = zParamGetString(param, size, tok, NULL);
     if (!str) {
         return def;
     }
-
     if (strcmp(xStrupr(str), "TRUE") == 0) {
         return 1;
     }
-
     return atoi(str);
 }
 
@@ -792,25 +937,67 @@ F32 zParamGetFloat(xModelAssetParam* param, U32 size, const char* tok, F32 def)
 {
     return zParamGetFloat(param, size, (char*)tok, def);
 }
-
 F32 zParamGetFloat(xModelAssetParam* param, U32 size, char* tok, F32 def)
 {
     char* str = zParamGetString(param, size, tok, NULL);
     return str ? xatof(str) : def;
 }
 
+S32 zParamGetVector(xModelAssetParam* param, U32 size, const char* tok, xVec3 def, xVec3* result)
+{
+    return zParamGetVector(param, size, (char*)tok, def, result);
+}
+
+S32 zParamGetVector(xModelAssetParam* param, U32 size, char* tok, xVec3 def, xVec3* result)
+{
+    char* str = zParamGetString(param, size, tok, NULL);
+    S32 act = 0;
+    F32 fltbuf[3] = { 0 };
+
+    xVec3Copy(result, &def);
+
+    if (str) {
+        act = xStrParseFloatList(fltbuf, str, 3);
+        if (act > 0) {
+            result->x = fltbuf[0];
+        }
+        if (act > 1) {
+            result->y = fltbuf[1];
+        }
+        if (act > 2) {
+            result->z = fltbuf[2];
+        }
+    }
+
+    return act;
+}
+
+#if RAT || ROTU
 void zEntGetShadowParams(xEnt* ent, xVec3* center, xVec3* radius, F32* strength, xEntShadow::radius_enum rtype)
 {
+#if RAT // "Enabled NPCs" (hermit814): Ratatouille's NPC entities are zICompNPCEntity in every build, not IN2 NPCs
     if (ent->baseType == eBaseTypeNPCEntity) {
         zICompNPCEntity* npc = (zICompNPCEntity*)ent;
         *strength = npc->GetShadowStrength();
+    } else
+#endif
+#if RT_FIRST_PLAYABLE
+    {
+#else
+#if RAT
+    if (ent->baseType == eBaseTypeNPC) {
+#else
+    if (ent->baseType == eBaseTypeNPC) {
+#endif
+        zNPC::zNPCBaseIN2* npc = (zNPC::zNPCBaseIN2*)ent;
+        *strength = npc->get_shadow_strength();
     } else {
+#endif
         *strength = 0.3f * ent->model->Alpha;
     }
 
     if (ent->model->BoneCount) {
         xBox* bbox = &ent->model->combinedAnimBound;
-
         radius->x = 0.5f * (bbox->upper.x - bbox->lower.x);
         radius->y = 0.5f * (bbox->upper.y - bbox->lower.y);
         radius->z = 0.5f * (bbox->upper.z - bbox->lower.z);
@@ -849,16 +1036,39 @@ void zEntGetShadowParams(xEnt* ent, xVec3* center, xVec3* radius, F32* strength,
         }
     }
 }
+#endif
 
 void zEntGetShadowParams(xEnt* ent, xVec3* center, F32* radius, F32* strength, xEntShadow::radius_enum rtype)
 {
+#if RAT // "Enabled NPCs" (hermit814): Ratatouille's NPC entities are zICompNPCEntity in every build, not IN2 NPCs
     if (ent->baseType == eBaseTypeNPCEntity) {
         zICompNPCEntity* npc = (zICompNPCEntity*)ent;
         *strength = npc->GetShadowStrength();
+    } else
+#endif
+#if RT_FIRST_PLAYABLE
+    {
+#else
+#if RAT
+    if (ent->baseType == eBaseTypeNPC) {
+#else
+    if (ent->baseType == eBaseTypeNPC) {
+#endif
+#if RAT || ROTU
+        zNPC::zNPCBaseIN2* npc = (zNPC::zNPCBaseIN2*)ent;
+        *strength = npc->get_shadow_strength();
+#else
+        zNPC::base* npc = (zNPC::base*)ent;
+        *strength = npc->shadow_strength;
+#if !IN_JUL19
+    } else if (ent == ZPLAYER && ZPLAYER->brain_id == PLAYER_TYPE_VIOLET) {
+        *strength = 0.3f * ZPLAYER->model->Alpha;
+#endif
+#endif
     } else {
+#endif
         *strength = 0.3f;
     }
-
     if (ent->model->BoneCount) {
         xBox* bbox = &ent->model->combinedAnimBound;
 
@@ -869,6 +1079,34 @@ void zEntGetShadowParams(xEnt* ent, xVec3* center, F32* radius, F32* strength, x
         center->z = 0.5f * (bbox->upper.z + bbox->lower.z);
 
         F32 cacheFudgeFactor = 1.5f;
+
+#if !RAT && !ROTU
+#if !IN_JUL19
+        if (ent->baseType == eBaseTypeNPC) {
+            zNPC::base* npc = (zNPC::base*)ent;
+            cacheFudgeFactor = npc->shadow_cache_fudge_factor;
+        }
+#endif
+
+        if (ent->model->modelID == HASH_dash_norm_bind_dff) {
+            *radius *= 1.9f;
+        }
+
+#if !IN_JUL19
+        if (ent->model->modelID == HASH_vi_ball_bind_dff) {
+#if IN_OCT05
+            if (xglobals->sceneCur->sceneID == IDTAG('F','T','0','3')) {
+                *radius *= 2.0f;
+            } else {
+                *radius *= 1.5f;
+            }
+#else
+            *radius *= 1.5f;
+#endif
+            *strength *= 0.5f;
+        }
+#endif
+#endif
 
 #if RAT
         if (ent->model->modelID == HASH_linguini_bind_dff) {
@@ -901,7 +1139,11 @@ void zEntGetShadowParams(xEnt* ent, xVec3* center, F32* radius, F32* strength, x
 
             *radius = rad;
 
+#if RAT || ROTU
             if (ent->baseType == eBaseTypePlayer)
+#else
+            if (ent == ZPLAYER)
+#endif
                 *radius *= 2.0f;
         }
     }

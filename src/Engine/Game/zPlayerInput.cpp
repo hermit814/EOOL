@@ -2,9 +2,13 @@
 #include "zPlayerInput.h"
 
 #include "xMath.h"
-#if ROTU
+#if ROTU || ALLGAMES_SUPPORT
 #include "zHelperAI.h"
 #endif
+#if ALLGAMES_SUPPORT
+#include "allgames/zAllGames.h" // ADDED (evilengine, --allgames)
+#endif
+#line 8
 
 xTWEAKABLE U32 BUTTON_JUMP = k_XPAD_A;
 xTWEAKABLE U32 BUTTON_ACTION_MOVE = k_XPAD_D;
@@ -17,7 +21,14 @@ zPlayerInput::zPlayerInput()
 #if ROTU
     mHumanControl = false;
     mUpdateFunc = &zPlayerInput::HelperAIUpdate;
+#elif ALLGAMES_SUPPORT
+    // Ratatouille's players are human controlled; the Rise of the Underminer layer switches its players
+    // (SetHumanControl)
+    mHumanControl = true;
+    mUpdateFunc = &zPlayerInput::HumanPlayerUpdate;
+    mHelperAI = NULL;
 #endif
+#line 21
 }
 
 zPlayerInput::~zPlayerInput()
@@ -48,7 +59,7 @@ void zPlayerInput::SetPad(zPad* pad)
     mPad->Clear();
 }
 
-#if ROTU
+#if ROTU || ALLGAMES_SUPPORT
 void zPlayerInput::SetHumanControl(bool humanControl, zPad* pad, zHelperAI* helperAI)
 {
     mHumanControl = humanControl;
@@ -77,11 +88,21 @@ bool zPlayerInput::IsHumanControlled() const
 
 void zPlayerInput::Update(F32 dt)
 {
-#if RAT
+#if RAT && !ALLGAMES_SUPPORT
     HumanPlayerUpdate(dt);
+#elif RAT
+    // ADDED (evilengine, --allgames): the same choice as mUpdateFunc, made without a member-function-pointer call,
+    // whose runtime helper (__ptmf_scall) Ratatouille's build doesn't link
+    if (mHumanControl) {
+        HumanPlayerUpdate(dt);
+    } else {
+        HelperAIUpdate(dt);
+    }
 #else
+#line 83
     (this->*mUpdateFunc)(dt);
 #endif
+#line 85
 }
 
 void zPlayerInput::HumanPlayerUpdate(F32 dt)
@@ -101,7 +122,7 @@ void zPlayerInput::HumanPlayerUpdate(F32 dt)
     on.actionMove = mPad->On(BUTTON_ACTION_MOVE);
     on.contextMove = mPad->On(BUTTON_CONTEXT_MOVE);
     on.otherMove = mPad->On(BUTTON_OTHER_MOVE);
-#if ROTU
+#if ROTU || ALLGAMES_SUPPORT
     on.interact = mPad->On(k_XPAD_C);
     on.bothTriggers = mPad->On(k_XPAD_L1) && mPad->On(k_XPAD_R1);
     on.leftTrigger = mPad->On(k_XPAD_L1);
@@ -115,7 +136,7 @@ void zPlayerInput::HumanPlayerUpdate(F32 dt)
     pressed.actionMove = mPad->Pressed(BUTTON_ACTION_MOVE);
     pressed.contextMove = mPad->Pressed(BUTTON_CONTEXT_MOVE);
     pressed.otherMove = mPad->Pressed(BUTTON_OTHER_MOVE);
-#if ROTU
+#if ROTU || ALLGAMES_SUPPORT
     pressed.interact = mPad->Pressed(k_XPAD_C);
     pressed.bothTriggers = mPad->On(k_XPAD_L1) && mPad->On(k_XPAD_R1);
     pressed.leftTrigger = mPad->Pressed(k_XPAD_L1);
@@ -130,7 +151,7 @@ void zPlayerInput::HumanPlayerUpdate(F32 dt)
     released.actionMove = mPad->Released(BUTTON_ACTION_MOVE);
     released.contextMove = mPad->Released(BUTTON_CONTEXT_MOVE);
     released.otherMove = mPad->Released(BUTTON_OTHER_MOVE);
-#if ROTU
+#if ROTU || ALLGAMES_SUPPORT
     released.interact = mPad->Released(k_XPAD_C);
     released.bothTriggers = mPad->On(k_XPAD_L1) && mPad->On(k_XPAD_R1);
     released.leftTrigger = mPad->Released(k_XPAD_L1);
@@ -155,15 +176,25 @@ void zPlayerInput::HumanPlayerUpdate(F32 dt)
         mActionTimer = 0.0f;
 }
 
-#if ROTU
+#if ROTU || ALLGAMES_SUPPORT
 void zPlayerInput::HelperAIUpdate(F32 dt)
 {
     if (mHelperAI) {
         mActionTimer = 0.0f;
         mHelperAI->Update(dt);
     }
+#if ALLGAMES_SUPPORT
+    // ADDED (evilengine, --allgames): a party follower without Rise of the Underminer's helper AI (Ratatouille's own
+    // players) follows the leader
+    else {
+        mActionTimer = 0.0f;
+        zAllGames_PartyFollowInput(this, dt);
+    }
+#endif
+#line 165
 }
 #endif
+#line 167
 
 void zPlayerInput::GetAnalog1(F32& x, F32& y, F32& angle, F32& mag) const
 {

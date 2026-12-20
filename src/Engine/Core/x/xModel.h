@@ -35,6 +35,7 @@ enum eModelPoolStressor
 // xModelInstance::Flags
 enum
 {
+    // GUESSED NAMES, except ModelInstance_ChildTransform
     ModelInstance_Render = 0x1,
     ModelInstance_Eval = 0x2,
     ModelInstance_UpdateAnim = 0x4,
@@ -53,7 +54,7 @@ enum
     ModelInstance_Unk0x8000 = 0x8000
 };
 
-#define k_MAX_MODEL_LIGHTS 4
+#define k_MAX_MODEL_LIGHTS 4 // GUESSED NAME
 
 struct xModelInstance
 {
@@ -153,21 +154,25 @@ inline bool xModelPoolStressTesting()
 }
 #endif
 
+// GUESSED NAMES
 #define xModelInstanceCheckAlloc(m, name) xModelInstanceCheckAlloc_L(__LINE__, m, name)
 #define xModelInstanceCheckAlloc_L(line, m, name)                                                 \
     xASSERT_FMT_L(line, (m || xModelPoolStressTesting()), "xModelInstanceAlloc fn couldn't allocate pool space for Model %s !", name)
 
+// GUESSED NAMES
 #define xModelInstanceSetID(m, id) xModelInstanceSetID_L(__LINE__, m, id)
 #define xModelInstanceSetID_L(line, m, id)                                                        \
     xModelInstanceCheckAlloc_L(line, m, xSTAssetName(id));                                        \
-    (void)(m);                                                                                    \
+    (void)(m); /* FAKEMATCH: unused reference */                                                  \
     (m)->modelID = (id)
 
+// GUESSED NAMES
 #define xModelInstanceSetIDSafe(m, id) xModelInstanceSetIDSafe_L(__LINE__, m, id)
 #define xModelInstanceSetIDSafe_L(line, m, id)                                                    \
     xModelInstanceCheckAlloc_L(line, m, xSTAssetName(id));                                        \
     if (m) (m)->modelID = (id)
 
+// GUESSED NAMES
 #define xModelInstanceSetIDSafeDesign(m, id) xModelInstanceSetIDSafeDesign_L(__LINE__, m, id)
 #define xModelInstanceSetIDSafeDesign_L(line, m, id)                                              \
     xASSERT_DESIGN_L(line, (m || xModelPoolStressTesting()),                                      \
@@ -184,7 +189,7 @@ void xModelInit();
 void xModelInitOnce();
 void xModelExit(); // UNUSED
 void xModelPoolInit(U32 count, U32 numMatrices);
-bool xModelInstanceAvailable(S32 bones, S32 need); // UNUSED
+bool xModelInstanceAvailable(S32 bones, S32 need);
 xModelInstance* xModelInstanceAllocReuse(RpAtomic* data, void* object, U16 flags, U8 boneIndex, U8* boneRemap, xModelInstance* reuse_instance);
 #if DEBUG || RELEASE
 void xModelDebugPrintPoolUsage();
@@ -193,10 +198,13 @@ void xModelInstanceDump(); // UNUSED
 #if DEBUG || RELEASE
 void xModelInstanceFreeDebug(xModelInstance* modelInst, bool animFree, const char* file, S32 line, const char* function);
 #define xModelInstanceFree(modelInst, animFree) xModelInstanceFree_L(modelInst, animFree, __LINE__)
-#define xModelInstanceFree_L(modelInst, animFree, line) xModelInstanceFreeDebug(modelInst, animFree, __FILE__, line, __FUNCTION__)
+#define xModelInstanceFree_L(modelInst, animFree, line) xModelInstanceFreeDebug(modelInst, animFree, __FILE__, line, __FUNCTION__) // GUESSED NAME
 #else
+#if !RAT && !ROTU
+#define xModelInstanceFree(modelInst, animFree) xModelInstanceFree(modelInst) // ALIAS (evilengine)
+#endif
 void xModelInstanceFree(xModelInstance* modelInst, bool animFree);
-#define xModelInstanceFree_L(modelInst, animFree, line) xModelInstanceFree(modelInst, animFree)
+#define xModelInstanceFree_L(modelInst, animFree, line) xModelInstanceFree(modelInst, animFree) // GUESSED NAME
 #endif
 void xModelInstanceAttach(xModelInstance* inst, xModelInstance* parent);
 void xModelInstanceUpgradeBrotherShared(xModelInstance* inst, U32 flags); // UNUSED
@@ -221,7 +229,7 @@ void xModelGetBoneMat(xMat4x3& mat, const xModelInstance& model, size_t index);
 void xModelGetBoneMat(xMat4x3& mat, const xModelInstance& model, size_t index, const xVec3& offset);
 void xModelGetBoneLocationScaled(xVec3& loc, const xModelInstance& model, size_t index);
 void xModelGetBoneMatScaled(xMat3x3& mat, const xModelInstance& model, size_t index); // UNUSED
-void xModelGetBoneMatScaled(xMat4x3& mat, const xModelInstance& model, size_t index); // UNUSED
+void xModelGetBoneMatScaled(xMat4x3& mat, const xModelInstance& model, size_t index);
 S32 xModelSphereCull(xSphere* sphere);
 S32 xModelSphereCullPlusShadow(xSphere* sphere, xVec3* shadowVec, S32* shadowOutside);
 S32 xModelBoxCull(xBox* box);
@@ -229,8 +237,11 @@ S32 xModelBoxCullPlusShadow(xBox* box, xVec3* shadowVec, S32* shadowOutside);
 S32 xModelCullGroup(xModelInstance* minst);
 S32 xModelCullGroupPlusShadow(xModelInstance* minst, F32 shadowDepth, S32* shadowOutside);
 S32 xModelCullSingle(xModelInstance* minst);
+#if !RAT && !ROTU
+#define xModelSetLightKit(minst, lightKit, transitionTime) xModelSetLightKit(minst, lightKit) // ALIAS (evilengine)
+#endif
 void xModelSetLightKit(xModelInstance* minst, xLightKit* lightKit, F32 transitionTime);
-void xModelCloneAtomic(RpAtomic** out, S32 out_size, RpAtomic* in); // UNUSED
+void xModelCloneAtomic(RpAtomic** out, S32 out_size, RpAtomic* in);
 bool xModelIsPreinstanced(const xModelInstance* model);
 bool xModelGetPipe(U32 modelID, U32 atomicNumber, xModelPipe** pipe);
 RpAtomic* xModelFindAtomic(U32 id, U32* actual_id = NULL);
@@ -254,14 +265,12 @@ inline xMat4x3* xModelGetFrame(xModelInstance* model)
     xASSERT_L(856, model->Mat);
     return (xMat4x3*)model->Mat;
 }
-
 inline void xModelSetFrame(xModelInstance* model, const xMat4x3* frame)
 {
     xASSERT_L(861, model);
     xASSERT_L(862, model->Mat);
     xMat4x3Copy((xMat4x3*)model->Mat, frame);
 }
-
 inline xSphere* xModelGetLocalSBound(xModelInstance* model)
 {
     xASSERT_L(867, model);
@@ -326,6 +335,7 @@ inline void xModelResetMaterial(xModelInstance* modelInst)
 
 inline void xModelTagEval(xModelInstance* model, const xModelTag* tag, xVec3* dest)
 {
+#if RAT || ROTU
     if (model->Scale.x != 0.0f) {
         RwMatrix tempMat = *model->Mat;
         xMat3x3MulScale((xMat3x3*)model->Mat, (xMat3x3*)model->Mat, &model->Scale);
@@ -334,8 +344,10 @@ inline void xModelTagEval(xModelInstance* model, const xModelTag* tag, xVec3* de
     } else {
         iModelTagEval(model->Data, tag, model->Mat, dest);
     }
+#else
+    iModelTagEval(model->Data, tag, model->Mat, dest);
+#endif
 }
-
 inline U32 xModelTagSetup(xModelTag* tag, const xModelInstance* model, const xVec3* pos)
 {
     return iModelTagSetup(tag, model->Data, pos->x, pos->y, pos->z);

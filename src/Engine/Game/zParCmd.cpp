@@ -29,7 +29,7 @@
 
 #define k_DAMAGE_PLAYER_SKIP_MAX 10
 
-#define MAX_CLIP_VOLUMES 32
+#define MAX_CLIP_VOLUMES 32 // GUESSED NAME
 
 static zVolume* sClipVolume[MAX_CLIP_VOLUMES];
 static S32 sClipVolumeTotal;
@@ -61,7 +61,6 @@ void zParCmdFindClipVolumes()
         if (!vol) {
             break;
         }
-
         sClipVolume[sClipVolumeTotal] = vol;
     }
 }
@@ -86,7 +85,6 @@ void xParCmdKillDistance_Update(xParCmd* c, xParGroup* ps, F32)
             if (xVec3Length2(&d) > cmd->dSqr) {
                 p->m_lifetime = -1.0f;
             }
-
             p = p->m_next;
         }
     } else {
@@ -96,7 +94,6 @@ void xParCmdKillDistance_Update(xParCmd* c, xParGroup* ps, F32)
             if (xVec3Length2(&d) < cmd->dSqr) {
                 p->m_lifetime = -1.0f;
             }
-
             p = p->m_next;
         }
     }
@@ -109,7 +106,6 @@ void xParCmdClipVolumes_Update(xParCmd* c, xParGroup* ps, F32)
     xParCmdAlpha3rdPolyReg* cmd = (xParCmdAlpha3rdPolyReg*)c->tasset;
     xASSERT_L(144, cmd);
 #endif
-
     xASSERT_L(146, ps);
 
     p = ps->m_root;
@@ -210,7 +206,7 @@ void xParCmdDamagePlayer_Update(xParCmd* c, xParGroup* ps, F32)
             }
 
             if (collis.flags & k_HIT_IT) {
-                CURPLAYERS[0]->Damage(zCombatDamageInfo(NULL, 1, zHS_PROJECTILE, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0));
+                CURPLAYERS[0]->Damage(zCombatDamageInfo(NULL, 1, zHS_PROJECTILE, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
             }
         }
 
@@ -288,7 +284,6 @@ void xParCmdCustom_Grass_Update(xParCmd*, xParGroup* ps, F32 dt)
                 p->m_size = 1.0f;
             }
         }
-
         p = p->m_next;
     }
 }

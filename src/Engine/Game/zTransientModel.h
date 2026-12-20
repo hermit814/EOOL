@@ -7,7 +7,7 @@
 struct tweak_callback;
 
 // zTransientModelEmitter::spawn::flags
-#define k_ZTRANSIENT_MODEL_SPAWN_GROUNDED 0x1
+#define k_ZTRANSIENT_MODEL_SPAWN_GROUNDED 0x1 // GUESSED NAME
 
 class zTransientModelEmitter
 {
@@ -39,8 +39,12 @@ public:
     void activate(const config_type& cfg);
     void deactivate();
     void set_config(const config_type& cfg);
-    const config_type& get_config() const; // UNUSED
+    const config_type& get_config() const;
+#if RAT || ROTU
     void spawn(const xMat4x3& mat, F32 fade_in_time, U32 flags);
+#else
+    void spawn(const xMat4x3& mat, F32 fade_in_time);
+#endif
     void update(F32 dt);
     void render();
     bool active() const { return act != NULL; }

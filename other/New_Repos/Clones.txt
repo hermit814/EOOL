@@ -1,0 +1,34 @@
+gh repo clone bfbbdecomp/bfbb
+gh repo clone seilc/bfbb
+gh repo clone joeyballentine/bfbb
+
+gh repo clone seilc/incredibles
+gh repo clone seilc/rotu
+gh repo clone seilc/rat
+gh repo clone mitsevox/n100f
+
+gh repo clone bfbbdecomp/tssm
+gh repo clone aidp2/tssm-decomp-fork
+
+gh repo clone wurlyfox/c1
+
+gh repo clone ThePlayerRolo/LegoCloneWarsWii
+
+gh repo clone seilc/evilengine
+gh repo clone hermit814/evilengine
+
+gh repo clone denzi-gh/crashwoc-decomp-ps2
+gh repo clone denzi-gh/crashwoc-decomp-gc
+gh repo clone denzi-gh/crashwoc-nuworld
+
+gh repo clone igorseabra4/HipHopTool
+gh repo clone igorseabra4/RenderWareFile
+gh repo clone igorseabra4/IndustrialPark
+dotnet build IndustrialPark/IndustrialPark.sln -c Release
+
+git init
+git add .
+git commit -m "Initial commit"
+
+bash
+gh repo create EOOL --public --source=. --remote=origin --push

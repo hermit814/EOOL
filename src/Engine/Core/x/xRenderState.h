@@ -13,7 +13,32 @@ void xRenderStateSetTexture(RwTexture* texture); // UNUSED
 void xRenderStateSetSrcBlendMode(S32 xmode); // UNUSED
 void xRenderStateSetDstBlendMode(S32 xmode); // UNUSED
 void xRenderStateEnableStdBlend(S32 enable); // UNUSED
+#if IN_JUL19
+inline void xRenderStateSetZBias(RwReal bias)
+{
+    RwCamera* cam = RwCameraGetCurrentCamera();
+
+    if (cam) {
+        RwReal near_plane = RwCameraGetNearClipPlane(cam);
+        RwReal far_plane = RwCameraGetFarClipPlane(cam);
+
+        if (bias != near_plane) {
+            RwCameraEndUpdate(cam);
+            RwCameraSetNearClipPlane(cam, bias);
+            RwCameraSetFarClipPlane(cam, bias + far_plane - near_plane);
+            RwCameraBeginUpdate(cam);
+        }
+    }
+}
+
+inline F32 xRenderStateGetZBias()
+{
+    RwCamera* cam = RwCameraGetCurrentCamera();
+    return !cam ? 0.0f : RwCameraGetNearClipPlane(cam);
+}
+#else
 void xRenderStateSetZBias(RwReal bias);
+#endif
 void xRenderStateResetZBias();
 void xRenderStateSetAlphaDiscard(RwInt32 value);
 void xRenderStateResetAlphaDiscard();
@@ -21,6 +46,7 @@ void xRenderFixUntexturedBegin(RpAtomic*);
 void xRenderFixUntexturedEnd(RpAtomic*);
 void xRenderFixIMBegin();
 void xRenderFixIMEnd();
+void xRenderTexCacheRestore(); // UNUSED
 void xRenderFixClampBegin(RpAtomic*); // UNUSED
 void xRenderFixClampEnd(RpAtomic*); // UNUSED
 
@@ -28,10 +54,12 @@ void xRenderFixClampEnd(RpAtomic*); // UNUSED
 RwBool xRenderStateCheckBlendModes(RwBlendFunction desiredSrcBlend, RwBlendFunction desiredDestBlend);
 RwBool xRenderStateCheckState(RwRenderState state, void* desiredValue);
 void xRenderStateSetState(RwRenderState state, void* value); // UNUSED
+#if RAT || ROTU
 void RwRenderStateSetWrapper(RwRenderState state, void* value);
 #define RwRenderStateSet RwRenderStateSetWrapper
 RwBool RwRenderStateGetWrapper(RwRenderState state, void* value);
 #define RwRenderStateGet RwRenderStateGetWrapper
+#endif
 #else
 #define xRenderStateCheckBlendModes(desiredSrcBlend, desiredDestBlend) FALSE
 #define xRenderStateCheckState(state, desiredValue) FALSE

@@ -162,7 +162,6 @@ void iDebugScreenDump(RwCamera* camera)
             bp = buf;
         }
     }
-
     xMEMPOPTEMP(buf);
     iFileClose(&file);
 
@@ -190,7 +189,7 @@ void iDebugDumpEFB(char* name)
 
     for (y = 0; y < 528; y++) {
         U8* bp = buf;
-        for (x = 0; x < 640; x++) {
+        for (x = 0; x < SCREEN_WIDTH; x++) {
             u32 pixval;
             GXPeekARGB(x, y, &pixval);
             *bp++ = (pixval >> 16) & 0xFF;
@@ -198,7 +197,7 @@ void iDebugDumpEFB(char* name)
             *bp++ = pixval & 0xFF;
             *bp++ = (pixval >> 24) & 0xFF;
         }
-        iFileWrite(&file, buf, 640 * 4);
+        iFileWrite(&file, buf, SCREEN_WIDTH * 4);
     }
 
     iFileClose(&file);

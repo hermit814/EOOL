@@ -26,6 +26,17 @@ struct zCamPlayer : xCam
     void track_target() { flags |= 0x10000; }
     void track_ground() { flags &= ~0x10000; }
 
+#if !RAT && !ROTU
+    void set_strafe(bool strafe)
+    {
+        if (strafe) {
+            flags |= 0x80000;
+        } else {
+            flags &= ~0x80000;
+        }
+    }
+#endif
+
     F32 get_rest_dist_default() const;
     void get_rest(rest_config&) const; // UNUSED
     void get_rest_default(rest_config& cfg) const;
@@ -34,8 +45,8 @@ struct zCamPlayer : xCam
     void set_speed_input_theta(F32 new_speed);
     F32 get_speed_input_theta_default() const;
     void set_pitch_offset(F32 pitch_offset, F32 blend_speed);
-    void snap_to(const xMat4x3& mat); // UNUSED
-    void set_secondary_target(const xEnt& ent, F32 radius, F32 margin_angle); // UNUSED
+    void snap_to(const xMat4x3& mat);
+    void set_secondary_target(const xEnt& ent, F32 radius, F32 margin_angle);
     void set_secondary_target(const xVec3& center, F32 radius, F32 margin_angle);
     F32 get_current_height(); // UNUSED
     F32 get_current_default_height();
@@ -191,7 +202,9 @@ private:
     F32 last_losbar_rail_yoffset;
     F32 dist_extend;
     F32 dist_extend_vel;
+#if RAT || ROTU
     F32 speed_input_theta;
+#endif
     F32 rest_dist;
     F32 rest_dist_vel;
     F32 rest_phi;
@@ -206,8 +219,11 @@ private:
     F32 last_mount_offset;
     bool grounded;
     bool was_colliding;
+#if !IN_JUL19
     bool first_frame;
+#endif
     xMat4x3 snap_mat;
+#if RAT || ROTU
     F32 pivot_height;
     F32 pitch_offset;
     F32 look_xz;
@@ -217,6 +233,7 @@ private:
         F32 rest_dist;
         F32 collide_dist;
     } blend_speed;
+#endif
 
 public:
 #if DEBUG || RELEASE
@@ -235,14 +252,19 @@ public:
     static void on_test_pitch_offset_reset(const tweak_info& info);
 #endif
 
+#if !RAT && !ROTU
+    void set_rest_distance_offset(F32) {}
+#endif
     void set_start_theta(F32 theta) { start_zone.theta = theta; start_zone.which |= 4; }
     void set_start_dist(F32 dist) { start_zone.dist = dist; start_zone.which |= 2; }
     void set_start_phi(F32 phi) { start_zone.phi = phi; start_zone.which |= 1; }
     void set_start_pitch_offset(F32 pitch_offset) { start_zone.pitch_offset = pitch_offset; start_zone.which |= 8; }
     void set_start_yaw_offset(F32 yaw_offset) { start_zone.yaw_offset = yaw_offset; start_zone.which |= 0x10; }
     void reset_secondary_target() { flags &= ~0x20000; }
+#if RAT || ROTU
     void set_blend_speed_rest_dist(F32 rest_dist) { blend_speed.rest_dist = rest_dist; }
     void set_blend_speed_collide_dist(F32 collide_dist) { blend_speed.collide_dist = collide_dist; }
+#endif
 };
 
 inline void zCamPlayer::cart_to_polar(const xVec3& loc, const xVec3& origin, F32& theta, F32& phi, F32& dist)

@@ -48,8 +48,40 @@ jobs:
             version: EU
             config: MASTER
             image: rotu-build
+          - game: ROTU
+            version: JP
+            config: MASTER
+            image: rotu-build
           - game: INCREDIBLES
             version: US
+            config: MASTER
+            image: incredibles-build
+          - game: INCREDIBLES
+            version: FR
+            config: MASTER
+            image: incredibles-build
+          - game: INCREDIBLES
+            version: EU
+            config: MASTER
+            image: incredibles-build
+          - game: INCREDIBLES
+            version: DE
+            config: MASTER
+            image: incredibles-build
+          - game: INCREDIBLES
+            version: JP
+            config: MASTER
+            image: incredibles-build
+          - game: INCREDIBLES
+            version: SEP13
+            config: MASTER
+            image: incredibles-build
+          - game: INCREDIBLES
+            version: SEP12
+            config: MASTER
+            image: incredibles-build
+          - game: INCREDIBLES
+            version: JUL19
             config: MASTER
             image: incredibles-build
 

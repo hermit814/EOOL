@@ -49,6 +49,7 @@ namespace xDecal
         // flags
         enum
         {
+            // GUESSED NAMES
             FLAG_NO_MOUNT = 0x1,
             FLAG_PERMANENT = 0x2,
             FLAG_CYCLE = 0x4,
@@ -66,22 +67,33 @@ namespace xDecal
         U32 owner;
         S32 flags;
         S32 priority;
+#if !IN_JUL19
         S32 max_owned;
         S32 hard_max_owned;
+#endif
         F32 life;
+#if !IN_JUL19
         F32 pause_time;
         F32 accel_aging;
+#endif
         F32 max_dist;
+#if !IN_JUL19
         F32 lod_dist;
+#endif
         xVec2 size;
         S32 blend_mode;
         RwTexture* texture;
         xVec2 uv[2];
         const xResponseCurve* curve;
+#if RAT || ROTU
         void* context;
         void (*emitAtomicCB)(RpAtomic*, const xMat4x3*, const xEnt*, void*);
         void (*destAtomicCB)(RpAtomic*, void*);
         void (*emitVertListCB)(const xVec3*, const U16*, S32, const xMat4x3*, const xEnt*, void*);
+#else
+        void (*emitAtomicCB)(RpAtomic*, const xMat4x3*);
+        void (*destAtomicCB)(RpAtomic*);
+#endif
     };
 
     void scene_enter();
@@ -89,12 +101,19 @@ namespace xDecal
     void reset();
     void update(F32 dt);
     void render_all();
+#if !IN_JUL19
     void set_default_emit_context(emit_context& context);
+#endif
     void emit(const emit_context& ec, const xMat4x3& mat, S32 check_flags);
     void sphere_emit(const emit_context& ec, const xVec3& center, F32 radius, S32 check_flags);
+#if IN_JUL19
+    void emit(const emit_context& ec, const xMat4x3& mat, const xModelInstance& model, bool moving_model);
+    void emit(const emit_context& ec, const xMat4x3& mat, RpAtomic* model, const xMat4x3* model_mat, bool moving_model);
+#else
     void emit(const emit_context& ec, const xMat4x3& mat, const xModelInstance& model, bool moving_model, xEnt* driver_ent);
     void emit(const emit_context& ec, const xMat4x3& mat, RpAtomic* model, const xMat4x3* model_mat, bool moving_model,
               xEnt* driver_ent);
+#endif
     void emit_env(const emit_context& ec, const xMat4x3& mat);
     void remove(U32 owner);
 }
@@ -110,6 +129,7 @@ struct xDecalEmitter
     enum
     {
         FLAG_NOZTEST = 0x1,
+        // GUESSED NAMES
         FLAG_ORIENT_CAMERA = 0x2,
         FLAG_BRIGHT = 0x4
     };
@@ -205,8 +225,8 @@ struct xDecalEmitter
     void debug_update(F32 dt);
     void debug_update_curve();
     bool debug_need_update() const;
-    void add_tweaks(const char* prefix);
 #if DEBUG || RELEASE
+    void add_tweaks(const char* prefix);
     void add_spiral_tweaks();
     void update_curve_tweaks();
     void create_test_curve(size_t size);
@@ -216,11 +236,13 @@ struct xDecalEmitter
     static void on_change_node_time(const tweak_info& info);
     static void on_change_texture(const tweak_info& info);
     static void on_change_ztest(const tweak_info&);
+#else
+    void add_tweaks(const char*) {}
 #endif
 };
 
 #if DEBUG || RELEASE
-#define MAX_CURVE_NODES 32
+#define MAX_CURVE_NODES 32 // GUESSED NAME
 
 struct xDecalEmitter::debug_info
 {
@@ -255,8 +277,6 @@ inline void xDecalEmitter::debug_init(const char*) {}
 inline void xDecalEmitter::debug_update(F32) {}
 
 inline void xDecalEmitter::debug_update_curve() {}
-
-inline void xDecalEmitter::add_tweaks(const char*) {}
 #endif
 
 class xDecalSimple

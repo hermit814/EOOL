@@ -1,7 +1,9 @@
 #include "xCommon.h"
 #include "xRenderBuffer.h"
 
+#if RAT || ROTU
 #include "iCamera.h"
+#endif
 
 iRenderArrays gRenderArr;
 iRenderInput gRenderBuffer;
@@ -16,6 +18,7 @@ void xRenderBufferInit()
     gRenderBuffer.m_index = gRenderArr.m_index;
     gRenderBuffer.m_vertex = gRenderArr.m_vertex;
     gRenderBuffer.m_vertexTZ = gRenderArr.m_vertexTZ;
+#if RAT || ROTU
     gRenderBuffer.m_vertex_2d = gRenderArr.m_vertex_2d;
 
     RwIm2DVertex nullVert = {};
@@ -25,6 +28,6 @@ void xRenderBufferInit()
     for (S32 i = 0; i < IRENDER_NUM_VERTEX_2D; i++) {
         gRenderBuffer.m_vertex_2d[i] = nullVert;
     }
-
     gQuadBuffer = xMEMNEW(eMemMgrTag_RenderBuffer, 0) i2dQuadBuffer(gRenderBuffer.m_vertex_2d, IRENDER_NUM_VERTEX_2D);
+#endif
 }

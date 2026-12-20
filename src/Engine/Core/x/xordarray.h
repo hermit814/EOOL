@@ -11,10 +11,16 @@ struct st_XORDEREDARRAY
     S32 warnlvl;
 };
 
+// GUESSED NAMES
 typedef S32(*XOrdCompareCallback)(void*, void*);
 typedef S32(*XOrdTestCallback)(const void*, void*);
 
-void XOrdInit(st_XORDEREDARRAY* array, S32 size, xMEMTAG(U32 memtag,) S32 tempAlloc = FALSE);
+#if RAT || ROTU
+void XOrdInit(st_XORDEREDARRAY* array, S32 size, U32 memtag, S32 tempAlloc = FALSE);
+#else
+void XOrdInit(st_XORDEREDARRAY* array, S32 size, S32 tempAlloc = FALSE);
+#define XOrdInit(array, size, memtag) XOrdInit(array, size) // ALIAS (evilengine)
+#endif
 void XOrdReset(st_XORDEREDARRAY* array); // UNUSED
 void XOrdDone(st_XORDEREDARRAY* array, S32 wasTempAlloc = FALSE);
 void XOrdAppend(st_XORDEREDARRAY* array, void* elt);

@@ -7,7 +7,7 @@
 
 struct xVec3;
 
-#define xToUpper(c) (((c) >= 'a' && (c) <= 'z') ? (c) - 32 : (c))
+#define xToUpper(c) (((c) >= 'a' && (c) <= 'z') ? (c) - 32 : (c)) // GUESSED NAME
 
 struct substr
 {
@@ -94,13 +94,11 @@ inline char* trim_ws(char* text)
 {
     while (is_ws(*text))
         text++;
-
     char* tail = text;
     for (char* s = text; *s; s++) {
         if (!is_ws(*s))
             tail = s + 1;
     }
-
     *tail = '\0';
     return text;
 }

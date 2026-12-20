@@ -1,0 +1,169 @@
+---------------------------
+Map diff script version 1.2
+Fri Dec 23 12:07:18 2005
+
+Reading input file STD.MAP (CodeWarrior for GameCube)
+
+Reading input file GRC.MAP (CodeWarrior for GameCube)
+
+### Added symbols ###
+
+    4800   kpads__18@unnamed@iPad_cpp@
+    3760   inside_kpads
+    1812   read_kpad_acc
+    1528   calc_dpd_variable
+    1396   read_kpad_dpd
+     952   KPADRead
+     664   wpadConvertFSFormat
+     660   clamp_stick
+     592   wpadConvertCoreFormat
+     556   calc_acc_horizon
+     556   reset_kpad
+     528   select_2obj_continue
+     500   wpadSISamplingCb
+     492   calc_acc_vertical
+     492   wpadConvertDolphinFormat
+     444   select_1obj_first
+     424   select_2obj_first
+     392   select_1obj_continue
+     324   check_device
+     304   wpadConvert
+     292   wpadCopyOut
+     276   WPADInit
+     268   KPADInit
+     264   ConvertKPADButtons__FUi
+     256   wpadSITransferCommands
+     220   calc_dpd2pos_scale
+     212   calc_button_repeat
+     200   s_fsOrigin
+     192   read_kpad_button
+     192   wpadGetType
+     188   KPADReset
+     172   DeadZone__FRffffb
+     164   WPADSetAutoSamplingBuf
+     140   wpadErrSequence
+     136   wpadFixDPDValue
+     116   clamp_trigger
+     112   sqrtf__Ff
+      84   WPADProbe
+      72   WPADControlMotor
+      52   wpadCalibrateStick
+      48   s_dolOrigin
+      40   WPADGetLatestIndexInBuf
+      32   WPADRead
+      32   wpadCalibrateTrigger
+      28   KPADSetAccParam
+      24   WPADSetDataFormat
+      16   g_ext_flag
+      16   inputSources__18@unnamed@iPad_cpp@
+      16   s_bufLatestIndex
+      16   s_bufLength
+      16   s_coreMotor_flag
+      16   s_dataFormat
+      16   s_enabled_flag$251
+      16   s_enabled_flag$319
+      16   s_report0
+      16   s_report1
+      16   s_samplingBufs_ptr
+      16   s_userCallback
+      12   s_txBuf
+      11   __FUNCTION__$2000
+       8   Vec2_0
+       8   iaccXY_nrm_hori
+       8   icenter_org
+       8   isec_nrm_hori
+       8   kobj_frame_max
+       8   kobj_frame_min
+       4   @171
+       4   @1810
+       4   @1835
+       4   @1998
+       4   @303
+       4   __KPADVersion
+       4   __WPADVersion
+       4   held_through_reset$1987
+       4   idist_org
+       4   kp_acc_horizon_pw
+       4   kp_ah_circle_pw
+       4   kp_ah_circle_radius
+       4   kp_ah_circle_radius2
+       4   kp_dist_vv1
+       4   kp_err_acc_inpr
+       4   kp_err_dist_max
+       4   kp_err_dist_min
+       4   kp_err_dist_speed
+       4   kp_err_dist_speedM_1
+       4   kp_err_dist_speed_1
+       4   kp_err_first_inpr
+       4   kp_err_near_pos
+       4   kp_err_next_inpr
+       4   kp_err_outside_frame
+       4   kp_err_up_inpr
+       4   kp_fs_fstick_max
+       4   kp_fs_fstick_min
+       4   kp_gc_cstick_max
+       4   kp_gc_cstick_min
+       4   kp_gc_mstick_max
+       4   kp_gc_mstick_min
+       4   kp_gc_trigger_max
+       4   kp_gc_trigger_min
+       4   kp_obj_interval
+       4   kpad_reads__18@unnamed@iPad_cpp@
+       4   sAccParamPlayRadius__18@unnamed@iPad_cpp@
+       4   sAccParamPlaySensitivity__18@unnamed@iPad_cpp@
+       4   sCameraClampMax__18@unnamed@iPad_cpp@
+       4   sCameraClampMin__18@unnamed@iPad_cpp@
+       4   sCameraInputSource__18@unnamed@iPad_cpp@
+       4   sPlayerClampMax__18@unnamed@iPad_cpp@
+       4   sPlayerClampMin__18@unnamed@iPad_cpp@
+       4   sPlayerInputSource__18@unnamed@iPad_cpp@
+       4   s_initialized_flag$96
+       4   s_ready_flag$192
+
+### Deleted symbols ###
+
+      -4   @1822
+      -4   @1823
+      -4   @1824
+      -4   Initialized
+      -4   MakeStatus
+      -4   SamplingCallback
+      -4   __PADVersion
+      -4   held_through_reset$1838
+      -4   recalibrated$388
+     -10   ClampRegion
+     -32   SIBusy
+     -60   SIIsChanBusy
+     -84   PADSetSamplingCallback
+     -96   PADSetSpec
+     -96   SamplingHandler
+    -184   PADControlMotor
+    -204   PADOriginUpdateCallback
+    -244   SIUnregisterPollingHandler
+    -272   PADReset
+    -276   PADClamp
+    -304   ClampStick
+    -320   PADReceiveCheckCallback
+    -336   PADInit
+    -372   SPEC0_MakeStatus
+    -372   SPEC1_MakeStatus
+    -768   PADRead
+   -1136   SPEC2_MakeStatus
+
+### Changed symbols ###
+
+    1044   iPadUpdateDataAll__Fv
+     588   iPadInit__Fv
+     160   iPadWaitForRevolution__Fv
+     116   @320
+      20   iPadUpdate__FP8_tagxPadPUi
+      -7   @110
+     -10   @111
+     -10   @117
+     -13   @478
+     -25   @150
+     -32   @146
+    -128   OnReset
+
+Total change in code/data: 21932 bytes ( 21.42 KB)
+

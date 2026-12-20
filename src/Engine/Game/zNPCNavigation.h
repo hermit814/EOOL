@@ -30,8 +30,16 @@ public:
     void Update(F32 dt);
     void GetDirection(xVec3& direction) const;
     bool IsActive() const;
+#if ALLGAMES_SUPPORT
+    // ADDED (evilengine, --allgames): as Rise of the Underminer's zNPCJump has them
+    const xVec3& GetPosition() const { return position; }
+    F32 GetTimeRemaining() const { return totalTime - time; }
+    F32 GetHorizontalSpeed() const { return speed; }
+#endif
+#line 33
 };
 #endif
+#line 35
 
 class zNPCNavigate
 {
@@ -77,7 +85,6 @@ public:
     zMeshCircle* get_circle() { return &my_circle; }
     zMeshCircle* get_current_threat() const { return currentThreatCircle; }
 
-    // UNUSED: needed to match (code from RotU GC)
     void dont_apply_dpos() { dpos_apply = false; }
 
     void reset_stuck()
@@ -91,7 +98,7 @@ public:
         last_destination = &destination;
     }
 
-    // UNUSED: needed to match (speculative code)
+    // UNUSED (reconstruction)
     const xVec3& get_destination() { return *last_destination; }
 
     void set_move_away(bool should_move_away)
@@ -99,10 +106,10 @@ public:
         move_away = should_move_away;
     }
 
-    // UNUSED: needed to match (speculative code)
+    // UNUSED (reconstruction)
     bool get_move_away() { return move_away; }
-
     zMeshPosition& GetMeshPosition() { return *meshPosition; }
 };
 
 #endif
+#line 107

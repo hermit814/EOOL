@@ -8,7 +8,7 @@
 
 #define MAX_NESTED_CAM_TWEAKS 8
 
-#if ROTU
+#if !RAT
 F32 zcam_near_d = 3.0f;
 F32 zcam_near_h = 1.8f;
 F32 zcam_near_pitch = DEG2RAD(10.0f);
@@ -43,7 +43,7 @@ static F32 sCamTweakDistMultCur;
 static F32 sCamTweakPivotHeightCur;
 static F32 sCamTweakFOVCur;
 
-#if ROTU
+#if !RAT
 struct zCamTweakLook
 {
     F32 h;
@@ -66,7 +66,7 @@ static void zCameraTweak_LookPreCalc(zCamTweakLook* look, F32 d, F32 h, F32 pitc
 
 void zCameraTweakGlobal_Init()
 {
-#if ROTU
+#if !RAT
     zCameraTweak_LookPreCalc(&zcam_neartweak, zcam_near_d, zcam_near_h, zcam_near_pitch);
     zCameraTweak_LookPreCalc(&zcam_fartweak, zcam_far_d, zcam_far_h, zcam_far_pitch);
 #endif
@@ -221,12 +221,10 @@ F32 zCameraTweakGlobal_GetPitch()
 {
     return sCamTweakPitchCur;
 }
-
 F32 zCameraTweakGlobal_GetPivotHeight()
 {
     return sCamTweakPivotHeightCur;
 }
-
 F32 zCameraTweakGlobal_GetFOV()
 {
     return sCamTweakFOVCur;
@@ -260,7 +258,6 @@ void zCameraTweak_Save(zCameraTweak* tweak, xSerial* s)
 {
     xBaseSave(tweak, s);
 }
-
 void zCameraTweak_Load(zCameraTweak* tweak, xSerial* s)
 {
     xBaseLoad(tweak, s);
@@ -271,7 +268,6 @@ void zCameraTweak_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U3
     xASSERT_L(370, to);
 
     zCameraTweak* tweak = (zCameraTweak*)to;
-
     switch (toEvent) {
     case eEventEnable:
         xBaseEnable(tweak);
@@ -281,12 +277,12 @@ void zCameraTweak_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U3
         break;
     case eEventRun:
         if (xBaseIsEnabled(tweak)) {
-            zCameraTweakGlobal_Add(
-                tweak->id, tweak->casset->priority, tweak->casset->time, tweak->casset->pitch_adjust,
+            zCameraTweakGlobal_Add(tweak->id, tweak->casset->priority, tweak->casset->time,
+                                   tweak->casset->pitch_adjust,
 #if RAT
-                tweak->casset->dist_adjust, tweak->casset->pivot_height_adjust, tweak->casset->fov_adjust);
+                                   tweak->casset->dist_adjust, tweak->casset->pivot_height_adjust, tweak->casset->fov_adjust);
 #else
-                tweak->casset->dist_adjust);
+                                   tweak->casset->dist_adjust);
 #endif
         }
         break;

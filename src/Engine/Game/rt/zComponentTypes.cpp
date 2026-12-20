@@ -36,6 +36,7 @@
 #include "zPad.h"
 #endif
 
+// GUESSED NAMES
 typedef zComponentPool<zCompSteeringBasic, zICompSteering, zNPCBase> zCompSteeringBasicPool;
 typedef zComponentPool<zCompSteeringFlockingBrain, zICompSteering, zNPCBase> zCompSteeringFlockingBrainPool;
 typedef zComponentPool<zCompSteeringFlocking, zICompSteering, zNPCBase> zCompSteeringFlockingPool;
@@ -323,15 +324,9 @@ static void zComponentTypes_DebugRender()
     if (LastLine > eCompCount) {
         LastLine = eCompCount;
     }
-
     for (S32 i = sComponentTypes_DebugCurLine; i < LastLine; i++) {
-        xprintf(
-            "%-22s %3d/%-3d% 5db/%3dK\n",
-            gComponentTypesTable[i].name,
-            gComponentTypesTable[i].PoolUsage,
-            gComponentTypesTable[i].PoolTotal,
-            gComponentTypesTable[i].MemPerComp,
-            gComponentTypesTable[i].MemoryTotal / 1024);
+        xprintf("%-22s %3d/%-3d% 5db/%3dK\n", gComponentTypesTable[i].name,
+                gComponentTypesTable[i].PoolUsage, gComponentTypesTable[i].PoolTotal, gComponentTypesTable[i].MemPerComp, gComponentTypesTable[i].MemoryTotal / 1024);
     }
 
     xprintf("--------------------- -------- -------------\n");

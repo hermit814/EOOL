@@ -20,10 +20,12 @@ public:
         return model;
     }
 
+#if RAT || ROTU
     F32* GetUVs() const
     {
         return uvCoords;
     }
+#endif
 
     virtual void DoInit();
     virtual void DoReset();
@@ -42,8 +44,10 @@ private:
     xModelInstance* model;
     xAnimTable* atbl;
     xSurface* surf;
+#if RAT || ROTU
     F32* uvCoords;
     U32 uvCoordsCount;
+#endif
 };
 
 void zUIModel_Init(xBase& data, xDynAsset& asset, size_t);

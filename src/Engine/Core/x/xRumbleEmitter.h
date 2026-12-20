@@ -36,11 +36,15 @@ struct emitterBase : xBase
 {
     effectAsset* pEffectAsset;
 
+#if RAT || ROTU
     virtual bool GetIntensity(const xVec3& playerPos, F32& intensity) const
     {
         intensity = pEffectAsset->intensity;
         return true;
     }
+#else
+    virtual bool GetIntensity(const xVec3& playerPos, F32& intensity) const = 0;
+#endif
 
     virtual void SetIntensity(F32 intensity) const
     {
@@ -53,6 +57,14 @@ struct effect : emitterBase
     static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
 
     effect(effectAsset* pAsset);
+
+#if !RAT && !ROTU
+    virtual bool GetIntensity(const xVec3& playerPos, F32& intensity) const
+    {
+        intensity = pEffectAsset->intensity;
+        return true;
+    }
+#endif
 
 #if DEBUG || RELEASE
     void AddTweaks();
@@ -114,7 +126,9 @@ struct sphericalEmitter : emitterBase
 
     virtual bool GetIntensity(const xVec3& playerPos, F32& intensity) const;
     virtual void UpdatePosition(const xVec3& playerPos) const;
+#if RAT || ROTU
     F32 GetTimeLeft();
+#endif
 };
 
 struct FreezableObjectEffect : emitterBase
@@ -124,7 +138,9 @@ struct FreezableObjectEffect : emitterBase
     F32 mRadiusSqrd;
 
     FreezableObjectEffect();
+#if RAT || ROTU
     void Init(U32 sphereEmitterID);
+#endif
 
     virtual bool GetIntensity(const xVec3& position, F32& intensity) const;
     virtual void UpdatePosition(xVec3& newPosition);

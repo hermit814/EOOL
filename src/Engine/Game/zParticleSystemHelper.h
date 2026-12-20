@@ -18,10 +18,39 @@ public:
     union padded_particle
     {
         P p;
+#if RAT || ROTU
         char padding[64];
+#else
+        char padding[(sizeof(P) + 15) & ~15];
+#endif
     };
 
-    static void Emit(F32&, typename P::EmitState&, S32);
+    typedef typename P::EmitState EmitState;
+
+    static void Emit(F32& num_particles, typename P::EmitState& emit_state, S32 particle_batch_id)
+    {
+#if RAT || ROTU
+        num_particles = xParticleBatchRequest(particle_batch_id, num_particles);
+#endif
+
+        while (num_particles >= 1.0f) {
+            padded_particle* allocated_particles = NULL;
+            S32 num_allocated = xParticleBatchEmit(particle_batch_id, (S32)num_particles, (U8**)&allocated_particles);
+
+            if (num_allocated == 0) {
+                break;
+            }
+
+            num_particles -= num_allocated;
+
+            for (S32 i = 0; i < num_allocated; i++) {
+                P* particle = &allocated_particles[i].p;
+
+                particle->emit(emit_state);
+                particle->emit_uv(emit_state);
+            }
+        }
+    }
 
     static S32 Update(U8* mem, S32 count, ptank_pool& base_pool, F32 dt, void*)
     {
@@ -32,7 +61,6 @@ public:
         }
 
         DECOMP_FORCEVREGS(count);
-
         padded_particle* padded_particles = (padded_particle*)mem;
         S32 source_particle_index = 0;
         padded_particle* cur_padded_particle = padded_particles;
@@ -48,7 +76,6 @@ public:
                 if (particle == last_particle) {
                     break;
                 }
-
                 memcpy(particle, last_particle, sizeof(P));
                 continue;
             }
@@ -102,7 +129,11 @@ public:
     {
         xASSERT_L(295, particle_batch_id == 0xffffffff);
 
+#if IN_JUL19
+        params.pool_type = P::pool_type::GetType();
+#else
         params.pool_type = (ptank_group_type)P::pool_type::GROUP_TYPE;
+#endif
         params.stride = sizeof(padded_particle);
         params.update = Update;
 #if DEBUG || RELEASE
@@ -112,7 +143,10 @@ public:
 #endif
     }
 
-    void Emit(F32&, typename P::EmitState&);
+    void Emit(F32& num_particles, typename P::EmitState& emit_state)
+    {
+        zParticleSystemHelperEmitter<P>::Emit(num_particles, emit_state, particle_batch_id);
+    }
 };
 
 template <class P, class System>
@@ -121,10 +155,12 @@ class RegisterOnFirstEmitSystem : public zParticleSystemHelper<P, System>
     bool registered;
 
 public:
+#if !IN_JUL19
     static void UnRegister(RegisterOnFirstEmitSystem* system)
     {
         system->SceneInit();
     }
+#endif
 
     void SceneInit()
     {
@@ -132,7 +168,15 @@ public:
         Reset();
     }
 
-    void Emit(F32&, typename P::EmitState&);
+    void Emit(F32& num_particles, typename P::EmitState& emit_state)
+    {
+        if (!registered) {
+            Register();
+            registered = true;
+        }
+
+        zParticleSystemHelper<P, System>::Emit(num_particles, emit_state);
+    }
 
 #if DEBUG || RELEASE
     void Register(U32 src_blend, U32 dst_blend, S32 flags, void* context, RwTexture* texture, const char* dbgFile, S32 dbgLine)
@@ -152,16 +196,20 @@ public:
         Init(particles);
 #endif
 
+#if !IN_JUL19
         xMemAllocFreeable(xMEMALLOC_L(4 + sizeof(xMemFreeLink), 0, eMemMgrTag_Particle, 0, 412), 4, (xMemFreeFunc)UnRegister, this);
+#endif
     }
 
     virtual void Register() = 0;
 };
 
 #if DEBUG || RELEASE
+// GUESSED NAME
 #define zPARTICLESYSTEM_REGISTER_NAMED(src_blend, dst_blend, flags, context, texture, name)       \
     RegisterOnFirstEmitSystem::Register((src_blend), (dst_blend), (flags), (context), (texture), (name), 0)
 #else
+// GUESSED NAME
 #define zPARTICLESYSTEM_REGISTER_NAMED(src_blend, dst_blend, flags, context, texture, name)       \
     RegisterOnFirstEmitSystem::Register((src_blend), (dst_blend), (flags), (context), (texture))
 #endif

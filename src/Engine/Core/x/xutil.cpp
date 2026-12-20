@@ -54,7 +54,6 @@ char* xUtil_idtag2string(U32 srctag, S32 bufidx)
     char* uc = (char*)&tag;
     S32 is_mot = FALSE;
     static char buf[6][10] = { 0 };
-
     if (bufidx < 0 || bufidx >= 7) strptr = buf[0];
     else strptr = buf[bufidx];
 
@@ -137,16 +136,14 @@ void xUtil_niceBufDump(char* membuf, S32 bytcnt, S32 ashex, S32 rptoff)
             if (cidx) DBprintf(DBML_DBG, "\n");
             DBprintf(DBML_DBG, "0x%08X (%05d) || ", cidx + rptoff, cidx);
         }
-
         cptr = (char*)&dabuf[j];
         for (i = 0; i < 4; i++) {
             ch = cptr[i];
             cidx++;
             if (ashex) DBprintf(DBML_DBG, sfmt, ch);
             else
-                DBprintf(DBML_DBG, sfmt,
-                         (ch & 0x01) ? 1 : 0, (ch & 0x02) ? 1 : 0, (ch & 0x04) ? 1 : 0, (ch & 0x08) ? 1 : 0,
-                         (ch & 0x10) ? 1 : 0, (ch & 0x20) ? 1 : 0, (ch & 0x40) ? 1 : 0, (ch & 0x80) ? 1 : 0);
+                DBprintf(DBML_DBG, sfmt, (ch & 0x01) ? 1 : 0, (ch & 0x02) ? 1 : 0,
+                         (ch & 0x04) ? 1 : 0, (ch & 0x08) ? 1 : 0, (ch & 0x10) ? 1 : 0, (ch & 0x20) ? 1 : 0, (ch & 0x40) ? 1 : 0, (ch & 0x80) ? 1 : 0);
 
             if (cidx % spbk == 0) DBprintf(DBML_DBG, " ");
 
@@ -182,9 +179,8 @@ void xUtil_niceBufDump(char* membuf, S32 bytcnt, S32 ashex, S32 rptoff)
 
             if (ashex) DBprintf(DBML_DBG, sfmt, ch);
             else
-                DBprintf(DBML_DBG, sfmt,
-                         (ch & 0x01) ? 1 : 0, (ch & 0x02) ? 1 : 0, (ch & 0x04) ? 1 : 0, (ch & 0x08) ? 1 : 0,
-                         (ch & 0x10) ? 1 : 0, (ch & 0x20) ? 1 : 0, (ch & 0x40) ? 1 : 0, (ch & 0x80) ? 1 : 0);
+                DBprintf(DBML_DBG, sfmt, (ch & 0x01) ? 1 : 0, (ch & 0x02) ? 1 : 0,
+                         (ch & 0x04) ? 1 : 0, (ch & 0x08) ? 1 : 0, (ch & 0x10) ? 1 : 0, (ch & 0x20) ? 1 : 0, (ch & 0x40) ? 1 : 0, (ch & 0x80) ? 1 : 0);
 
             if (cidx && cidx % spbk == 0) DBprintf(DBML_DBG, " ");
 
@@ -355,7 +351,6 @@ void xUtil_spit_flagbits(S32 flag, S32 toScreen, S32 numbytes)
         for (i = 16; i < 24; i++) DBprintf(dbml, " %2d", (flag & (1 << i)) ? 1 : 0);
         DBprintf(dbml, "\n");
     }
-
     if (numbytes == 3) {
         return;
     }
@@ -385,7 +380,6 @@ struct sort_uint_functor
     size_t key_offset;
 
     sort_uint_functor(size_t key_offset) : key_offset(key_offset) {}
-
     S32 operator()(const void* e1, const void* e2) const
     {
         U32 uint1 = *(U32*)((U8*)e1 + key_offset);
@@ -403,7 +397,6 @@ struct sort_float_functor
     size_t key_offset;
 
     sort_float_functor(size_t key_offset) : key_offset(key_offset) {}
-
     S32 operator()(const void* e1, const void* e2) const
     {
         F32 diff = *(F32*)((U8*)e1 + key_offset) - *(F32*)((U8*)e2 + key_offset);
@@ -425,7 +418,6 @@ struct sort_istr_functor
     size_t key_offset;
 
     sort_istr_functor(size_t key_offset) : key_offset(key_offset) {}
-
     S32 operator()(const void* e1, const void* e2) const
     {
         const char* s1 = *(const char**)((U8*)e1 + key_offset);
@@ -460,20 +452,19 @@ void quicksort_istr(void* base, size_t num, size_t width, size_t key_offset)
     quicksort(base, num, width, sort_istr_functor(key_offset));
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void isort_int(void* base, size_t num, size_t width, size_t key_offset)
 {
     xASSERT((key_offset & 3) == 0);
     isort(base, num, width, sort_int_functor(key_offset));
 }
-
 void isort_float(void* base, size_t num, size_t width, size_t key_offset)
 {
     xASSERT_L(1086, (key_offset & 3) == 0);
     isort(base, num, width, sort_float_functor(key_offset));
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void isort_istr(void* base, size_t num, size_t width, size_t key_offset)
 {
     xASSERT((key_offset & 3) == 0);

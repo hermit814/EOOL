@@ -15,6 +15,8 @@
 #include "zPad.h"
 #include "zScene.h"
 
+#include "decomp.h"
+
 #include <stdio.h>
 
 #if DEBUG || RELEASE
@@ -62,7 +64,11 @@ void xCam::scene_exit()
     xTWEAK_REMOVE("Camera");
 }
 
+#if RAT || ROTU
 void xCam::refresh_mat(xMat4x3& mat, const xCamSpatialInfo& spatial)
+#else
+void xCam::refresh_mat()
+#endif
 {
     switch (coord_type) {
     case XCAM_COORD_CART:
@@ -90,6 +96,7 @@ void xCam::refresh_mat(xMat4x3& mat, const xCamSpatialInfo& spatial)
     }
 }
 
+#if RAT || ROTU
 void xCam::refresh_mat()
 {
     refresh_mat(mat, spatial);
@@ -100,6 +107,7 @@ void xCam::refresh_mat()
         coll_spatial = spatial;
     }
 }
+#endif
 
 void xCam::create()
 {
@@ -115,7 +123,7 @@ bool xCam::active()
     return flags & 0x1;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 bool xCam::blendingTo() const
 {
     return blending() && blender->dst == this;
@@ -218,38 +226,57 @@ void xCam::add_tweaks_config_follow(const char* prefix)
 
 void xCamGroup::create()
 {
+#if !RAT && !ROTU
+    size = 0;
+#endif
     for (xCamBlend** it = blend_cam, **end = it + MAX_BLEND_CAMS; it != end; it++)
         *it = create_blend();
 }
 
 void xCamGroup::destroy()
 {
+#if RAT || ROTU
     primary = NULL;
+#endif
     for (xCamBlend** it = blend_cam, **end = it + MAX_BLEND_CAMS; it != end; it++)
         (*it)->destroy();
 }
 
 void xCamGroup::reset()
 {
+#if RAT || ROTU
     if (primary) {
         stop(*primary);
     }
+#else
+    for (xCam** it = owned, **end = it + size; it != end; it++) {
+        xCam& c = **it;
+        c.group = NULL;
+        if (c.started()) {
+            c.stop();
+        }
+    }
 
+    size = 0;
+#endif
     primary = NULL;
     flags = 0;
     fov = fov_default;
     set_child_flags(0, 0);
 
+#if RAT || ROTU
     coll_mat = g_I3;
     coll_atXZ = coll_mat.at;
     mat = g_I3;
     cameraPlayerAudioBias = 0.0f;
+#endif
 }
 
 void xCamGroup::update(xScene& scene, F32 dt)
 {
     xVec3 prev_pos = mat.pos;
 
+#if RAT || ROTU
     do_transient_replacement(primary);
 
     if (primary) {
@@ -258,7 +285,6 @@ void xCamGroup::update(xScene& scene, F32 dt)
 
         mat = primary->mat;
         coll_mat = primary->coll_mat;
-
         F32 len;
         xVec3NormalizeXZMacro(&coll_atXZ, &coll_mat.at, &len);
         coll_atXZ.y = 0.0f;
@@ -269,8 +295,49 @@ void xCamGroup::update(xScene& scene, F32 dt)
 
         cameraPlayerAudioBias = primary->getCameraPlayerAudioBias();
     }
+#else
+    S32 next_index = get_next();
+    next_index = get_blend(next_index);
+    set_primary(next_index);
+
+    if (primary) {
+        primary->flags &= child_flags_mask;
+        primary->flags |= child_flags;
+#if IN_JUL19
+        primary->analog = *analog;
+#else
+        primary->analog = analog;
+#endif
+        primary->update(scene, dt);
+
+        mat = primary->mat;
+        fov = primary->fov;
+        if (primary->flags & 0x4) {
+            xCam* next = primary->get_next();
+            if (next != primary) {
+                primary->stop();
+                erase(*primary);
+                if (!next) {
+                    primary = NULL;
+                } else {
+                    if (next->group_index == -1) {
+                        insert(*next);
+                    }
+                    primary = next;
+                    primary->group = this;
+                    primary->group_flags &= ~0x10;
+                }
+            }
+        }
+
+        vel = (mat.pos - prev_pos) / dt;
+
+        flush_dead();
+    }
+#endif
 }
 
+#if RAT || ROTU
 void xCamGroup::transition_to(xCam& cam, const xCamTransitionParams* params, bool force_cut, bool force_restart)
 {
     if (!force_restart && primary && primary->owner == cam.owner)
@@ -288,22 +355,37 @@ void xCamGroup::transition_to(xCam& cam, const xCamTransitionParams* params, boo
     xCam* next = get_blend(transition, cam);
     set_primary(next, false);
 }
+#endif
 
 void xCamGroup::add(xCam& cam, bool force_cut)
 {
 #if DEBUG || RELEASE
     PrintCamMsg("ADD():", cam.owner);
 #endif
-
+#if RAT || ROTU
     transition_to(cam, NULL, force_cut, false);
+#else
+    if (cam.group == this) {
+        cam.group_flags &= ~0xC;
+        if (force_cut) {
+            cam.group_flags |= 0x8;
+        }
+    } else if (!cam.group && size < MAX_OWNED_CAMS) {
+        cam.group_flags = 0;
+        if (force_cut) {
+            cam.group_flags |= 0x8;
+        }
+        insert(cam);
+    }
+#endif
 }
 
+#if RAT || ROTU
 void xCamGroup::remove(xCam& cam, bool)
 {
 #if DEBUG || RELEASE
     PrintCamMsg("REMOVE():", cam.owner);
 #endif
-
     if (cam.group != this) {
 #if DEBUG || RELEASE
         if (gxCamShowDebugMessages) {
@@ -313,6 +395,22 @@ void xCamGroup::remove(xCam& cam, bool)
     } else
         stop(cam);
 }
+#else
+void xCamGroup::remove(xCam& cam, bool force_cut)
+{
+    if (cam.group == this) {
+        if (&cam == primary || (cam.group_flags & 0x10)) {
+            cam.group_flags &= ~0x8;
+            cam.group_flags |= 0x4;
+            if (force_cut) {
+                cam.group_flags |= 0x8;
+            }
+        } else {
+            erase(cam);
+        }
+    }
+}
+#endif
 
 xCamBlend* xCamGroup::grab_blend_cam()
 {
@@ -323,6 +421,7 @@ xCamBlend* xCamGroup::grab_blend_cam()
     return NULL;
 }
 
+#if RAT || ROTU
 void xCamGroup::set_primary(xCam* toCamera, bool force_restart)
 {
     if (!force_restart && primary && primary == toCamera) {
@@ -333,7 +432,6 @@ void xCamGroup::set_primary(xCam* toCamera, bool force_restart)
         stop(*primary);
         mat = primary->mat;
         coll_mat = primary->coll_mat;
-
         F32 len;
         xVec3NormalizeXZMacro(&coll_atXZ, &coll_mat.at, &len);
         coll_atXZ.y = 0.0f;
@@ -342,7 +440,6 @@ void xCamGroup::set_primary(xCam* toCamera, bool force_restart)
     if (!toCamera) {
         return;
     }
-
     primary = toCamera;
     xASSERT_L(422, !primary->started());
     primary->group = this;
@@ -387,25 +484,128 @@ xCam* xCamGroup::get_blend(xCamTransition* transition, xCam& to)
         blend->attach(*primary, to);
 
         to.group = this;
-
         if (transition) {
             blend->bias = xCamBias::GetBiasObject(transition, blend->timeBias);
         } else {
             blend->timeBias.Init(blend_time);
             blend->bias = &blend->timeBias;
         }
-
         blend->transition = transition;
         return blend;
     }
-
 no_blend:
     if (transition) {
         transition->Completed(false);
     }
-
     return &to;
 }
+#else
+S32 xCamGroup::get_next() const
+{
+    S32 next, min_priority;
+
+    if (!primary || (primary->group_flags & 0x4)) {
+        min_priority = 0;
+        next = -1;
+    } else {
+        min_priority = primary->cfg_common.priority + 1;
+        next = primary->group_index;
+    }
+
+    for (S32 i = 0; i < size; i++) {
+        if (!(owned[i]->group_flags & 0x4)) {
+            S32 priority = owned[i]->cfg_common.priority;
+            if (priority >= min_priority) {
+                next = i;
+                min_priority = priority + 1;
+            }
+        }
+    }
+
+    return next;
+}
+
+S32 xCamGroup::get_blend(S32 to_index)
+{
+    if (!primary || to_index == -1 || to_index == primary->group_index) {
+        return to_index;
+    }
+
+    xCam* to = owned[to_index];
+    xCam* from = primary->group_flags & 0x4 ? primary : to;
+    F32 blend_time = from->group_flags & 0x8 ? 0.0f : from->cfg_common.blend_time;
+    if (blend_time <= 0.0f) {
+        return to_index;
+    }
+
+    if (to->group_flags & 0x10) {
+        xCamBlend* parent = to->blender;
+        while (parent) {
+            if (parent->dst != to)
+                parent->reverse();
+            to = parent;
+            parent = parent->blender;
+        }
+        return primary->group_index;
+    }
+
+    if (size >= MAX_OWNED_CAMS) {
+        return to_index;
+    }
+
+    xCamBlend* blend = grab_blend_cam();
+    if (!blend) {
+        return to_index;
+    }
+
+    primary->blender = to->blender = blend;
+    blend->attach(*primary, *to);
+    blend->cfg_common.blend_time = blend_time;
+    primary->group_flags |= 0x10;
+    to->group_flags |= 0x10;
+    blend->group_flags = 0x1;
+    return insert(*blend);
+}
+
+void xCamGroup::set_primary(S32 index)
+{
+    if (primary && index == primary->group_index) {
+        return;
+    }
+
+    if (primary && primary->started() && !(primary->group_flags & 0x10)) {
+        primary->stop();
+#if !IN_JUL19
+        mat = primary->mat;
+#endif
+    }
+
+    if (index == -1) {
+        primary = NULL;
+        return;
+    }
+
+    primary = owned[index];
+    primary->group = this;
+    primary->mat = mat;
+    primary->fov = fov_default;
+    primary->start();
+}
+
+void xCamGroup::flush_dead()
+{
+    for (S32 i = 0; i < size; i++) {
+        xCam& c = *owned[i];
+        if (&c != primary && !(c.group_flags & 0x10) && (c.group_flags & 0x5)) {
+            if (c.started()) {
+                c.stop();
+            }
+            erase(i);
+            i--;
+        }
+    }
+}
+#endif
 
 void xCamGroup::notify_released(xCam& cam)
 {
@@ -417,6 +617,14 @@ void xCamGroup::set_child_flags(S32 add, S32 remove)
 {
     child_flags_mask = ~remove;
     child_flags = add & child_flags_mask;
+}
+
+// UNUSED (reconstruction)
+void xCamGroup::get_view_window(xVec2& vw)
+{
+    F32 r = itan(0.5f * fov);
+    vw.x = r;
+    vw.y = 0.75f * r;
 }
 
 static void do_transient_replacement(xCam*& curCam)
@@ -528,98 +736,39 @@ F32 xCamScreen::world_to_screen(xVec3& screen_loc, const xVec3& world_loc) const
     return rz;
 }
 
-// UNUSED: needed to match (speculative code)
 struct plane_type
 {
     xVec3 norm;
     F32 dist;
 };
 
-// UNUSED: needed to match (speculative code)
-void xCamScreen::create_frustum_planes(xVec4* frust_planes, const xMat4x3& ltm, const xVec2& view_offset, const xVec2& view_window, F32 near_plane, F32 far_plane)
-{
-    plane_type* planes = (plane_type*)frust_planes;
-
-    xVec3 temp, temp2;
-    temp.Scale(ltm.right, view_offset.x);
-    temp2.Scale(ltm.up, view_offset.y);
-
-    xVec3 right, up, cop;
-    cop.Sub(temp2, temp);
-    F32 scale = 2.0f;
-
-    right.Scale(ltm.right, view_window.x);
-    up.Scale(ltm.up, view_window.y);
-
-    xVec3 corners[8];
-    S32 i;
-    corners[0].Add(ltm.at, right);
-    corners[0] += up;
-
-    right *= scale;
-    up *= scale;
-
-    corners[1].Sub(corners[0], right);
-    corners[2].Sub(corners[1], up);
-    corners[3] = corners[0];
-    corners[3] -= up;
-
-    for (i = 0; i < 4; i++) {
-        xVec3* target = &corners[i];
-        temp.Sub(*target, cop);
-        *target = cop;
-        *target += ltm.pos;
-        target->AddScale(temp, near_plane);
-        target[4] = cop;
-        target[4] += ltm.pos;
-        target[4].AddScale(temp, far_plane);
-    }
-
-    planes[0].norm = ltm.at;
-    planes[0].dist = planes[0].norm.dot(corners[4]);
-    planes[1].norm.Negate(planes[0].norm);
-    planes[1].dist = planes[1].norm.dot(corners[0]);
-
-    temp.Sub(corners[1], corners[5]);
-    temp2.Sub(corners[6], corners[5]);
-    planes[2].norm.cross(temp, temp2);
-    planes[2].norm.normalize();
-    planes[2].dist = planes[2].norm.dot(corners[1]);
-
-    temp2.Sub(corners[4], corners[5]);
-    planes[3].norm.cross(temp2, temp);
-    planes[3].norm.normalize();
-    planes[3].dist = planes[3].norm.dot(corners[1]);
-
-    temp.Sub(corners[3], corners[7]);
-    temp2.Sub(corners[4], corners[7]);
-    planes[4].norm.cross(temp, temp2);
-    planes[4].norm.normalize();
-    planes[4].dist = planes[4].norm.dot(corners[3]);
-
-    temp2.Sub(corners[6], corners[7]);
-    planes[5].norm.cross(temp2, temp);
-    planes[5].norm.normalize();
-    planes[5].dist = planes[5].norm.dot(corners[3]);
-}
+#if RAT || ROTU
+DECOMP_FORCEBLOCK((xVec3* v, const xVec3& a, F32 f) {
+    v->Scale(a, f);
+    v->Add(a, a);
+    *v += a;
+    *v *= f;
+    *v -= a;
+    v->dot(a);
+    v->Negate(a);
+    v->cross(a, a);
+    v->normalize();
+})
 
 void xCamTimeBias::Init(F32 blendTime)
 {
     this->blendTime = blendTime;
 }
-
 void xCamTimeBias::Start()
 {
     time = 0.0f;
     bias = 0.0f;
 }
-
 void xCamTimeBias::Update(F32 dt)
 {
     time += dt;
     CalcBias();
 }
-
 void xCamTimeBias::Reverse()
 {
 #if RAT
@@ -630,22 +779,18 @@ void xCamTimeBias::Reverse()
 #endif
     CalcBias();
 }
-
 F32 xCamTimeBias::GetBias()
 {
     return bias;
 }
-
 bool xCamTimeBias::IsActive()
 {
     return time < blendTime;
 }
-
 bool xCamTimeBias::DidComplete()
 {
     return time >= blendTime;
 }
-
 void xCamTimeBias::CalcBias()
 {
     F32 t = time / blendTime; if (t > 1.0f) t = 1.0f;
@@ -657,10 +802,60 @@ xCamBias* xCamBias::GetBiasObject(xCamTransition* transition, xCamTimeBias& time
     if (transition->BlendBias()) {
         return transition->BlendBias();
     }
-
     timeBias.Init(transition->BlendTime());
     return &timeBias;
 }
+#else
+// UNUSED (code from Incredibles PS2)
+void xCamScreen::create_frustum_planes(xVec4* frust_planes, const xMat4x3& ltm, const xVec2& view_offset, const xVec2& view_window, F32 near_plane, F32 far_plane)
+{
+    plane_type* planes = (plane_type*)frust_planes;
+
+    xVec3 temp;
+    xVec3 cop = ltm.right * -view_offset.x + ltm.up * view_offset.y;
+    F32 scale = 2.0f;
+
+    xVec3 right = ltm.right * view_window.x;
+    xVec3 up = ltm.up * view_window.y;
+
+    xVec3 corners[8];
+    S32 i;
+    corners[0] = ltm.at + right + up;
+    corners[1] = corners[0] - right * scale;
+    corners[2] = corners[1] - up * scale;
+    corners[3] = corners[2] + right * scale;
+
+    for (i = 0; i < 4; i++) {
+        xVec3* target = &corners[i];
+        temp = *target - cop;
+        *target = cop + ltm.pos + temp * near_plane;
+        corners[i + 4] = cop + ltm.pos + temp * far_plane;
+    }
+
+    planes[0].norm = ltm.at;
+    planes[0].dist = planes[0].norm.dot(corners[4]);
+    planes[1].norm = -planes[0].norm;
+    planes[1].dist = planes[1].norm.dot(corners[0]);
+
+    temp = corners[1] - corners[5];
+    planes[2].norm.cross(temp, corners[6] - corners[5]);
+    planes[2].norm.normalize();
+    planes[2].dist = planes[2].norm.dot(corners[1]);
+
+    planes[3].norm.cross(corners[4] - corners[5], temp);
+    planes[3].norm.normalize();
+    planes[3].dist = planes[3].norm.dot(corners[1]);
+
+    temp = corners[3] - corners[7];
+    planes[4].norm.cross(temp, corners[4] - corners[7]);
+    planes[4].norm.normalize();
+    planes[4].dist = planes[4].norm.dot(corners[3]);
+
+    planes[5].norm.cross(corners[6] - corners[7], temp);
+    planes[5].norm.normalize();
+    planes[5].dist = planes[5].norm.dot(corners[3]);
+}
+#endif
 
 void xCamBlend::create()
 {
@@ -681,7 +876,6 @@ void xCamBlend::start()
     if (blendDepth > 1 && gxCamShowDebugMessages) {
         iprintf("WARNING: Starting level %d blend\n", blendDepth);
     }
-
     char levelMsg[128];
     sprintf(levelMsg, "Starting Blend Cam (Level %d)", blendDepth);
     group->PrintCamMsg(levelMsg, owner);
@@ -704,21 +898,23 @@ void xCamBlend::start()
         src->group = group;
 #endif
         src->mat = mat;
+#if RAT || ROTU
         src->coll_mat = coll_mat;
+#endif
         src->fov = fov;
         src->start();
     }
-
     if (!dst->started()) {
 #if RAT
         dst->group = group;
 #endif
         dst->mat = mat;
+#if RAT || ROTU
         dst->coll_mat = coll_mat;
+#endif
         dst->fov = fov;
         dst->start();
     }
-
     cfg_common.priority = MAX(src->cfg_common.priority, dst->cfg_common.priority);
 
     xASSERT_L(913, (src->coord_type > XCAM_COORD_INVALID) && (src->coord_type < XCAM_COORD_MAX));
@@ -729,6 +925,7 @@ void xCamBlend::start()
     coord_type = coord_table[src->coord_type][dst->coord_type];
     orient_type = orient_table[src->orient_type][dst->orient_type];
 
+#if RAT || ROTU
     S32 combined_sprung_flags = (src->flags | dst->flags) & 0x80;
     if (combined_sprung_flags)
         flags |= 0x80;
@@ -736,7 +933,12 @@ void xCamBlend::start()
         flags &= ~0x80;
 
     bias->Start();
+#else
+    time = 0.0f;
+#endif
+#if !IN_JUL19
     xCam::start();
+#endif
 }
 
 void xCamBlend::stop()
@@ -748,12 +950,20 @@ void xCamBlend::stop()
     blendDepth--;
 #endif
 
+#if !RAT && !ROTU
+    src->stop();
+    if (time < cfg_common.blend_time) {
+        dst->stop();
+    }
+#endif
+
     group->notify_released(*src);
     group->notify_released(*dst);
 #if RAT
     blender = NULL;
 #endif
 
+#if RAT || ROTU
     if (bias->DidComplete()) {
         if (bias->GetBias() < 0.5f) {
             group->stop(*dst);
@@ -769,10 +979,13 @@ void xCamBlend::stop()
         transition->Completed(bias->DidComplete());
         transition = NULL;
     }
-
+#endif
+#if !IN_JUL19
     xCam::stop();
+#endif
 }
 
+#if RAT || ROTU
 void xCamBlend::pre_update(xScene& scene)
 {
     src->pre_update(scene);
@@ -784,9 +997,11 @@ void xCamBlend::post_update(xScene& scene)
     src->post_update(scene);
     dst->post_update(scene);
 }
+#endif
 
 void xCamBlend::update(xScene& scene, F32 dt)
 {
+#if RAT || ROTU
     bias->Update(dt);
     F32 s = bias->GetBias();
 
@@ -798,6 +1013,16 @@ void xCamBlend::update(xScene& scene, F32 dt)
 
     dst->analog = analog;
     dst->update(scene, dt);
+#else
+    time += dt;
+
+    F32 t = time / cfg_common.blend_time; if (t > 1.0f) t = 1.0f;
+    F32 s = xSCurve(t);
+
+    src->analog = dst->analog = analog;
+    src->update(scene, dt);
+    dst->update(scene, dt);
+#endif
 
     blend_coord(s);
     blend_orient(s);
@@ -808,9 +1033,14 @@ void xCamBlend::update(xScene& scene, F32 dt)
 
 xCam* xCamBlend::get_next()
 {
+#if RAT || ROTU
     return bias->IsActive() ? this : (bias->GetBias() < 0.5f ? src : dst);
+#else
+    return time >= cfg_common.blend_time ? dst : this;
+#endif
 }
 
+#if RAT || ROTU
 F32 xCamBlend::getCameraPlayerAudioBias() const
 {
     F32 srcBias = src->getCameraPlayerAudioBias();
@@ -823,13 +1053,16 @@ xCam* xCamBlend::find_camera(U32 ownerID)
     xCam* found = src->find_camera(ownerID);
     return found ? found : dst->find_camera(ownerID);
 }
+#endif
 
 void xCamBlend::attach(xCam& src, xCam& dst)
 {
+#if RAT || ROTU
     src.blender = dst.blender = this;
     src.group_flags |= 0x10;
     dst.group_flags |= 0x10;
     group_flags = 0x1;
+#endif
     this->src = &src;
     this->dst = &dst;
 }
@@ -839,7 +1072,11 @@ void xCamBlend::reverse()
     xCam* temp = src;
     src = dst;
     dst = temp;
+#if RAT || ROTU
     bias->Reverse();
+#else
+    time = cfg_common.blend_time - time;
+#endif
 }
 
 void xCamBlend::blend_coord(F32 s)
@@ -848,19 +1085,25 @@ void xCamBlend::blend_coord(F32 s)
     case XCAM_COORD_CART: {
         xVec3 c1, c2;
         blend(spatial.coord.cart, convert(*src, c1), convert(*dst, c2), s);
+#if RAT || ROTU
         blend(coll_spatial.coord.cart, coll_convert(*src, c1), coll_convert(*dst, c2), s);
+#endif
         break;
     }
     case XCAM_COORD_CYLINDER: {
         xCamCoordCylinder c1, c2;
         blend(spatial.coord.cylinder, convert(*src, c1), convert(*dst, c2), s);
+#if RAT || ROTU
         blend(coll_spatial.coord.cylinder, coll_convert(*src, c1), coll_convert(*dst, c2), s);
+#endif
         break;
     }
     case XCAM_COORD_SPHERE: {
         xCamCoordSphere c1, c2;
         blend(spatial.coord.sphere, convert(*src, c1), convert(*dst, c2), s);
+#if RAT || ROTU
         blend(coll_spatial.coord.sphere, coll_convert(*src, c1), coll_convert(*dst, c2), s);
+#endif
         break;
     }
     }
@@ -872,13 +1115,17 @@ void xCamBlend::blend_orient(F32 s)
     case XCAM_ORIENT_QUAT: {
         xQuat c1, c2;
         blend(spatial.orient.quat, convert(*src, c1), convert(*dst, c2), s);
+#if RAT || ROTU
         blend(coll_spatial.orient.quat, coll_convert(*src, c1), coll_convert(*dst, c2), s);
+#endif
         break;
     }
     case XCAM_ORIENT_EULER: {
         xCamOrientEuler c1, c2;
         blend(spatial.orient.euler, convert(*src, c1), convert(*dst, c2), s);
+#if RAT || ROTU
         blend(coll_spatial.orient.euler, coll_convert(*src, c1), coll_convert(*dst, c2), s);
+#endif
         break;
     }
     }
@@ -920,6 +1167,7 @@ void xCamDebug::start()
 
 void xCamDebug::update(xScene&, F32 dt)
 {
+#if RAT || ROTU || !(DEBUG || RELEASE)
     F32 turn_mult = 1.0f + (cfg.slow_turn - 1.0f) * slow_input;
     F32 move_mult = 1.0f + (cfg.slow_move - 1.0f) * slow_input;
 
@@ -945,6 +1193,7 @@ void xCamDebug::update(xScene&, F32 dt)
     spatial.coord.cart += dat;
 
     coord_to_world(mat.pos, spatial.coord.cart);
+#endif
 }
 
 void xCamDebug::refresh_input()
@@ -959,6 +1208,7 @@ void xCamDebug::refresh_input()
     }
 #endif
 
+#if RAT || ROTU || !(DEBUG || RELEASE)
     if (zPad::GetDebugPad()->On(k_XPAD_LEFT))
         dpad.x = -1.0f;
     else if (zPad::GetDebugPad()->On(k_XPAD_RIGHT))
@@ -970,6 +1220,7 @@ void xCamDebug::refresh_input()
     else if (zPad::GetDebugPad()->On(k_XPAD_DOWN))
         dpad.y = 1.0f;
     else dpad.y = 0.0f;
+#endif
 }
 
 #if DEBUG || RELEASE

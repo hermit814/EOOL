@@ -14,7 +14,7 @@ xFactory::xFactory(S32 maxTypes)
     infopool = (XGOFTypeInfo*)xMEMALLOC(amt, 0, 0, 0);
 
     memset(infopool, 0, amt);
-    XOrdInit(&infolist, maxTypes, FALSE);
+    XOrdInit(&infolist, maxTypes, 0);
 }
 #endif
 
@@ -22,7 +22,7 @@ xFactory::~xFactory()
 {
     infopool = NULL;
 
-    XOrdDone(&infolist, FALSE);
+    XOrdDone(&infolist);
 }
 
 S32 xFactory::RegItemType(XGOFTypeInfo* info)

@@ -12,12 +12,19 @@ enum zRubbleLandType
 };
 
 // zRubbleGeneratorAsset::flags
+#if RAT || ROTU
+// GUESSED NAMES
 #define k_ZRUBBLEGENERATORASSET_FROZEN_OBJECT_FOUNTAIN 0x1
 #define k_ZRUBBLEGENERATORASSET_START_ON 0x2
 #define k_ZRUBBLEGENERATORASSET_INITIAL_GENERATION 0x4
 #define k_ZRUBBLEGENERATORASSET_NPC_COLLISION 0x8
 #define k_ZRUBBLEGENERATORASSET_SPHERICAL_RUBBLE 0x10
 #define k_ZRUBBLEGENERATORASSET_SMASH_ME_PLEASE 0x20
+#else
+// GUESSED NAMES
+#define k_ZRUBBLEGENERATORASSET_START_ON 0x1
+#define k_ZRUBBLEGENERATORASSET_INITIAL_GENERATION 0x2
+#endif
 
 struct zRubbleGeneratorAsset : xDynAsset
 {
@@ -30,12 +37,19 @@ struct zRubbleGeneratorAsset : xDynAsset
     U32 modelOffset;
     F32 spawnRate;
     U32 spawnLimit;
+#if RAT || ROTU
     F32 minLaunchAngle;
     F32 maxLaunchAngle;
     F32 minBouncesDistRatio;
     F32 maxBouncesDistRatio;
     F32 minRotations;
     F32 maxRotations;
+#else
+    F32 minVelocity;
+    F32 maxVelocity;
+    U32 minRotations;
+    U32 maxRotations;
+#endif
     zRubbleLandType landEffectType;
     U32 repeatType;
     union

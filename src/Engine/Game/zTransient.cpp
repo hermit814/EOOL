@@ -28,10 +28,12 @@ void get_world_box(xBox& world_box)
         xBoxUnion(world_box, world_box, box);
     }
 
+#if !IN_JUL19
     const xBox* jspbox = globals.sceneCur->env->geom->jsp_bound;
     const xBox* const end_jspbox = jspbox + globals.sceneCur->env->geom->jsp_count;
     for (; jspbox != end_jspbox; ++jspbox)
         xBoxUnion(world_box, world_box, *jspbox);
+#endif
 }
 
 struct check_damage_data
@@ -60,13 +62,19 @@ bool cb_check_damage(xSpacePartitionTree2D::entry_data* e, void* context)
         const zFlame* flame = (const zFlame*)e->value;
         result.damage = flame->get_damage();
 
+#if RAT || ROTU
         if (data->coll_type & k_XENT_COLLTYPE_NPC)
             return true;
+#endif
         if (result.damage <= 0.0f)
             return true;
         if (!flame->hits_bound(data->bound))
             return true;
+#if RAT || ROTU
         flame->get_knockback(result.knockbackDir, result.knockbackAmt, data->bound.box.center);
+#else
+        result.knockback = flame->get_knockback();
+#endif
         result.source = zHS_FIRE;
         flame->get_bound(result.bound);
         break;
@@ -88,8 +96,12 @@ bool cb_check_damage(xSpacePartitionTree2D::entry_data* e, void* context)
             return true;
         if (!xSphereHitsBound(plode->center, plode->radius, data->bound))
             return true;
+#if RAT || ROTU
         result.knockbackAmt = plode->knockback;
         result.knockbackDir = xVec3::m_Null;
+#else
+        result.knockback = plode->knockback;
+#endif
         result.source = zHS_EXPLOSION;
         xBoundFromSphere(result.bound, plode->center, plode->radius);
         break;
@@ -136,7 +148,9 @@ void reset()
 {
     xTransient::reset();
     zFire::reset();
+#if !IN_JUL19
     zExplosion::reset();
+#endif
     zFlameEmitter::fire_reset();
 }
 
@@ -162,7 +176,9 @@ S32 check_damage(damage_result* results, const xBox& box, S32 max_results, S32 c
     data.type_filter = type_filter & k_ZTRANSIENT_TYPE_ALL;
     data.max_results = max_results;
     data.total = 0;
+#if !IN_JUL19
     data.coll_type = coll_type;
+#endif
     xBoundFromBox(data.bound, box);
     xTransient::space_tree.intersect_rect(box.lower.x, box.lower.z, box.upper.x, box.upper.z, cb_check_damage, &data);
 

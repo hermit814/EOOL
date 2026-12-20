@@ -4,21 +4,38 @@
 #include "xMath.h"
 
 #include <fmod.h>
+#if IN_JUL19
+#include <fmod_errors.h>
+#endif
 
 struct xSndVoiceInfo;
 
-#define ISND_MAX_VOICES (48)
+#define ISND_MAX_VOICES (48) // GUESSED NAME
+#if RAT || ROTU
 #define ISND_STATIC_BUFFER_SIZE (840 * 1024)
+#elif IN_JUL19
+#define ISND_STATIC_BUFFER_SIZE (512 * 1024)
+#else
+#define ISND_STATIC_BUFFER_SIZE (640 * 1024)
+#endif
 
+#if RAT || ROTU
 enum xSndHandle
 {
 };
+#else
+enum iSndHandle
+{
+};
+
+#define xSndHandle iSndHandle // ALIAS (evilengine)
+#endif
 
 enum iSndGroupHandle
 {
 };
 
-#define ISND_INVALID_SND_GROUP_HANDLE ((iSndGroupHandle)0xFFFFFFFF)
+#define ISND_INVALID_SND_GROUP_HANDLE ((iSndGroupHandle)0xFFFFFFFF) // GUESSED NAME
 
 struct iSndInfo
 {
@@ -41,6 +58,7 @@ struct iSndFileInfo : gcWavInfo
     bool isLooping() { return uFlags & 0x1; }
 };
 
+#if RAT || ROTU
 struct iSndHandle
 {
     void SetVoiceRef(S32 index)
@@ -56,6 +74,7 @@ private:
     U32 voiceRef : 8;
     U32 uniqueId : 24;
 };
+#endif
 
 void iSndInit();
 void iSndInitSceneLoaded();
@@ -75,15 +94,24 @@ bool iSndPlay(xSndVoiceInfo* vp);
 void iSndStartStereo(xSndHandle, xSndHandle);
 void iSndSetMode();
 void iSndSetEnvironmentalEffect(S32 effectType);
+#if RAT || ROTU
 bool iSndGetFreeStreamInfo(U32 priority);
 xSndVoiceInfo* iSndGetFreeVoiceInfo(U32 priority, S32 flags);
+#else
+xSndVoiceInfo* iSndGetFreeVoiceInfo(U32 priority, U32 flags);
+#endif
 void iSndUpdate();
 bool iSndIsReady(xSndHandle);
+#if RAT || ROTU
 void iSndStop(xSndVoiceInfo* vp, bool bFreeRef);
+#else
+void iSndStop(xSndVoiceInfo* vp);
+#endif
 void iSndPause(xSndVoiceInfo* vp, U32 paused);
 void iSndSetVol(xSndVoiceInfo* vp, F32 xVolume);
 void iSndSetPitch(xSndVoiceInfo* pVoice, F32 xpitch);
 void iSndKill();
+void iSndDIEDIEDIE();
 void iSndSetExternalCallback(void*);
 void iSndDelayFrame(); // UNUSED
 void iSndSuspendCD(U32);

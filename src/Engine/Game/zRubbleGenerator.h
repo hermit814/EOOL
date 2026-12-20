@@ -32,21 +32,22 @@ public:
 
     static void InitDynamic(xBase& data, xDynAsset& asset, size_t asset_size);
     void DestroyAllRubbles();
-
     zRubbleGenerator(zRubbleGeneratorAsset* asset, U32);
-
     void Update(F32 dt);
     void HandleEvent(xBase*, U32 toEvent, const F32*, xBase*, U32);
     void Reset();
     void Spawn();
     void Spawn(U32 marker); // UNUSED
     void Spawn(const zRubbleMarker& from);
-
     bool IsOn() const { return on; }
+#if RAT || ROTU
     bool IsFrozenObjectFountain() const { return frozenObjectFountain; }
+#endif
     U32 GetSpawnToCount() { return spawnToCount; }
     xVec3 GetPosition(U32 index) const { return spawnFrom[index].pos; }
+#if RAT || ROTU
     void SetHitByFreezeRay() { hitByFreezeRay = true; }
+#endif
     U32 GetSpawnLimit() const { return asset->spawnLimit == 0 ? spawnToCount : asset->spawnLimit; }
     U32 GetFirstModel() const;
 
@@ -71,9 +72,11 @@ private:
     F32 nextSpawnTime;
     S32 spawnCount;
     bool on;
+#if RAT || ROTU
     bool frozenObjectFountain;
     bool hitByFreezeRay;
     F32 timeToFreeze;
+#endif
     bool initialGeneration;
     U8 modelUsedSetBits;
     U32 modelUsedMask;
@@ -81,6 +84,7 @@ private:
 
 #define zRubble_MAX_DESTRUCT_STATES 3
 
+#if RAT || ROTU
 class zRubble : public zEntSimpleObj
 {
 public:
@@ -171,6 +175,7 @@ private:
     bool melting;
     F32 meltingTime;
 };
+#endif
 
 class zRubbleHitCallback
 {
@@ -201,10 +206,12 @@ private:
 };
 
 U32 DestroyCB(xEnt* object, void*, bool);
+#if RAT || ROTU
 void EventHandler(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
 void RubbleEventWrapper(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget,
                         U32 toParamWidgetID);
 extern S32 numActiveGenerators;
+#endif
 
 void zRubbleGeneratorSceneSetup(zScene* scene);
 void zRubbleGeneratorUpdate(zScene* scene, F32 dt);

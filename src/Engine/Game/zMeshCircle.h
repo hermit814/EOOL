@@ -30,7 +30,6 @@ public:
 #endif
             return false;
         }
-
         return (npcActiveFlags & (1 << npcType)) != 0;
     }
 
@@ -43,7 +42,6 @@ public:
 #endif
             return;
         }
-
         if (npcType == 0)
             npcActiveFlags = activate ? 0xFFFF : 0;
         else

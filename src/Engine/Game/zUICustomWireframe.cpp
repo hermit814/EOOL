@@ -28,7 +28,6 @@ void zUICustomWireframe::Init()
 {
     char wireframeName[1024], sceneName[5];
     strcpy(wireframeName, "UI WIREFRAME ");
-
     char* ID = (char*)&loadSceneID;
     sceneName[0] = ID[0];
     sceneName[1] = ID[1];
@@ -53,7 +52,6 @@ void zUICustomWireframe::Init()
     wireframeAsset = (zWireframeAsset*)zUIAllocStaticMemory(size);
     const char* hipFilename = xST_xAssetID_HIPFullPath(info.aid);
     xASSERT_L(66, hipFilename);
-
     bool error = false;
     if (hipFilename) {
         xFile hipFile;
@@ -128,8 +126,9 @@ bool zUICustomWireframe::PreRender()
     F32 sinPhi = isin(phi);
     F32 cosPhi = icos(phi);
 
-    F32 sinTheta = isin(DEG2RAD(20.0f));
-    F32 cosTheta = icos(DEG2RAD(20.0f));
+    const F32 theta = DEG2RAD(20.0f);
+    F32 sinTheta = isin(theta);
+    F32 cosTheta = icos(theta);
 
     for (U32 i = 0; i < wireframeAsset->vertexCount; i++) {
         xVec3 currVert;
@@ -148,7 +147,8 @@ bool zUICustomWireframe::PreRender()
         currVert.y = newY;
         currVert.z = newZ;
 
-        RwIm2DVertexSetScreenX(&vertices[i], (ui->current.x + currVert.x * scale + ui->current.width / 2.0f) * FB_XRES * (1.0f / SCREEN_WIDTH));
+        RwIm2DVertexSetScreenX(&vertices[i],
+                               (ui->current.x + currVert.x * scale + ui->current.width / 2.0f) * FB_XRES * (1.0f / SCREEN_WIDTH));
         RwIm2DVertexSetScreenY(&vertices[i], (ui->current.y + currVert.y * -scale + ui->current.height / 2.0f) * FB_YRES * (1.0f / SCREEN_HEIGHT));
         RwIm2DVertexSetScreenZ(&vertices[i], 1.0f);
         RwIm2DVertexSetRecipCameraZ(&vertices[i], zRecip);
@@ -169,7 +169,8 @@ bool zUICustomWireframe::PreRender()
 
     xRenderStateZModesSet(FALSE, FALSE);
 
-    RwIm2DRenderIndexedPrimitive(rwPRIMTYPELINELIST, vertices, wireframeAsset->vertexCount, indices, wireframeAsset->lineCount * 2);
+    RwIm2DRenderIndexedPrimitive(rwPRIMTYPELINELIST, vertices, wireframeAsset->vertexCount, indices,
+                                 wireframeAsset->lineCount * 2);
 
     RwRenderStateSet(rwRENDERSTATESHADEMODE, (void*)oldShadeMode);
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void*)oldAlphaEnable);

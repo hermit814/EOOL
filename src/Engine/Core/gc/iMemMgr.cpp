@@ -5,6 +5,9 @@
 #include "xMemoryManagerGeneral.h"
 #include "iDebug.h"
 #include "iSystem.h"
+#if IN_JUL19
+#include "decomp.h"
+#endif
 
 #include <rwcore.h>
 #include <stdio.h>
@@ -27,6 +30,7 @@
 
 #define MAX_TEMP 32
 
+// GUESSED NAMES
 #define iMEMMGR_SHOULD_WARN(n) ((n) < 2 || ((n) % 10 == 0 && ((n) < 100 || (n) % 100 == 0) && ((n) < 1000 || (n) % 1000 == 0)))
 #define iMEMMGR_KB(x) (((x) + 512) / 1024)
 
@@ -51,6 +55,23 @@ U32 StackSize;
 
 inline U32 GetStackPointer()
 { register U32 result; asm { mr result, r1 } return result; }
+
+// ADDED (evilengine): high-memory layout.
+// Normally the game's stack heap (HIP data, scene memory) grows up from the
+// bottom of the arena and the RenderWare malloc heap grows down from the top,
+// both sharing one region. With more than 32 MB of MEM1 (Dolphin's memory
+// override) that puts RenderWare's allocations, texture rasters among them,
+// above physical 32 MB, where textures come out wrong. So when the arena
+// reaches past 32 MB it is split in two: the RenderWare heap gets the bottom
+// part, all of it below 32 MB, and the stack heap gets the rest above it. Each
+// heap keeps its original direction and behavior; they just no longer share.
+// Consoles and Dolphin at 32 MB or less keep the original shared layout.
+#define iMEMMGR_LOW_RAM_LIMIT 0x82000000
+// Share of the arena given to the RenderWare heap when split (percent), capped
+// so the RenderWare heap always ends at or below 32 MB.
+#define iMEMMGR_SPLIT_RW_PERCENT 50
+static bool sMemSplit;
+static U32 sMemStackEnd;
 
 namespace {
 
@@ -180,7 +201,6 @@ void* MemoryManagerMulti::DoAllocate(U32 size, U32 options, const char*, const c
 #endif
             return test;
         }
-
 #if DEBUG || RELEASE
         fixed4Warn++;
         if (iMEMMGR_SHOULD_WARN(fixed4Warn))
@@ -197,7 +217,6 @@ void* MemoryManagerMulti::DoAllocate(U32 size, U32 options, const char*, const c
 #endif
             return test;
         }
-
 #if DEBUG || RELEASE
         if (!warned) {
             fixed8Warn++;
@@ -216,7 +235,6 @@ void* MemoryManagerMulti::DoAllocate(U32 size, U32 options, const char*, const c
 #endif
             return test;
         }
-
 #if DEBUG || RELEASE
         if (!warned) {
             fixed32Warn++;
@@ -235,12 +253,12 @@ void* MemoryManagerMulti::DoAllocate(U32 size, U32 options, const char*, const c
 #endif
             return test;
         }
-
 #if DEBUG || RELEASE
         if (!warned) {
             fixed48Warn++;
             if (iMEMMGR_SHOULD_WARN(fixed48Warn))
-                printf("WARNING - out of 48 byte allocations, consider increasing the amount (%d)\n", fixed48Warn);
+                printf(
+                    "WARNING - out of 48 byte allocations, consider increasing the amount (%d)\n", fixed48Warn);
             warned = true;
         }
 #endif
@@ -261,7 +279,7 @@ void* MemoryManagerMulti::DoAllocate(U32 size, U32 options, const char*, const c
         heap.SetOrigSize(raw, 0);
 #endif
 
-    if (raw < GetHeapTop()) {
+    if (!sMemSplit && raw < GetHeapTop()) {
         char buffer[128];
 
 #if DEBUG || RELEASE
@@ -271,7 +289,8 @@ void* MemoryManagerMulti::DoAllocate(U32 size, U32 options, const char*, const c
 
         sprintf(buffer, "Heap overlaps malloc pool\nTop: %08X; Ptr: %08X\nOptions: %08X", GetHeapTop(), raw, options);
         iExceptionMemCrash("MemoryManagerMulti", size, buffer);
-        OSReport("### Over by %d bytes (%6.2f KB)\n", (U32)raw - (U32)GetHeapTop(), ((U32)raw - (U32)GetHeapTop()) / 1024.0f);
+        OSReport("### Over by %d bytes (%6.2f KB)\n", (U32)raw - (U32)GetHeapTop(),
+                 ((U32)raw - (U32)GetHeapTop()) / 1024.0f);
     }
 
     return raw;
@@ -371,7 +390,6 @@ U32 MemoryManagerMulti::DoGetBlockSize(void* pointer) const
         xASSERT_L(RT_FIRST_PLAYABLE ? 463 : 459, resourceArenaUsed);
         return resourceArenaSize;
     }
-
     if (pointer < fixed4.GetArenaEnd())
         return fixed4.GetBlockSize(pointer);
     if (pointer < fixed8.GetArenaEnd())
@@ -390,7 +408,6 @@ void MemoryManagerMulti::xPrintMetrics() const
     xMemHeap* hp = &gxHeap[gActiveHeap];
     xHeapState* sp = &hp->state[hp->state_idx];
     U32 minSpace;
-
     xprintf("HEAP TOP      = %08X\n", sp->curr);
     xprintf(". USED        = %5uk/%5uk\n", iMEMMGR_KB(sp->curr - hp->hard_base), iMEMMGR_KB(hp->size));
     xprintf(". FREE        = %5uk\n", iMEMMGR_KB(hp->size - (sp->curr - hp->hard_base)));
@@ -431,13 +448,11 @@ void MemoryManagerMulti::PrintMetrics() const
     printf(". FRAGMENTATN = %5uk\n", iMEMMGR_KB(heap.GetFragmentedSpace()));
     printf(". FREE        = %5uk\n", iMEMMGR_KB(heap.GetFreeSpace()));
     printf(". RLC S/G/M/N = %5u/%5u/%5u/%5u\n", heap.GetReallocShrinks(), heap.GetReallocGrows(), heap.GetReallocMisses(), heap.GetReallocNOPs());
-
 #if RT_FIRST_PLAYABLE
-    U32 minSpace = (U32)heap.GetCurrentEnd() - sp->curr;
+    U32 minSpace = GetMinFreeSpace();
     printf("MIN REM SPACE = %5uk\n", iMEMMGR_KB(minSpace));
     printf("MAX REM SPACE = %5uk\n", iMEMMGR_KB(minSpace + heap.GetFragmentedSpace()));
 #endif
-
     printf("4  BYTE ALLOC = %d / %d\n", fixed4.GetAllocatedElements(), fixed4.GetElements());
     printf("8  BYTE ALLOC = %d / %d\n", fixed8.GetAllocatedElements(), fixed8.GetElements());
     printf("32 BYTE ALLOC = %d / %d\n", fixed32.GetAllocatedElements(), fixed32.GetElements());
@@ -455,6 +470,8 @@ S32 MemoryManagerMulti::GetMinFreeSpace() const
     xMemHeap* hp = &gxHeap[gActiveHeap];
     xHeapState* sp = &hp->state[hp->state_idx];
 
+    if (sMemSplit)
+        return sMemStackEnd - sp->curr;
     return (U32)heap.GetCurrentEnd() - sp->curr;
 }
 
@@ -467,7 +484,6 @@ void MemoryManagerMulti::HandleOutOfMemory(U32 size, U32 options, const char* fi
 #else
     sprintf(optional, "options=%08X", options);
 #endif
-
     iExceptionMemCrash("xMemoryManager::Allocate", size, optional);
 
     xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 574 : 570, ("Out of memory allocating %d bytes", size));
@@ -516,23 +532,43 @@ void iMemInit()
     } else {
         exit(-5);
     }
-
     hiheap_start = (void*)((U32)hiheap_start + 150 * 1024);
     hiheap_size = (U32)hiheap_end - (U32)hiheap_start;
 
+    U32 mallocSize = hiheap_size;
+    sMemSplit = (U32)hiheap_end > iMEMMGR_LOW_RAM_LIMIT;
+    if (sMemSplit) {
+        mallocSize = (U32)((U64)hiheap_size * iMEMMGR_SPLIT_RW_PERCENT / 100);
+        if ((U32)hiheap_start + mallocSize > iMEMMGR_LOW_RAM_LIMIT)
+            mallocSize = iMEMMGR_LOW_RAM_LIMIT - (U32)hiheap_start;
+        mallocSize &= ~31;
+    }
+
 #if RAT
-    memoryManager.Init(hiheap_start, hiheap_size, 0, 1024 * 1024, 768, 768, 512, 850, false);
+    memoryManager.Init(hiheap_start, mallocSize, 0, 1024 * 1024, 768, 768, 512, 850, false);
 #else
-    memoryManager.Init(hiheap_start, hiheap_size, 0, 512 * 1024, 768, 768, 512, 850, false);
+    memoryManager.Init(hiheap_start, mallocSize, 0, 512 * 1024, 768, 768, 512, 850, false);
 #endif
 
+    if (sMemSplit) {
+        HeapBase = ((U32)hiheap_start + mallocSize + 31) & ~31;
+        HeapSize = (U32)hiheap_end - HeapBase;
+        sMemStackEnd = HeapBase + HeapSize;
+        OSReport("iMemInit: MEM1 over 32 MB, split arena: RenderWare heap %08X-%08X (%d KB), game heap %08X-%08X (%d KB)\n",
+                 memoryManager.GetHeapArenaStart(), memoryManager.GetHeapArenaEnd(),
+                 ((U32)memoryManager.GetHeapArenaEnd() - (U32)memoryManager.GetHeapArenaStart()) / 1024,
+                 HeapBase, sMemStackEnd, HeapSize / 1024);
+    } else {
     HeapBase = (U32)memoryManager.GetHeapArenaStart();
     HeapSize = (U32)memoryManager.GetHeapArenaEnd() - (U32)memoryManager.GetHeapArenaStart();
+    }
 
+#if !IN_JUL19
     StackBase = (U32)_stack_end;
     StackSize = (U32)_stack_addr - (U32)_stack_end;
 
     iMemClearStack();
+#endif
 
     gMemInfo.system.addr = 0;
     gMemInfo.system.size = 1024 * 1024;
@@ -592,7 +628,6 @@ void iMemVerify(void* addr, S32 val, unsigned long size)
         if (*p != val) {
             OSReport("xMemCheck:  guard band overwrite detected at %08X\n", p);
         }
-
         xASSERT_L(805, *p == val);
         p++;
     }
@@ -620,7 +655,6 @@ void* iMemMgrMalloc(unsigned long size, U32)
         size = (size + 47) & ~31;
         size -= 16;
     }
-
 #if DEBUG
     void* ret = memoryManager.Allocate(size, 0, lastFile, lastFunction, lastLine);
     lastFile = "(renderware-malloc)";
@@ -632,7 +666,6 @@ void* iMemMgrMalloc(unsigned long size, U32)
 
     if (size > 48)
         xASSERT_L(RT_FIRST_PLAYABLE ? 872 : 868, ((U32)ret & 0x0000001F) == 0);
-
     return ret;
 }
 
@@ -660,7 +693,6 @@ void* iMemMgrRealloc(void* mem, unsigned long newSize, U32)
 
     if (newSize > 48)
         xASSERT_L(RT_FIRST_PLAYABLE ? 917 : 913, ((U32)ret & 0x0000001F) == 0);
-
     return ret;
 }
 
@@ -683,6 +715,11 @@ void* iMemMgrCalloc(unsigned long numObj, unsigned long sizeObj, U32)
 
 bool iMemMgrCheckCollisionWithMallocHeap(void* mem, U32 size)
 {
+    if (sMemSplit) {
+        // The stack heap has its own region; xMemAlloc already keeps it inside.
+        return false;
+    }
+
     bool ret = xMEMADVANCE(mem, size) >= memoryManager.GetHeapCurrentEnd() && mem < memoryManager.GetArenaEnd();
 
     if (ret) {
@@ -691,7 +728,6 @@ bool iMemMgrCheckCollisionWithMallocHeap(void* mem, U32 size)
 #endif
         return true;
     }
-
     return false;
 }
 
@@ -709,34 +745,43 @@ void* iMemPushTemp(U32 size)
 
     if (tempCurrent) {
         if (tempCurrent >= MAX_TEMP) {
-#if DEBUG || RELEASE
+#if DEBUG || RELEASE || IN_JUL19
             iExceptionMemCrash("iMemPushTemp", size, "Out of temporary allocations!\n");
 #endif
+#if !IN_JUL19
             iprintf("iMemPushTemp RETURNING NULL: tempCurrent(%d) >= MAX_TEMP(%d)\n", tempCurrent, MAX_TEMP);
             return NULL;
+#endif
         }
-
         tempStack[tempCurrent].data = xMEMADVANCE(tempStack[tempCurrent - 1].data, tempStack[tempCurrent - 1].size);
     } else {
         xMemHeap* heap = &gxHeap[gActiveHeap];
         xHeapState* sp = &heap->state[heap->state_idx];
         tempStack[0].data = xMEMALIGN((void*)sp->curr, 16);
     }
-
     tempStack[tempCurrent].size = size;
 
     void* end = xMEMADVANCE(tempStack[tempCurrent].data, tempStack[tempCurrent].size);
 
-    if (end > memoryManager.GetHeapCurrentEnd()) {
+    if (end > (sMemSplit ? (void*)sMemStackEnd : memoryManager.GetHeapCurrentEnd())) {
+#if IN_JUL19
+        iExceptionMemCrash("iMemPushTemp", size, "Out of memory allocating temporary memory!\n");
+#else
 #if RAT
         iprintf("iMemPushTemp RETURNING NULL: end(%p) > memoryManager.GetHeapCurrentEnd()(%p)\n", end, memoryManager.GetHeapCurrentEnd());
 #endif
         tempStack[tempCurrent].size = 0;
         return NULL;
+#endif
     }
 
     return tempStack[tempCurrent++].data;
 }
+
+#if IN_JUL19
+DECOMP_FORCEACTIVE("it %d\n", "ALLOC(%d) => %08X\n", "eek - corruption!\n", "FREE(%08X)\n", "REALLOC(%08X) -> %d (from %d)\n",
+                   "eek - BIG corruption!\n", "eek - realloc corruption!\n", " ... now is %08X\n")
+#endif
 
 void iMemPopTemp(void* pointer)
 {
@@ -770,7 +815,7 @@ void iMemMgrDumpActiveList()
 
 U32 iMemMgrTotalArenaUsage()
 {
-#if DEBUG
+#ifdef RWDEBUG
     U32 totalAllocated = 0, totalFree = 0, largestAllocated = 0, largestFree = 0, smallestAllocated = 0, smallestFree = 0;
     if (hackResourceArenaPointer) {
         _rwResHeapGetStats(hackResourceArenaPointer, &totalAllocated, &totalFree, &largestAllocated, &largestFree, &smallestAllocated, &smallestFree);

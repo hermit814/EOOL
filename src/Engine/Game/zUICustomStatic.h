@@ -11,7 +11,9 @@ public:
     virtual void Reset();
     virtual void PreUpdate(F32 dt);
 #if DEBUG || RELEASE
+#if RAT || ROTU
     virtual void AddTweaks(const char* baseName);
+#endif
 #endif
     virtual void PreApplyMotionFrame(zUIMotionFrame* frame);
 

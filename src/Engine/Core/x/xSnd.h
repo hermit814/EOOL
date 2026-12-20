@@ -12,37 +12,65 @@ struct xSndGroup;
 
 typedef iSndGroupHandle xSndGroupHandle;
 
-#define XSND_MAX_VOICES (ISND_MAX_VOICES)
-#define XSND_MAX_VIRTUAL_VOICES (208)
+#define XSND_MAX_VOICES (ISND_MAX_VOICES) // GUESSED NAME
+#if RAT || ROTU
+#define XSND_MAX_VIRTUAL_VOICES (208) // GUESSED NAME
+#elif IN_JUL19
+#define XSND_MAX_VIRTUAL_VOICES (48) // GUESSED NAME
+#else
+#define XSND_MAX_VIRTUAL_VOICES (72) // GUESSED NAME
+#endif
 #define XSND_TOTAL_VOICES (XSND_MAX_VOICES +XSND_MAX_VIRTUAL_VOICES )
+#if RAT || ROTU
 #define XSND_TOTAL_REFS (XSND_TOTAL_VOICES)
+#endif
 
 // xSndVoiceInfo::flags
 enum
 {
+#if IN_JUL19
+    xSnd_ACTIVE = 0x4000,
+    xSnd_CALC3D = 0x8000,
+    xSnd_INAUDIBLE = 0x20000,
+    xSnd_SAMPLE = 0x40000, // GUESSED NAME
+    xSnd_EFFECTS = 0x80000, // GUESSED NAME
+    xSnd_STREAMED = 0x100000, // GUESSED NAME
+    xSnd_PAUSED = 0x800000, // GUESSED NAME
+    xSnd_CUTSCENE = 0x1, // GUESSED NAME
+    xSnd_FOLLOW = 0x2,
+    xSnd_NOEFFECTS = 0x8, // GUESSED NAME
+    xSnd_PANLEFT = 0x10, // GUESSED NAME
+    xSnd_PANRIGHT = 0x20, // GUESSED NAME
+    xSnd_LOOP = 0x800, // GUESSED NAME
+    xSnd_DOPPLER = 0x1000,
+    xSnd_UNIQUE = 0x2000, // GUESSED NAME
+#else
     xSnd_ACTIVE = 0x1,
     xSnd_CALC3D = 0x2,
     xSnd_INAUDIBLE = 0x8,
-    xSnd_SAMPLE = 0x10,
-    xSnd_EFFECTS = 0x20,
-    xSnd_STREAMED = 0x40,
-    xSnd_PAUSED = 0x200,
-    xSnd_CUTSCENE = 0x400,
+    xSnd_SAMPLE = 0x10, // GUESSED NAME
+    xSnd_EFFECTS = 0x20, // GUESSED NAME
+    xSnd_STREAMED = 0x40, // GUESSED NAME
+    xSnd_PAUSED = 0x200, // GUESSED NAME
+    xSnd_CUTSCENE = 0x400, // GUESSED NAME
     xSnd_FOLLOW = 0x800,
-    xSnd_NOEFFECTS = 0x2000,
-    xSnd_PANLEFT = 0x4000,
-    xSnd_PANRIGHT = 0x8000,
-    xSnd_LOOP = 0x200000,
+    xSnd_NOEFFECTS = 0x2000, // GUESSED NAME
+    xSnd_PANLEFT = 0x4000, // GUESSED NAME
+    xSnd_PANRIGHT = 0x8000, // GUESSED NAME
+    xSnd_LOOP = 0x200000, // GUESSED NAME
     xSnd_DOPPLER = 0x400000,
-    xSnd_UNIQUE = 0x800000,
-    xSnd_RELATIVEVOLUME = 0x1000000,
-    xSnd_RELATIVEPITCH = 0x2000000,
-    xSnd_STATICPOS = 0x4000000
+    xSnd_UNIQUE = 0x800000, // GUESSED NAME
+#endif
+    xSnd_RELATIVEVOLUME = 0x1000000, // GUESSED NAME
+    xSnd_RELATIVEPITCH = 0x2000000, // GUESSED NAME
+    xSnd_STATICPOS = 0x4000000 // GUESSED NAME
 };
 
 struct xSndVoiceInfo
 {
+#if RAT || ROTU
     S32 flags;
+#endif
     union
     {
         xSndGroup* soundGroup;
@@ -56,8 +84,13 @@ struct xSndVoiceInfo
     };
     xEnt* pParent;
     const xVec3* pPosition;
+#if !RAT && !ROTU
+    U32 flags;
+#endif
     F32 vol;
+#if !IN_JUL19
     F32 assetVol;
+#endif
     F32 xpitch;
     F32 dopplerFreqCoef;
     S16 category;
@@ -74,6 +107,7 @@ struct xSndVoiceInfo
     iSndFileInfo* pSndFileInfo;
 };
 
+#if RAT || ROTU
 struct xSndVoiceRefInfo
 {
     void SetVoiceIndex(S32 index) { voiceIndex = index; }
@@ -92,6 +126,7 @@ enum eSndListenerSpringType
     eListenerSpringType_Soft,
     eListenerSpringType_Hard
 };
+#endif
 
 enum xSndMode
 {
@@ -109,11 +144,14 @@ enum xSndListener
 };
 
 // xSndGlobals::m_uSndMgrFlags
+// GUESSED NAMES
 #define k_XSNDMGR_INITED 0x1
 #define k_XSNDMGR_DIALOG_PLAYING 0x2
 #define k_XSNDMGR_PAUSED_GAME_3D 0x4
 #define k_XSNDMGR_PAUSED_GAME_2D 0x8
 #define k_XSNDMGR_PAUSED_DIALOG 0x10
+#if RAT || ROTU
+// GUESSED NAMES
 #define k_XSNDMGR_PAUSED_DIALOG_3D 0x20
 #define k_XSNDMGR_PAUSED_MUSIC 0x40
 #define k_XSNDMGR_PAUSED_CUTSCENE 0x80
@@ -126,14 +164,39 @@ enum xSndListener
      k_XSNDMGR_PAUSED_MUSIC |                   \
      k_XSNDMGR_PAUSED_CUTSCENE |                \
      k_XSNDMGR_PAUSED_UI)
-#define k_XSNDMGR_PAUSED_ALL_BUT_MUSIC (k_XSNDMGR_PAUSED_ALL & ~k_XSNDMGR_PAUSED_MUSIC)
+#elif IN_JUL19
+// GUESSED NAMES
+#define k_XSNDMGR_PAUSED_MUSIC 0x20
+#define k_XSNDMGR_PAUSED_UI 0x40
+#define k_XSNDMGR_PAUSED_ALL                    \
+    (k_XSNDMGR_PAUSED_GAME_3D |                 \
+     k_XSNDMGR_PAUSED_GAME_2D |                 \
+     k_XSNDMGR_PAUSED_DIALOG |                  \
+     k_XSNDMGR_PAUSED_MUSIC |                   \
+     k_XSNDMGR_PAUSED_UI)
+#else
+// GUESSED NAMES
+#define k_XSNDMGR_PAUSED_MUSIC 0x20
+#define k_XSNDMGR_PAUSED_CUTSCENE 0x40
+#define k_XSNDMGR_PAUSED_UI 0x80
+#define k_XSNDMGR_PAUSED_ALL                    \
+    (k_XSNDMGR_PAUSED_GAME_3D |                 \
+     k_XSNDMGR_PAUSED_GAME_2D |                 \
+     k_XSNDMGR_PAUSED_DIALOG |                  \
+     k_XSNDMGR_PAUSED_MUSIC |                   \
+     k_XSNDMGR_PAUSED_CUTSCENE |                \
+     k_XSNDMGR_PAUSED_UI)
+#endif
+#define k_XSNDMGR_PAUSED_ALL_BUT_MUSIC (k_XSNDMGR_PAUSED_ALL & ~k_XSNDMGR_PAUSED_MUSIC) // GUESSED NAME
 
 struct xSndGlobals
 {
     static xTWEAKABLE F32 speedOfSound;
 
     xSndVoiceInfo voice[XSND_TOTAL_VOICES];
+#if RAT || ROTU
     xSndVoiceRefInfo voiceRefs[XSND_TOTAL_REFS];
+#endif
     xMat4x3 listenerMat[2];
     xVec3 listenerVel[2];
     xVec3 right;
@@ -141,8 +204,10 @@ struct xSndGlobals
     xVec3 at;
     xVec3 pos;
     xVec3 velocity;
+#if RAT || ROTU
     xSpringyVec3 springyPos;
     eSndListenerSpringType sndListenerSpringType;
+#endif
     U32 m_uSndMgrFlags;
     xSndMode sndMode;
     U32 SndCount;

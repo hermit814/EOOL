@@ -23,36 +23,50 @@
 
 #include <new>
 
+#if IN_JUL19
 void zUIModel::DoInit()
 {
     zUI::DoInit();
     if (linkCount) {
         link = (const xLinkAsset*)(GetAsset() + 1);
     }
-
+#else
+void zUIModel::DoInit()
+{
+    zUI::DoInit();
+    if (linkCount) {
+        link = (const xLinkAsset*)(GetAsset() + 1);
+    }
     InitModel();
 }
 
 void zUIModel::InitModel()
 {
+#endif
     const zUIModelAsset* asset = GetAsset();
 
     xASSERT_FMT_L(48, !model, "UI Model with asset ID %X is being initialized twice.  Possible memory leak.", asset->id);
+#if !IN_JUL19
     if (model) {
         return;
     }
+#endif
 
     atbl = NULL;
 
+#if !IN_JUL19
     if (!asset->model) {
         model = NULL;
         return;
     }
+#endif
 
     RpAtomic* imodel = (RpAtomic*)xSTFindAsset(asset->model);
     if (imodel) {
         model = xModelInstanceAlloc(imodel, this, 0);
+#if RAT || ROTU
         xModelInstanceSetID_L(66, model, asset->model);
+#endif
 
         while (imodel = iModelFile_RWMultiAtomic(imodel))
             xModelInstanceAttach(xModelInstanceAlloc(imodel, this, ModelInstance_ShareSkeleton), model);
@@ -68,7 +82,11 @@ void zUIModel::InitModel()
         }
 
         if (asset->surface) {
+#if RAT || ROTU
             xSurface* surf = (xSurface*)xSceneResolvID(globals.sceneCur, asset->surface);
+#else
+            xSurface* surf = (xSurface*)xSceneResolvID(g_xSceneCur, asset->surface);
+#endif
             if (surf) {
                 surf->type = 3;
 
@@ -80,15 +98,19 @@ void zUIModel::InitModel()
             }
         }
 
+#if RAT || ROTU
         InitUVs();
+#endif
     } else
         model = NULL;
 }
 
+#if RAT || ROTU
 void zUIModel::InitUVs()
 {
     uvCoords = zUIUVs_Init(model->Data, uvCoordsCount);
 }
+#endif
 
 void zUIModel::DoReset()
 {
@@ -117,6 +139,7 @@ void zUIModel::DoRender() const
     U32 destblend = (model->Pipe.Flags >> eDESTBLEND_SHIFT) & 0xf;
 
     srcblend = !srcblend ? rwBLENDSRCALPHA : srcblend;
+#if RAT || ROTU
     destblend = !destblend ? rwBLENDINVSRCALPHA : destblend;
 
     if ((model->Pipe.Flags & eZBUFFER_MASK) == ePIPEZBUFFER_DISABLE) {
@@ -124,34 +147,61 @@ void zUIModel::DoRender() const
     } else {
         xRenderStateBlendAndZModesSet((RwBlendFunction)srcblend, (RwBlendFunction)destblend, TRUE, TRUE);
     }
+#else
+    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void*)srcblend);
+
+    destblend = !destblend ? rwBLENDINVSRCALPHA : destblend;
+    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void*)destblend);
+
+    if ((model->Pipe.Flags & eZBUFFER_MASK) == ePIPEZBUFFER_DISABLE) {
+        RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)FALSE);
+        RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void*)FALSE);
+    } else {
+        RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)TRUE);
+        RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void*)TRUE);
+    }
+#endif
 
     xEntSetupPipeline(model);
 
     model->Scale.assign(1.0f, 1.0f, 1.0f);
 
+#if RAT || ROTU
     if (!zGameIsPaused()) {
         xRenderStateZModesSet(FALSE, FALSE);
     }
     xLightKit_Enable(*model, xglobals->currWorld);
+#endif
     xModelRender2D(*model, r, from, to);
 
     xEntRestorePipeline(model);
 
     if ((model->Pipe.Flags & eZBUFFER_MASK) == ePIPEZBUFFER_DISABLE) {
+#if RAT || ROTU
         xRenderStateZModesSet(TRUE, TRUE);
+#else
+        RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)TRUE);
+        RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void*)TRUE);
+#endif
     }
 
+#if !IN_JUL19
     xModelSetMaterialAlpha(model, 255);
+#endif
 }
 
 void zUIModel::DoUpdate(F32 dt)
 {
     zUI::DoUpdate(dt);
 
+#if !IN_JUL19
     if (model) {
+#endif
         xModelUpdate(model, dt);
         xModelEval(model);
+#if !IN_JUL19
     }
+#endif
 }
 
 void zUIModel::DoExit()

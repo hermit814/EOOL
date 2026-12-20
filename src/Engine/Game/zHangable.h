@@ -30,15 +30,15 @@ struct zHangableObject
 
 void zHangable_Init(xBase& data, xDynAsset& asset, size_t asset_size);
 void zHangable_Init(zHangable* hangable, zHangableAsset* asset);
-void zHangable_AttachPlayer(zHangableObject* hangObj); // UNUSED
-void zHangable_PlayerDPos(xVec3* dpos); // UNUSED
+void zHangable_AttachPlayer(zHangableObject* hangObj);
+void zHangable_PlayerDPos(xVec3* dpos);
 S32 zHangable_Recurse(U32 id, zHangableObject* gpList, zHangable* hangable);
 void zHangable_SceneInit(zScene* zsc);
 void zHangable_Reset();
 void zHangable_Update(F32 dt);
 void zHangable_Recenter(zHangableObject* hangObj);
 void zHangable_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32);
-S32 zHangable_NumHangableObjects(); // UNUSED
-zHangableObject* zHangable_GetHangableObject(S32 i); // UNUSED
+S32 zHangable_NumHangableObjects();
+zHangableObject* zHangable_GetHangableObject(S32 i);
 
 #endif

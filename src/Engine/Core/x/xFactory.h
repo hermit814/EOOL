@@ -6,6 +6,17 @@
 
 struct xFactoryInst : RyzMemData
 {
+    xFactoryInst()
+    {
+        itemType = 0;
+        prevprod = NULL;
+        nextprod = NULL;
+    }
+
+    ~xFactoryInst()
+    {
+    }
+
 protected:
     S32 itemType;
     xFactoryInst* nextprod;
@@ -14,6 +25,7 @@ protected:
     friend struct xFactory;
 };
 
+// GUESSED NAMES
 typedef xFactoryInst* (*xFactoryCreateCallback)(S32, RyzMemGrow*, void*);
 typedef void (*xFactoryDestroyCallback)(xFactoryInst*);
 typedef S32 (*xFactoryTraverseCallback)(xFactoryInst*, void*);
@@ -27,7 +39,11 @@ struct XGOFTypeInfo
 
 struct xFactory : RyzMemData
 {
-    xFactory(S32 maxTypes xMEMTAG(, U32 memtag));
+#if RAT || ROTU
+    xFactory(S32 maxTypes, U32 memtag);
+#else
+    xFactory(S32 maxTypes);
+#endif
     ~xFactory();
     S32 RegItemType(XGOFTypeInfo* info);
     XGOFTypeInfo* GetInfoList(S32& count); // UNUSED

@@ -2,4 +2,18 @@
 #error "pass exactly one game flag (-DRAT=1, ...)"
 #endif
 
+// Crash Bandicoot / GOOL support (src/Engine/Game/crash). Off unless configured with --crash.
+#ifndef CRASH_SUPPORT
+#define CRASH_SUPPORT 0
+#endif
+
+// Rise of the Underminer's and The Incredibles' players, NPCs and assets in the Ratatouille prototype build
+// (src/Engine/Game/allgames). Off unless configured with --allgames.
+#ifndef ALLGAMES_SUPPORT
+#define ALLGAMES_SUPPORT 0
+#endif
+#if ALLGAMES_SUPPORT && !RAT
+#error "ALLGAMES_SUPPORT (--allgames) is for the Ratatouille prototype build"
+#endif
+
 #include <dolphin.h>

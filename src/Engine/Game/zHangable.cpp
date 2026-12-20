@@ -11,6 +11,9 @@
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zScene.h"
+#if !RAT && !ROTU
+#include "zMain.h"
+#endif
 #if ROTU
 #include "xSpacePartitionTree.h"
 #endif
@@ -24,7 +27,6 @@ void zHangable_Init(xBase& data, xDynAsset& asset, size_t asset_size)
 void zHangable_Init(zHangable* hangable, zHangableAsset* asset)
 {
     xBaseInit(hangable, asset);
-
     hangable->hangableAsset = asset;
     hangable->eventFunc = zHangable_EventCB;
 
@@ -44,6 +46,16 @@ static zHangableObject* sPlayerHangObj;
 static xVec3 playerDPos;
 static zHangableObject* sHangableObjects;
 static S32 sNumHangableObjects;
+
+void zHangable_AttachPlayer(zHangableObject* hangObj)
+{
+    sPlayerHangObj = hangObj;
+}
+
+void zHangable_PlayerDPos(xVec3* dpos)
+{
+    xVec3Copy(dpos, &playerDPos);
+}
 
 S32 zHangable_Recurse(U32 id, zHangableObject* gpList, zHangable* hangable)
 {
@@ -89,10 +101,14 @@ void zHangable_SceneInit(zScene* zsc)
         numHangables += zHangable_Recurse(hangable->hangableAsset->object, NULL, NULL);
     }
 
+#if RAT || ROTU
     if (numHangables > 0)
         sHangableObjects = (zHangableObject*)xMEMALLOC_L(numHangables * sizeof(zHangableObject), 0, eMemMgrTag_EnvAbstract, 0, 117);
     else
         sHangableObjects = NULL;
+#else
+    sHangableObjects = (zHangableObject*)xMEMALLOC(numHangables * sizeof(zHangableObject), 0, eMemMgrTag_EnvAbstract, 0);
+#endif
     sNumHangableObjects = numHangables;
 
     numHangables = 0;
@@ -129,7 +145,6 @@ void zHangable_SceneInit(zScene* zsc)
         if (disp.y > 0.0f) {
             ang = M_PI - ang;
         }
-
         xMat3x3Rot(&rotMat, &cross, ang);
 
         xMat3x3Mul(&hangObj->centerMat, (xMat3x3*)hangObj->object->model->Mat, &rotMat);
@@ -140,7 +155,9 @@ void zHangable_SceneInit(zScene* zsc)
         xVec3Normalize(&hangObj->rotAxis, &hangObj->rotAxis);
     }
 
+#if !IN_JUL19
     zHangable_Reset();
+#endif
 }
 
 void zHangable_Reset()
@@ -150,9 +167,11 @@ void zHangable_Reset()
         zHangable* hangable = hangObj->hangable;
         hangable->flags = hangable->hangableAsset->hangFlags;
 
+#if !IN_JUL19
         if (hangObj->object->driveInfo) {
             hangObj->object->driveInfo->flags |= 0x2;
         }
+#endif
     }
 }
 
@@ -168,9 +187,12 @@ void zHangable_Update(F32 dt)
         xVec3Copy(&oldHandle, &hangObj->handle);
 
         if (hangObj == sPlayerHangObj) {
+#if RAT || ROTU
             xVec3Copy(&playerCenter, (xVec3*)&CURPLAYERS[0]->model->Mat->pos);
+#else
+            xVec3Copy(&playerCenter, (xVec3*)&ZPLAYER->model->Mat->pos);
+#endif
             playerCenter.y += CENTER_OF_MASS_HEIGHT;
-
             xVec3 centerDisp;
             xVec3Sub(&centerDisp, &playerCenter, (xVec3*)&hangObj->object->model->Mat->pos);
             localCenter.x = xVec3Dot(&centerDisp, (xVec3*)&hangObj->object->model->Mat->right);
@@ -178,14 +200,13 @@ void zHangable_Update(F32 dt)
             localCenter.z = xVec3Dot(&centerDisp, (xVec3*)&hangObj->object->model->Mat->at);
         }
 
-        hangObj->handle.AddScale(hangObj->vel, dt);
+        xVEC3ADDSCALED(&hangObj->handle, &hangObj->vel, dt);
 
         if (hangObj == sPlayerHangObj) {
             hangObj->accel.y -= asset->onGravity;
         } else {
             hangObj->accel.y -= asset->offGravity;
         }
-
         xVec3 disp;
         F32 dist;
         xVec3 pivot;
@@ -201,7 +222,11 @@ void zHangable_Update(F32 dt)
 
         xMat3x3 newMat, rotMat;
         if (hangObj == sPlayerHangObj && (hangObj->hangable->hangableAsset->hangFlags & 0x8)) {
+#if RAT || ROTU
             xMat3x3Mul(&newMat, &hangObj->centerMat, (xMat3x3*)CURPLAYERS[0]->model->Mat);
+#else
+            xMat3x3Mul(&newMat, &hangObj->centerMat, (xMat3x3*)ZPLAYER->model->Mat);
+#endif
         } else {
             xMat3x3Copy(&newMat, &hangObj->centerMat);
         }
@@ -211,18 +236,17 @@ void zHangable_Update(F32 dt)
             xVec3SMul(&hangDisp, &disp, hangObj->radius);
             xVec3Add(&hangObj->handle, &hangDisp, &pivot);
 
-            hangObj->handle.AddScale(hangObj->accel, xsqr(dt));
+            xVEC3ADDSCALED(&hangObj->handle, &hangObj->accel, xsqr(dt));
 
             xVec3Sub(&hangDisp, &hangObj->handle, &pivot);
 
             if (!(hangObj->hangable->flags & 0x2)) {
                 F32 comp = xVec3Dot(&hangDisp, &newMat.right);
-                hangDisp.AddScale(newMat.right, -comp);
+                xVEC3ADDSCALED(&hangDisp, &newMat.right, -comp);
             }
-
             if (!(hangObj->hangable->flags & 0x4)) {
                 F32 comp = xVec3Dot(&hangDisp, &newMat.at);
-                hangDisp.AddScale(newMat.at, -comp);
+                xVEC3ADDSCALED(&hangDisp, &newMat.at, -comp);
             }
 
             dist = xVec3Length(&hangDisp);
@@ -241,7 +265,6 @@ void zHangable_Update(F32 dt)
                 } else {
                     ang = -maxAng;
                 }
-
                 xMat3x3 rotMat;
                 xMat3x3Rot(&rotMat, &cross, ang);
                 xMat3x3RMulVec(&hangDisp, &rotMat, &hangObj->lastDisp);
@@ -271,7 +294,6 @@ void zHangable_Update(F32 dt)
         if (xVec3Dot(&actualDisp, &hangDisp) < 0.0f) {
             ang = M_PI - ang;
         }
-
         xMat3x3Rot(&rotMat, &cross, ang);
 
         F32 minArcRadians = DEG2RAD(asset->minArcDegrees);
@@ -296,7 +318,7 @@ void zHangable_Update(F32 dt)
                 xVec3Normalize(&velAddDir, &velAddDir);
                 F32 velDot = xVec3Dot(&velAddDir, &relVel);
                 if (velDot < 0.0f) {
-                    hangObj->vel.AddScale(velAddDir, -0.1f);
+                    xVEC3ADDSCALED(&hangObj->vel, &velAddDir, -0.1f);
 
 #if DEBUG || RELEASE
                     xDrawSetColor(g_BLUE);
@@ -305,7 +327,7 @@ void zHangable_Update(F32 dt)
                     xDrawArrow(&hangObj->handle, &negAddDir, false, 1.0f);
 #endif
                 } else {
-                    hangObj->vel.AddScale(velAddDir, 0.1f);
+                    xVEC3ADDSCALED(&hangObj->vel, &velAddDir, 0.1f);
 
 #if DEBUG || RELEASE
                     xDrawSetColor(g_BLUE);
@@ -323,11 +345,13 @@ void zHangable_Update(F32 dt)
         xMat3x3RMulVec(&pivot, &newMat, &asset->pivot);
         xVec3SubFrom((xVec3*)&hangObj->object->model->Mat->pos, &pivot);
 
+#if !IN_JUL19
         xModelInstance* atomic = hangObj->object->model->Next;
         while (atomic) {
             xMat4x3Copy((xMat4x3*)atomic->Mat, (xMat4x3*)hangObj->object->model->Mat);
             atomic = atomic->Next;
         }
+#endif
 
         xVec3Copy(&hangObj->lastDisp, &hangDisp);
 
@@ -387,7 +411,11 @@ void zHangable_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32)
     }
 }
 
-// UNUSED: needed to match (code from Incredibles GC)
+S32 zHangable_NumHangableObjects()
+{
+    return sNumHangableObjects;
+}
+
 zHangableObject* zHangable_GetHangableObject(S32 i)
 {
     xASSERT(i < sNumHangableObjects);

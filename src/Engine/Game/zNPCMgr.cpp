@@ -35,7 +35,8 @@
 #include "zNPCChef.h"
 #include "zNPCThiefOld.h"
 #include "zNPCTypesIN2.h"
-#else
+#endif
+#if !RAT || ALLGAMES_SUPPORT // ADDED (evilengine, --allgames): Rise of the Underminer's NPCs
 #include "zNPCBlurFX.h"
 #include "zNPCBomber.h"
 #include "zNPCBossUnderminerDrill.h"
@@ -52,6 +53,11 @@
 #include "zNPCScientist.h"
 #include "zNPCTypes.h"
 #endif
+#line 55
+
+#if ALLGAMES_SUPPORT
+#include "allgames/zAllGames.h"
+#endif
 
 #include "decomp.h"
 
@@ -60,9 +66,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#line 63
 using namespace zNPC;
 
-#if RAT
+#if RAT && !ALLGAMES_SUPPORT
 struct zNPCMgrGroupTarget
 {
     bool valid;
@@ -80,7 +87,7 @@ enum ezIncidentalState
     ezINCIDENTALSTATE_Total
 };
 
-#define k_MAX_INCIDENTALS 1
+#define k_MAX_INCIDENTALS 1 // GUESSED NAME
 
 struct zNPCMgrIncidental
 {
@@ -142,8 +149,18 @@ creationData g_creationData[NPC_TYPE_COUNT] = {
         sizeof(zNPCChef::inst_type),
         sizeof(zNPCChef),
     },
+#endif
+#if !RAT || ALLGAMES_SUPPORT
+    // ADDED (evilengine, --allgames): in Ratatouille, Rise of the Underminer's types follow Thief and Chef
+#if (DEBUG || RELEASE) && RAT
+#define ALLGAMES_NO_TWEAKS NULL,
 #else
+#define ALLGAMES_NO_TWEAKS
+#endif
+#line 146
     {
+        ALLGAMES_NO_TWEAKS
+#line 147
         zNPCMelee::create_anim_table,
         zNPCMelee::InitCombatAttacks,
         create<zNPCMelee::inst_type>,
@@ -151,83 +168,89 @@ creationData g_creationData[NPC_TYPE_COUNT] = {
         sizeof(zNPCMelee),
     },
     {
-        zNPCRat::create_anim_table,
+        ALLGAMES_NO_TWEAKS zNPCRat::create_anim_table,
         zNPCRat::InitCombatAttacks,
         create<zNPCRat::inst_type>,
         sizeof(zNPCRat::inst_type),
         sizeof(zNPCRat),
     },
     {
-        zNPCChicken::create_anim_table,
+        ALLGAMES_NO_TWEAKS zNPCChicken::create_anim_table,
         zNPCChicken::InitCombatAttacks,
         create<zNPCChicken::inst_type>,
         sizeof(zNPCChicken::inst_type),
         sizeof(zNPCChicken),
     },
     {
-        zNPCDriller::create_anim_table,
+        ALLGAMES_NO_TWEAKS zNPCDriller::create_anim_table,
         zNPCDriller::InitCombatAttacks,
         create<zNPCDriller::inst_type>,
         sizeof(zNPCDriller::inst_type),
         sizeof(zNPCDriller),
     },
     {
-        zNPCGroundShooter::create_anim_table,
+        ALLGAMES_NO_TWEAKS zNPCGroundShooter::create_anim_table,
         zNPCGroundShooter::InitCombatAttacks,
         create<zNPCGroundShooter::inst_type>,
         sizeof(zNPCGroundShooter::inst_type),
         sizeof(zNPCGroundShooter),
     },
     {
-        zNPCBomber::create_anim_table,
+        ALLGAMES_NO_TWEAKS zNPCBomber::create_anim_table,
         zNPCBomber::InitCombatAttacks,
         create<zNPCBomber::inst_type>,
         sizeof(zNPCBomber::inst_type),
         sizeof(zNPCBomber),
     },
     {
-        zNPCRobotTank::create_anim_table,
+        ALLGAMES_NO_TWEAKS zNPCRobotTank::create_anim_table,
         zNPCRobotTank::InitCombatAttacks,
         create<zNPCRobotTank::inst_type>,
         sizeof(zNPCRobotTank::inst_type),
         sizeof(zNPCRobotTank),
     },
     {
-        zNPCEnforcer::create_anim_table,
+        ALLGAMES_NO_TWEAKS zNPCEnforcer::create_anim_table,
         zNPCEnforcer::InitCombatAttacks,
         create<zNPCEnforcer::inst_type>,
         sizeof(zNPCEnforcer::inst_type),
         sizeof(zNPCEnforcer),
     },
     {
-        zNPCScientist::create_anim_table,
+        ALLGAMES_NO_TWEAKS zNPCScientist::create_anim_table,
         zNPCScientist::InitCombatAttacks,
         create<zNPCScientist::inst_type>,
         sizeof(zNPCScientist::inst_type),
         sizeof(zNPCScientist),
     },
     {
-        zNPCBossUnderminerDrill::create_anim_table,
+        ALLGAMES_NO_TWEAKS zNPCBossUnderminerDrill::create_anim_table,
         zNPCBossUnderminerDrill::InitCombatAttacks,
         create<zNPCBossUnderminerDrill::inst_type>,
         sizeof(zNPCBossUnderminerDrill::inst_type),
         sizeof(zNPCBossUnderminerDrill),
     },
     {
-        zNPCBossUnderminerUM::create_anim_table,
+        ALLGAMES_NO_TWEAKS zNPCBossUnderminerUM::create_anim_table,
         zNPCBossUnderminerUM::InitCombatAttacks,
         create<zNPCBossUnderminerUM::inst_type>,
         sizeof(zNPCBossUnderminerUM::inst_type),
         sizeof(zNPCBossUnderminerUM),
     },
+#undef ALLGAMES_NO_TWEAKS
 #endif
+#line 224
 };
 
-#if RAT
+#if RAT && ALLGAMES_SUPPORT
+S32 g_poolSize[NPC_TYPE_COUNT] = { 0, 10, 10, 20, 10, 10, 20, 20, 10, 5, 10, 10, 1, 1 };
+#elif RAT
+#line 227
 S32 g_poolSize[NPC_TYPE_COUNT] = { 0, 10, 10 };
 #else
 S32 g_poolSize[NPC_TYPE_COUNT] = { 0, 20, 10, 10, 20, 20, 10, 5, 10, 10, 1, 1 };
 #endif
+#line 231
 S32 g_modinit;
 zNPCMgr* g_npcmgr;
 #if DEBUG || RELEASE
@@ -245,7 +268,9 @@ void zNPCSetupFreezeAndThawTimeTable()
     zNPCFreezeTimeTable[NPC_TYPE_THIEF][1] = 0.0f;
     zNPCThawTimeTable[NPC_TYPE_THIEF][0] = 0.0f;
     zNPCThawTimeTable[NPC_TYPE_THIEF][1] = 0.0f;
-#else
+#endif
+#if !RAT || ALLGAMES_SUPPORT
+#line 249
     zNPCFreezeTimeTable[NPC_TYPE_HUMANOID][0] = 0.5f;
     zNPCFreezeTimeTable[NPC_TYPE_HUMANOID][1] = 0.75f;
     zNPCThawTimeTable[NPC_TYPE_HUMANOID][0] = 5.0f;
@@ -301,6 +326,7 @@ void zNPCSetupFreezeAndThawTimeTable()
     zNPCThawTimeTable[NPC_TYPE_BOSSUNDERMINERUM][0] = 0.0f;
     zNPCThawTimeTable[NPC_TYPE_BOSSUNDERMINERUM][1] = 0.0f;
 #endif
+#line 304
 }
 
 namespace {
@@ -439,7 +465,7 @@ zNPCMgr* zNPCMgrSelf()
     return g_npcmgr;
 }
 
-#if !RAT
+#if !RAT || ALLGAMES_SUPPORT
 bool zNPCMgr_isThisScientistInDanger(zNPCCommon* npc)
 {
     return zNPCMgrSelf()->IsThisScientistInDanger(npc);
@@ -468,9 +494,9 @@ void zNPCMgr_Startup()
         return;
     }
 
-    g_npcmgr = new (IDTAG('N','P','C','M'), xMEMTAG(eMemMgrTag_Enemy,) NULL) zNPCMgr;
+    g_npcmgr = new (IDTAG('N','P','C','M'), eMemMgrTag_Enemy, NULL) zNPCMgr;
     xASSERT_L(404, g_npcmgr);
-#if !RAT
+#if !RAT || ALLGAMES_SUPPORT
     zNPCBlurFXSetup();
 #endif
 
@@ -498,19 +524,35 @@ void zNPCMgr_Shutdown()
 void zNPCMgr_scenePrepare(S32 npccnt)
 {
     zNPCMgr* mgr = zNPCMgrSelf();
+#if ALLGAMES_SUPPORT
+    zAllGames_Trace("allgames: NPC scene prepare (%d NPCs)\n", npccnt); // ADDED (evilengine, --allgames)
+#endif
+#line 501
     mgr->ScenePrepare(npccnt);
 }
 
 void zNPCMgr_sceneInit()
 {
     zNPCMgr* mgr = zNPCMgrSelf();
+#if ALLGAMES_SUPPORT
+    zAllGames_Trace("allgames: NPC scene init\n"); // ADDED (evilengine, --allgames)
+#endif
+#line 507
     mgr->SceneInit();
 }
 
 void zNPCMgr_sceneSetup()
 {
     zNPCMgr* mgr = zNPCMgrSelf();
+#if ALLGAMES_SUPPORT
+    zAllGames_Trace("allgames: NPC scene setup\n"); // ADDED (evilengine, --allgames)
+#endif
+#line 513
     mgr->SceneSetup();
+#if ALLGAMES_SUPPORT
+    zAllGames_Trace("allgames: NPC scene setup done\n");
+#endif
+#line 514
 }
 
 void zNPCMgr_sceneFinish()
@@ -528,13 +570,29 @@ void zNPCMgr_sceneExit()
 void zNPCMgr_sceneReset()
 {
     zNPCMgr* mgr = zNPCMgrSelf();
+#if ALLGAMES_SUPPORT
+    zAllGames_Trace("allgames: NPC scene reset\n"); // ADDED (evilengine, --allgames)
+#endif
+#line 531
     mgr->SceneReset();
+#if ALLGAMES_SUPPORT
+    zAllGames_Trace("allgames: NPC scene reset done\n");
+#endif
+#line 532
 }
 
 void zNPCMgr_scenePostInit()
 {
     zNPCMgr* mgr = zNPCMgrSelf();
+#if ALLGAMES_SUPPORT
+    zAllGames_Trace("allgames: NPC scene post init\n"); // ADDED (evilengine, --allgames)
+#endif
+#line 537
     mgr->ScenePostInit();
+#if ALLGAMES_SUPPORT
+    zAllGames_Trace("allgames: NPC scene post init done\n");
+#endif
+#line 538
 }
 
 void zNPCMgr_sceneTimestep(xScene* xscn, F32 dt)
@@ -615,7 +673,16 @@ void zNPCMgr_scenePostRenderCleanup()
 S32 zNPCMgr_preCreateNPCs()
 {
     zNPCMgr* mgr = zNPCMgrSelf();
+#if ALLGAMES_SUPPORT
+    // ADDED (evilengine, --allgames)
+    S32 count = mgr->PreCreateNPCs();
+    zAllGames_Trace("allgames: %d NPCs to create\n", count);
+    return count;
+#else
+#line 618
     return mgr->PreCreateNPCs();
+#endif
+#line 619
 }
 
 #if DEBUG || RELEASE
@@ -626,7 +693,7 @@ void zNPCMgr_KillAll()
 }
 #endif
 
-#if !RAT
+#if !RAT || ALLGAMES_SUPPORT
 void zNPCMgrStartNukeMoveVisual(xEnt* ent, xVec3* sourcePos, F32 inTime, F32 inRadius, F32 outRadius)
 {
     zNPCMgrSelf()->StartNukeMoveVisual(ent, sourcePos, inTime, inRadius, outRadius);
@@ -654,7 +721,7 @@ void zNPCMgr::Shutdown()
 {
 }
 
-#if !RAT
+#if !RAT || ALLGAMES_SUPPORT
 xAnimTable* zNPCMgr::CreateAnimTable(en_npctyp type)
 {
     if (type <= NPC_TYPE_UNKNOWN || type >= NPC_TYPE_COUNT || !g_creationData[type].createTable) {
@@ -670,7 +737,7 @@ xAnimTable* zNPCMgr::CreateAnimTable(en_npctyp type)
 static xModelInstance* _findFXFindModel(U32 aid)
 {
     xModelInstance* model = NULL;
-    RpAtomic* atomic = (RpAtomic*)xSTFindAsset(aid, NULL);
+    RpAtomic* atomic = (RpAtomic*)xSTFindAsset(aid);
     if (atomic) {
         model = xModelInstanceAlloc(atomic, NULL, 0);
         model->modelID = aid;
@@ -688,7 +755,6 @@ void zNPCMgr::FindRumbleFx()
 {
     char txt[128];
     U32 rumbleEmitID;
-
     for (S32 i = 0; i < k_MAX_RUMBLE_PER_TYPE; i++) {
         sprintf(txt, "NME_RUMBLE_EMIT_TINY_0%d", i + 1);
         rumbleEmitID = xStrHash(txt);
@@ -794,11 +860,11 @@ void zNPCMgr::ScenePrepare(S32 cnt)
 
     zNPCOneLinerSceneReset();
 
-#if !RAT
+#if !RAT || ALLGAMES_SUPPORT
     gzNPCDrillerMgr.Reset(true);
 #endif
 
-    XOrdInit(&npclist, cnt xMEMTAG(, eMemMgrTag_Enemy));
+    XOrdInit(&npclist, cnt, eMemMgrTag_Enemy);
 
     const zNPCTypeInfo* npctype = zNPCTypesGetInfo();
     for (; npctype->id; npctype++) {
@@ -838,11 +904,11 @@ void zNPCMgr::SceneReset()
 {
     gNotSentPoolCreatedEvent = true;
     zNPCIncidentalReset();
-#if !RAT
+#if !RAT || ALLGAMES_SUPPORT
     gzNPCDrillerMgr.Reset(true);
 #endif
     zNPCDodgeListReset();
-#if !RAT
+#if !RAT || ALLGAMES_SUPPORT
     zFX::zNPCDrillMovementDust::Reset();
 #endif
 
@@ -891,11 +957,8 @@ void zNPCMgr::SceneReset()
         }
     }
 }
-
 namespace {
-
 xVec3 sNPCMgrSortCamPosition;
-
 bool instanceCloser(const zNPCInstance* elem1, const zNPCInstance* elem2, const xVec3& pos)
 {
     if (elem1->get_flags().living) {
@@ -960,7 +1023,6 @@ static void _AnimViewerSelectedCB(const tweak_info& info)
     char* fullName = (char*)info.name.text;
     char* animName = std::strrchr(fullName, '|');
     animName++;
-
     curBehavior->setAnimState(animName, 0.3f, NULL);
 
     xAnimState* astate = npc->model->Anim->Single->State;
@@ -1088,7 +1150,7 @@ static const tweak_callback listAllToggleTweakCB = { _OnSelectListAllToggle };
 static const tweak_callback bonesNVertsTweakCB = { _OnExpandBonesNVerts };
 #endif
 
-#if !RAT
+#if !RAT || ALLGAMES_SUPPORT
 void zNPCMgr::StartNukeMoveVisual(xEnt* ent, xVec3* sourcePos, F32 inTime, F32 inRadius, F32 outRadius)
 {
     for (en_npctyp type = NPC_TYPE_UNKNOWN; type < NPC_TYPE_COUNT; ((S32&)type)++) {
@@ -1127,7 +1189,7 @@ void zNPCMgr::FreezeInRadius(xVec3* pos, F32 radius, F32 intensity)
 void zNPCMgr::ScenePostInit()
 {
     zNPCProjectileFrozenInit(20);
-#if !RAT
+#if !RAT || ALLGAMES_SUPPORT
     zNPCFireballSetup();
     zFX::zNPCDrillMovementDust::setup();
 #endif
@@ -1151,13 +1213,26 @@ void zNPCMgr::ScenePostInit()
             }
 
             npcPool[type] = xMEMALLOC_L(poolCount[type] * g_creationData[type].dataSize, 0, eMemMgrTag_Enemy, 0, 1166);
+#if ALLGAMES_SUPPORT
+            zAllGames_Trace("allgames: NPC type %d: %d placed, %d made (%u bytes each)\n", type, instanceCount[type],
+                            poolCount[type], g_creationData[type].dataSize); // ADDED (evilengine, --allgames)
+#endif
+#line 1149
             zNPCInstance** instanceArray = (zNPCInstance**)alloca(instanceCount[type] * sizeof(zNPCInstance*));
             FillInAllocOrder(instanceArray, type);
 
             for (S32 i = 0; i < poolCount[type]; i++) {
                 zNPCBaseIN2* data = GetData(type, i);
 
+#if ALLGAMES_SUPPORT
+                zAllGames_Trace("allgames:   making NPC %d of type %d\n", i, type); // ADDED (evilengine, --allgames)
+#endif
+#line 1155
                 instanceArray[i]->create_data(data);
+#if ALLGAMES_SUPPORT
+                zAllGames_Trace("allgames:   made NPC %d of type %d\n", i, type); // ADDED (evilengine, --allgames)
+#endif
+#line 1156
                 if (instanceArray[i]->get_flags().living && instanceArray[i]->get_flags().activated) {
                     instanceArray[i]->get_data()->activate();
                 } else {
@@ -1185,7 +1260,6 @@ void zNPCMgr::ScenePostInit()
 }
 
 namespace {
-
 bool render_npc(zNPCBaseIN2* npc)
 {
     zNPCInstance* inst = npc->get_instance();
@@ -1369,7 +1443,24 @@ xBase* zNPCMgr::CreateDynNPC(const xEntAsset* ent_asset, const xDynAsset* dyn_as
 #else
     en_npctyp nt = GetBrainID(modelInfoAsset->BrainID, dyn_asset->id);
 #endif
+#if ALLGAMES_SUPPORT
+    // ADDED (evilengine, --allgames): Rise of the Underminer's brains have their own NPC types here
+    // (zAllGames_IN2NPCType), after Thief and Chef. A MINF whose brain has none (another game's not ported yet, or
+    // a Ratatouille component NPC's) would index past this manager's tables.
+    if (zAllGames_IsForeignBrain((eBrainType)nt)) {
+        nt = (en_npctyp)zAllGames_IN2NPCType((eBrainType)nt);
+    }
+    if (nt <= NPC_TYPE_UNKNOWN || nt >= NPC_TYPE_COUNT) {
+        OSReport("allgames: NPC 0x%08X's MINF brain (%s) has no IN2 NPC type here; not created\n", dyn_asset->id,
+                 zAllGames_BrainName((eBrainType)nt));
+        return NULL;
+    }
+#endif
 
+#if ALLGAMES_SUPPORT
+    zAllGames_Trace("allgames: placing NPC 0x%08X, type %d\n", dyn_asset->id, nt); // ADDED (evilengine, --allgames)
+#endif
+#line 1366
     S32 prevCount = instanceCount[nt];
     instanceCount[nt]++;
     zNPCInstance* npc = GetInstance(nt, prevCount);
@@ -1454,11 +1545,9 @@ bool zNPCMgr::GetFreePoolData(zNPCInstance* inst, S32 freeIndex)
                     return false;
                 }
             }
-
             zNPCBaseIN2* data = inst->get_data();
         }
     }
-
     if (freeArray) {
         xMEMPOPTEMP(freeArray);
     }
@@ -1492,7 +1581,7 @@ void zNPCMgr::SceneTimestep(xScene* xscn, F32 dt)
         }
     }
 
-#if !RAT
+#if !RAT || ALLGAMES_SUPPORT
     gzNPCDrillerMgr.SceneTimestep(dt);
 #endif
 
@@ -1517,7 +1606,8 @@ void zNPCMgr::SceneTimestep(xScene* xscn, F32 dt)
                         freeArray = pushTempArray<zNPCBaseIN2*>(instanceCount[type]);
                         freeCount = FindFreeData(freeArray, type, centerPos);
 
-                        xASSERT_DESIGN_L(1728, freeCount != 0, "There are no available NPCs. Consider increasing the pool size for type %i", type);
+                        xASSERT_DESIGN_L(1728, freeCount != 0,
+                                         "There are no available NPCs. Consider increasing the pool size for type %i", type);
 
                         qsort(freeArray, freeCount, sizeof(zNPCBaseIN2*), dataFurthestFirstSort);
                     }
@@ -1589,7 +1679,7 @@ void zNPCMgr::SceneTimestep(xScene* xscn, F32 dt)
     zNPCOneLinerSystemPostUpdate(dt);
 }
 
-#if !RAT
+#if !RAT || ALLGAMES_SUPPORT
 U8 zNPCMgr::IsThisScientistInDanger(zNPCCommon* npc, en_npctyp type)
 {
     xVec3* pos = xEntGetPos(npc);
@@ -1768,12 +1858,12 @@ void zNPCIncidentalUpdate(F32 dt)
             break;
         case ezINCIDENTALSTATE_Testing:
         {
-#if !RAT
+#if !RAT || ALLGAMES_SUPPORT
             zNPCCommon* possibleActor[k_POSSIBLE_ACTOR_MAX];
 #endif
             S32 totalPossible = 0;
 
-#if RAT
+#if RAT && !ALLGAMES_SUPPORT
             if (totalPossible <= 1) {
 #else
             zNPCIncidentalAddPossibleFromType(NPC_TYPE_HUMANOID, possibleActor, &totalPossible);

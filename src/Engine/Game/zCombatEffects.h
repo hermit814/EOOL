@@ -5,7 +5,11 @@
 #include "xColor.h"
 #include "xParticleBatch.h"
 
+#if RAT || ROTU
 class zCombatAttack;
+#else
+struct zAttackTableState;
+#endif
 struct xEnt;
 struct xEntFrame;
 struct xFXRibbon;
@@ -14,8 +18,16 @@ struct xSurface;
 namespace zCombatEffects {
 
 void init_emitters();
+#if RAT || ROTU
 void hit_effect(const zCombatAttack* runningAttack, xSurface* surface, const xVec3* hit_loc, const xVec3* hit_norm,
                 const xVec3*, const xEnt* target, bool connect);
+#elif IN_JUL19
+void hit_effect(const zAttackTableState* runningAttack, xSurface* surface, const xVec3* hit_loc, const xVec3* hit_norm,
+                const xVec3*, const xEnt* target);
+#else
+void hit_effect(const zAttackTableState* runningAttack, xSurface* surface, const xVec3* hit_loc, const xVec3* hit_norm,
+                const xVec3*, const xEnt* target, bool connect);
+#endif
 void update_hit_effects(F32 dt);
 void init_slam_drop_ribbon();
 void start_slam_drop_ribbon();
@@ -31,10 +43,20 @@ public:
 
     static void SetPunchEffectColor(xColor color);
     static void Init();
+#if RAT || ROTU
     void Start(const zCombatAttack* runningAttack);
     void Continue(const zCombatAttack*);
+#else
+    void Start(const zAttackTableState* runningAttack);
+    void Continue(const zAttackTableState*);
+#endif
     void Stop();
+#if RAT || ROTU
     void Update(const zCombatAttack* runningAttack, xEnt* attacker, F32 dt);
+#else
+    void Update(const zAttackTableState* runningAttack, xEnt* attacker, F32 dt);
+    void ProceduralUpdate(const zAttackTableState* runningAttack, xEnt* attacker, F32);
+#endif
     void RenderModels();
     void RenderEffects();
     bool IsFinished() { return time < 0.0f; }
@@ -50,6 +72,7 @@ private:
     xVec3 averageWidth[MAXIMUM_BONE_FX];
 };
 
+#if !IN_JUL19
 class ParticleSystem
 {
     S32 system_id;
@@ -133,6 +156,7 @@ private:
     RwTexture* texture;
     xParticleBatchSystem batch_system;
 };
+#endif
 
 } // namespace zCombatEffects
 

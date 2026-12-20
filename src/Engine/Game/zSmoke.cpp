@@ -17,6 +17,12 @@
 #include "zGlobals.h"
 #include "zPlayer.h"
 #include "zScene.h"
+#if IN_JUL19
+#include "xutil.h"
+#endif
+#if !RAT && !ROTU
+#include "zMain.h"
+#endif
 
 #include <stdio.h>
 #include <string.h>
@@ -104,6 +110,25 @@ namespace {
 #endif
     } // namespace tweak
 
+#if IN_JUL19
+    struct smoke_type
+    {
+        RwTexture* texture;
+        S32 system_id;
+    };
+
+    struct compare_types
+    {
+        S32 operator()(RwTexture* texture, const smoke_type& type) const
+        {
+            return texture - type.texture;
+        }
+    };
+
+    smoke_type types[32];
+    S32 types_size;
+#endif
+
     F32 wind_magnitude_time;
     F32 wind_yaw_time;
     F32 wind_pitch_time;
@@ -133,7 +158,11 @@ namespace {
 
     S32 update_particles(U8* mem, S32 count, ptank_pool& apool, F32 dt, void*)
     {
+#if IN_JUL19
+        ptank_pool__pos_color_size_uv2& pool = (ptank_pool__pos_color_size_uv2&)apool;
+#else
         FPTANK_BEGIN(pos_color_size_uv2, apool);
+#endif
         smoke_particle* p = (smoke_particle*)mem, *end = p + count;
         while (p != end) {
             p->age += p->age_rate * dt;
@@ -154,13 +183,36 @@ namespace {
             p->size += p->age * p->growth;
 
             xIF_SPHERE_VISIBLE(p->loc.m_RwV3d, p->size) {
+#if IN_JUL19
+                pool.next();
+                if (!pool.valid()) {
+                    end = p;
+                    break;
+                }
+
+                F32 t1 = p->age;
+                *pool.color = p->color;
+                F32 t2 = t1 * t1;
+                pool.color->r += (U8)(p->dr * t1 + 0.5f);
+                pool.color->g += (U8)(p->dg * t1 + 0.5f);
+                pool.color->b += (U8)(p->db * t1 + 0.5f);
+#else
                 FPTANK_NEXT(pos_color_size_uv2);
 
                 F32 t1 = p->age;
                 F32 t2 = t1 * t1;
+#endif
                 F32 t3 = t1 * t2;
                 F32 alpha = 8.067227f * t1 + -14.789916f * t2 + 6.722689f * t3;
                 if (alpha > 1.0f) alpha = 1.0f;
+#if IN_JUL19
+                alpha *= p->color.a + p->da * t1;
+                pool.color->a = alpha + 0.5f;
+                *pool.pos = p->loc;
+                pool.size->assign(p->size, p->size);
+                pool.uv[0] = p->uv[0];
+                pool.uv[1] = p->uv[1];
+#else
                 S32 a = alpha * (p->color.a + p->da * t1);
                 S32 r = p->color.r + (S32)(p->dr * t1);
                 S32 g = p->color.g + (S32)(p->dg * t1);
@@ -170,14 +222,19 @@ namespace {
                 pool_size->assign(p->size, p->size);
                 pool_uv[0] = p->uv[0];
                 pool_uv[1] = p->uv[1];
+#endif
             }
 
             p->size = oldsize;
             p++;
         }
 
+#if IN_JUL19
+        return end - (smoke_particle*)mem;
+#else
         FPTANK_END(pos_color_size_uv2);
         return p - (smoke_particle*)mem;
+#endif
     }
 
     void set_system(xParticleBatchSystem& system, RwTexture* texture, bool behind_fire)
@@ -193,6 +250,19 @@ namespace {
         system.update = update_particles;
         system.context = NULL;
     }
+
+#if IN_JUL19
+    smoke_type* add_type(RwTexture* texture, bool behind_fire)
+    {
+        smoke_type& type = types[types_size];
+        types_size++;
+        xParticleBatchSystem system;
+        set_system(system, texture, behind_fire);
+        type.texture = texture;
+        type.system_id = xPARTICLEBATCHADDSYSTEM(system);
+        return &type;
+    }
+#endif
 
     void perturb_dir(xVec3& dir, F32 mag)
     {
@@ -296,10 +366,15 @@ namespace {
 
 void zSmokeSceneEnter()
 {
+#if IN_JUL19
+    types_size = 0;
+#endif
     wind_magnitude_time = wind_yaw_time = wind_pitch_time = 0.0f;
     wind_delta = 0.0f;
 
+#if !IN_JUL19
     batch_group.create();
+#endif
 
     debug_init();
 }
@@ -343,14 +418,15 @@ void zSmokeEmitSphere(S32 system_id, const zSmokeSphereVolume& volume, S32 amoun
     S32 max_frame = texture_rows * volume.texture_columns;
     F32 du = 1.0f / volume.texture_columns;
     F32 dv = 1.0f / texture_rows;
+#if RAT || ROTU
     amount = xParticleBatchRequest(system_id, amount);
+#endif
     while (amount > 0) {
         U8* mem;
         S32 have = xParticleBatchEmit(system_id, amount, &mem);
         if (!have) {
             break;
         }
-
         smoke_particle* p = (smoke_particle*)mem, *endp = p + have;
         for (; p != endp; p++) {
             p->size = size_min + size_rand_scale * xrand_RandomInt32();
@@ -399,7 +475,6 @@ void zSmokeEmitter::load(const asset_type& a)
     reset();
 
     flags = asset->flags;
-
     xMat3x3 dir_mat;
     xMat3x3Euler(&dir_mat, &asset->vel_dir);
     vel_dir = dir_mat.at;
@@ -423,7 +498,6 @@ void zSmokeEmitter::debug_reset()
     reset();
 
     flags = asset->flags;
-
     xMat3x3 dir_mat;
     xMat3x3Euler(&dir_mat, &asset->vel_dir);
     vel_dir = dir_mat.at;
@@ -451,7 +525,11 @@ void zSmokeEmitter::update(F32 dt)
 
     F32 rate = asset->rate;
 
+#if RAT || ROTU
     emitted += xParticleBatchRequest(system_id, rate * dt);
+#else
+    emitted += rate * dt;
+#endif
     S32 emit = emitted;
     if (emit <= 0) return;
 
@@ -463,7 +541,6 @@ void zSmokeEmitter::update(F32 dt)
         if (!have) {
             break;
         }
-
         smoke_particle* p = (smoke_particle*)mem, *endp = p + have;
         for (; p != endp; p++) {
             p->size = asset->size_min + xurand() * (asset->size_max - asset->size_min);
@@ -521,9 +598,18 @@ RwTexture* zSmokeEmitter::get_texture() const
 
 void zSmokeEmitter::create_system()
 {
+#if IN_JUL19
+    RwTexture* texture = get_texture();
+    smoke_type* end = types + types_size;
+    smoke_type* type = binary_find(types, end, texture, compare_types());
+    if (type == end)
+        type = add_type(texture, asset->flags & asset_type::FLAG_BEHIND_FIRE);
+    system_id = type->system_id;
+#else
     xParticleBatchSystem system;
     set_system(system, get_texture(), asset->flags & asset_type::FLAG_BEHIND_FIRE);
     system_id = xPARTICLEBATCHGROUP_CREATE_SYSTEM_L(batch_group, system, 598);
+#endif
 }
 
 void zSmokeEmitter::refresh_mat()
@@ -561,9 +647,11 @@ void zSmokeEmitter::cb_dispatch(xBase*, xBase* to, U32 event, const F32*, xBase*
     xASSERT_L(635, e.baseType == eBaseTypeSmokeEmitter);
 
     switch (event) {
+#if RAT || ROTU
     case eEventDebugReset:
         e.debug_reset();
         break;
+#endif
     case eEventOn:
         e.flags |= asset_type::FLAG_ON;
         break;
@@ -587,7 +675,11 @@ void zSmokeEmitter::debug_init()
 void zSmokeEmitter::debug_update(F32)
 {
     if (debug->track_player) {
+#if RAT || ROTU
         asset->region.loc = xEntGetFrame(CURPLAYERS[0])->pos;
+#else
+        asset->region.loc = xEntGetFrame(ZPLAYER)->pos;
+#endif
         refresh_mat();
     }
 
@@ -687,7 +779,6 @@ void zSmokeEmitter::on_move(const tweak_info& info)
 void zSmokeEmitter::on_change_frame(const tweak_info& info)
 {
     zSmokeEmitter& e = *(zSmokeEmitter*)info.context;
-
     e.max_frame = e.asset->texture_rows * e.asset->texture_columns;
     e.du = 1.0f / e.asset->texture_columns;
     e.dv = 1.0f / e.asset->texture_rows;
@@ -697,7 +788,6 @@ void zSmokeEmitter::on_change_life(const tweak_info& info)
 {
     zSmokeEmitter& e = *(zSmokeEmitter*)info.context;
     asset_type& a = *e.asset;
-
     e.age_rate_min = 1.0f / a.life_max;
     F32 age_rate_max = 1.0f / a.life_min;
     e.age_rate_range = age_rate_max - e.age_rate_min;
@@ -710,7 +800,6 @@ void zSmokeEmitter::on_change_vel_dir(const tweak_info& info)
     a.vel_dir.x = xrmod(a.vel_dir.x);
     a.vel_dir.y = xrmod(a.vel_dir.y + M_PI) - M_PI;
     a.vel_dir.z = xrmod(a.vel_dir.z);
-
     xMat3x3 dir_mat;
     xMat3x3Euler(&dir_mat, &a.vel_dir);
     e.vel_dir = dir_mat.at;
@@ -720,7 +809,6 @@ void zSmokeEmitter::on_change_color(const tweak_info& info)
 {
     zSmokeEmitter& e = *(zSmokeEmitter*)info.context;
     asset_type& a = *e.asset;
-
     e.dr = (F32)a.color_death.r - (F32)a.color_birth.r;
     e.dg = (F32)a.color_death.g - (F32)a.color_birth.g;
     e.db = (F32)a.color_death.b - (F32)a.color_birth.b;

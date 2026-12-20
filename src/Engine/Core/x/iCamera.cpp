@@ -10,6 +10,9 @@
 #include "xShadow.h"
 #include "xDebugTweak.h"
 #include "xRenderState.h"
+#if IN_JUL19
+#include "iDraw.h"
+#endif
 
 #include "decomp.h"
 
@@ -74,13 +77,10 @@ inline F32 iCameraFogFarClip()
 void iCameraSetOrthoProjection(RwCamera* cam, bool ortho)
 {
     RwCamera* camera = RwCameraGetCurrentCamera();
-
     if (cam == camera) {
         RwCameraEndUpdate(camera);
     }
-
     RwCameraSetProjection(cam, ortho ? rwPARALLEL : rwPERSPECTIVE);
-
     if (cam == camera) {
         RwCameraBeginUpdateWrapper(camera);
     }
@@ -88,7 +88,9 @@ void iCameraSetOrthoProjection(RwCamera* cam, bool ortho)
 
 RwCamera* iCameraCreate(S32 width, S32 height, S32 mainGameCamera)
 {
+#if !IN_JUL19
     iAsyncLockRWSentry rw_sentry;
+#endif
     RwV2d vw;
     RwCamera* camera;
     RwFrame* cameraFrame;
@@ -129,7 +131,9 @@ void iCameraDestroy(RwCamera* camera)
 {
     xASSERT_L(197, camera);
 
+#if !IN_JUL19
     iAsyncLockRWSentry rw_sentry;
+#endif
     RpWorld* pWorld;
 
     iMemMgrEnableRenderWareMemoryHack(true);
@@ -194,7 +198,6 @@ void iCameraBegin(RwCamera* cam, S32 clear)
     }
 
     iTime timeB = iTimeGet();
-
     iCameraClearTimeLast = iCameraClearTime;
     iCameraClearTime = iTimeDiffSec(timeA, timeB);
 #else
@@ -224,18 +227,18 @@ void iCameraShowRaster(RwCamera* cam)
     xASSERT_L(354, cam);
 
     RwCameraShowRaster(cam, NULL, 0);
+#if IN_JUL19
+    iXFBflip();
+#endif
 }
 
 void iCameraUpdatePos(RwCamera* cam, xMat4x3* pos)
 {
     xASSERT_L(383, cam);
     xASSERT_L(384, pos);
-
     RwFrame* f;
-
     f = RwCameraGetFrame(cam);
     xASSERT_L(387, f);
-
     RwMatrix* m = RwFrameGetMatrix(f);
     xASSERT_L(389, m);
     xMat4x3Copy((xMat4x3*)m, pos);
@@ -264,7 +267,7 @@ void iCameraSetFOV(RwCamera* cam, F32 fov)
     RwCameraSetViewWindow(cam, &vw);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 F32 iCameraGetFOV(RwCamera* cam)
 {
     xASSERT(cam != 0);
@@ -279,10 +282,11 @@ void iCameraAssignEnv(RwCamera* camera, iEnv* env_geom)
     xASSERT_L(500, env_geom);
     xASSERT_L(501, env_geom->world);
 
+#if !IN_JUL19
     iAsyncLockRWSentry rw_sentry;
+#endif
 
     globalCamera = camera;
-
     RpWorldAddCamera(env_geom->world, camera);
     xShadowSetWorld(env_geom->world);
 }
@@ -292,7 +296,6 @@ void iCamGetViewMatrix(RwCamera* camera, xMat4x3* view_matrix)
     RwMatrix* rw_view = RwCameraGetViewMatrix(camera);
 
     memset(view_matrix, 0, sizeof(xMat4x3));
-
     view_matrix->right.x = rw_view->right.x;
     view_matrix->right.y = rw_view->right.y;
     view_matrix->right.z = rw_view->right.z;
@@ -357,7 +360,6 @@ void iCameraUpdateFog(RwCamera*, iTime t)
     }
 #endif
     t = iTimeGet();
-
     a = iTimeDiffSec(xglobals->fog_t0, t) / iTimeDiffSec(xglobals->fog_t0, xglobals->fog_t1);
     a = CLAMP(a, 0.0f, 1.0f);
 
@@ -374,7 +376,6 @@ void iCameraUpdateFog(RwCamera*, iTime t)
     color.blue = ca.blue + a * (cb.blue - ca.blue);
     color.alpha = ca.alpha + a * (cb.alpha - ca.alpha);
     fp->fogcolor = color;
-
     ca = fa->bgcolor;
     cb = fb->bgcolor;
     color.red = ca.red + a * (cb.red - ca.red);
@@ -399,11 +400,9 @@ static inline void iCameraFogOffWrapper()
 void iCameraSetFogRenderStates()
 {
     RwCamera* pCamera;
-
     pCamera = RwCameraGetCurrentCamera();
     if (!pCamera)
         return;
-
     iFogParams* pFogParams = &xglobals->fog;
 #if RAT
     if (pFogParams->type == rwFOGTYPENAFOGTYPE || pFogParams->start >= pFogParams->stop) {
@@ -422,10 +421,8 @@ void iCameraSetFogRenderStates()
         RwCameraSetFarClipPlane(pCamera, pFogParams->stop);
     } else {
 #endif
-        RwUInt32 bite_me = RWRGBALONG(pFogParams->fogcolor.red,
-                                      pFogParams->fogcolor.green,
-                                      pFogParams->fogcolor.blue,
-                                      pFogParams->fogcolor.alpha);
+        RwUInt32 bite_me = RWRGBALONG(pFogParams->fogcolor.red, pFogParams->fogcolor.green,
+                                      pFogParams->fogcolor.blue, pFogParams->fogcolor.alpha);
 
 #if RAT
         RwCameraSetFarClipPlane(pCamera, iCameraFogFarClip());
@@ -481,7 +478,6 @@ void iCameraPerformRenderWareHack(RwCamera* camera)
     newFrustumSectors = (RpWorldSector**)RwMallocL(memSize, rwMEMHINTDUR_NADURATION, 1663);
     cameraExtOffset = RwCameraGetPluginOffset(rwID_WORLDOBJMODULE);
     cameraExt = WORLDCAMERAEXTFROMCAMERA(camera);
-
     cameraExt->frustumSectors = newFrustumSectors;
     cameraExt->space = rwCAMERADISPLAYSECTORSINCREASE;
 }

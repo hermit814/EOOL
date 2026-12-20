@@ -29,6 +29,14 @@ public:
 #if RAT
         xASSERT_L(23, index >= 0 && index < numPlayers);
 #endif
+#if RAT && ALLGAMES_SUPPORT
+        // ADDED (evilengine, --allgames): Rise of the Underminer's code always has two players and asks for the
+        // second (CURPLAYERS[1]); with one player here, that's the one player, not an empty slot
+        if (index >= numPlayers && numPlayers > 0) {
+            index = numPlayers - 1;
+        }
+#endif
+#line 32
         return playerArray[index];
     }
 
@@ -45,7 +53,16 @@ public:
 #if ROTU
     zPlayer* GetMrI() { return playerArray[0]; }
     zPlayer* GetFrozone() { return playerArray[1]; }
+#elif ALLGAMES_SUPPORT
+    // ADDED (evilengine, --allgames): for Rise of the Underminer's NPCs, which look for its two players. The scene's
+    // Rise of the Underminer Mr. Incredible or Frozone if it has one, otherwise the first player (Frozone: the second
+    // player when there is one). Defined in allgames/zAllGames.cpp.
+    zPlayer* GetMrI();
+    zPlayer* GetFrozone();
+    // The players in a new order (the same players), each told its new index: the party's leader goes first
+    void AllGamesReorder(zPlayer* const* order, S32 count);
 #endif
+#line 49
 
     bool IsPlayer(xEnt* ptr);
 
@@ -66,3 +83,4 @@ private:
 };
 
 #endif
+#line 69

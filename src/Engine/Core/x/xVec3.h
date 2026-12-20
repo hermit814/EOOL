@@ -32,12 +32,17 @@ struct xVec3
     xVec3& assign(F32 x, F32 y, F32 z) { this->x = x; this->y = y; this->z = z; return *this; }
     xVec3& assign(F32 v) { return assign(v, v, v); }
 #if !RAT && !ROTU
+    xVec3 operator+(const xVec3& v) const { xVec3 r = *this; r += v; return r; }
     xVec3 operator-(const xVec3& v) const { xVec3 r = *this; r -= v; return r; }
+    xVec3 operator*(F32 s) const { xVec3 r = *this; r *= s; return r; }
+    xVec3 operator/(F32 f) const { xVec3 r = *this; r /= f; return r; }
+    xVec3 operator-() const { xVec3 r = *this; r.x = -r.x; r.y = -r.y; r.z = -r.z; return r; }
 #endif
     xVec3& operator+=(const xVec3& v) { x += v.x; y += v.y; z += v.z; return *this; }
     xVec3& operator-=(const xVec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
     xVec3& operator+=(F32 f) { x += f; y += f; z += f; return *this; }
     xVec3& operator-=(F32 f) { x -= f; y -= f; z -= f; return *this; }
+    xVec3& operator*=(const xVec3& v) { x *= v.x; y *= v.y; z *= v.z; return *this; }
     xVec3& operator*=(F32 f) { x *= f; y *= f; z *= f; return *this; }
     xVec3& operator/=(F32 f) { F32 i = 1.0f / f; x *= i; y *= i; z *= i; return *this; }
     xVec3& operator=(F32 f) { x = y = z = f; return *this; }
@@ -66,17 +71,33 @@ struct xVec3
         xVec3 v = { y * c.z - c.y * z, z * c.x - c.z * x, x * c.y - c.x * y };
         return v;
     }
+
+    xVec3 get_abs() const { xVec3 temp = *this; return temp.set_abs(); }
+    F32 distance(const xVec3& c) const { return (c - *this).length(); }
+    F32 distance2(const xVec3& c) const { return (c - *this).length2(); }
+
+    xVec3 normal() const
+    {
+        xVec3 v = *this;
+        v.normalize();
+        return v;
+    }
 #endif
 
     F32 normalize()
     {
+#if RAT || ROTU
         F32 len2 = length2();
         xASSERT_L(86, len2 > 0.f);
 
         F32 len = xsqrt(len2);
         *this *= 1.0f / len;
-
         return len;
+#else
+        F32 f = xinvsqrt(length2());
+        *this *= f;
+        return 1.0f / f;
+#endif
     }
 
     xVec3& set_abs() { x = xabs(x); y = xabs(y); z = xabs(z); return *this; }
@@ -100,12 +121,7 @@ struct xVec3
     void Sub(const xVec3& a);
     void Sub(const xVec3& a, const xVec3& b);
     void ScaleDiff(const xVec3& a, const xVec3& b, F32 scale);
-    void ScaleDiffAdd(const xVec3& a, const xVec3& b, F32 scale, const xVec3& c)
-    {
-        x = scale * (a.x - b.x) + c.x;
-        y = scale * (a.y - b.y) + c.y;
-        z = scale * (a.z - b.z) + c.z;
-    }
+    void ScaleDiffAdd(const xVec3& a, const xVec3& b, F32 scale, const xVec3& c);
     void Add(const xVec3& a);
     void Add(const xVec3& a, const xVec3& b);
     void Add(F32 dx, F32 dy, F32 dz);
@@ -135,11 +151,13 @@ struct xVec3
     F32 NormalizeSafe();
 };
 
+// GUESSED NAMES
 #define xVec3AddMacro(o, a, b) ((o)->x = (a)->x + (b)->x, (o)->y = (a)->y + (b)->y, (o)->z = (a)->z + (b)->z)
 #define xVec3SubMacro(o, a, b) ((o)->x = (a)->x - (b)->x, (o)->y = (a)->y - (b)->y, (o)->z = (a)->z - (b)->z)
 #define xVec3AddToMacro(a, b) ((a)->x += (b)->x, (a)->y += (b)->y, (a)->z += (b)->z)
 #define xVec3SMulByMacro(v, s) ((v)->x *= (s), (v)->y *= (s), (v)->z *= (s))
 
+// GUESSED NAME
 #define xVec3AddScaleMacro(o, a, b, s)          \
 {                                               \
     (o)->x = (a)->x + (s) * (b)->x;             \
@@ -147,6 +165,7 @@ struct xVec3
     (o)->z = (a)->z + (s) * (b)->z;             \
 }
 
+// GUESSED NAME
 #define xVec3NormalizeMacro(o, v, outlen)                                                         \
 {                                                                                                 \
     F32 len2 = xsqr((v)->x) + xsqr((v)->y) + xsqr((v)->z);                                        \
@@ -191,6 +210,7 @@ struct xVec3
     }                                                                                             \
 }
 
+// GUESSED NAME
 #define xVec3NormalizeXZMacro(o, v, outlen)     \
 {                                               \
     F32 len2 = xsqr((v)->x) + xsqr((v)->z);     \
@@ -210,6 +230,7 @@ struct xVec3
     }                                           \
 }
 
+// GUESSED NAME
 #define xVec3HdngMacro(o, a, b, outlen)                                                           \
 do {                                                                                              \
     F32 dx__ = (b)->x - (a)->x;                                                                   \
@@ -235,6 +256,7 @@ do {                                                                            
     }                                                                                             \
 } while (0)
 
+// GUESSED NAME
 #define xVec3DistMacro(a, b, outlen)                                                              \
 do {                                                                                              \
     F32 dx__ = (a)->x - (b)->x;                                                                   \
@@ -243,6 +265,7 @@ do {                                                                            
     *(outlen) = xsqrt(dx__ * dx__ + dy__ * dy__ + dz__ * dz__);                                   \
 } while (0)
 
+// GUESSED NAME
 #define xVec3DistFastMacro(a, b, outlen)                                                          \
 do {                                                                                              \
     F32 dx__ = (a)->x - (b)->x;                                                                   \
@@ -251,6 +274,7 @@ do {                                                                            
     xsqrtfast(*(outlen), dx__ * dx__ + dy__ * dy__ + dz__ * dz__);                                \
 } while (0)
 
+// GUESSED NAME
 #define xVec3Dist2Macro(a, b, outlen)                                                             \
 do {                                                                                              \
     F32 dx__ = (a)->x - (b)->x;                                                                   \
@@ -261,7 +285,7 @@ do {                                                                            
 
 #define v3dot(a, b) (a##x * b##x + a##y * b##y + a##z * b##z)
 #define v3maddto(o, v, s) (o##x += v##x * (s), o##y += v##y * (s), o##z += v##z * (s))
-#define v3msubto(o, v, s) (o##x -= v##x * (s), o##y -= v##y * (s), o##z -= v##z * (s))
+#define v3msubto(o, v, s) (o##x -= v##x * (s), o##y -= v##y * (s), o##z -= v##z * (s)) // GUESSED NAME
 #define v3cross(o, a, b)                        \
     (o##x = a##y * b##z - b##y * a##z, o##y = a##z * b##x - b##z * a##x, o##z = a##x * b##y - b##x * a##y)
 
@@ -289,7 +313,7 @@ F32 xVec3Normalize(xVec3* o, const xVec3* v);
 F32 xVec3NormalizeFast(xVec3* o, const xVec3* v); // UNUSED
 void xVec3Copy(xVec3* o, const xVec3* v);
 U32 xVec3Equals(const xVec3* a, const xVec3* b);
-F32 xVec3Dot(F32 ax, F32 ay, F32 az, F32 bx, F32 by, F32 bz); // UNUSED
+F32 xVec3Dot(F32 ax, F32 ay, F32 az, F32 bx, F32 by, F32 bz);
 F32 xVec3Dot(const xVec3* vec1, const xVec3* vec2);
 
 void xVec3Init(xVec3* v, F32 _x, F32 _y, F32 _z);
@@ -303,8 +327,26 @@ void xVec3AddTo(xVec3* a, const xVec3* b);
 void xVec3AddScaled(xVec3* a, const xVec3* b, F32 scale);
 void xVec3AddScaled(xVec3& a, const xVec3& b, F32 scale);
 void xVec3AddScaled(xVec3& o, const xVec3& a, const xVec3& b, F32 scale);
+#if RAT || ROTU
+#define xVEC3ADDSCALED(a, b, scale) (a)->AddScale(*(b), scale) // ALIAS (evilengine)
+#define xVEC3ADD(o, a, b) (o).Add(a, b) // ALIAS (evilengine)
+#define xVEC3SUB(o, a, b) (o).Sub(a, b) // ALIAS (evilengine)
+#define xVEC3SCALE(o, a, scale) (o).Scale(a, scale) // ALIAS (evilengine)
+#define xVEC3ADDSCALETO(o, a, scale) (o).AddScale(a, scale) // ALIAS (evilengine)
+#define xVEC3ADDSCALE(o, a, b, scale) (o).AddScale(a, b, scale) // ALIAS (evilengine)
+#define xVEC3ADDSCALEDFN(o, a, b, scale) (o).AddScale(a, b, scale) // ALIAS (evilengine)
+#else
+#define xVEC3ADDSCALED(a, b, scale) xVec3AddScaled(a, b, scale) // ALIAS (evilengine)
+#define xVEC3ADD(o, a, b) (o) = (a) + (b) // ALIAS (evilengine)
+#define xVEC3SUB(o, a, b) (o) = (a) - (b) // ALIAS (evilengine)
+#define xVEC3SCALE(o, a, scale) (o) = (a) * (scale) // ALIAS (evilengine)
+#define xVEC3ADDSCALETO(o, a, scale) (o) += (a) * (scale) // ALIAS (evilengine)
+#define xVEC3ADDSCALE(o, a, b, scale) (o) = (a) + (b) * (scale) // ALIAS (evilengine)
+#define xVEC3ADDSCALEDFN(o, a, b, scale) xVec3AddScaled(o, a, b, scale) // ALIAS (evilengine)
+#endif
 void xVec3Sub(xVec3* o, const xVec3* a, const xVec3* b);
 void xVec3Sub(xVec3& o, const xVec3& a, const xVec3& b);
+void xVec3SubXZ(xVec3& o, const xVec3& a, const xVec3& b);
 void xVec3SubFrom(xVec3* a, const xVec3* b);
 void xVec3SubFrom(xVec3& a, const xVec3& b);
 void xVec3SMul(xVec3* o, const xVec3* v, F32 s);
@@ -316,7 +358,7 @@ void xVec3Cross(xVec3& o, const xVec3& a, const xVec3& b);
 F32 xVec3Length(F32 _x, F32 _y, F32 _z);
 F32 xVec3Length(const xVec3* v);
 F32 xVec3LengthFast(F32 _x, F32 _y, F32 _z);
-F32 xVec3LengthFast(const xVec3* v); // UNUSED
+F32 xVec3LengthFast(const xVec3* v);
 F32 xVec3Length2(const xVec3* v);
 void xVec3Inv(xVec3* o, const xVec3* v);
 void xVec3Inv(xVec3& o, const xVec3& v);
@@ -399,6 +441,13 @@ inline void xVec3::ScaleDiff(const xVec3& a, const xVec3& b, F32 scale)
     x = scale * (a.x - b.x);
     y = scale * (a.y - b.y);
     z = scale * (a.z - b.z);
+}
+
+inline void xVec3::ScaleDiffAdd(const xVec3& a, const xVec3& b, F32 scale, const xVec3& c)
+{
+    x = scale * (a.x - b.x) + c.x;
+    y = scale * (a.y - b.y) + c.y;
+    z = scale * (a.z - b.z) + c.z;
 }
 
 inline void xVec3::Add(const xVec3& a, const xVec3& b)

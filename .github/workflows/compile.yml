@@ -35,8 +35,40 @@ jobs:
             version: EU
             configs: DEBUG RELEASE MASTERDEBUG
             image: rotu-build
+          - game: ROTU
+            version: JP
+            configs: DEBUG RELEASE MASTERDEBUG
+            image: rotu-build
           - game: INCREDIBLES
             version: US
+            configs: DEBUG RELEASE MASTERDEBUG
+            image: incredibles-build
+          - game: INCREDIBLES
+            version: FR
+            configs: DEBUG RELEASE MASTERDEBUG
+            image: incredibles-build
+          - game: INCREDIBLES
+            version: EU
+            configs: DEBUG RELEASE MASTERDEBUG
+            image: incredibles-build
+          - game: INCREDIBLES
+            version: DE
+            configs: DEBUG RELEASE MASTERDEBUG
+            image: incredibles-build
+          - game: INCREDIBLES
+            version: JP
+            configs: DEBUG RELEASE MASTERDEBUG
+            image: incredibles-build
+          - game: INCREDIBLES
+            version: SEP13
+            configs: DEBUG RELEASE MASTERDEBUG
+            image: incredibles-build
+          - game: INCREDIBLES
+            version: SEP12
+            configs: DEBUG RELEASE MASTERDEBUG
+            image: incredibles-build
+          - game: INCREDIBLES
+            version: JUL19
             configs: DEBUG RELEASE MASTERDEBUG
             image: incredibles-build
 

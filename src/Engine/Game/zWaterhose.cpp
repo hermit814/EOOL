@@ -20,9 +20,14 @@
 #include "zEvent.h"
 #include "zPlayer.h"
 #include "zScene.h"
+#if !RAT
+#include "zGlobals.h"
+#endif
 #if ROTU
 #include "xSpacePartitionTree.h"
-#include "zGlobals.h"
+#endif
+#if !RAT && !ROTU
+#include "zMain.h"
 #endif
 
 #include "decomp.h"
@@ -30,7 +35,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define WATERHOSE_MAX_HOSES 10
+#define WATERHOSE_MAX_HOSES 10 // GUESSED NAME
 
 struct WaterhoseCollisionInfo
 {
@@ -71,10 +76,14 @@ void zWaterhoseWidget::EventCB(xBase*, xBase* to, U32 toEvent, const F32* toPara
     case eEventWaterhoseStart:
         if (!waterhoseWidget.waterhose) {
             waterhoseWidget.waterhose = new zWaterhose(waterhoseWidget.asset->startPos, waterhoseWidget.asset->endPos);
-
+#if RAT || ROTU
             xVec3 pos;
             waterhoseWidget.waterhose->sndGroupHandle = xSndMgrGetSoundGroup(waterhoseWidget.asset->sound);
             pos.Average(waterhoseWidget.asset->endPos, waterhoseWidget.asset->startPos);
+#else
+            waterhoseWidget.waterhose->sndGroupHandle = xSndMgrGetSoundGroup(waterhoseWidget.asset->sound);
+            xVec3 pos = (waterhoseWidget.asset->endPos - waterhoseWidget.asset->startPos) / 2.0f + waterhoseWidget.asset->startPos;
+#endif
             waterhoseWidget.waterhose->sndHandle = xSndMgrPlay(waterhoseWidget.waterhose->sndGroupHandle, 0, &pos);
         }
         break;
@@ -115,8 +124,12 @@ void zWaterhose::SetSegmentLength(F32 length)
 
 zWaterhose::zWaterhose(xVec3& startPos, xVec3& endPos)
 {
+#if RAT || ROTU
     xVec3 dir;
     dir.Sub(endPos, startPos);
+#else
+    xVec3 dir = endPos - startPos;
+#endif
     xMat3x3LookVec3(emitterMat, dir);
 
     emitterMat.pos = startPos;
@@ -124,6 +137,14 @@ zWaterhose::zWaterhose(xVec3& startPos, xVec3& endPos)
 
     doMgrUpdate = true;
     doMgrRender = true;
+
+    Init();
+}
+
+zWaterhose::zWaterhose(bool _doMgrUpdate, bool _doMgrRender)
+{
+    doMgrUpdate = _doMgrUpdate;
+    doMgrRender = _doMgrRender;
 
     Init();
 }
@@ -150,9 +171,11 @@ void zWaterhose::Init()
     nextParticle = 0;
     particles = (Particle*)(((U32)particleMem + 15) & ~15);
 
+#if !IN_JUL19
     for (S32 p = 0; p < WATERHOSE_MAX_PARTICLES; p++) {
         particles[p].isActive = false;
     }
+#endif
 
     for (i = 0; i < WATERHOSE_MAX_SEGMENTS; i++) {
         crossCardMesh.segmentAngle[i] = 0.0f;
@@ -182,6 +205,16 @@ void zWaterhose::Init()
     counter++;
 }
 
+void zWaterhose::DoMgrUpdate(bool _doMgrUpdate)
+{
+    doMgrUpdate = _doMgrUpdate;
+}
+
+void zWaterhose::DoMgrRender(bool _doMgrRender)
+{
+    doMgrRender = _doMgrRender;
+}
+
 inline bool zWaterhose::IsMgrUpdate()
 {
     return doMgrUpdate;
@@ -202,10 +235,26 @@ void zWaterhose::ShutDown()
     crossCardMesh.targetSegmentLength = 0.0f;
 }
 
+void zWaterhose::Update(F32 dt, xMat4x3& mat)
+{
+    emitterAngle = xasin(mat.at.y);
+
+    xMat3x3 matB;
+    xMat3x3RotX(&matB, DEG2RAD(-25.0f));
+    xMat3x3Mul(&emitterMat, &matB, &mat);
+    emitterMat.pos = mat.pos;
+
+    Update(dt);
+}
+
 void zWaterhose::Update(F32 dt)
 {
     if (enabled) {
         isCulled = Cull();
+
+#if !RAT && !ROTU
+        pad = globals.pad[globals.currentActivePad];
+#endif
 
         FirstPassInit();
 
@@ -213,7 +262,6 @@ void zWaterhose::Update(F32 dt)
         if (!isCulled) {
             UpdatePTankPool();
         }
-
         UpdateCrossCards(dt);
         UpdateCollision();
 
@@ -244,11 +292,17 @@ bool zWaterhose::Cull()
     }
 
     xVec3 start = pos;
+#if RAT || ROTU
     xVec3 end;
     xVec3 step;
     xVec3Normalize(&emitterDir, &emitterDir);
     end.AddScale(pos, emitterDir, 24.0f);
     step.ScaleDiff(end, pos, 0.1f);
+#else
+    xVec3Normalize(&emitterDir, &emitterDir);
+    xVec3 end = pos + emitterDir * 24.0f;
+    xVec3 step = (end - pos) / 10.0f;
+#endif
     S32 i = 11;
     bool doDraw = false;
     while (i != 0) {
@@ -262,8 +316,13 @@ bool zWaterhose::Cull()
     }
 
     pos = start;
+#if RAT || ROTU
     end.AddScale(pos, emitterDir, 24.0f);
     step.ScaleDiff(end, pos, 0.1f);
+#else
+    end = pos + emitterDir * 24.0f;
+    step = (end - pos) / 10.0f;
+#endif
     i = 11;
     while (i != 0) {
         i--;
@@ -448,9 +507,13 @@ void zWaterhose::UpdateParticles(F32 dt)
                 particle.vel.z *= 0.5f;
             }
 
-            particle.pos.AddScale(particle.vel, dt);
+            xVEC3ADDSCALETO(particle.pos, particle.vel, dt);
             particle.vel.y -= gravity * dt;
+#if RAT || ROTU
             particle.vel.AddScale(particle.vel, crossCardMesh.segmentLength * (-friction * dt) / speed);
+#else
+            particle.vel -= particle.vel * friction * dt * crossCardMesh.segmentLength / speed;
+#endif
 
             F32 time = 1.0f - particle.life / particle.lifeAtStart;
             F32 size;
@@ -535,7 +598,7 @@ void zWaterhose::UpdateParticles(F32 dt)
                     xMat3x3RMulVec(&particle.vel, &matEmitter, &particle.vel);
                     particle.vel *= speed * (1.0f + xurand() / 5.0f);
                 } else {
-                    particle.pos.Scale(particle.vel, start);
+                    xVEC3SCALE(particle.pos, particle.vel, start);
 
                     particle.vel *= speed * (1.0f + xurand() / 5.0f);
 
@@ -543,7 +606,11 @@ void zWaterhose::UpdateParticles(F32 dt)
                     xMat3x3RMulVec(&particle.vel, &mat, &particle.vel);
                 }
 
+#if RAT || ROTU
                 particle.pos.AddScale(particle.vel, 1.5f * (dt * xurand()));
+#else
+                particle.pos += particle.vel * dt * xurand() * 1.5f;
+#endif
 
                 particle.col = color;
 
@@ -665,7 +732,7 @@ void zWaterhose::CreateCardEdge(S32 l, F32 dirX, F32 dirY)
         xVec3Normalize(&dir, &dir);
     }
 
-    pos[0].Scale(dir, start);
+    xVEC3SCALE(pos[0], dir, start);
 
     dir *= speed;
 
@@ -676,10 +743,17 @@ void zWaterhose::CreateCardEdge(S32 l, F32 dirX, F32 dirY)
         xVec3 move;
         xVec3 acc = { 0.0f, -9.8f, 0.0f };
         acc.y = -gravity;
+#if RAT || ROTU
         move.Scale(dir, crossCardMesh.segmentLength / speed);
         dir.AddScale(acc, crossCardMesh.segmentLength / speed);
         dir.AddScale(dir, -friction * crossCardMesh.segmentLength / speed);
         pos[i].Add(pos[i - 1], move);
+#else
+        move = dir * crossCardMesh.segmentLength / speed;
+        dir += acc * crossCardMesh.segmentLength / speed;
+        dir -= dir * friction * crossCardMesh.segmentLength / speed;
+        pos[i] = pos[i - 1] + move;
+#endif
 
         xVec3 dirB = dir;
         xMat3x3RotY(&matC, crossCardMesh.segmentAngle[i - 1]);
@@ -697,7 +771,6 @@ void zWaterhose::GetSecondEmitterPoint()
     xMat4x3 matC;
     xVec3 pos;
     xMat4x3& mat = emitterMat;
-
     mat.pos.y += yOffset;
 
     dir.x = 0.0f;
@@ -705,7 +778,7 @@ void zWaterhose::GetSecondEmitterPoint()
     dir.z = 1.0f / itan(DEG2RAD(spread));
     xVec3Normalize(&dir, &dir);
 
-    pos.Scale(dir, start);
+    xVEC3SCALE(pos, dir, start);
     dir *= speed;
 
     xMat4x3ToWorld(&pos, &mat, &pos);
@@ -715,8 +788,13 @@ void zWaterhose::GetSecondEmitterPoint()
         xVec3 move;
         xVec3 acc = { 0.0f, -9.8f, 0.0f };
         acc.y = -gravity;
+#if RAT || ROTU
         move.Scale(dir, crossCardMesh.segmentLength / speed);
         dir.AddScale(acc, crossCardMesh.segmentLength / speed);
+#else
+        move = dir * crossCardMesh.segmentLength / speed;
+        dir += acc * crossCardMesh.segmentLength / speed;
+#endif
         pos += move;
 
         xMat4x3RotY(&matC, crossCardMesh.segmentAngle[i]);
@@ -761,7 +839,6 @@ void zWaterhose::RenderCrossCardSection(S32 i)
         } else {
             color.a = 255.0f * (1.0f - (p - 2) / 4.0f);
         }
-
         SetVert(vert[p * 2 + 1], crossCardMesh.line[0][p], s, t + texScroll, color);
 
         t -= 0.5f;
@@ -772,7 +849,7 @@ void zWaterhose::RenderCrossCardSection(S32 i)
     RwIm3DEnd();
 }
 
-DECOMP_FORCEACTIVE("bad_guy");
+DECOMP_FORCEACTIVE("bad_guy")
 
 inline void zWaterhose::SetVert(RwIm3DVertex& vert, const xVec3& loc, F32 u, F32 v, xColor color)
 {
@@ -790,13 +867,16 @@ void zWaterhose::UpdateCollision()
     bound.type = k_XBOUNDTYPE_OBB;
 
     for (S32 i = 0; i < 7; i++) {
-        waterhoseCollisionInfo.hitDir.Sub(crossCardMesh.line[0][i + 1], crossCardMesh.line[0][i]);
+        xVEC3SUB(waterhoseCollisionInfo.hitDir, crossCardMesh.line[0][i + 1], crossCardMesh.line[0][i]);
         xMat3x3LookVec3(mat, waterhoseCollisionInfo.hitDir);
         bound.mat = &mat;
         bound.mat->pos = crossCardMesh.line[0][i];
 
+#if RAT || ROTU
         F32 width = crossCardMesh.line[2][i].Distance(crossCardMesh.line[1][i]) / 2.0f;
-
+#else
+        F32 width = (crossCardMesh.line[2][i] - crossCardMesh.line[1][i]).length() / 2.0f;
+#endif
         bound.box.box.upper.x = width;
         bound.box.box.upper.y = width;
         bound.box.box.lower.x = -width;
@@ -810,8 +890,9 @@ void zWaterhose::UpdateCollision()
 
 void zWaterhose::Collide(const xBound& bound)
 {
+#if RAT || ROTU
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
-        xSphere* player_spheres[5];
+        xSphere* player_spheres[zPlayer::MAX_EXTRA_SPHERES];
         S32 player_spheres_size = CURPLAYERS[i]->GetCollisionSpheres((const xSphere**)player_spheres);
 
         for (S32 j = 0; j < player_spheres_size; j++) {
@@ -822,6 +903,11 @@ void zWaterhose::Collide(const xBound& bound)
             }
         }
     }
+#else
+    if (xSphereHitsBound(ZPLAYER->bound.sph, bound)) {
+        CollisionCB(*ZPLAYER);
+    }
+#endif
 }
 
 bool zWaterhose::CollisionCB(xEnt& ent)
@@ -831,7 +917,7 @@ bool zWaterhose::CollisionCB(xEnt& ent)
         dir.y = 0.0f;
         dir.normalize();
         dir *= 10.0f;
-        zCombatDamage(&ent, zCombatDamageInfo(NULL, 0, zHS_MELEE_MID, zHT_GENERAL, dir, xVec3::m_Null, xVec3::m_Null, 0));
+        zCombatDamage(&ent, zCombatDamageInfo(NULL, 0, zHS_MELEE_MID, zHT_GENERAL, dir, xVec3::m_Null, xVec3::m_Null));
 
         xSndMgrPlay(waterhoseCollisionInfo.soundHit, 0, NULL);
     }
@@ -839,12 +925,60 @@ bool zWaterhose::CollisionCB(xEnt& ent)
     return true;
 }
 
+#if !RAT && !ROTU
+struct
+{
+    RwRaster* raster;
+    RwBool zwriteenable;
+    RwBool ztestenable;
+    RwBool fogenable;
+    RwBool vertexalphaenable;
+    RwShadeMode shademode;
+    RwCullMode cullmode;
+    RwBlendFunction srcblend;
+    RwBlendFunction destblend;
+    RwTextureAddressMode textureaddress;
+} old_rs;
+#endif
+
 void zWaterhose::BeginRender()
 {
+#if !RAT && !ROTU
+    RwRenderStateGet(rwRENDERSTATEZWRITEENABLE, &old_rs.zwriteenable);
+    RwRenderStateGet(rwRENDERSTATEZTESTENABLE, &old_rs.ztestenable);
+    RwRenderStateGet(rwRENDERSTATEFOGENABLE, &old_rs.fogenable);
+    RwRenderStateGet(rwRENDERSTATEVERTEXALPHAENABLE, &old_rs.vertexalphaenable);
+    RwRenderStateGet(rwRENDERSTATESHADEMODE, &old_rs.shademode);
+    RwRenderStateGet(rwRENDERSTATECULLMODE, &old_rs.cullmode);
+    RwRenderStateGet(rwRENDERSTATESRCBLEND, &old_rs.srcblend);
+    RwRenderStateGet(rwRENDERSTATEDESTBLEND, &old_rs.destblend);
+    RwRenderStateGet(rwRENDERSTATETEXTUREADDRESS, &old_rs.textureaddress);
+
+    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)FALSE);
+    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void*)TRUE);
+    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void*)FALSE);
+    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void*)TRUE);
+    RwRenderStateSet(rwRENDERSTATESHADEMODE, (void*)rwSHADEMODEGOURAUD);
+    RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLNONE);
+    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void*)rwBLENDSRCALPHA);
+    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void*)rwBLENDINVSRCALPHA);
+    RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void*)rwTEXTUREADDRESSWRAP);
+#endif
 }
 
 void zWaterhose::EndRender()
 {
+#if !RAT && !ROTU
+    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)old_rs.zwriteenable);
+    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void*)old_rs.ztestenable);
+    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void*)old_rs.fogenable);
+    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void*)old_rs.vertexalphaenable);
+    RwRenderStateSet(rwRENDERSTATESHADEMODE, (void*)old_rs.shademode);
+    RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)old_rs.cullmode);
+    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void*)old_rs.srcblend);
+    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void*)old_rs.destblend);
+    RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void*)old_rs.textureaddress);
+#endif
 }
 
 #if ROTU
@@ -881,7 +1015,11 @@ zWaterhoseMgr* zWaterhoseMgr::waterhoseMgr;
 inline zWaterhoseMgr* zWaterhoseMgr::Get()
 {
     if (!waterhoseMgr) {
+#if RAT || ROTU
         waterhoseMgr = xMEMNEW(eMemMgrTag_WaterHose) zWaterhoseMgr;
+#else
+        waterhoseMgr = new zWaterhoseMgr;
+#endif
     }
     return waterhoseMgr;
 }
@@ -890,13 +1028,17 @@ inline zWaterhoseMgr* zWaterhoseMgr::Get()
 DECOMP_FORCEACTIVE(
     "waterhoseMgr == NULL",
     "Attempted to create the water hose manager when it has already been created"
-);
+)
 #endif
 
 void zWaterhoseMgr::Remove()
 {
     if (waterhoseMgr) {
+#if RAT || ROTU
         waterhoseMgr = NULL;
+#else
+        delete waterhoseMgr;
+#endif
     }
 }
 
@@ -909,9 +1051,25 @@ void zWaterhoseMgr::Reset()
     }
 }
 
+#if !RAT && !ROTU
+void* zWaterhoseMgr::operator new(size_t size)
+{
+    return xMEMALLOC(size, 0, 0, 0);
+}
+
+void zWaterhoseMgr::operator delete(void*)
+{
+}
+#endif
+
 zWaterhoseMgr::zWaterhoseMgr()
 {
     isFirstGet = true;
+}
+
+zWaterhoseMgr::~zWaterhoseMgr()
+{
+    waterhoseMgr = NULL;
 }
 
 zWaterhose* zWaterhoseMgr::GetMem(size_t size)
@@ -940,11 +1098,13 @@ zWaterhose* zWaterhoseMgr::GetMem(size_t size)
 
     xASSERT_FMT_L(1638, freeList != NULL, "Too many water hoses active at the same time");
 
+#if !IN_JUL19
     if (!freeList) {
         freeList = (zWaterhose*)xMEMALLOC_L(size, 0, eMemMgrTag_WaterHose, 0, 1643);
         freeList->prev = NULL;
         freeList->next = NULL;
     }
+#endif
 
     zWaterhose* mem = freeList;
     if (freeList->next) {
@@ -969,7 +1129,6 @@ void zWaterhoseMgr::FreeMem(zWaterhose* mem)
     if (mem->next) {
         mem->next->prev = mem->prev;
     }
-
     if (mem->prev) {
         mem->prev->next = mem->next;
     } else {
@@ -979,7 +1138,6 @@ void zWaterhoseMgr::FreeMem(zWaterhose* mem)
     if (freeList) {
         freeList->prev = mem;
     }
-
     mem->prev = NULL;
     mem->next = freeList;
     freeList = mem;

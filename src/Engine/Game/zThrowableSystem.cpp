@@ -44,12 +44,17 @@
 #include "zNPCRobotTank.h"
 #include "zNPCTypes.h"
 #endif
+#if !RAT && !ROTU
+#include "zMain.h"
+#include "zNPCVelocipod.h"
+#include "zUIIncredibles.h"
+#endif
 
 xTWEAKABLE F32 THROW_MAX_ANGLE = M_PI * 30.0f / 180.0f;
 xTWEAKABLE F32 SIN_THROW_MAX_ANGLE = 0.5f;
 xTWEAKABLE F32 COS_THROW_MAX_ANGLE = 0.8660254f;
 xTWEAKABLE F32 TAN_THROW_MAX_ANGLE = 0.57735026f;
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 xTWEAKABLE F32 TAN_THROW_MIN_ANGLE = -0.36397022f;
 xTWEAKABLE F32 DROP_ANGLE = M_PI * 150.0f / 180.0f;
 xTWEAKABLE F32 SIN_DROP_ANGLE = 0.5f;
@@ -61,10 +66,11 @@ xTWEAKABLE F32 SPLASH_MIN_DIST = 1.5f;
 xTWEAKABLE F32 FALLING_DECELERATION_XZ = 60.0f;
 xTWEAKABLE F32 FALLING_GRAVITY = 50.0f;
 
-#define runningThrowsMaxCount ((U32)8)
+#define runningThrowsMaxCount ((U32)8) // GUESSED NAME
 
 namespace {
 
+#if RAT || ROTU
 xTWEAKABLE F32 carryDamageMultipliers[ezCommonPlayerUpgradeLevel_Count] = { 1.0f, 1.5f, 2.0f };
 xTWEAKABLE F32 carryRadiusMultipliers[ezCommonPlayerUpgradeLevel_Count] = { 1.0f, 1.0f, 1.5f };
 const U32 throwEffectFlags[ezCommonPlayerUpgradeLevel_Count] = { 0, 4, 3 };
@@ -94,6 +100,7 @@ xFXRibbon* initRibbon(xFXRibbon* ribbon)
     ribbon->set_config(&cfg);
     return ribbon;
 }
+#endif
 
 #if DEBUG || RELEASE
 bool throwModelMapUnsorted;
@@ -106,17 +113,28 @@ S32 throwDebugCurrent;
 struct StaticThrowableProperty
 {
     U32 animCode;
+#if RAT || ROTU
     F32 minThrowSpeed;
     F32 maxThrowSpeed;
     F32 dropSpeed;
     F32 maxThrowTime;
     F32 rotationRate;
+#else
+    F32 strongVelocity;
+    F32 weakVelocity;
+    F32 dropVelocity;
+    F32 rotationRate;
+    F32 gravity;
+#endif
     zThrowableCollideCallback collideCB;
     zThrowableDestroyCallback destroyCB;
     const char* splashName;
+#if !IN_JUL19
     U32 flags;
+#endif
 };
 
+#if RAT || ROTU
 StaticThrowableProperty staticThrowableProperties[ezThrowableSize_Count] = {
     { HASH_Small, 50.0f, 100.0f, 3.0f, 0.5f, 8.0f * M_PI, zThrowableSystemSmallCollideCB, zThrowableSystemDefaultDestroyCB,
       "Small Thrown Object Splash", 0 },
@@ -125,6 +143,39 @@ StaticThrowableProperty staticThrowableProperties[ezThrowableSize_Count] = {
     { HASH_Large, 50.0f, 100.0f, 3.0f, 0.5f, 8.0f * M_PI, zThrowableSystemLargeCollideCB, zThrowableSystemDefaultDestroyCB,
       "Large Thrown Object Splash", 0 },
 };
+#elif IN_JUL19
+StaticThrowableProperty staticThrowableProperties[5] = {
+    { HASH_Small, 30.0f, 30.0f, 3.0f, 6.0f * M_PI, 25.0f, zThrowableSystemSmallCollideCB, zThrowableSystemDefaultDestroyCB,
+      "Small Thrown Object Splash" },
+    { HASH_Medium, 20.0f, 20.0f, 3.0f, 4.0f * M_PI, 25.0f, zThrowableSystemMediumCollideCB, zThrowableSystemDefaultDestroyCB,
+      "Medium Thrown Object Splash" },
+    { HASH_Large, 10.0f, 10.0f, 3.0f, 2.0f * M_PI, 25.0f, zThrowableSystemLargeCollideCB, zThrowableSystemDefaultDestroyCB,
+      "Large Thrown Object Splash" },
+    { HASH_boT, 30.0f, 30.0f, 3.0f, 6.0f * M_PI, 25.0f, zThrowableSystemBotCollideCB, zThrowableSystemDefaultDestroyCB,
+      "Melee Bot Splash" },
+    { HASH_Medium, 50.0f, 50.0f, 3.0f, 4.0f * M_PI, 25.0f, zThrowableSystemLongmediumCollideCB,
+      zThrowableSystemDefaultDestroyCB, "Long-Medium Thrown Object Splash" },
+};
+#else
+StaticThrowableProperty staticThrowableProperties[6] = {
+    { HASH_Small, 30.0f, 30.0f, 3.0f, 6.0f * M_PI, 25.0f, zThrowableSystemSmallCollideCB, zThrowableSystemDefaultDestroyCB,
+      "Small Thrown Object Splash", 0 },
+    { HASH_Medium, 20.0f, 20.0f, 3.0f, 4.0f * M_PI, 25.0f, zThrowableSystemMediumCollideCB, zThrowableSystemDefaultDestroyCB,
+      "Medium Thrown Object Splash", 0 },
+    { HASH_Large, 20.0f, 20.0f, 3.0f, 4.0f * M_PI, 25.0f, zThrowableSystemLargeCollideCB, zThrowableSystemDefaultDestroyCB,
+      "Large Thrown Object Splash", 0 },
+    { HASH_boT, 30.0f, 30.0f, 3.0f, 6.0f * M_PI, 25.0f, zThrowableSystemBotCollideCB, zThrowableSystemDefaultDestroyCB,
+      "Melee Bot Splash", 0 },
+    { HASH_Medium, 50.0f, 50.0f, 3.0f, 4.0f * M_PI, 25.0f, zThrowableSystemLongmediumCollideCB,
+      zThrowableSystemDefaultDestroyCB, "Long-Medium Thrown Object Splash", 0 },
+    { HASH_Medium, 50.0f, 50.0f, 3.0f, 4.0f * M_PI, 25.0f, zThrowableSystemMediumCollideCB, zThrowableSystemDefaultDestroyCB,
+      "Medium Thrown Object Splash", 0 },
+};
+#endif
+
+#if !RAT && !ROTU
+bool sUseStrongVel = true;
+#endif
 
 struct ThrowableModelMap
 {
@@ -139,7 +190,9 @@ struct ThrowableTableAssetRow
     U32 type;
     U32 shrapnel;
     S32 damage;
+#if !IN_JUL19
     F32 damageRadius;
+#endif
 };
 
 struct ThrowableTableAsset : xTableAsset
@@ -157,7 +210,25 @@ U32 throwModelMapMaxCount;
 
 namespace {
 
+#if IN_JUL19
+struct ThrowableProperty
+{
+    F32 velocity;
+    F32 dropVelocity;
+    F32 rotationRate;
+    F32 gravity;
+    zThrowableCollideCallback collideCB;
+    void* collideCBData;
+    zThrowableDestroyCallback destroyCB;
+    void* destroyCBData;
+    zShrapnelAsset* shrapnel;
+    S32 splashID;
+};
+
+ThrowableProperty* throwProperties;
+#else
 zThrowableProperty* throwProperties;
+#endif
 U32 throwPropertiesCount;
 U32 throwPropertiesMaxCount;
 
@@ -177,7 +248,11 @@ public:
     S32 operator()(U32 a, const ThrowableModelMap& b) const { return UintCompare(a, b.model); }
 };
 
+#if IN_JUL19
+ThrowableProperty* GetThrowableProperty(U32 id)
+#else
 zThrowableProperty* GetThrowableProperty(U32 id)
+#endif
 {
     if (id == 0xFFFFFFFF) {
         return NULL;
@@ -185,6 +260,15 @@ zThrowableProperty* GetThrowableProperty(U32 id)
     const ThrowableModelMap* entry = binary_find(throwModelMap, throwModelMap + throwModelMapCount, id, BinaryMapCompare());
     return entry != throwModelMap + throwModelMapCount ? &throwProperties[entry->property] : NULL;
 }
+
+#if !RAT && !ROTU
+F32 GetMaxThrowDistance(F32 velocity, F32 gravity)
+{
+    F32 time;
+    xsqrtfast(time, 2.0f * (M_SQRT1_2 * velocity + 2.0f) / gravity);
+    return M_SQRT1_2 * (time * velocity);
+}
+#endif
 
 inline void InsertModelMap(U32 model, U32 property, U32 animCode)
 {
@@ -197,7 +281,9 @@ inline void InsertModelMap(U32 model, U32 property, U32 animCode)
     throwModelMapCount++;
 }
 
+#if RAT || ROTU
 } // namespace
+#endif
 
 struct RunningThrow
 {
@@ -206,25 +292,46 @@ struct RunningThrow
 #endif
 
     xEnt* object;
+#if RAT || ROTU
     const xEnt* target;
+#endif
+#if IN_JUL19
+    const ThrowableProperty* property;
+#else
     const zThrowableProperty* property;
+#endif
     F32 time;
+#if !RAT && !ROTU && !IN_JUL19
+    F32 targetTime; // GUESSED NAME
+#endif
     F32 radius;
     F32 rotationRate;
+#if RAT || ROTU
     F32 emitRemaining;
+#endif
     xVec3 startPosition;
     xVec3 velocity;
     xVec3 lastPosition;
     xVec3 collisionCenter;
     xVec3 rotationAxis;
+#if !IN_JUL19
     xVec3 splashLoc;
+#endif
+#if RAT || ROTU
     zCommonPlayerUpgradeLevel upgradeLevel;
     xFXRibbon* ribbon;
     F32 ribDistance;
     xVec3 ribAverageWidth;
+#else
+    bool useDestroyCB;
+#endif
+#if !IN_JUL19
     bool splashed;
+#endif
+#if RAT || ROTU
     bool dropped;
     bool firstUpdate;
+#endif
 #if DEBUG
     S32 DEBUG_curPoint;
     xVec3 DEBUG_points[DEBUG_MAX_POINTS];
@@ -238,7 +345,9 @@ struct RunningThrow
 #endif
 };
 
+#if RAT || ROTU
 namespace {
+#endif
 
 enum
 {
@@ -249,8 +358,10 @@ struct PointTarget
 {
     const xVec3* target;
     U8 priority;
+#if !RAT && !ROTU
+    bool lobAtMe;
+#endif
 };
-
 RunningThrow* runningThrows;
 PointTarget* addedTargets;
 #if RAT
@@ -258,12 +369,14 @@ U32 addedTargetsCount;
 #else
 S32 addedTargetsCount;
 #endif
+#if !RAT && !ROTU
+zThrowableSystemCollisionHandler* additionalCollisionHandler;
+#endif
 
 #if DEBUG || RELEASE
 bool sDrawThrowCollision;
 bool sDrawThrowTargeting;
 #endif
-
 #if DEBUG || RELEASE
 void RadiansToDegrees(const tweak_info&, void* value)
 {
@@ -297,6 +410,7 @@ void OnThrowTargetAngleChange(const tweak_info&)
     COS_THROW_TARGET_MAX_ANGLE = icos(THROW_TARGET_MAX_ANGLE);
 }
 
+#if RAT || ROTU
 void OnMaxThrowSpeedChange(const tweak_info& info)
 {
     StaticThrowableProperty* prop = (StaticThrowableProperty*)info.context;
@@ -314,6 +428,7 @@ void OnDropVelocityChange(const tweak_info& info)
     StaticThrowableProperty* prop = (StaticThrowableProperty*)info.context;
     throwProperties[prop - staticThrowableProperties].dropSpeed = prop->dropSpeed;
 }
+#endif
 
 void OnRotationRateChange(const tweak_info& info)
 {
@@ -322,7 +437,11 @@ void OnRotationRateChange(const tweak_info& info)
 }
 #endif
 
+#if IN_JUL19
+RunningThrow* AllocateThrow(xEnt* object, const ThrowableProperty* property)
+#else
 RunningThrow* AllocateThrow(xEnt* object, const zThrowableProperty* property)
+#endif
 {
     if (!property) {
         property = GetThrowableProperty(object->asset->modelInfoID);
@@ -333,20 +452,33 @@ RunningThrow* AllocateThrow(xEnt* object, const zThrowableProperty* property)
     xASSERT(index != -1);
 
     object->bupdate(object, (xVec3*)&object->model->Mat->pos);
+#if RAT || ROTU
     object->baseFlags |= k_XBASE_NO_UPDATE_CULL;
+#endif
 
     RunningThrow* thr = &runningThrows[index];
     thr->object = object;
     thr->time = 0.0f;
+#if RAT || ROTU
     thr->emitRemaining = 0.0f;
+#elif !IN_JUL19
+    thr->targetTime = 0.0f;
+#endif
     thr->rotationRate = property->rotationRate;
     thr->property = property;
     thr->startPosition = *xBoundCenter(&object->bound);
     thr->lastPosition = *(xVec3*)&object->model->Mat->pos;
+#if !RAT && !ROTU
+    thr->useDestroyCB = true;
+#endif
+#if !IN_JUL19
     thr->splashed = false;
     thr->splashLoc.x = HUGE;
+#endif
+#if RAT || ROTU
     thr->dropped = false;
     thr->firstUpdate = true;
+#endif
 
     switch (object->bound.type) {
     case k_XBOUNDTYPE_SPHERE:
@@ -369,11 +501,13 @@ RunningThrow* AllocateThrow(xEnt* object, const zThrowableProperty* property)
         break;
     }
 
+#if RAT || ROTU
     if (!thr->ribbon && (throwEffectFlags[thr->upgradeLevel] & 4) && thr->object->baseType != eBaseTypeNPC) {
         thr->ribbon = initRibbon(zFXRibbonPoolNew());
     } else {
         thr->ribbon = NULL;
     }
+#endif
 
     return thr;
 }
@@ -386,7 +520,7 @@ void ThrowDebugCallback()
     if (!runningThrows) {
         return;
     }
-
+#if RAT || ROTU
     if (zPad::GetDebugPad()->Pressed(k_XPAD_LEFT)) {
         if (--throwDebugCurrent < 0)
             throwDebugCurrent = runningThrowsMaxCount - 1;
@@ -396,6 +530,7 @@ void ThrowDebugCallback()
             throwDebugCurrent = 0;
         }
     }
+#endif
 
     const RunningThrow& rt = runningThrows[throwDebugCurrent];
 
@@ -423,6 +558,7 @@ void ThrowDebugCallback()
 }
 #endif
 
+#if RAT || ROTU
 void CalcTrajectory(const xVec3* entCenter, const xVec3* point, const zThrowableProperty* property, const xVec3*,
                     RunningThrow* thr, F32* angle, F32* time)
 {
@@ -461,16 +597,218 @@ void CalcTrajectory(const xVec3* entCenter, const xVec3* point, const zThrowable
         thr->velocity.y = Vy;
     }
 }
+#else
+#if IN_JUL19
+bool CanHit(const xVec3& pos, const xVec3& target, const xVec3& direction, F32 launchVelocity, F32 gravity,
+            F32 cos_max_angle, bool lobAtMe, F32* lengthReturn, F32* cosAngleReturn)
+{
+    xVec3 posToTargetXZ;
+    xVec3Sub(&posToTargetXZ, &target, &pos);
+    F32 dy = posToTargetXZ.y;
+    posToTargetXZ.y = 0.0f;
 
+    F32 lengthToTargetXZ = xVec3LengthFast(&posToTargetXZ);
+    xVec3SMulBy(&posToTargetXZ, 1.0f / lengthToTargetXZ);
+
+    F32 cosAngle = xVec3Dot(&posToTargetXZ, &direction);
+    if (cosAngle < cos_max_angle) {
+        return false;
+    }
+
+    F32 vxz, vy;
+    if (lobAtMe) {
+        vxz = 0.25881904f * launchVelocity;
+        vy = 0.9659258f * launchVelocity;
+    } else {
+        vxz = 0.8660254f * launchVelocity;
+        vy = 0.5f * launchVelocity;
+    }
+
+    F32 time = lengthToTargetXZ / vxz;
+    if (dy > vy * time - 0.5f * gravity * time * time) {
+        return false;
+    }
+
+    time = lengthToTargetXZ / launchVelocity;
+    if (dy < -0.5f * gravity * time * time) {
+        return false;
+    }
+
+    if (lengthToTargetXZ > -2.0f + GetMaxThrowDistance(launchVelocity, gravity)) {
+        return false;
+    }
+
+    if (lengthReturn) {
+        *lengthReturn = lengthToTargetXZ;
+    }
+
+    if (cosAngleReturn) {
+        *cosAngleReturn = cosAngle;
+    }
+
+    return true;
+}
+
+} // namespace
+
+bool CalcTrajectory(const xVec3* entCenter, const xVec3* point, F32 launchVelocity, F32 gravity, RunningThrow* thr,
+                    F32* angle, F32* time)
+#else
+bool CalcTrajectory(const xVec3* entCenter, const xVec3* point, F32 launchVelocity, F32 gravity, RunningThrow* thr,
+                    F32* angle, F32* time, bool enforceConstraints)
+#endif
+{
+    xVec3 direction;
+    xVec3Sub(&direction, point, entCenter);
+    direction.y = 0.0f;
+    xVec3Normalize(&direction, &direction);
+
+    F32 h = point->y - entCenter->y;
+    F32 d_x = point->x - entCenter->x;
+    F32 d_z = point->z - entCenter->z;
+    F32 d2 = xsqr(d_x) + xsqr(d_z);
+    F32 V2 = xsqr(launchVelocity);
+    F32 oog = 1.0f / gravity;
+    F32 a = oog + oog * xsqr(h) / d2;
+    F32 b = h - V2 * oog;
+    F32 b2_4ac = xsqr(b) - 4.0f * a * (gravity * d2 / 4.0f);
+    bool noSolution = false;
+    F32 Vxz = 0.0f;
+    F32 Vy = 0.0f;
+
+    if (b2_4ac < 0.0f) {
+        noSolution = true;
+    } else {
+        b2_4ac = xsqrt(b2_4ac);
+        F32 Vxz1 = (-b + b2_4ac) / (2.0f * a);
+        F32 Vxz2 = (-b - b2_4ac) / (2.0f * a);
+        Vxz = MAX(Vxz1, Vxz2);
+        Vy = V2 - Vxz;
+#if !IN_JUL19
+        if (Vy < 0.0001f) {
+            noSolution = true;
+        } else {
+#endif
+            Vxz = xsqrt(Vxz);
+            Vy = xsqrt(Vy);
+            if (Vxz / launchVelocity < 0.8660254f) {
+                noSolution = true;
+            }
+            if (Vxz * (h * Vxz) + gravity * d2 / 2.0f < 0.0f) {
+                Vy = -Vy;
+            }
+#if !IN_JUL19
+        }
+#endif
+    }
+
+#if !IN_JUL19
+    if (enforceConstraints) {
+        F32 tan = Vy / Vxz;
+        if (tan > 0.57735026f || tan < -0.36397022f) {
+            return false;
+        }
+        if (tan < -0.17632698f && d2 < xsqr(5.0f)) {
+            return false;
+        }
+    }
+#endif
+
+    if (thr) {
+        xVec3Cross(&thr->rotationAxis, &g_Y3, &direction);
+        if (noSolution) {
+            xVec3SMul(&thr->velocity, &direction, 0.8660254f * launchVelocity);
+            thr->velocity.y = 0.5f * launchVelocity;
+        } else {
+            xVec3SMul(&thr->velocity, &direction, Vxz);
+            thr->velocity.y = Vy;
+        }
+    }
+
+    if (angle) {
+        *angle = xDangleClamp(xatan2(Vy, Vxz));
+    }
+
+    if (time) {
+        if (Vxz) {
+            *time = xsqrt(d2) / Vxz;
+        } else {
+            *time = 0.0f;
+        }
+    }
+
+    return !noSolution;
+}
+
+bool CalcTrajectoryLob(const xVec3* entCenter, const xVec3* point, F32 launchVelocity, F32 gravity, RunningThrow* thr,
+                       F32* angle, F32* time)
+{
+    F32 vmax2 = xsqr(launchVelocity);
+    F32 y0 = entCenter->y;
+    F32 y1 = point->y;
+    F32 dx = point->x - entCenter->x;
+    F32 dy = y1 - y0;
+    F32 dz = point->z - entCenter->z;
+
+    F32 yvel2 = 2.0f * gravity * (1.0f + MAX(y0, y1) - y0);
+    if (yvel2 > 0.93301266f * vmax2) {
+        return false;
+    }
+
+    F32 yvel0 = xsqrt(yvel2);
+    F32 rg = 1.0f / gravity;
+    F32 yvel1 = xsqrt(yvel2 - 2.0f * gravity * dy);
+    F32 t2 = rg * yvel1 + yvel0 * rg;
+    F32 xzdist = xsqrt(xsqr(dx) + xsqr(dz));
+    F32 xzvel = xzdist / t2;
+    F32 xzvel2 = xsqr(xzvel);
+    if (xzvel2 > vmax2 - yvel2) {
+        return false;
+    }
+
+    if (xzvel2 < 0.0669873f * (yvel2 + xzvel2)) {
+        return false;
+    }
+
+    if (angle) {
+        *angle = xDangleClamp(xatan2(yvel0, xzvel));
+    }
+
+    if (time) {
+        *time = t2;
+    }
+
+    if (thr) {
+        F32 ixzdist = 1.0f / xzdist;
+        F32 xdir = dx * ixzdist;
+        F32 zdir = dz * ixzdist;
+        thr->velocity.assign(xzvel * xdir, yvel0, xzvel * zdir);
+        thr->rotationAxis.assign(zdir, 0.0f, -xdir);
+    }
+
+    return true;
+}
+#endif
+
+#if !IN_JUL19
+#if RAT || ROTU
 bool CanHit(const xVec3& pos, const xVec3& target, const xVec3& direction, F32 throwRange, F32 cosMaxAngle,
             F32* lengthReturn, F32* cosAngleReturn)
+#else
+bool CanHit(const xVec3& pos, const xVec3& target, const xVec3& direction, F32 launchVelocity, F32 gravity,
+            F32 cosMaxAngle, bool lobAtMe, F32* lengthReturn, F32* cosAngleReturn)
+#endif
 {
+#if RAT || ROTU
     xASSERT(THROW_MAX_ANGLE <= M_PI_4);
 
     F32 targetHeight;
+#endif
     xVec3 posToTargetXZ;
     xVec3Sub(&posToTargetXZ, &target, &pos);
+#if RAT || ROTU
     targetHeight = posToTargetXZ.y;
+#endif
     posToTargetXZ.y = 0.0f;
 
     F32 lengthToTargetXZ = xVec3LengthFast(&posToTargetXZ);
@@ -481,6 +819,7 @@ bool CanHit(const xVec3& pos, const xVec3& target, const xVec3& direction, F32 t
         return false;
     }
 
+#if RAT || ROTU
     F32 tanThrowAngle = targetHeight / lengthToTargetXZ;
     if (tanThrowAngle > TAN_THROW_MAX_ANGLE || tanThrowAngle < TAN_THROW_MIN_ANGLE) {
         return false;
@@ -500,11 +839,97 @@ bool CanHit(const xVec3& pos, const xVec3& target, const xVec3& direction, F32 t
     }
 
     return true;
+#else
+    bool result;
+    if (lobAtMe) {
+        result = CalcTrajectoryLob(&pos, &target, launchVelocity, gravity, NULL, NULL, NULL);
+    } else {
+        result = CalcTrajectory(&pos, &target, launchVelocity, gravity, NULL, NULL, NULL, true);
+    }
+
+    if (result) {
+        if (lengthReturn) {
+            *lengthReturn = lengthToTargetXZ;
+        }
+
+        if (cosAngleReturn) {
+            *cosAngleReturn = cosAngle;
+        }
+
+        return true;
+    }
+
+    return false;
+#endif
 }
 
-} // namespace
+#if !RAT && !ROTU
+// GUESSED NAMES
+struct hacked_target_list
+{
+    S32 scene;
+    const U32* targets;
+    S32 targets_size;
+    F32 velocity_offset;
+};
 
+const U32 nj02_hacked_targets[] = {
+    HASH_TUR_TOWER_NPC_01_A,
+    HASH_TUR_TOWER_NPC_01_B,
+    HASH_TUR_TOWER_NPC_01_C,
+};
+
+const hacked_target_list hacked_targets[] = {
+    { IDTAG('N','J','0','2'), nj02_hacked_targets, ARRAY_LENGTH(nj02_hacked_targets), 10.0f },
+};
+
+void hack_throw_target(const xEnt* target, F32& velocity)
+{
+    if (!target) {
+        return;
+    }
+
+    U32 id = target->id;
+    for (S32 i = 0; i < (S32)ARRAY_LENGTH(hacked_targets); i++) {
+        if ((S32)globals.sceneCur->sceneID != hacked_targets[i].scene) {
+            return;
+        }
+
+        for (S32 j = 0; j < hacked_targets[i].targets_size; j++) {
+            if (id == hacked_targets[i].targets[j]) {
+                velocity += hacked_targets[i].velocity_offset;
+                return;
+            }
+        }
+    }
+}
+#endif
+
+} // namespace
+#endif
+
+#if !RAT && !ROTU
+bool SafeCalcTrajectoryLob(const xVec3* entCenter, const xVec3* point, F32 launchVelocity, F32 gravity,
+                           RunningThrow* thr, F32* angle, F32* time)
+{
+    if (CalcTrajectoryLob(entCenter, point, launchVelocity, gravity, thr, angle, time)) {
+        return true;
+    }
+
+#if IN_JUL19
+    CalcTrajectory(entCenter, point, launchVelocity, gravity, thr, angle, time);
+#else
+    CalcTrajectory(entCenter, point, launchVelocity, gravity, thr, angle, time, false);
+#endif
+    return false;
+}
+#endif
+
+#if RAT || ROTU || IN_JUL19
 void DestroyThrow(RunningThrow& thr)
+#else
+void DestroyThrow(RunningThrow& thr, bool impact)
+#endif
 {
     xEnt* ent = thr.object;
 
@@ -519,12 +944,29 @@ void DestroyThrow(RunningThrow& thr)
 #endif
     thr.object = NULL;
 
+#if RAT || ROTU
     if (thr.ribbon) {
         zFXRibbonPoolDelete(thr.ribbon);
         thr.ribbon = NULL;
     }
+#else
+    if (thr.useDestroyCB) {
+#if IN_JUL19
+        U32 result = thr.property->destroyCB(ent, thr.property->destroyCBData);
+        if ((result & 1) && thr.property->shrapnel) {
+#else
+        U32 result = thr.property->destroyCB(ent, thr.property->destroyCBData, impact);
+        if (impact && (result & 1) && thr.property->shrapnel) {
+#endif
+            thr.property->shrapnel->initCB(thr.property->shrapnel, ent->model, NULL, NULL);
+        }
+    } else {
+        ent->chkby |= k_XENT_COLLTYPE_PC;
+    }
+#endif
 }
 
+#if RAT || ROTU
 xTWEAKABLE F32 SPARK_EMIT_PER_DIST = 2.0f;
 xTWEAKABLE F32 SPARK_EMIT_DIST_RAND = 0.5f;
 xTWEAKABLE F32 SPARK_DIR_VARIANCE_ANGLE = M_PI * 15.0f / 180.0f;
@@ -597,11 +1039,10 @@ void EmitSparks(const xVec3& start, const xVec3& dir, F32 distance, F32 dt)
                 lenPtr++;
             }
 
-            zParticleCustomEmitSpark(locList, dirList, numParticles, SPARK_LIFETIME_MIN, SPARK_LIFETIME_RAND, SPARK_SIZE_MIN,
-                                     SPARK_SIZE_RAND, dt, 20.0f, -1);
-            zParticleCustomEmitGlint(locList, dirList, lenVelList, numParticles, SPARK_LIFETIME_MIN, SPARK_LIFETIME_RAND,
-                                     SPARK_SIZE_MIN, SPARK_SIZE_RAND, GLINT_LENGTH_MIN, GLINT_LENGTH_RAND,
-                                     GLINT_LENGTH_CLAMP_MIN, GLINT_LENGTH_CLAMP_RAND, dt, 20.0f, -1);
+            zParticleCustomEmitSpark(locList, dirList, numParticles, SPARK_LIFETIME_MIN,
+                                     SPARK_LIFETIME_RAND, SPARK_SIZE_MIN, SPARK_SIZE_RAND, dt, 20.0f, -1);
+            zParticleCustomEmitGlint(locList, dirList, lenVelList, numParticles, SPARK_LIFETIME_MIN,
+                                     SPARK_LIFETIME_RAND, SPARK_SIZE_MIN, SPARK_SIZE_RAND, GLINT_LENGTH_MIN, GLINT_LENGTH_RAND, GLINT_LENGTH_CLAMP_MIN, GLINT_LENGTH_CLAMP_RAND, dt, 20.0f, -1);
         }
 
         xMEMPOPTEMP(lenVelList);
@@ -623,7 +1064,6 @@ void SetupSmoke()
     smokeConfig.START_ALPHA = 0.6f;
     smokeConfig.SMOKE_SIZE_DELTA = 1.1f;
     smokeConfig.SMOKE_START_SIZE = 0.5f;
-
 #if DEBUG || RELEASE
     z::smoke_trail::add_tweaks("Player|Grab|Smoke trail|", &smokeConfig);
 #endif
@@ -636,7 +1076,6 @@ void EmitRibbon(RunningThrow& thr, xVec3& currentPosition, xVec3& lastPosition)
         thr.ribDistance = 0.0f;
         thr.ribAverageWidth = xVec3::m_Null;
     }
-
     xVec3 dir;
     dir.Sub(currentPosition, thr.lastPosition);
     thr.ribDistance += currentPosition.Distance(thr.lastPosition);
@@ -653,25 +1092,21 @@ void EmitRibbon(RunningThrow& thr, xVec3& currentPosition, xVec3& lastPosition)
     if (xfeq0(widthDir.length2())) {
         return;
     }
-
     widthDir.normalize();
     thr.ribAverageWidth += widthDir;
     if (thr.ribDistance >= 0.2f) {
         thr.ribAverageWidth.safe_normalize(widthDir);
         xVec3 negWidthDir;
         negWidthDir.Negate(thr.ribAverageWidth);
-
         xVec3 norm;
         if (xVec3Dot(prevWidth, &negWidthDir) > xVec3Dot(prevWidth, &thr.ribAverageWidth)) {
             norm = negWidthDir;
         } else {
             norm = thr.ribAverageWidth;
         }
-
         for (S32 ct = 0; ct < (S32)thr.ribbon->size() && ct < 4; ct++) {
             norm += (thr.ribbon->begin() + ct)->norm;
         }
-
         xASSERT_L(RT_FIRST_PLAYABLE ? 798 : 796, norm.length() > .0001f);
         norm.normalize();
         thr.ribbon->insert(currentPosition, norm, 1.0f, 1.0f, 0);
@@ -679,28 +1114,133 @@ void EmitRibbon(RunningThrow& thr, xVec3& currentPosition, xVec3& lastPosition)
         thr.ribDistance = 0.0f;
     }
 }
+#else
+#if IN_JUL19
+void CalcTrajectory(xEnt* thrower, xEnt* ent, const xEnt* target, const xVec3* point, const xVec3* velocity,
+                    F32 launchVelocity, F32 gravity, RunningThrow* thr, F32* angle, bool lobAtMe)
+#else
+void LeadCalcTrajectory(xEnt* thrower, xEnt* ent, const xEnt* target, const xVec3* point, const xVec3* velocity,
+                        F32 launchVelocity, F32 gravity, RunningThrow* thr, F32* angle, bool lobAtMe,
+                        F32* timeReturn)
+#endif
+{
+#if !IN_JUL19
+    if (angle) {
+        *angle = 0.5235988f;
+    }
+
+    if (timeReturn) {
+        *timeReturn = 0.0f;
+    }
+
+    xVec3 dir = *point - *xBoundCenter(&ent->bound);
+    dir.y = 0.0f;
+    if (dir.length2() < 1.0f) {
+        if (thr) {
+            dir.safe_normalize(g_X3);
+            xVec3Cross(&thr->rotationAxis, &g_Y3, &dir);
+            xVec3SMul(&thr->velocity, &dir, 0.9396926f * launchVelocity);
+            thr->velocity.y = -0.34202015f * launchVelocity;
+        }
+        return;
+    }
+#endif
+
+    xVec3 last_point = *point;
+    F32 miss_distance_2 = HUGE;
+    S32 depth = 0;
+    while (depth < 10 && miss_distance_2 > xsqr(0.5f)) {
+        depth++;
+
+        F32 time;
+#if IN_JUL19
+        if (lobAtMe) {
+            SafeCalcTrajectoryLob(xBoundCenter(&ent->bound), &last_point, launchVelocity, gravity, thr, angle, &time);
+        } else {
+            CalcTrajectory(xBoundCenter(&ent->bound), &last_point, launchVelocity, gravity, thr, angle, &time);
+        }
+#else
+        bool result;
+        if (lobAtMe) {
+            result = SafeCalcTrajectoryLob(xBoundCenter(&ent->bound), &last_point, launchVelocity, gravity, thr,
+                                           angle, &time);
+        } else {
+            result = CalcTrajectory(xBoundCenter(&ent->bound), &last_point, launchVelocity, gravity, thr, angle,
+                                    &time, false);
+        }
+
+        if (!result) {
+            return;
+        }
+#endif
+
+        xVec3 new_point;
+#if IN_JUL19
+        if (target && target->baseType == eBaseTypeNPC &&
+            ((const zNPC::base*)target)->get_type() == NPC_TYPE_VELOCIPOD) {
+            new_point = ((const zNPC::velocipod*)target)->get_future_position(time);
+        } else {
+#else
+        if (target && target->baseType == eBaseTypeNPC &&
+            (((const zNPC::base*)target)->get_type() == NPC_TYPE_VELOCIPOD ||
+             ((const zNPC::base*)target)->get_type() == NPC_TYPE_HELIBOT)) {
+            new_point = ((const zNPC::flying_npc_generic<zNPC::common>*)target)->get_future_position(time);
+        } else {
+#endif
+            new_point = *point + *velocity * time;
+        }
+
+#if IN_JUL19
+        if (!CanHit(*xBoundCenter(&thrower->bound), new_point, *(xVec3*)&thrower->model->Mat->at, launchVelocity,
+                    gravity, 0.9396926f, lobAtMe, NULL, NULL)) {
+            return;
+        }
+#endif
+
+        miss_distance_2 = (new_point - last_point).length2();
+        last_point = new_point;
+
+#if !IN_JUL19
+        if (timeReturn) {
+            *timeReturn = time;
+        }
+#endif
+    }
+}
+#endif
 
 } // namespace
 
-// UNUSED: needed to match (speculative code)
+#if RAT || ROTU
 void zThrowableSystemAddTarget(const xVec3* target, U8 priority)
+#else
+void zThrowableSystemAddTarget(const xVec3* target, U8 priority, bool lobAtMe)
+#endif
 {
 #if DEBUG || RELEASE
     for (S32 i = 0; i < addedTargetsCount; i++) {
         xASSERT(addedTargets[i].target != target);
     }
 #endif
-    xASSERT_MSG(addedTargetsCount < addedTargetsMaxCount, "Increase the max count for throwable added targets");
+    xASSERT_FMT(addedTargetsCount < addedTargetsMaxCount, "Increase the max count for throwable added targets");
 
     addedTargets[addedTargetsCount].target = target;
     addedTargets[addedTargetsCount].priority = priority;
+#if !RAT && !ROTU
+    addedTargets[addedTargetsCount].lobAtMe = lobAtMe;
+#endif
     addedTargetsCount++;
 }
 
 namespace {
 
+#if RAT || ROTU
 template <class T>
 void swap(T& data1, T& data2)
+#else
+template <class T>
+inline void swap(T& data1, T& data2)
+#endif
 {
     T temp = data1;
     data1 = data2;
@@ -709,7 +1249,6 @@ void swap(T& data1, T& data2)
 
 } // namespace
 
-// UNUSED: needed to match (code from Incredibles GC)
 void zThrowableSystemRemoveTarget(const xVec3* target)
 {
     for (S32 i = 0; i < addedTargetsCount; i++) {
@@ -720,19 +1259,26 @@ void zThrowableSystemRemoveTarget(const xVec3* target)
     }
     xFAIL_MSG("Trying to remove a target that hasn't been added");
 }
-
 void zThrowableSystemClearAddedTargets()
 {
     xMemorySetV32A32(addedTargets, 0, sizeof(PointTarget) * addedTargetsMaxCount);
     addedTargetsCount = 0;
 }
 
+#if !RAT && !ROTU
+void zThrowableSystemAddAdditionalCollisionHandler(zThrowableSystemCollisionHandler* handler)
+{
+    additionalCollisionHandler = handler;
+}
+#endif
+
 S32 zThrowableSystemFindRunningThrow(const xEnt* object)
 {
+#if RAT || ROTU
     if (!runningThrows) {
         return -1;
     }
-
+#endif
     for (S32 i = 0; i < runningThrowsMaxCount; i++)
         if (runningThrows[i].object == object)
             return i;
@@ -745,6 +1291,7 @@ xEnt* zThrowableSystemFindRunningThrowObject(S32 index)
     return runningThrows[index].object;
 }
 
+#if RAT || ROTU
 xEnt* zThrowableSystemFindRunningThrowTarget(S32 index)
 {
     if (!runningThrows[index].object) {
@@ -752,6 +1299,12 @@ xEnt* zThrowableSystemFindRunningThrowTarget(S32 index)
     }
     return (xEnt*)runningThrows[index].target;
 }
+#elif !IN_JUL19
+F32 zThrowableSystemTimeToTarget(S32 index)
+{
+    return runningThrows[index].targetTime - runningThrows[index].time;
+}
+#endif
 
 void zThrowableSystemStartScenePrepare()
 {
@@ -764,21 +1317,33 @@ void zThrowableSystemStartScenePrepare()
     throwProperties = NULL;
     throwPropertiesCount = 0;
     throwPropertiesMaxCount = 0;
+#if !RAT && !ROTU
+    additionalCollisionHandler = NULL;
+#endif
     runningThrows = NULL;
     addedTargets = (PointTarget*)xMEMALLOC_L(sizeof(PointTarget) * addedTargetsMaxCount, 0, eMemMgrTag_ThrowableSystem, 0, 879);
     zThrowableSystemClearAddedTargets();
 
+#if RAT || ROTU
     SetupSmoke();
 
     shockwaveConfig.maxTime = SHOCKWAVE_TIME;
     shockwaveConfig.maxScale.assign(1.0f);
     shockwaveConfig.modelFile = xModelFindAtomic(HASH_fx_nuke_bob_shock);
     shockwaveConfig.surface = NULL;
+#endif
 
 #if DEBUG
     xDebugModeAdd("DM_THROW", ThrowDebugCallback);
 #endif
 }
+
+#if !RAT && !ROTU
+void zThrowableSystemUseStrongVel(bool strong)
+{
+    sUseStrongVel = strong;
+}
+#endif
 
 void zThrowableSystemAddBasicTypes()
 {
@@ -799,29 +1364,48 @@ void zThrowableSystemAddBasicTypes()
     throwModelMap = (ThrowableModelMap*)xMEMALLOC_L(throwModelMapMaxCount * sizeof(ThrowableModelMap), 0, eMemMgrTag_ThrowableSystem, 0, 914);
 
     throwPropertiesCount = 0;
+#if IN_JUL19
+    throwProperties = (ThrowableProperty*)xMEMALLOC_L(throwPropertiesMaxCount * sizeof(ThrowableProperty), 0, eMemMgrTag_ThrowableSystem, 0, 917);
+    xMemorySetV32A32(throwProperties, 0, throwPropertiesMaxCount * sizeof(ThrowableProperty));
+#else
     throwProperties = (zThrowableProperty*)xMEMALLOC_L(throwPropertiesMaxCount * sizeof(zThrowableProperty), 0, eMemMgrTag_ThrowableSystem, 0, 917);
     xMemorySetV32A32(throwProperties, 0, throwPropertiesMaxCount * sizeof(zThrowableProperty));
+#endif
 
     for (S32 i = 0; i < count; i++) {
         ThrowableTableAsset* table = (ThrowableTableAsset*)xSTFindAssetByType('TRWT', i, NULL);
         for (U32 j = 0; j < table->numRows; j++) {
             const StaticThrowableProperty& staticProperties = staticThrowableProperties[table->rows[j].type];
+#if RAT || ROTU
             throwProperties[throwPropertiesCount].maxThrowSpeed = staticProperties.maxThrowSpeed;
             throwProperties[throwPropertiesCount].minThrowSpeed = staticProperties.minThrowSpeed;
             throwProperties[throwPropertiesCount].dropSpeed = staticProperties.dropSpeed;
             throwProperties[throwPropertiesCount].rotationRate = staticProperties.rotationRate;
             throwProperties[throwPropertiesCount].maxThrowTime = staticProperties.maxThrowTime;
+#else
+            if (sUseStrongVel) {
+                throwProperties[throwPropertiesCount].velocity = staticProperties.strongVelocity;
+            } else {
+                throwProperties[throwPropertiesCount].velocity = staticProperties.weakVelocity;
+            }
+            throwProperties[throwPropertiesCount].dropVelocity = staticProperties.dropVelocity;
+            throwProperties[throwPropertiesCount].rotationRate = staticProperties.rotationRate;
+            throwProperties[throwPropertiesCount].gravity = staticProperties.gravity;
+#endif
             throwProperties[throwPropertiesCount].collideCB = staticProperties.collideCB;
             throwProperties[throwPropertiesCount].destroyCB = staticProperties.destroyCB;
             throwProperties[throwPropertiesCount].collideCBData = &table->rows[j];
+#if !IN_JUL19
             throwProperties[throwPropertiesCount].destroyCBData = &table->rows[j];
+#endif
             throwProperties[throwPropertiesCount].splashID = staticProperties.splashName ? zSplashFindType(staticProperties.splashName) : -1;
+#if !IN_JUL19
             throwProperties[throwPropertiesCount].splashID = staticProperties.splashName ? zSplashFindType(staticProperties.splashName) : -1;
             throwProperties[throwPropertiesCount].flags = staticProperties.flags;
+#endif
             if (table->rows[j].shrapnel) {
                 throwProperties[throwPropertiesCount].shrapnel = (zShrapnelAsset*)xSTFindAsset(table->rows[j].shrapnel);
             }
-
             throwModelMap[throwModelMapCount].model = table->rows[j].model;
             throwModelMap[throwModelMapCount].property = throwPropertiesCount;
             throwModelMap[throwModelMapCount].animCode = staticProperties.animCode;
@@ -842,22 +1426,61 @@ void zThrowableSystemAddBasicTypes()
     }
 }
 
+#if RAT || ROTU
 void zThrowableSystemRegister(U32 baseModel, U32 animCode, F32 minThrowSpeed, F32 maxThrowSpeed, F32 dropSpeed,
                               F32 maxThrowTime, F32 rotationRate, zThrowableCollideCallback collide, void* collideData,
                               zThrowableDestroyCallback destroy, void* destroyData, zShrapnelAsset* shrapnel,
                               const char* splashName, U32 flags, const xVec3* preferOffset, const xVec3* preferUp)
+#elif IN_JUL19
+void zThrowableSystemRegister(U32 baseModel, U32 animCode, F32 strongVelocity, F32 weakVelocity, F32 dropVelocity,
+                              F32 rotationRate, F32 gravity, zThrowableCollideCallback collide, void* collideData,
+                              zThrowableDestroyCallback destroy, void* destroyData, zShrapnelAsset* shrapnel,
+                              const char* splashName)
+#else
+void zThrowableSystemRegister(U32 baseModel, U32 animCode, F32 strongVelocity, F32 weakVelocity, F32 dropVelocity,
+                              F32 rotationRate, F32 gravity, zThrowableCollideCallback collide, void* collideData,
+                              zThrowableDestroyCallback destroy, void* destroyData, zShrapnelAsset* shrapnel,
+                              const char* splashName, U32 flags, const xVec3* preferOffset, const xVec3* preferUp)
+#endif
 {
     if (!throwModelMap) {
         return;
     }
 
     xASSERT_L(RT_FIRST_PLAYABLE ? 977 : 975, throwPropertiesCount < throwPropertiesMaxCount);
+#if IN_JUL19
+    if (sUseStrongVel) {
+        throwProperties[throwPropertiesCount].velocity = strongVelocity;
+    } else {
+        throwProperties[throwPropertiesCount].velocity = weakVelocity;
+    }
+    throwProperties[throwPropertiesCount].dropVelocity = dropVelocity;
+    throwProperties[throwPropertiesCount].rotationRate = rotationRate;
+    throwProperties[throwPropertiesCount].gravity = gravity;
+    throwProperties[throwPropertiesCount].collideCB = collide;
+    throwProperties[throwPropertiesCount].collideCBData = collideData;
+    throwProperties[throwPropertiesCount].destroyCB = destroy;
+    throwProperties[throwPropertiesCount].destroyCBData = destroyData;
+    throwProperties[throwPropertiesCount].shrapnel = shrapnel;
+    throwProperties[throwPropertiesCount].splashID = splashName ? zSplashFindType(splashName) : -1;
+#else
     zThrowableProperty& props = throwProperties[throwPropertiesCount];
+#if RAT || ROTU
     props.minThrowSpeed = minThrowSpeed;
     props.maxThrowSpeed = maxThrowSpeed;
     props.maxThrowTime = maxThrowTime;
     props.dropSpeed = dropSpeed;
     props.rotationRate = rotationRate;
+#else
+    if (sUseStrongVel) {
+        props.velocity = strongVelocity;
+    } else {
+        props.velocity = weakVelocity;
+    }
+    props.dropVelocity = dropVelocity;
+    props.rotationRate = rotationRate;
+    props.gravity = gravity;
+#endif
     props.collideCB = collide;
     props.collideCBData = collideData;
     props.destroyCB = destroy;
@@ -867,6 +1490,7 @@ void zThrowableSystemRegister(U32 baseModel, U32 animCode, F32 minThrowSpeed, F3
     props.flags = flags;
     props.preferOffset = !preferOffset ? g_O3 : *preferOffset;
     props.preferUp = !preferUp ? g_Y3 : *preferUp;
+#endif
 
     InsertModelMap(baseModel, throwPropertiesCount, animCode);
     InsertModelMap(xStrHashCat(baseModel, ".DFF"), throwPropertiesCount, animCode);
@@ -890,8 +1514,13 @@ void zThrowableSystemFinishScenePrepare()
     for (U32 i = 0; i < sc->num_base; i++) {
         xBase* base = sc->base[i];
         xASSERT_L(RT_FIRST_PLAYABLE ? 1019 : 1017, base);
+#if RAT || ROTU
         if (base && (base->baseType == eBaseTypeStatic || base->baseType == eBaseTypeBoulder ||
                      base->baseType == eBaseTypePlatform)) {
+#else
+        if (base && (base->baseType == eBaseTypeStatic || base->baseType == eBaseTypeNPC ||
+                     base->baseType == eBaseTypeBoulder)) {
+#endif
             xEnt* ent = (xEnt*)base;
             if (GetThrowableProperty(ent->asset->modelInfoID)) {
                 ent->moreFlags |= k_MORE_FLAGS_THROWABLE;
@@ -922,6 +1551,7 @@ void zThrowableSystemFinishScenePrepare()
 
     xTWEAK("Player|Grab|SPLASH_MIN_DIST", &SPLASH_MIN_DIST, 0.0f, 1000.0f, NULL, NULL, 0);
 
+#if RAT || ROTU
     static tweak_callback cbMaxThrowSpeed = tweak_callback::create_change(OnMaxThrowSpeedChange);
     xTWEAK("Player|Grab|Throw Velocity Max|Small", &staticThrowableProperties[0].maxThrowSpeed, 0.1f, 1000.0f, &cbMaxThrowSpeed, &staticThrowableProperties[0], 0);
     xTWEAK("Player|Grab|Throw Velocity Max|Medium", &staticThrowableProperties[1].maxThrowSpeed, 0.1f, 1000.0f, &cbMaxThrowSpeed, &staticThrowableProperties[1], 0);
@@ -936,6 +1566,7 @@ void zThrowableSystemFinishScenePrepare()
     xTWEAK("Player|Grab|Drop Velocity|Small", &staticThrowableProperties[0].dropSpeed, 0.1f, 1000.0f, &cbDrop, &staticThrowableProperties[0], 0);
     xTWEAK("Player|Grab|Drop Velocity|Medium", &staticThrowableProperties[1].dropSpeed, 0.1f, 1000.0f, &cbDrop, &staticThrowableProperties[1], 0);
     xTWEAK("Player|Grab|Drop Velocity|Large", &staticThrowableProperties[2].dropSpeed, 0.1f, 1000.0f, &cbDrop, &staticThrowableProperties[2], 0);
+#endif
 
     static tweak_callback cbRotationRate = tweak_callback::create_change(OnRotationRateChange);
     cbRotationRate.convert_mem_to_tweak = RadiansToDegrees;
@@ -950,6 +1581,8 @@ void zThrowableSystemFinishScenePrepare()
     const char* prefix = "Player|Grab|";
     xAUTOTWEAK_VAR(prefix, FALLING_DECELERATION_XZ, 0.0f, 10000.0f, NULL, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, FALLING_GRAVITY, 0.0f, 10000.0f, NULL, NULL, 0, true);
+
+#if RAT || ROTU
     xAUTOTWEAK(prefix, "CarryDamageMult|Normal", &carryDamageMultipliers[0], 0.01f, 10000.0f, NULL, NULL, 0, false);
     xAUTOTWEAK(prefix, "CarryDamageMult|Level1", &carryDamageMultipliers[1], 0.01f, 10000.0f, NULL, NULL, 0, false);
     xAUTOTWEAK(prefix, "CarryDamageMult|Level2", &carryDamageMultipliers[2], 0.01f, 10000.0f, NULL, NULL, 0, false);
@@ -961,6 +1594,7 @@ void zThrowableSystemFinishScenePrepare()
     shockwaveConfig.AddTweaks("Player|Grab|Shockwave|");
 
     AddSparkTweaks("Player|Grab|Spark effect|");
+#endif
 #endif
 }
 
@@ -976,10 +1610,12 @@ U32 zThrowableSystemGetAnimCode(U32 model)
     return entry != throwModelMap + throwModelMapCount ? entry->animCode : 0;
 }
 
+#if !IN_JUL19
 zThrowableProperty* zThrowableSystemGetProperty(U32 model)
 {
     return GetThrowableProperty(model);
 }
+#endif
 
 bool zThrowableSystemModelAddedBeforeSort(U32 model)
 {
@@ -992,7 +1628,6 @@ bool zThrowableSystemModelAddedBeforeSort(U32 model)
     return false;
 }
 
-// UNUSED: needed to match (code from Incredibles GC)
 bool zThrowableSystemModelAdded(U32 model)
 {
     xASSERT_FMT(!throwModelMapUnsorted, "Only call this when the model map is sorted. The results to this call will most likely be wrong. You should be calling \"zThrowableSystemModelAddedBeforeSort\"");
@@ -1000,19 +1635,57 @@ bool zThrowableSystemModelAdded(U32 model)
     return entry != throwModelMap + throwModelMapCount;
 }
 
+static xEnt* lastTarget;
+
+#if RAT || ROTU
 F32 zThrowableSystemGetLaunchPointAngle(xEnt*, xEnt* ent, const xEnt*, const xVec3* point, const xVec3* velocity)
+#else
+F32 zThrowableSystemGetLaunchPointAngle(xEnt* thrower, xEnt* ent, const xEnt* target, const xVec3* point,
+                                        const xVec3* velocity)
+#endif
 {
     F32 angle;
+#if RAT || ROTU
     const zThrowableProperty* property = GetThrowableProperty(ent->asset->modelInfoID);
     CalcTrajectory(xBoundCenter(&ent->bound), point, property, velocity, NULL, &angle, NULL);
+#elif IN_JUL19
+    const ThrowableProperty* property = GetThrowableProperty(ent->asset->modelInfoID);
+    CalcTrajectory(thrower, ent, target, point, velocity, property->velocity, property->gravity, NULL, &angle, false);
+#else
+    const zThrowableProperty* property = GetThrowableProperty(ent->asset->modelInfoID);
+    LeadCalcTrajectory(thrower, ent, target, point, velocity, property->velocity, property->gravity, NULL, &angle,
+                       false, NULL);
+#endif
     return angle;
 }
 
+#if !RAT && !ROTU
+bool zThrowableSystemCalcTrajectory(xEnt* ent, const xVec3* point, F32 launchVelocity, F32 gravity, F32* angle,
+                                    F32* time)
+{
+#if IN_JUL19
+    return CalcTrajectory(xBoundCenter(&ent->bound), point, launchVelocity, gravity, NULL, angle, time);
+#else
+    return CalcTrajectory(xBoundCenter(&ent->bound), point, launchVelocity, gravity, NULL, angle, time, false);
+#endif
+}
+#endif
+
+#if RAT || ROTU
 void zThrowableSystemLaunchPoint(xEnt*, xEnt* ent, const xEnt* target, const xVec3* point, const xVec3*,
                                  zCommonPlayerUpgradeLevel throwUpgradeLevel, xVec3* throwVelocity)
+#else
+void zThrowableSystemLaunchPoint(xEnt* thrower, xEnt* ent, const xEnt* target, const xVec3* point,
+                                 const xVec3* velocity, bool lobAtMe)
+#endif
 {
+#if IN_JUL19
+    const ThrowableProperty* property = GetThrowableProperty(ent->asset->modelInfoID);
+#else
     const zThrowableProperty* property = GetThrowableProperty(ent->asset->modelInfoID);
+#endif
     RunningThrow* thr = AllocateThrow(ent, property);
+#if RAT || ROTU
     thr->upgradeLevel = throwUpgradeLevel;
     thr->target = target;
     CalcTrajectory(xBoundCenter(&ent->bound), point, property, NULL, thr, NULL, NULL);
@@ -1020,49 +1693,123 @@ void zThrowableSystemLaunchPoint(xEnt*, xEnt* ent, const xEnt* target, const xVe
     if (throwVelocity) {
         xVec3Copy(throwVelocity, &thr->velocity);
     }
+#elif IN_JUL19
+    CalcTrajectory(thrower, ent, target, point, velocity, property->velocity, 25.0f, thr, NULL, lobAtMe);
+#else
+    F32 launchVelocity = property->velocity;
+    hack_throw_target(target, launchVelocity);
+
+    xMat4x3* frame = xEntGetFrame(ent);
+    xVec3ScaleC(thr->velocity, frame->at, 0.8660254f * launchVelocity);
+    xVec3 up;
+    xVec3ScaleC(up, frame->up, 0.5f * launchVelocity);
+    xVec3AddTo(thr->velocity, up);
+
+    LeadCalcTrajectory(thrower, ent, target, point, velocity, launchVelocity, 25.0f, thr, NULL, lobAtMe,
+                       &thr->targetTime);
+#endif
 }
 
 F32 zThrowableSystemGetLaunchDirAngle()
 {
+#if RAT || ROTU
     return 0.0f;
+#else
+    return 0.5235988f;
+#endif
 }
 
 F32 zThrowableSystemGetLaunchVelocity(xEnt* ent)
 {
+#if IN_JUL19
+    const ThrowableProperty* property = GetThrowableProperty(ent->asset->modelInfoID);
+#else
     const zThrowableProperty* property = GetThrowableProperty(ent->asset->modelInfoID);
+#endif
     xASSERT(property != NULL);
+#if RAT || ROTU
     return property->maxThrowSpeed;
+#else
+    return property->velocity;
+#endif
 }
 
+#if RAT || ROTU
 void zThrowableSystemLaunchDirection(zPlayer* player, xEnt* ent, const xVec3* directionXZ,
                                      zCommonPlayerUpgradeLevel throwUpgradeLevel, xVec3* throwVelocity)
+#else
+void zThrowableSystemLaunchDirection(xEnt* ent, const xVec3* directionXZ)
+#endif
 {
     RunningThrow* thr = AllocateThrow(ent, NULL);
+#if RAT || ROTU
     thr->upgradeLevel = throwUpgradeLevel;
     xVec3SMul(&thr->velocity, directionXZ, thr->property->maxThrowSpeed);
     thr->velocity.y = 0.0f;
+#else
+    xVec3SMul(&thr->velocity, directionXZ, 0.8660254f * thr->property->velocity);
+    thr->velocity.y = 0.5f * thr->property->velocity;
+#endif
     xVec3Cross(&thr->rotationAxis, &g_Y3, directionXZ);
 
+#if RAT || ROTU
     player->model->Anim->Single->BilinearLerp[0] = 0.0f;
 
     if (throwVelocity) {
         xVec3Copy(throwVelocity, &thr->velocity);
     }
+#else
+    ZPLAYER->model->Anim->Single->BilinearLerp[0] = 0.6666667f;
+#endif
 }
 
-#if !RAT
+#if !RAT && !ROTU
+void zThrowableSystemLaunchWithVelocity(xEnt* ent, const xVec3* velocity)
+{
+    RunningThrow* thr = AllocateThrow(ent, NULL);
+    xVec3Copy(&thr->velocity, velocity);
+
+    xVec3 directionXZ;
+    xVec3Init(&directionXZ, velocity->x, 0.0f, velocity->z);
+    F32 len = xVec3Length(&directionXZ);
+    if (len < EPSILON) {
+        xVec3Init(&directionXZ, 1.0f, 0.0f, 0.0f);
+    } else {
+        xVec3SMulBy(&directionXZ, 1.0f / len);
+    }
+    xVec3Cross(&thr->rotationAxis, &g_Y3, &directionXZ);
+
+    stats::add("Throws", 1.0f);
+    lastTarget = ent;
+
+    ZPLAYER->model->Anim->Single->BilinearLerp[0] = 0.6666667f;
+}
+#endif
+
+#if !RAT || ALLGAMES_SUPPORT // ADDED (evilengine, --allgames): Rise of the Underminer's Mr. Incredible drops what he carries
 void zThrowableSystemDrop(xEnt* ent, const xVec3* direction)
 {
     RunningThrow* thr = AllocateThrow(ent, NULL);
+#if ROTU || ALLGAMES_SUPPORT
     thr->upgradeLevel = ezCommonPlayerUpgradeLevel_Normal;
     xVec3SMul(&thr->velocity, direction, COS_DROP_ANGLE * thr->property->dropSpeed);
     thr->velocity.y = SIN_DROP_ANGLE * thr->property->dropSpeed;
     thr->rotationRate = 0.0f;
     thr->dropped = true;
+#else
+    xVec3SMul(&thr->velocity, direction, COS_DROP_ANGLE * thr->property->dropVelocity);
+    thr->velocity.y = SIN_DROP_ANGLE * thr->property->velocity;
+    thr->rotationRate = 0.0f;
+    thr->useDestroyCB = true;
+#endif
 }
 #endif
 
+#if IN_JUL19
+void zThrowableSystemDestroy(xEnt* ent)
+#else
 void zThrowableSystemDestroy(xEnt* ent, bool impact)
+#endif
 {
     if (!runningThrows) {
         return;
@@ -1073,15 +1820,28 @@ void zThrowableSystemDestroy(xEnt* ent, bool impact)
         runningThrows[index].object = NULL;
     }
 
+#if IN_JUL19
+    const ThrowableProperty* property = GetThrowableProperty(ent->asset->modelInfoID);
+#else
     const zThrowableProperty* property = GetThrowableProperty(ent->asset->modelInfoID);
+#endif
     if (property) {
+#if IN_JUL19
+        U32 result = property->destroyCB(ent, property->destroyCBData);
+#else
         U32 result = property->destroyCB(ent, property->destroyCBData, impact);
+#endif
         if ((result & 1) && property->shrapnel) {
+#if RAT || ROTU
             property->shrapnel->initCB(property->shrapnel, ent->model, NULL, NULL, NULL);
+#else
+            property->shrapnel->initCB(property->shrapnel, ent->model, NULL, NULL);
+#endif
         }
     }
 }
 
+#if RAT || ROTU
 void zThrowableSystemSweptSpherePrepare(S32 index, xSweptSphere& sws, F32 dt, xVec3& curPos, S32 npcThrow, S32 useOldBound)
 {
     xASSERT_L(RT_FIRST_PLAYABLE ? 1271 : 1269, index != -1);
@@ -1163,14 +1923,16 @@ void zThrowableSystemSweptSpherePrepare(S32 index, xSweptSphere& sws, F32 dt, xV
 
     curPos = currentPosition;
 }
+#endif
 
 void zThrowableSystemUpdate(F32 dt)
 {
     if (!runningThrows) {
         return;
     }
-
+#if RAT || ROTU
     xSweptSphere sws;
+#endif
 
     for (U32 i = 0; i < runningThrowsMaxCount; i++) {
         RunningThrow& thr = runningThrows[i];
@@ -1178,6 +1940,7 @@ void zThrowableSystemUpdate(F32 dt)
             continue;
         }
 
+#if RAT || ROTU
         if (thr.firstUpdate) {
             thr.firstUpdate = false;
             continue;
@@ -1225,13 +1988,51 @@ void zThrowableSystemUpdate(F32 dt)
                 }
             }
         }
+#endif
 
         thr.time += dt;
         if (thr.time > THROW_MAX_TIME) {
+#if RAT || ROTU
             zEntEvent(thr.object, thr.object, eEventDestroy);
             DestroyThrow(thr);
+#elif IN_JUL19
+            DestroyThrow(thr);
+#else
+            DestroyThrow(thr, false);
+#endif
             continue;
         }
+
+#if !RAT && !ROTU
+        xVec3 currentPosition;
+        xVec3SMul(&currentPosition, &thr.velocity, thr.time);
+        xVec3Add(&currentPosition, &currentPosition, &thr.startPosition);
+        currentPosition.y -= thr.property->gravity * thr.time * thr.time / 2.0f;
+
+        xVec3 posToBoundCenter = g_O3;
+        if (!xfeq0(thr.rotationRate)) {
+            xMat3x3 rot;
+            xMat3x3RotC(&rot, &thr.rotationAxis, thr.rotationRate * dt);
+
+            const xVec3& position = thr.lastPosition;
+            const xVec3& boundCenter = *xBoundCenter(&thr.object->bound);
+            posToBoundCenter = boundCenter - position;
+
+            xMat3x3RMulVec(&posToBoundCenter, &rot, &posToBoundCenter);
+
+            currentPosition -= posToBoundCenter;
+
+            xMat3x3Mul((xMat3x3*)thr.object->model->Mat, (xMat3x3*)thr.object->model->Mat, &rot);
+        }
+
+        xVec3 collStart, collEnd;
+        xVec3Add(&collStart, &thr.lastPosition, &thr.collisionCenter);
+        xVec3Add(&collStart, &collStart, &posToBoundCenter);
+        xVec3Add(&collEnd, &currentPosition, &thr.collisionCenter);
+        xVec3Add(&collEnd, &collEnd, &posToBoundCenter);
+
+        xSweptSphere sws(collStart, collEnd, thr.radius);
+#endif
 
 #if DEBUG || RELEASE
         if (sDrawThrowCollision) {
@@ -1241,6 +2042,7 @@ void zThrowableSystemUpdate(F32 dt)
 #endif
 
         S32 result;
+#if RAT || ROTU
         U32 old_filter_flags = xClumpColl_SetFilterFlags(0, 0xc, 0xc);
         result = xSweptSphereToScene(&sws, globals.sceneCur, thr.object, k_XENT_COLLTYPE_PC, 0);
         if (sws.optr && xBaseIsEntity((xBase*)sws.optr) &&
@@ -1248,11 +2050,27 @@ void zThrowableSystemUpdate(F32 dt)
             result = 0;
         }
         xClumpColl_RestoreFilterFlags(old_filter_flags);
+#elif IN_JUL19
+        result = xSweptSphereToScene(&sws, globals.sceneCur, thr.object, k_XENT_COLLTYPE_PC, 0);
+#else
+        if ((thr.property->flags & 0x4) || globals.sceneCur->sceneID == IDTAG('H','S','0','1')) {
+            U32 old_filter_flags = xClumpColl_SetFilterFlags(0, 0xc, 0xc);
+            result = xSweptSphereToScene(&sws, globals.sceneCur, thr.object, k_XENT_COLLTYPE_PC, 0);
+            xClumpColl_RestoreFilterFlags(old_filter_flags);
+        } else {
+            result = xSweptSphereToScene(&sws, globals.sceneCur, thr.object, k_XENT_COLLTYPE_PC, 0);
+        }
+#endif
 
 #if RAT
-        result |= xSweptSphereToPlayer(&sws, globals.sceneCur, CURPLAYERS[0], k_XENT_COLLTYPE_PC, 0);
-#else
+        result |= xSweptSphereToPlayer(&sws, globals.sceneCur, CURPLAYERS[0], k_XENT_COLLTYPE_PC,
+                                       0);
+#elif ROTU
         result |= xSweptSphereToPlayer(&sws, globals.sceneCur, CURPLAYERS.GetMrI(), k_XENT_COLLTYPE_PC, 0);
+#else
+        if (additionalCollisionHandler) {
+            result |= (*additionalCollisionHandler)(sws);
+        }
 #endif
         if (result) {
             xSweptSphereGetResults(&sws);
@@ -1262,11 +2080,15 @@ void zThrowableSystemUpdate(F32 dt)
             if (ground) {
                 prop = (zSurfaceProps*)ground->moprops;
             }
-
             if (prop && prop->asset && prop->asset->swimmable_surface) {
+#if !IN_JUL19
                 thr.splashed = true;
                 thr.splashLoc.y = sws.worldContact.y;
+#endif
                 if (thr.property->splashID != -1) {
+#if IN_JUL19
+                    zSplashEmit(thr.property->splashID, sws.worldSpaceContact);
+#else
                     F32 dx = sws.worldContact.x - thr.splashLoc.x;
                     F32 dz = sws.worldContact.z - thr.splashLoc.z;
                     F32 xzdist2 = xsqr(dx) + xsqr(dz);
@@ -1274,13 +2096,37 @@ void zThrowableSystemUpdate(F32 dt)
                         zSplashEmit(thr.property->splashID, sws.worldContact);
                         thr.splashLoc = sws.worldContact;
                     }
+#endif
                 }
             }
-            else if (zThrowableSystemHandleCollision(thr.property, thr.object, (xEnt*)sws.optr, &sws.worldPos,
-                                                       &sws.worldContact, &thr.velocity, thr.upgradeLevel)) {
+#if RAT || ROTU
+            else if (zThrowableSystemHandleCollision(thr.property, thr.object, (xEnt*)sws.optr,
+                                                     &sws.worldPos, &sws.worldContact, &thr.velocity, thr.upgradeLevel)) {
                 DestroyThrow(thr);
                 continue;
             }
+#else
+            else {
+#if IN_JUL19
+                U32 result = thr.property->collideCB(thr.object, (xEnt*)sws.optr, &sws.worldPos, &thr.velocity,
+                                                     thr.property->collideCBData);
+#else
+                U32 result = thr.property->collideCB(thr.object, (xEnt*)sws.optr, &sws.worldContact, &thr.velocity,
+                                                     thr.property->collideCBData);
+#endif
+                if (result & 1) {
+                    if (sws.optr == lastTarget) {
+                        stats::add("Throws Hit", 1.0f);
+                    }
+#if IN_JUL19
+                    DestroyThrow(thr);
+#else
+                    DestroyThrow(thr, true);
+#endif
+                    continue;
+                }
+            }
+#endif
         }
 
         thr.lastPosition = currentPosition;
@@ -1296,15 +2142,20 @@ void zThrowableSystemUpdate(F32 dt)
         if (thr.object->baseType == eBaseTypeStatic) {
             zEntSimpleObj_MoveUpdate((zEntSimpleObj*)thr.object);
         }
-
+#if !IN_JUL19
         if (thr.splashed) {
             F32 ymin = thr.splashLoc.y - thr.radius;
             if (xEntGetCenter(thr.object)->y < ymin) {
+#if RAT || ROTU
                 zEntEvent(thr.object, thr.object, eEventDestroy);
                 DestroyThrow(thr);
                 continue;
+#else
+                DestroyThrow(thr, false);
+#endif
             }
         }
+#endif
 
 #if DEBUG
         if (thr.DEBUG_curPoint < RunningThrow::DEBUG_MAX_POINTS)
@@ -1313,6 +2164,7 @@ void zThrowableSystemUpdate(F32 dt)
     }
 }
 
+#if RAT || ROTU
 bool zThrowableSystemHandleCollision(const zThrowableProperty* property, xEnt* thrown, xEnt* hit, const xVec3* objectPos,
                                      const xVec3* point, const xVec3* velocity, zCommonPlayerUpgradeLevel upgradeLevel)
 {
@@ -1325,8 +2177,8 @@ bool zThrowableSystemHandleCollision(const zThrowableProperty* property, xEnt* t
     thrown->model->Mat->pos = *(const RwV3d*)objectPos;
 
     xEntEnable(thrown);
-    U32 result = property->collideCB(blastRadius, thrown, hit, point, velocity, carryDamageMultipliers[upgradeLevel],
-                                     carryRadiusMultipliers[upgradeLevel], property->collideCBData);
+    U32 result = property->collideCB(blastRadius, thrown, hit, point, velocity,
+                                     carryDamageMultipliers[upgradeLevel], carryRadiusMultipliers[upgradeLevel], property->collideCBData);
 
     if (result & 1) {
         U32 result = property->destroyCB(thrown, property->destroyCBData, true);
@@ -1334,7 +2186,6 @@ bool zThrowableSystemHandleCollision(const zThrowableProperty* property, xEnt* t
         if ((result & 1) && property->shrapnel) {
             property->shrapnel->initCB(property->shrapnel, thrown->model, NULL, NULL, NULL);
         }
-
         if (upgradeLevel == ezCommonPlayerUpgradeLevel_Level2 && blastRadius > 0.0f) {
             zFXShockwaveStart(&shockwaveConfig, *point, blastRadius);
         }
@@ -1343,15 +2194,25 @@ bool zThrowableSystemHandleCollision(const zThrowableProperty* property, xEnt* t
 
     return false;
 }
+#endif
 
 namespace {
 
 class TargetFind
 {
 public:
+#if IN_JUL19
+    TargetFind(const xEnt* thrown, const xEnt* currentTarget, zThrowableSystemTarget* targets, const xVec3* direction,
+               S32 targetSize, S32* numFound, const ThrowableProperty* property);
+#else
     TargetFind(const xEnt* thrown, const xEnt* currentTarget, zThrowableSystemTarget* targets, const xVec3* direction,
                S32 targetSize, S32* numFound, const zThrowableProperty* property);
+#endif
+#if RAT || ROTU
     bool AddPossibleTarget(const xEnt* ent, const xVec3* pos, U8 priority, F32 cosMaxAngle) const;
+#else
+    bool AddPossibleTarget(const xEnt* ent, const xVec3* pos, U8 priority, bool lobAtMe, F32 cosMaxAngle) const;
+#endif
 
     bool operator()(xEnt& ent) const
     {
@@ -1359,15 +2220,23 @@ public:
             return false;
         }
 
+#if RAT || ROTU
         if ((!xEntIsVisible(&ent) && !zDestructibleGetFromEntity(&ent)) || !xEntIsEnabled(&ent) || &ent == thrown) {
+#elif IN_JUL19
+        if (!xEntIsVisible(&ent) || !xEntIsEnabled(&ent)) {
+#else
+        if (!xEntIsVisible(&ent) || !xEntIsEnabled(&ent) || &ent == thrown) {
+#endif
             return true;
         }
 
         zDestructible* dest;
 #if RAT
         if (ent.baseType != eBaseTypeNPCEntity || !((zNPC::zNPCCommon*)&ent)->CanBeTargeted()) {
-#else
+#elif ROTU
         if (ent.baseType != eBaseTypeNPC || !((zNPC::zNPCCommon*)&ent)->CanBeTargeted()) {
+#else
+        if (ent.baseType != eBaseTypeNPC || ((zNPC::common*)&ent)->commonFlags.not_throw_target) {
 #endif
             dest = zDestructibleGetFromEntity(&ent);
             if (!dest || dest->cur_hit_pts == dest->hit_pts) {
@@ -1384,33 +2253,51 @@ public:
 #if RT_FIRST_PLAYABLE
             xASSERT_FMT(ent.baseType != eBaseTypeNPCEntity, "There is old IN2 NPC Code Ahead Fix Me!!");
 #endif
+#if RAT || ROTU
             priority = ((zNPC::zNPCCommon*)&ent)->get_target_priority();
+#else
+            priority = ((zNPC::common*)&ent)->get_target_priority();
+#endif
         } else {
             xASSERT(dest);
             priority = dest->asset->target_priority;
         }
 
+#if !IN_JUL19
         if (!priority) {
             return true;
         }
+#endif
 
 #if ROTU
         if (ent.baseType == eBaseTypeNPC && ((zNPC::zNPCCommon*)&ent)->GetNPCType() == eNPCType_RobotTank) {
             return AddPossibleTarget(&ent, ((zNPC::zNPCRobotTank*)&ent)->GetReticlePos(), priority, COS_THROW_TARGET_MAX_ANGLE);
         }
 #endif
+#if RAT || ROTU
         return AddPossibleTarget(&ent, xBoundCenter(&ent.bound), priority, COS_THROW_TARGET_MAX_ANGLE);
+#elif IN_JUL19
+        return AddPossibleTarget(&ent, xBoundCenter(&ent.bound), priority, false, 0.9396926f);
+#else
+        return AddPossibleTarget(&ent, xBoundCenter(&ent.bound), priority, false, COS_THROW_TARGET_MAX_ANGLE);
+#endif
     }
 
 private:
+#if !IN_JUL19
     xVec3 boundCenter;
+#endif
     const xEnt* thrown;
     const xEnt* currentTarget;
     zThrowableSystemTarget* targets;
     const xVec3* direction;
     S32 targetSize;
     S32* numFound;
+#if IN_JUL19
+    const ThrowableProperty* property;
+#else
     const zThrowableProperty* property;
+#endif
 };
 
 class zThrowableSortFunctor
@@ -1440,50 +2327,46 @@ public:
 
 } // namespace
 
+#if RAT || ROTU
 S32 zThrowableSystemFindTargets(zPlayer* player, const xEnt* thrown, const xVec3* direction,
                                 zThrowableSystemTarget* targets, const xEnt* currentTarget, S32 targetSize)
+#else
+S32 zThrowableSystemFindTargets(const xEnt* thrown, const xVec3* direction, zThrowableSystemTarget* targets,
+                                const xEnt* currentTarget, S32 targetSize)
+#endif
 {
+#if IN_JUL19
+    const ThrowableProperty* property = GetThrowableProperty(thrown->asset->modelInfoID);
+#else
     const zThrowableProperty* property = GetThrowableProperty(thrown->asset->modelInfoID);
-    xASSERT(property != NULL);
+#endif
 
     S32 numFound = 0;
 
     xSphere searchSphere;
+#if RAT || ROTU
     searchSphere.r = property->maxThrowSpeed * property->maxThrowTime;
     xVec3SMul(&searchSphere.center, direction, searchSphere.r);
     xVec3AddTo(&searchSphere.center, &player->frame->mat.pos);
-
-#if DEBUG || RELEASE
-    if (sDrawThrowTargeting) {
-        xDrawSetColor(g_KHAKI);
-        xDrawSphere(&searchSphere);
-
-        xVec3 end;
-        xVec3SMul(&end, direction, searchSphere.r);
-
-        xMat3x3 mat;
-        xMat3x3RotC(&mat, &g_Y3, THROW_TARGET_MAX_ANGLE);
-        xMat3x3RMulVec(&end, &mat, &end);
-
-        xVec3 start = player->frame->mat.pos;
-        xVec3AddTo(&end, &start);
-        xDrawSetColor(g_PIMP_GOLD);
-        xDrawLine(&start, &end);
-
-        xVec3SMul(&end, direction, searchSphere.r);
-        xMat3x3RotC(&mat, &g_Y3, -THROW_TARGET_MAX_ANGLE);
-        xMat3x3RMulVec(&end, &mat, &end);
-        xVec3AddTo(&end, &start);
-        xDrawLine(&start, &end);
-    }
+#else
+    searchSphere.r = GetMaxThrowDistance(property->velocity, property->gravity);
+    xVec3SMul(&searchSphere.center, direction, searchSphere.r);
+    xVec3AddTo(&searchSphere.center, &ZPLAYER->frame->mat.pos);
 #endif
 
     TargetFind findCB(thrown, currentTarget, targets, direction, targetSize, &numFound, property);
 
     S32 i;
+#if !IN_JUL19
     for (i = 0; i < addedTargetsCount; i++) {
+#if RAT || ROTU
         findCB.AddPossibleTarget(NULL, addedTargets[i].target, addedTargets[i].priority, COS_THROW_TARGET_MAX_ANGLE);
+#else
+        findCB.AddPossibleTarget(NULL, addedTargets[i].target, addedTargets[i].priority, addedTargets[i].lobAtMe,
+                                 COS_THROW_TARGET_MAX_ANGLE);
+#endif
     }
+#endif
 
     xBound bound;
     xBoundFromSphere(bound, searchSphere);
@@ -1491,20 +2374,18 @@ S32 zThrowableSystemFindTargets(zPlayer* player, const xEnt* thrown, const xVec3
     xGridCheckBound(colls_oso_grid, bound, bound.qcd, findCB);
     xGridCheckBound(npcs_grid, bound, bound.qcd, findCB);
 
+#if IN_JUL19
+    for (i = 0; i < addedTargetsCount; i++) {
+        findCB.AddPossibleTarget(NULL, addedTargets[i].target, addedTargets[i].priority, addedTargets[i].lobAtMe,
+                                 0.9396926f);
+    }
+#endif
+
     zThrowableSortFunctor functor;
     quicksort(targets, numFound, sizeof(zThrowableSystemTarget), functor);
 
 #if DEBUG || RELEASE
-    if (sDrawThrowTargeting) {
-        xDrawSetColor(g_CHARTREUSE);
-        for (i = 0; i < numFound; i++) {
-            xVec3 pos, diff;
-            pos = *targets[i].target;
-            xVec3Sub(&diff, &pos, &player->frame->mat.pos);
-            xDrawArrow(&player->frame->mat.pos, &diff, false, diff.length());
-            xDrawText(pos, "%f", targets[i].sortKey);
-        }
-    }
+    xDrawText(*targets[0].target, "%f", targets[0].sortKey);
 #endif
 
     return numFound;
@@ -1512,52 +2393,84 @@ S32 zThrowableSystemFindTargets(zPlayer* player, const xEnt* thrown, const xVec3
 
 namespace {
 
+#if RAT || ROTU
 bool TargetFind::AddPossibleTarget(const xEnt* ent, const xVec3* pos, U8 priority, F32 cosMaxAngle) const
+#else
+bool TargetFind::AddPossibleTarget(const xEnt* ent, const xVec3* pos, U8 priority, bool lobAtMe, F32 cosMaxAngle) const
+#endif
 {
     F32 lengthToTarget, cosAngle;
-    if (!CanHit(boundCenter, *pos, *direction, property->maxThrowSpeed * property->maxThrowTime, cosMaxAngle,
-                &lengthToTarget, &cosAngle)) {
+#if RAT || ROTU
+    if (!CanHit(boundCenter, *pos, *direction, property->maxThrowSpeed * property->maxThrowTime,
+                cosMaxAngle, &lengthToTarget, &cosAngle)) {
+#elif IN_JUL19
+    if (!CanHit(*xBoundCenter(&thrown->bound), *pos, *direction, property->velocity, property->gravity, cosMaxAngle,
+                lobAtMe, &lengthToTarget, &cosAngle)) {
+#else
+    F32 velocity = property->velocity;
+    hack_throw_target(ent, velocity);
+
+    if (!CanHit(boundCenter, *pos, *direction, velocity, property->gravity, cosMaxAngle, lobAtMe, &lengthToTarget,
+                &cosAngle)) {
+#endif
         return true;
     }
-
-#if DEBUG || RELEASE
-    if (sDrawThrowTargeting) {
-        xDrawSetColor(g_KHAKI);
-        xDrawLine(&boundCenter, pos);
-    }
-#endif
 
     xASSERT(*numFound < targetSize);
     targets[*numFound].target = pos;
     targets[*numFound].ent = ent;
+#if RAT || ROTU
     targets[*numFound].sortKey = 1.0f - cosAngle;
+#else
+    targets[*numFound].sortKey = lengthToTarget * (2.0f - cosAngle);
+#endif
     targets[*numFound].priority = priority;
+#if !RAT && !ROTU
+    targets[*numFound].lobAtMe = lobAtMe;
+#endif
     return ++*numFound < targetSize;
 }
 
+#if IN_JUL19
+TargetFind::TargetFind(const xEnt* thrown, const xEnt* currentTarget, zThrowableSystemTarget* targets,
+                       const xVec3* direction, S32 targetSize, S32* numFound, const ThrowableProperty* property)
+#else
 TargetFind::TargetFind(const xEnt* thrown, const xEnt* currentTarget, zThrowableSystemTarget* targets,
                        const xVec3* direction, S32 targetSize, S32* numFound, const zThrowableProperty* property)
+#endif
     : thrown(thrown), currentTarget(currentTarget), targets(targets), direction(direction), targetSize(targetSize),
       numFound(numFound), property(property)
 {
+#if !IN_JUL19
     xVec3Copy(&boundCenter, xBoundCenter(&thrown->bound));
+#endif
 }
 
-U32 zThrowableSystemGeneralCollideCB(F32& blastRadius, xEnt* thrown, xEnt* hit, const xVec3* pos, const xVec3* velocity,
-                                     F32 damageMultiplier, F32 radiusMultiplier, void* userData, F32, S32 defaultDamage)
+#if !RAT && !ROTU
+} // namespace
+#endif
+
+#if !IN_JUL19
+#if RAT || ROTU
+U32 zThrowableSystemGeneralCollideCB(F32& blastRadius, xEnt* thrown, xEnt* hit, const xVec3* pos, const xVec3* velocity, F32 damageMultiplier, F32 radiusMultiplier, void* userData, F32, S32 defaultDamage)
+#else
+inline U32 zThrowableSystemGeneralCollideCB(xEnt* thrown, xEnt* hit, const xVec3* pos, const xVec3* velocity,
+                                            void* userData, F32, S32 defaultDamage)
+#endif
 {
     S32 damage = defaultDamage;
     ThrowableTableAssetRow* row = (ThrowableTableAssetRow*)userData;
     if (row && row->damage != 0) {
         damage = row->damage;
     }
-
+#if RAT || ROTU
     damage = damage * damageMultiplier;
-
+#endif
     xVec3 knockback;
     xVec3SMul(&knockback, velocity, 0.25f);
     knockback.y = 0.0f;
 
+#if RAT || ROTU
     zHitTarget hitTarget = (zHitTarget)zCombatGetHitTarget(thrown, hit);
 
 #if RAT
@@ -1582,12 +2495,11 @@ U32 zThrowableSystemGeneralCollideCB(F32& blastRadius, xEnt* thrown, xEnt* hit, 
     } else if (hit) {
         blastRadius = 0.0f;
 #if RAT
-        zCombatDamage(hit, zCombatDamageInfo(CURPLAYERS[0], damage, zHS_THROW, hitTarget, knockback, *pos, xVec3::m_Null, 0));
+        zCombatDamage(hit, zCombatDamageInfo(CURPLAYERS[0], damage, zHS_THROW, hitTarget, knockback, *pos, xVec3::m_Null));
 #else
-        zCombatDamage(hit, zCombatDamageInfo(CURPLAYERS.GetMrI(), damage, zHS_THROW, hitTarget, knockback, *pos, xVec3::m_Null, 0));
+        zCombatDamage(hit, zCombatDamageInfo(CURPLAYERS.GetMrI(), damage, zHS_THROW, hitTarget, knockback, *pos, xVec3::m_Null));
 #endif
     }
-
 #if RAT
     if (hit && hit->baseType == eBaseTypeNPCEntity) {
 #else
@@ -1599,42 +2511,173 @@ U32 zThrowableSystemGeneralCollideCB(F32& blastRadius, xEnt* thrown, xEnt* hit, 
         zNPC::zNPCCommon* npc = (zNPC::zNPCCommon*)hit;
         return npc->destroy_throwable((zThrowableSize)row->type) ? 1 : 4;
     }
+#else
+    if (row && !xfeq0(row->damageRadius)) {
+        sphere_damage(thrown, *pos, row->damageRadius, 0, damage, knockback.length(), 0.0f);
+    } else if (hit) {
+        zCombatDamage(hit, zCombatDamageInfo(thrown, damage, zHS_THROW, zHT_GENERAL, knockback, *pos, xVec3::m_Null));
+    }
+#endif
 
     return 1;
 }
+#endif
 
+#if RAT || ROTU
 } // namespace
 
 U32 zThrowableSystemSmallCollideCB(F32& blastRadius, xEnt* thrown, xEnt* hit, const xVec3* pos, const xVec3* velocity,
                                    F32 damageMultiplier, F32 radiusMultiplier, void* userData)
+#else
+U32 zThrowableSystemSmallCollideCB(xEnt* thrown, xEnt* hit, const xVec3* pos, const xVec3* velocity, void* userData)
+#endif
 {
+#if RAT || ROTU
     return zThrowableSystemGeneralCollideCB(blastRadius, thrown, hit, pos, velocity, damageMultiplier, radiusMultiplier, userData, 0.3f, 25);
-}
+#elif IN_JUL19
+    S32 damage = 10;
+    ThrowableTableAssetRow* row = (ThrowableTableAssetRow*)userData;
+    if (row && row->damage != 0) {
+        damage = row->damage;
+    }
 
+    if (hit) {
+        xVec3 knockback;
+        xVec3SMul(&knockback, velocity, 0.25f);
+        knockback.y = 0.0f;
+        zCombatDamage(hit, zCombatDamageInfo(thrown, damage, zHS_THROW, zHT_GENERAL, knockback, *pos, xVec3::m_Null));
+    }
+
+    return 1;
+#else
+    return zThrowableSystemGeneralCollideCB(thrown, hit, pos, velocity, userData, 0.25f, 10);
+#endif
+}
+#if RAT || ROTU
 U32 zThrowableSystemMediumCollideCB(F32& blastRadius, xEnt* thrown, xEnt* hit, const xVec3* pos, const xVec3* velocity,
                                     F32 damageMultiplier, F32 radiusMultiplier, void* userData)
+#else
+U32 zThrowableSystemMediumCollideCB(xEnt* thrown, xEnt* hit, const xVec3* pos, const xVec3* velocity, void* userData)
+#endif
 {
+#if RAT || ROTU
     return zThrowableSystemGeneralCollideCB(blastRadius, thrown, hit, pos, velocity, damageMultiplier, radiusMultiplier, userData, 0.3f, 25);
-}
+#elif IN_JUL19
+    S32 damage = 25;
+    ThrowableTableAssetRow* row = (ThrowableTableAssetRow*)userData;
+    if (row && row->damage != 0) {
+        damage = row->damage;
+    }
 
+    if (hit) {
+        xVec3 knockback;
+        xVec3SMul(&knockback, velocity, 0.3f);
+        knockback.y = 0.0f;
+        zCombatDamage(hit, zCombatDamageInfo(thrown, damage, zHS_THROW, zHT_GENERAL, knockback, *pos, xVec3::m_Null));
+    }
+
+    return 1;
+#else
+    return zThrowableSystemGeneralCollideCB(thrown, hit, pos, velocity, userData, 0.3f, 25);
+#endif
+}
+#if RAT || ROTU
 U32 zThrowableSystemLargeCollideCB(F32& blastRadius, xEnt* thrown, xEnt* hit, const xVec3* pos, const xVec3* velocity,
                                    F32 damageMultiplier, F32 radiusMultiplier, void* userData)
+#else
+U32 zThrowableSystemLargeCollideCB(xEnt* thrown, xEnt* hit, const xVec3* pos, const xVec3* velocity, void* userData)
+#endif
 {
+#if RAT || ROTU
     return zThrowableSystemGeneralCollideCB(blastRadius, thrown, hit, pos, velocity, damageMultiplier, radiusMultiplier, userData, 0.3f, 25);
+#elif IN_JUL19
+    S32 damage = 50;
+    ThrowableTableAssetRow* row = (ThrowableTableAssetRow*)userData;
+    if (row && row->damage != 0) {
+        damage = row->damage;
+    }
+
+    if (hit) {
+        xVec3 knockback;
+        xVec3SMul(&knockback, velocity, 0.5f);
+        knockback.y = 0.0f;
+        zCombatDamage(hit, zCombatDamageInfo(thrown, damage, zHS_THROW, zHT_GENERAL, knockback, *pos, xVec3::m_Null));
+    }
+
+    return 1;
+#else
+    return zThrowableSystemGeneralCollideCB(thrown, hit, pos, velocity, userData, 0.5f, 50);
+#endif
 }
 
-U32 zThrowableSystemDefaultDestroyCB(xEnt* ent, void*, bool)
+#if !RAT && !ROTU
+U32 zThrowableSystemBotCollideCB(xEnt* thrown, xEnt* hit, const xVec3* pos, const xVec3* velocity, void* userData)
 {
+#if IN_JUL19
+    S32 damage = 25;
+    ThrowableTableAssetRow* row = (ThrowableTableAssetRow*)userData;
+    if (row && row->damage != 0) {
+        damage = row->damage;
+    }
+
+    if (hit) {
+        xVec3 knockback;
+        xVec3SMul(&knockback, velocity, 0.4f);
+        knockback.y = 0.0f;
+        zCombatDamage(hit, zCombatDamageInfo(thrown, damage, zHS_THROW, zHT_GENERAL, knockback, *pos, xVec3::m_Null));
+    }
+
+    return 1;
+#else
+    return zThrowableSystemGeneralCollideCB(thrown, hit, pos, velocity, userData, 0.4f, 25);
+#endif
+}
+
+U32 zThrowableSystemLongmediumCollideCB(xEnt* thrown, xEnt* hit, const xVec3* pos, const xVec3* velocity,
+                                        void* userData)
+{
+#if IN_JUL19
+    S32 damage = 25;
+    ThrowableTableAssetRow* row = (ThrowableTableAssetRow*)userData;
+    if (row && row->damage != 0) {
+        damage = row->damage;
+    }
+
+    if (hit) {
+        xVec3 knockback;
+        xVec3SMul(&knockback, velocity, 0.3f);
+        knockback.y = 0.0f;
+        zCombatDamage(hit, zCombatDamageInfo(thrown, damage, zHS_THROW, zHT_GENERAL, knockback, *pos, xVec3::m_Null));
+    }
+
+    return 1;
+#else
+    return zThrowableSystemGeneralCollideCB(thrown, hit, pos, velocity, userData, 0.3f, 25);
+#endif
+}
+#endif
+
+#if IN_JUL19
+U32 zThrowableSystemDefaultDestroyCB(xEnt* ent, void*)
+#else
+U32 zThrowableSystemDefaultDestroyCB(xEnt* ent, void*, bool)
+#endif
+{
+#if RAT || ROTU
     xBaseEnable(ent);
 
     if ((ent->baseType == eBaseTypeStatic || ent->baseType == eBaseTypeRubbleChunk) && ((zEntSimpleObj*)ent)->destructible) {
+#else
+    if (ent->baseType == eBaseTypeStatic && ((zEntSimpleObj*)ent)->destructible) {
+#endif
         F32 params[4] = { 10000000.0f };
 
+#if RAT || ROTU
         S32 runningThrowIndex = zThrowableSystemFindRunningThrow(ent);
         if (runningThrowIndex != -1) {
             DestroyThrow(runningThrows[runningThrowIndex]);
         }
-
+#endif
         zEntEvent(ent, eEventHit, params);
 
         return 0;

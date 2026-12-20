@@ -12,7 +12,7 @@
 static zCompSteeringFlockingParams gDefaultFlockingParams;
 
 #if RT_FIRST_PLAYABLE
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zCompSteeringFlockingParams::AddTweaks(const char* parentName, const char* branchName)
 {
     char prefix[256];
@@ -58,7 +58,6 @@ void zCompSteeringFlocking::Attached()
     if (flockingParameters == NULL) {
         flockingParameters = &gDefaultFlockingParams;
     }
-
     zCompSteeringBasic::Attached();
 }
 
@@ -85,7 +84,6 @@ void zCompSteeringFlocking::Reset()
     zCompSteeringBasic::Reset();
 }
 #endif
-
 void zCompSteeringFlocking::Update(xScene* xscn, F32 dt)
 {
     zCompSteeringBasic::Update(xscn, dt);
@@ -269,7 +267,6 @@ void zCompSteeringFlocking::GetSeperationForce(xVec3& SeperationForce, zSteering
         if (&gNeighbourNPCs[i] == owner) {
             continue;
         }
-
         zICompNPCEntity* curNeighbourEntity = gNeighbourNPCs[i].GetEntityComponent();
         neighbourEntityPos = curNeighbourEntity->GetPosition();
 

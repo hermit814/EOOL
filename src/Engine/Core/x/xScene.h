@@ -15,6 +15,7 @@ struct xScene;
 struct xSerial;
 struct xSphere;
 
+// GUESSED NAMES
 typedef xBase*(*xSceneResolvIDCallback)(U32);
 typedef char*(*xSceneBase2NameCallback)(xBase*);
 typedef char*(*xSceneID2NameCallback)(U32);
@@ -76,6 +77,8 @@ struct xNearFloorPoly
     void* optr;
     xModelInstance* mptr;
 };
+
+extern xScene* g_xSceneCur;
 
 #if RAT || ROTU
 void xSceneInit(xScene* sc, U16 numTrigs, U16 numSpecialTrigs, U16 numStats, U16 numDyns, U16 numNpcs);

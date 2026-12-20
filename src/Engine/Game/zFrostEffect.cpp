@@ -15,7 +15,7 @@
 
 #include "decomp.h"
 
-#define MAX_ICICLES 128
+#define MAX_ICICLES 128 // GUESSED NAME
 
 namespace
 {
@@ -112,16 +112,13 @@ void zFrostEffect::_ApplyFrost(xRay3& ray, F32 emitRate, F32 emitDistance)
     if (emitRate < 0.0f) {
         emitRate = FROST_EFFECT_EMIT_RATE;
     }
-
     if (sEmitTimer < emitRate) {
         return;
     }
-
     sEmitTimer = 0.0f;
     if (!emitDistance) {
         emitDistance = MAX_DECAL_CAST_DIST;
     }
-
     xASSERT_FMT_L(187, mDecalEmitContext.texture, "Could not find texture 0x%X for the frost decal.", HASH_frost_decal);
 
     F32 decalSize = xrand_RandomFloatRange(DECAL_MIN_SIZE, DECAL_MAX_SIZE);
@@ -136,7 +133,6 @@ void zFrostEffect::_ApplyFrost(xRay3& ray, F32 emitRate, F32 emitDistance)
 
     xMat3x3 rotZ;
     xMat3x3RotZ(&rotZ, 2.0f * M_PI * xrand_RandomFloat());
-
     xMat4x3 rotMat;
     xMat4x3RMul3x3(&rotMat, &rotZ, &mat);
 
@@ -205,8 +201,8 @@ void zFrostIcicle::DecalCreateAtomicCB(RpAtomic* atomic, const xMat4x3* driver, 
     S32 tri_size = RpGeometryGetNumTriangles(geom);
 
     for (S32 i = 0; i < tri_size; i++, tris++) {
-        ProcessTriangle(&verts[tris->vertIndex[0]], &verts[tris->vertIndex[1]], &verts[tris->vertIndex[2]], driver,
-                        driver_ent, context);
+        ProcessTriangle(&verts[tris->vertIndex[0]], &verts[tris->vertIndex[1]],
+                        &verts[tris->vertIndex[2]], driver, driver_ent, context);
     }
 }
 
@@ -214,8 +210,8 @@ void zFrostIcicle::DecalCreateVertListCB(const xVec3* verts, const U16* vertInde
                                          const xMat4x3* driver, const xEnt* driver_ent, void* context)
 {
     for (S32 i = 0; i < vertIndexSize; i += 3) {
-        ProcessTriangle(&verts[vertIndexes[i]], &verts[vertIndexes[i + 1]], &verts[vertIndexes[i + 2]], driver,
-                        driver_ent, context);
+        ProcessTriangle(&verts[vertIndexes[i]], &verts[vertIndexes[i + 1]],
+                        &verts[vertIndexes[i + 2]], driver, driver_ent, context);
     }
 }
 

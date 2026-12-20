@@ -26,12 +26,13 @@
 #include "zPlayer.h"
 #include "zTurretSmoke.h"
 
-#define NUM_LASER_OFFSETS 4
+#define NUM_LASER_OFFSETS 4 // GUESSED NAME
 
 namespace {
 
 struct BomberParams
 {
+    // GUESSED NAMES
     xVec3 laserOffsets[NUM_LASER_OFFSETS];
     xVec3 lightTagOffset;
     F32 chaseStartDelay;
@@ -50,7 +51,7 @@ struct BomberParams
     void SetupAssets()
     {
         if (!glareRaster) {
-            RwTexture* texture = (RwTexture*)xSTFindAsset(glareTextureID, NULL);
+            RwTexture* texture = (RwTexture*)xSTFindAsset(glareTextureID);
             if (texture) {
                 glareRaster = texture->raster;
             } else {
@@ -141,6 +142,7 @@ public:
     xVec3 GetSmokePos();
     void NewMoveToPoint(bool init);
 
+    // GUESSED NAMES
     bool negateAngle;
     xVec3 moveToPoint;
     U32 smokeHandle;
@@ -159,6 +161,7 @@ public:
     virtual bool TimeExpired();
     virtual void EndUpdate(F32 dt);
 
+    // GUESSED NAMES
     F32 chaseTimer;
     F32 lightTimer;
     xLight* light;
@@ -186,6 +189,7 @@ public:
 
     U32 IsTimerUp(xAnimTransition*, xAnimSingle*);
 
+    // GUESSED NAMES
     F32 pauseTimer;
     F32 angle;
     S32 decalEmitted;
@@ -461,13 +465,13 @@ void zNPCBomberMeleeAttack::setup()
     decalContext.uv[0].assign(0.0f, 0.0f);
     decalContext.uv[1].assign(1.0f, 1.0f);
     if (zNPCLevelSpecificIsIceLevel()) {
-        decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_crater_decal_icy"), NULL);
+        decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_crater_decal_icy"));
     }
     if (zNPCLevelSpecificIsMetalLevel()) {
-        decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_crater_decal_metal"), NULL);
+        decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_crater_decal_metal"));
     }
     if (zNPCLevelSpecificIsDirtLevel()) {
-        decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_crater_decal"), NULL);
+        decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_crater_decal"));
     }
     decalContext.curve = &decalResponseCurve;
     decalContext.life = 5.0f;
@@ -1326,7 +1330,7 @@ void zNPCBomber::cinfxCraterDecalAnimate(const zCutsceneMgr*, NCINEntry* fxrec, 
         cinfxDrillCrater.blend_mode = xDecal::BLEND_MODE_AVERAGE;
         cinfxDrillCrater.uv[0].assign(0.0f, 0.0f);
         cinfxDrillCrater.uv[1].assign(1.0f, 1.0f);
-        cinfxDrillCrater.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_crater_decal"), NULL);
+        cinfxDrillCrater.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_crater_decal"));
         cinfxDrillCrater.curve = &cinfxDrillCraterResponseCurve;
         cinfxDrillCrater.life = 5.0f;
         cinfxDrillCrater.max_dist = 3.0f;

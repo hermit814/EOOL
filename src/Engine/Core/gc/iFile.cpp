@@ -15,7 +15,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAX_FILE_QUEUE 4
+#define MAX_FILE_QUEUE 4 // GUESSED NAME
 
 struct file_queue_record
 {
@@ -44,7 +44,11 @@ void iFileExit()
 {
 }
 
+#if RAT || ROTU
 U32* iFileLoad(const char* name, U32* buffer, U32* size, S32 flags)
+#else
+U32* iFileLoad(const char* name, U32* buffer, U32* size)
+#endif
 {
     char fullpath[IFILE_NAMELEN_MAX];
     xFile file;
@@ -52,14 +56,16 @@ U32* iFileLoad(const char* name, U32* buffer, U32* size, S32 flags)
     iFileFullPath(name, fullpath);
 
     // BUG: opens name, not fullpath
+#if RAT || ROTU
     U32 failure = iFileOpen(name, flags | IFILE_FULLPATH, &file);
     if (failure)
         return NULL;
+#else
+    iFileOpen(name, IFILE_FULLPATH, &file);
+#endif
     U32 fsize = iFileGetSize(&file);
-
-    if (*size) {
+    if (*size) { // FAKEMATCH: invented condition
     }
-
     fsize += 31;
     fsize &= ~31;
     if (!buffer) {
@@ -178,7 +184,6 @@ S32 iFileSeek(xFile* file, S32 offset, S32 whence)
         real_offset = offset;
         break;
     }
-
     ps->real_pos = real_offset;
     return ps->real_pos;
 }
@@ -197,7 +202,6 @@ U32 iFileRead(xFile* file, void* buf, U32 size)
     xASSERT_L(407, file != NULL);
     xASSERT_L(408, buf != NULL);
     xASSERT_L(409, ps->flags & IFILE_OPENED);
-
 #if !MASTER
     if (ps->flags & IFILE_HOST_IO) {
         U32 numItemsRead = fread(buf, 1, size, (FILE*)ps->fd);
@@ -211,19 +215,27 @@ U32 iFileRead(xFile* file, void* buf, U32 size)
     iFileSeek(file, file->ps.real_pos, SEEK_SET);
     iFileSyncAsyncReadActive = TRUE;
 
+#if IN_JUL19
+    iFileReadAsync(file, buf, size, ifilereadCB);
+#else
     for (;;) {
         S32 result = iFileReadAsync(file, buf, size, ifilereadCB);
         if (result != -1) {
             break;
         }
 
+#if RAT || ROTU
         xPadUpdateAllPads(SECS_PER_VBLANK);
+#endif
         iTRC_CHECK_L(433);
         iFileAsyncService();
     }
+#endif
 
     while (iFileSyncAsyncReadActive) {
+#if RAT || ROTU
         xPadUpdateAllPads(SECS_PER_VBLANK);
+#endif
         iTRC_CHECK_L(441);
         iFileAsyncService();
     }
@@ -286,7 +298,6 @@ static void async_cb(s32 result, DVDFileInfo* finfo)
         next_read += 31;
         next_read &= ~31;
     }
-
     p = (char*)fq->buf;
     p += fq->cur_read;
     DVDReadAsync(&fq->finfo->ps.file, p, next_read, fq->finfo->ps.real_pos + fq->cur_read, async_cb);
@@ -314,7 +325,6 @@ S32 iFileReadAsync(xFile* file, void* buf, U32 asize, iFileReadAsyncCallback dcb
             s32 read_size = 32;
             u32 key = fopcount++;
             key <<= 2;
-
             fq.finfo = file;
             fq.buf = buf;
             fq.read_size = asize;
@@ -327,11 +337,10 @@ S32 iFileReadAsync(xFile* file, void* buf, U32 asize, iFileReadAsyncCallback dcb
                 read_size += 3;
                 read_size &= ~3;
             }
-
             file->ps.file.cb.userData = (void*)i;
             DVDReadAsync(&file->ps.file, buf, read_size, file->ps.real_pos, async_cb);
             file->ps.akey = key + i;
-            return (S32)key + i;
+            return (S32)key + i; // FAKEMATCH: cast
         }
     }
     return -1;
@@ -340,7 +349,6 @@ S32 iFileReadAsync(xFile* file, void* buf, U32 asize, iFileReadAsyncCallback dcb
 IFILE_READSECTOR_STATUS iFileReadAsyncStatus(S32 key, S32* bytes_read)
 {
     u32 i = (u32)key & 3;
-
     if (key != file_queue[i].key) {
         return IFILE_RDSTAT_EXPIRED;
     }
@@ -376,6 +384,9 @@ U32 iFileClose(xFile* file)
     }
 #endif
 
+#if !RAT && !ROTU
+    DVDClose(&ps->file);
+#endif
     S32 ret = DVDClose(&ps->file);
     if (!ret) {
         return 1;
@@ -447,7 +458,11 @@ void iFileSetPath(const char* path)
     U32 len = strlen(path);
     xASSERT_L(947, len+1 < sizeof(gHostPath));
 
+#if RAT || ROTU
     iprintf("iFileSetPath:  \"%s\"\n", path);
+#else
+    printf("iFileSetPath:  \"%s\"\n", path);
+#endif
     strcpy(gHostPath, path);
     if (len && gHostPath[len - 1] != '/' && gHostPath[len - 1] != '\\') {
         gHostPath[len] = '/';

@@ -3,6 +3,11 @@
 
 #include "xMath3.h"
 
+#if RAT
+// ADDED (evilengine, --allgames): Ratatouille has this class in zNPCNavigation.h
+#include "zNPCNavigation.h"
+#else
+#line 6
 class zNPCJump
 {
     bool active;
@@ -27,5 +32,8 @@ public:
     F32 GetTimeRemaining() const { return totalTime - time; }
     F32 GetHorizontalSpeed() const { return speed; }
 };
+#endif
+#line 30
 
 #endif
+#line 32

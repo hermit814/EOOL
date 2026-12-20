@@ -28,7 +28,9 @@ struct xFXRing
     U8 u_repeat;
     U8 v_repeat;
     xFXRing** parent;
+#if !IN_JUL19
     RwRaster* rast_ring;
+#endif
 };
 
 extern RpAtomicCallBackRender gAtomicRenderCallBack;
@@ -78,7 +80,7 @@ RpWorld* xFXanimUVWorldSectorSetup(RpWorld* world); // UNUSED
 S32 xFXanimUVCreate();
 void xFXanimUVDestroy(); // UNUSED
 
-#define MAX_ACTIVITIES 32
+#define MAX_ACTIVITIES 32 // GUESSED NAME
 
 struct xFXRibbon
 {
@@ -93,6 +95,7 @@ struct xFXRibbon
         F32 alpha;
     };
 
+    // GUESSED NAMES
     typedef tier_queue<joint_data> joint_queue;
     typedef joint_queue::iterator joint_iterator;
 
@@ -139,6 +142,9 @@ struct xFXRibbon
     bool valid() const { return cfg && cfg->curve_size > 0 && cfg->life_time > 0.0f; }
 
     bool visible() const { return act != NULL; }
+#if IN_JUL19
+    const config_type* get_config() const { return cfg; }
+#endif
 
     size_t size() const { return (act == NULL) ? 0 : act->joints.size(); }
     bool empty() const { return (act == NULL) ? true : act->joints.empty(); }
@@ -160,7 +166,7 @@ struct xFXRibbon
     void eval_joint(const joint_data& joint, xColor& color, F32& width);
 
 #if DEBUG || RELEASE
-    typedef void (*tweaked_callback)(xFXRibbon&, void*);
+    typedef void (*tweaked_callback)(xFXRibbon&, void*); // GUESSED NAME
 
     void add_tweaks(const char* debug_name, const char* tweak_prefix, tweaked_callback tweaked, void* context);
     void add_spiral_tweaks();

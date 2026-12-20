@@ -13,14 +13,47 @@ class EnergyPulseSystem : public RegisterOnFirstEmitSystem<zParticleUVStaticTile
         XSTRHASH(texture_name_hash, "electricity", HASH_electricity);
         RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
-        xASSERT_DESIGN_L(46, texture != NULL, "The texture asset for the EnergyPulseSystem is missing.  Include texture asset 'electricity' in the level.");
+        xASSERT_DESIGN_L(46, texture != NULL,
+                         "The texture asset for the EnergyPulseSystem is missing.  Include texture asset 'electricity' in the level.");
 
-        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, ptank_pool::FLAG_BRIGHT, NULL, texture, "zParticleFXCommon:EnergyPulse");
+        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, ptank_pool::FLAG_BRIGHT,
+                                       NULL, texture, "zParticleFXCommon:EnergyPulse");
     }
 };
 
 static EnergyPulseSystem energy_pulse_system;
 
+#if IN_JUL19
+void zParticleFXCommon_EmitEnergyPulse(F32 num_particles, const xVec3& pos, const xVec3& dir, F32 base_radius, F32 base_time, F32 base_rise)
+#else
+void zParticleFXCommon_EmitEnergyPulse(F32 num_particles, const xVec3& pos, const xVec3& dir, F32 base_radius, F32 base_time, F32 base_rise, F32 radius)
+#endif
+{
+    EnergyPulseSystem::EmitState emit_state;
+
+#if IN_JUL19
+    emit_state.radius = 0.4f;
+#else
+    emit_state.radius = radius;
+#endif
+    emit_state.start = pos;
+    emit_state.life = 0.7f * base_time;
+    emit_state.life_rand = 0.3f * base_time;
+    emit_state.dist = 0.0f;
+    emit_state.dist_rand = base_radius;
+#if IN_JUL19
+    xMat3x3LookVec(emit_state.dir, emit_state.plane_x, emit_state.plane_y); // BUG: dir not set yet
+#else
+    xMat3x3LookVec(dir, emit_state.plane_x, emit_state.plane_y);
+#endif
+    emit_state.dir = dir;
+    emit_state.out = 0.7f * base_rise;
+    emit_state.out_rand = 0.3f * base_rise;
+
+    energy_pulse_system.Emit(num_particles, emit_state);
+}
+
+// GUESSED NAMES
 typedef zParticlePoolType<ptank_pool__pos_color_size, zParticleBase> pos_color_size_particle;
 typedef zParticleRadiusPercent<pos_color_size_particle> radius_percent_particle;
 
@@ -31,15 +64,37 @@ class RubbleSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeSurfac
         XSTRHASH(texture_name_hash, "Rubble_Sprite", HASH_Rubble_Sprite);
         RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
-        xASSERT_DESIGN_L(116, texture != NULL, "The texture asset for the RubbleSystem is missing.  Include texture asset 'Rubble_Sprite' in the level.");
+        xASSERT_DESIGN_L(116, texture != NULL,
+                         "The texture asset for the RubbleSystem is missing.  Include texture asset 'Rubble_Sprite' in the level.");
 
-        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, 0, NULL, texture, "zParticleFxCommon:Rubble");
+        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, 0, NULL, texture,
+                                       "zParticleFxCommon:Rubble");
     }
 };
 
 static RubbleSystem rubble_system;
 
-typedef zParticleMoverLinearVel<radius_percent_particle> linear_vel_particle;
+void zParticleFXCommon_EmitRubble(F32 num_particles, const xVec3& pos, const xVec3& normal, F32 vel, F32 gravity, F32 angle, F32 lifetime, F32 start_radius, F32 end_radius)
+{
+    RubbleSystem::EmitState emit_state;
+
+    emit_state.radius_start = start_radius;
+    emit_state.radius_end = end_radius;
+    emit_state.vel = 0.7f * vel;
+    emit_state.vel_rand = 0.3f * vel;
+    emit_state.start = pos;
+    emit_state.life = lifetime;
+    emit_state.life_rand = 0.0f;
+    emit_state.gravity = gravity;
+    xMat3x3LookVec(normal, emit_state.plane_x, emit_state.plane_y);
+    emit_state.dir = normal;
+    emit_state.out = 0.0f;
+    emit_state.out_rand = icos(angle);
+
+    rubble_system.Emit(num_particles, emit_state);
+}
+
+typedef zParticleMoverLinearVel<radius_percent_particle> linear_vel_particle; // GUESSED NAME
 
 class FlameConeSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeVolume<zParticleColorToBlackFadeOut<linear_vel_particle> >, FlameConeSystem>
 {
@@ -48,13 +103,34 @@ class FlameConeSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeVol
         XSTRHASH(texture_name_hash, "procedural_flame", HASH_procedural_flame);
         RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
-        xASSERT_DESIGN_L(187, texture != NULL, "The texture asset for the FlameConeSystem is missing.  Include texture asset 'procedural_flame' in the level.");
+        xASSERT_DESIGN_L(187, texture != NULL,
+                         "The texture asset for the FlameConeSystem is missing.  Include texture asset 'procedural_flame' in the level.");
 
-        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, ptank_pool::FLAG_BRIGHT, NULL, texture, "zParticleFXCommon:FireCone");
+        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, ptank_pool::FLAG_BRIGHT, NULL,
+                                       texture, "zParticleFXCommon:FireCone");
     }
 };
 
 static FlameConeSystem flame_cone_system;
+
+void zParticleFXCommon_EmitFlameCone(F32 num_particles, const xVec3& pos, const xVec3& normal, F32 vel, F32 angle, F32 lifetime)
+{
+    FlameConeSystem::EmitState emit_state;
+
+    emit_state.radius_start = 0.5f;
+    emit_state.radius_end = 2.0f;
+    emit_state.start = pos;
+    emit_state.life = lifetime;
+    emit_state.life_rand = 0.0f;
+    emit_state.vel = vel;
+    emit_state.vel_rand = 0.0f;
+    emit_state.initial_color = 200.0f;
+    emit_state.initial_alpha = 200.0f;
+    emit_state.dir = normal;
+    emit_state.dir_random = isin(angle) / (icos(angle) + isin(angle));
+
+    flame_cone_system.Emit(num_particles, emit_state);
+}
 
 class SmokePuffSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeVolume<zParticleColorToBlackFadeOut<linear_vel_particle> >, SmokePuffSystem>
 {
@@ -64,9 +140,11 @@ class SmokePuffSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeVol
         XSTRHASH(texture_name_hash, "Particle_cloud", HASH_procedural_flame);
         RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
-        xASSERT_DESIGN_L(260, texture != NULL, "The texture asset for the SmokePuffSystem is missing.  Include texture asset 'Particle_cloud' in the level.");
+        xASSERT_DESIGN_L(260, texture != NULL,
+                         "The texture asset for the SmokePuffSystem is missing.  Include texture asset 'Particle_cloud' in the level.");
 
-        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, 0, NULL, texture, "zParticleFXCommon:SmokePuff");
+        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, 0, NULL, texture,
+                                       "zParticleFXCommon:SmokePuff");
     }
 };
 
@@ -79,13 +157,32 @@ class LavaDripSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeVolu
         XSTRHASH(texture_name_hash, "spark_single_muzzle", HASH_spark_single_muzzle);
         RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
-        xASSERT_DESIGN_L(332, texture != NULL, "The texture asset for the LavaDripSystem is missing.  Include texture asset 'spark_single_muzzle' in the level.");
+        xASSERT_DESIGN_L(332, texture != NULL,
+                         "The texture asset for the LavaDripSystem is missing.  Include texture asset 'spark_single_muzzle' in the level.");
 
-        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, ptank_pool::FLAG_BRIGHT, NULL, texture, "zParticleFXCommon:LavaDrip");
+        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, ptank_pool::FLAG_BRIGHT, NULL,
+                                       texture, "zParticleFXCommon:LavaDrip");
     }
 };
 
 static LavaDripSystem lava_drip_system;
+
+void zParticleFXCommon_EmitLavaDrip(F32& num_particles, const xVec3& pos, const xVec3& normal, F32 lifetime)
+{
+    LavaDripSystem::EmitState emit_state;
+
+    emit_state.radius_start = 0.15f;
+    emit_state.radius_end = 0.2f;
+    xVEC3ADDSCALEDFN(emit_state.start, pos, normal, 0.02f);
+    emit_state.life = lifetime;
+    emit_state.life_rand = 0.0f;
+    emit_state.vel = 0.4f;
+    emit_state.vel_rand = 0.0f;
+    xVec3Init(emit_state.dir, 0.0f, -1.0f, 0.0f);
+    emit_state.dir_random = 0.02f;
+
+    lava_drip_system.Emit(num_particles, emit_state);
+}
 
 class SparkSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeVolume<zParticleColorWhiteFadeOut<zParticleMoverGravity<zParticleRadiusConst<pos_color_size_particle> > > >, SparkSystem>
 {
@@ -94,13 +191,32 @@ class SparkSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeVolume<
         XSTRHASH(texture_name_hash, "spark_single_muzzle", HASH_spark_single_muzzle);
         RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
-        xASSERT_DESIGN_L(400, texture != NULL, "The texture asset for the SparkSystem is missing.  Include texture asset 'spark_single_muzzle' in the level.");
+        xASSERT_DESIGN_L(400, texture != NULL,
+                         "The texture asset for the SparkSystem is missing.  Include texture asset 'spark_single_muzzle' in the level.");
 
-        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, 0, NULL, texture, "zParticleFXCommon:Spark");
+        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, 0, NULL, texture,
+                                       "zParticleFXCommon:Spark");
     }
 };
 
 static SparkSystem spark_system;
+
+void zParticleFXCommon_EmitSparks(F32 num_particles, const xVec3& pos, const xVec3& normal, F32 vel_min, F32 vel_vary, F32 gravity, F32 angle, F32 life_min, F32 life_vary)
+{
+    SparkSystem::EmitState emit_state;
+
+    emit_state.radius = 0.15f;
+    emit_state.vel = vel_min;
+    emit_state.vel_rand = vel_vary;
+    emit_state.start = pos;
+    emit_state.life = life_min;
+    emit_state.life_rand = life_vary;
+    emit_state.gravity = gravity;
+    emit_state.dir = normal;
+    emit_state.dir_random = isin(angle) / (icos(angle) + isin(angle));
+
+    spark_system.Emit(num_particles, emit_state);
+}
 
 void zParticleFXCommon_SceneInit()
 {

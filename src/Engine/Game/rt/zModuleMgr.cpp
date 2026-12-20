@@ -11,7 +11,7 @@
 #include "zModuleMgr_Registry.h"
 #include "zScene.h"
 
-#define MAX_MODULES 32
+#define MAX_MODULES 32 // GUESSED NAME
 
 static st_XORDEREDARRAY g_modlist;
 static st_XORDEREDARRAY g_modlistUpdateSort;
@@ -19,9 +19,9 @@ static st_XORDEREDARRAY g_modlistRenderSort;
 
 void zModule::Mgr_Startup()
 {
-    XOrdInit(&g_modlist, MAX_MODULES xMEMTAG(, eMemMgrTag_OrdArrayMgr));
-    XOrdInit(&g_modlistUpdateSort, MAX_MODULES xMEMTAG(, eMemMgrTag_OrdArrayMgr));
-    XOrdInit(&g_modlistRenderSort, MAX_MODULES xMEMTAG(, eMemMgrTag_OrdArrayMgr));
+    XOrdInit(&g_modlist, MAX_MODULES, eMemMgrTag_OrdArrayMgr);
+    XOrdInit(&g_modlistUpdateSort, MAX_MODULES, eMemMgrTag_OrdArrayMgr);
+    XOrdInit(&g_modlistRenderSort, MAX_MODULES, eMemMgrTag_OrdArrayMgr);
 
     zModuleMgr_Registry_Startup();
 }

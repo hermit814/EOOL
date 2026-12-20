@@ -12,6 +12,7 @@
 
 struct zNPCBlurDriver
 {
+    // GUESSED NAMES
     U32 animID;
     F32 spin;
     S32 type;
@@ -97,7 +98,7 @@ zNPCBlurInstance* zNPCBlurFXAddInstance(S32 type, U32 modelID, S32 boneIndex, F3
     zNPCBlurInstance* inst = (zNPCBlurInstance*)xMEMALLOC(sizeof(zNPCBlurInstance), 0, eMemMgrTag_NPCFX, 0);
 
     inst->type = type;
-    inst->data = (RpAtomic*)xSTFindAsset(modelID, NULL);
+    inst->data = (RpAtomic*)xSTFindAsset(modelID);
     inst->model = NULL;
     inst->modelID = modelID;
     inst->spin = 0.0f;

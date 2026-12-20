@@ -9,6 +9,7 @@
 #include <rpworld.h>
 #include <rpptank.h>
 
+// GUESSED NAME
 #define xIF_SPHERE_VISIBLE(c, r)                \
     RwSphere worldsph;                          \
     worldsph.center = (c);                      \
@@ -98,7 +99,6 @@ struct ptank_pool__color_mat : ptank_pool
             color = (xColor*)((U8*)color + stride_color);
             mat = (xMat4x3*)((U8*)mat + stride_mat);
         }
-
         used++;
     }
 
@@ -109,7 +109,6 @@ struct ptank_pool__color_mat : ptank_pool
         RpPTankLockStruct ls_color, ls_mat;
         RpPTankAtomicLock(ptank, &ls_color, rpPTANKLFLAGCOLOR, rpPTANKLOCKWRITE);
         RpPTankAtomicLock(ptank, &ls_mat, rpPTANKLFLAGMATRIX, rpPTANKLOCKWRITE);
-
         color = (xColor*)ls_color.data;
         mat = (xMat4x3*)ls_mat.data;
         stride_color = ls_color.stride;
@@ -117,7 +116,7 @@ struct ptank_pool__color_mat : ptank_pool
     }
 };
 
-#define FPTANK_FIELDS_color_mat(F) F(xColor, color) F(xMat4x3, mat)
+#define FPTANK_FIELDS_color_mat(F) F(xColor, color) F(xMat4x3, mat) // GUESSED NAME
 
 struct ptank_pool__color_mat_uv2 : ptank_pool
 {
@@ -142,7 +141,6 @@ struct ptank_pool__color_mat_uv2 : ptank_pool
             mat = (xMat4x3*)((U8*)mat + stride_mat);
             uv = (xVec2*)((U8*)uv + stride_uv);
         }
-
         used++;
     }
 
@@ -154,7 +152,6 @@ struct ptank_pool__color_mat_uv2 : ptank_pool
         RpPTankAtomicLock(ptank, &ls_color, rpPTANKLFLAGCOLOR, rpPTANKLOCKWRITE);
         RpPTankAtomicLock(ptank, &ls_mat, rpPTANKLFLAGMATRIX, rpPTANKLOCKWRITE);
         RpPTankAtomicLock(ptank, &ls_uv, rpPTANKLFLAGVTX2TEXCOORDS, rpPTANKLOCKWRITE);
-
         color = (xColor*)ls_color.data;
         mat = (xMat4x3*)ls_mat.data;
         uv = (xVec2*)ls_uv.data;
@@ -166,7 +163,11 @@ struct ptank_pool__color_mat_uv2 : ptank_pool
 
 struct ptank_pool__pos_color_size : ptank_pool
 {
-    enum { GROUP_TYPE = PGT_POS_COLOR_SIZE };
+#if IN_JUL19
+    static ptank_group_type GetType() { return PGT_POS_COLOR_SIZE; }
+#else
+    enum { GROUP_TYPE = PGT_POS_COLOR_SIZE }; // GUESSED NAME
+#endif
 
     xVec3* pos;
     xColor* color;
@@ -189,7 +190,6 @@ struct ptank_pool__pos_color_size : ptank_pool
             color = (xColor*)((U8*)color + stride_color);
             size = (xVec2*)((U8*)size + stride_size);
         }
-
         used++;
     }
 
@@ -201,7 +201,6 @@ struct ptank_pool__pos_color_size : ptank_pool
         RpPTankAtomicLock(ptank, &ls_pos, rpPTANKLFLAGPOSITION, rpPTANKLOCKWRITE);
         RpPTankAtomicLock(ptank, &ls_color, rpPTANKLFLAGCOLOR, rpPTANKLOCKWRITE);
         RpPTankAtomicLock(ptank, &ls_size, rpPTANKLFLAGSIZE, rpPTANKLOCKWRITE);
-
         pos = (xVec3*)ls_pos.data;
         color = (xColor*)ls_color.data;
         size = (xVec2*)ls_size.data;
@@ -211,11 +210,15 @@ struct ptank_pool__pos_color_size : ptank_pool
     }
 };
 
-#define FPTANK_FIELDS_pos_color_size(F) F(xVec3, pos) F(xColor, color) F(xVec2, size)
+#define FPTANK_FIELDS_pos_color_size(F) F(xVec3, pos) F(xColor, color) F(xVec2, size) // GUESSED NAME
 
 struct ptank_pool__pos_color_size_uv2 : ptank_pool
 {
-    enum { GROUP_TYPE = PGT_POS_COLOR_SIZE_UV2 };
+#if IN_JUL19
+    static ptank_group_type GetType() { return PGT_POS_COLOR_SIZE_UV2; }
+#else
+    enum { GROUP_TYPE = PGT_POS_COLOR_SIZE_UV2 }; // GUESSED NAME
+#endif
 
     xVec3* pos;
     xColor* color;
@@ -241,7 +244,6 @@ struct ptank_pool__pos_color_size_uv2 : ptank_pool
             size = (xVec2*)((U8*)size + stride_size);
             uv = (xVec2*)((U8*)uv + stride_uv);
         }
-
         used++;
     }
 
@@ -254,7 +256,6 @@ struct ptank_pool__pos_color_size_uv2 : ptank_pool
         RpPTankAtomicLock(ptank, &ls_color, rpPTANKLFLAGCOLOR, rpPTANKLOCKWRITE);
         RpPTankAtomicLock(ptank, &ls_size, rpPTANKLFLAGSIZE, rpPTANKLOCKWRITE);
         RpPTankAtomicLock(ptank, &ls_uv, rpPTANKLFLAGVTX2TEXCOORDS, rpPTANKLOCKWRITE);
-
         pos = (xVec3*)ls_pos.data;
         color = (xColor*)ls_color.data;
         size = (xVec2*)ls_size.data;
@@ -266,10 +267,16 @@ struct ptank_pool__pos_color_size_uv2 : ptank_pool
     }
 };
 
-#define FPTANK_FIELDS_pos_color_size_uv2(F) F(xVec3, pos) F(xColor, color) F(xVec2, size) F(xVec2, uv)
+#define FPTANK_FIELDS_pos_color_size_uv2(F) F(xVec3, pos) F(xColor, color) F(xVec2, size) F(xVec2, uv) // GUESSED NAME
 
 struct ptank_pool__pos_color_size_rot : ptank_pool
 {
+#if IN_JUL19
+    static ptank_group_type GetType() { return PGT_POS_COLOR_SIZE_ROT; }
+#else
+    enum { GROUP_TYPE = PGT_POS_COLOR_SIZE_ROT }; // GUESSED NAME
+#endif
+
     xVec3* pos;
     xColor* color;
     xVec2* size;
@@ -294,7 +301,6 @@ struct ptank_pool__pos_color_size_rot : ptank_pool
             size = (xVec2*)((U8*)size + stride_size);
             rot = (F32*)((U8*)rot + stride_rot);
         }
-
         used++;
     }
 
@@ -313,7 +319,6 @@ struct ptank_pool__pos_color_size_rot : ptank_pool
         RpPTankAtomicLock(ptank, &ls_color, rpPTANKLFLAGCOLOR, rpPTANKLOCKWRITE);
         RpPTankAtomicLock(ptank, &ls_size, rpPTANKLFLAGSIZE, rpPTANKLOCKWRITE);
         RpPTankAtomicLock(ptank, &ls_rot, rpPTANKLFLAG2DROTATE, rpPTANKLOCKWRITE);
-
         pos = (xVec3*)ls_pos.data;
         color = (xColor*)ls_color.data;
         size = (xVec2*)ls_size.data;
@@ -354,7 +359,6 @@ struct ptank_pool__pos_color_size_rot_uv2 : ptank_pool
             rot = (F32*)((U8*)rot + stride_rot);
             uv = (xVec2*)((U8*)uv + stride_uv);
         }
-
         used++;
     }
 
@@ -374,7 +378,6 @@ struct ptank_pool__pos_color_size_rot_uv2 : ptank_pool
         RpPTankAtomicLock(ptank, &ls_size, rpPTANKLFLAGSIZE, rpPTANKLOCKWRITE);
         RpPTankAtomicLock(ptank, &ls_rot, rpPTANKLFLAG2DROTATE, rpPTANKLOCKWRITE);
         RpPTankAtomicLock(ptank, &ls_uv, rpPTANKLFLAGVTX2TEXCOORDS, rpPTANKLOCKWRITE);
-
         pos = (xVec3*)ls_pos.data;
         color = (xColor*)ls_color.data;
         size = (xVec2*)ls_size.data;
@@ -388,18 +391,21 @@ struct ptank_pool__pos_color_size_rot_uv2 : ptank_pool
     }
 };
 
-#define FPTANK_FIELDS_pos_color_size_rot_uv2(F) F(xVec3, pos) F(xColor, color) F(xVec2, size) F(F32, rot) F(xVec2, uv)
+#define FPTANK_FIELDS_pos_color_size_rot_uv2(F) F(xVec3, pos) F(xColor, color) F(xVec2, size) F(F32, rot) F(xVec2, uv) // GUESSED NAME
 
+// GUESSED NAMES
 #define _FPTANK_BIND(T, f) T* pool_##f = _fptank_pool.f;
 #define _FPTANK_LOAD(T, f) pool_##f = _fptank_pool.f;
 #define _FPTANK_STEP(T, f) pool_##f = (T*)((U8*)pool_##f + _fptank_pool.stride_##f);
 #define _FPTANK_STORE(T, f) _fptank_pool.f = pool_##f;
 
+// GUESSED NAME
 #define FPTANK_BEGIN(type, apool)                                                                 \
     ptank_pool__##type& _fptank_pool = (ptank_pool__##type&)(apool);                              \
     S32 _fptank_used = _fptank_pool.used;                                                         \
     FPTANK_FIELDS_##type(_FPTANK_BIND)
 
+// GUESSED NAME
 #define FPTANK_NEXT(type)                       \
     if (_fptank_used >= BLOCK_SIZE) {           \
         _fptank_pool.used = _fptank_used;       \
@@ -414,6 +420,7 @@ struct ptank_pool__pos_color_size_rot_uv2 : ptank_pool
         FPTANK_FIELDS_##type(_FPTANK_STEP)      \
     }
 
+// GUESSED NAME
 #define FPTANK_END(type)                        \
     _fptank_pool.used = _fptank_used;           \
     FPTANK_FIELDS_##type(_FPTANK_STORE)

@@ -26,7 +26,9 @@ extern bool sRenderAlpha;
 extern bool sRenderClones;
 extern RpAtomic* gxModelBucketProfileModel;
 extern U32 gxModelBucketProfileCount;
+#endif
 
+#if DEBUG || RELEASE || IN_JUL19
 U32 xModelBucket_HackPipeFlags(RpAtomic* data, U32 pipeFlags, U32 aid);
 #else
 inline U32 xModelBucket_HackPipeFlags(RpAtomic* data, U32 pipeFlags, U32 aid)
@@ -43,7 +45,13 @@ void xModelBucket_InsertBucket(RpAtomic* data, xModelPipe& pipe, U32 subObjects)
 void xModelBucket_Init();
 xModelBucket** xModelBucket_GetBuckets(RpAtomic* data);
 void xModelBucket_Begin();
+#if !RAT && !ROTU
+#define xModelBucket_Add(minst, unused) xModelBucket_Add(minst) // ALIAS (evilengine)
+#endif
 void xModelBucket_Add(xModelInstance* minst, bool);
+#if !RAT && !ROTU
+#define xModelBucket_AddAlphaFade(minst, alphaFade, unused) xModelBucket_AddAlphaFade(minst, alphaFade) // ALIAS (evilengine)
+#endif
 void xModelBucket_AddAlphaFade(xModelInstance* minst, F32 alphaFade, bool);
 void xModelBucket_RenderOpaqueBegin();
 void xModelBucket_RenderOpaque(S32 maxLayer);

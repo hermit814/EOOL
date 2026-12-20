@@ -30,7 +30,11 @@ struct TypeInfo
 struct Callbacks
 {
     void (*fxupd)(const zCutsceneMgr*, NCINEntry*, S32);
+#if IN_JUL19
+    void (*fxanim)(const zCutsceneMgr*, NCINEntry*, RpAtomic*, RwMatrix*, U32, U32);
+#else
     void (*fxanim)(const zCutsceneMgr*, NCINEntry*, RpAtomic*, RwMatrix*, U32, U32, U32&);
+#endif
     void (*fxrend)(const zCutsceneMgr*, NCINEntry*);
     void (*tweaks)(const char*, NCINEntry*);
 };
@@ -126,7 +130,7 @@ struct NCINData
 // NCINEntry::flg_stat
 #define NCIN_FXF_ACTIVE (1<<0)
 #define NCIN_FXF_DONE (1<<1)
-#define NCIN_FXF_START (1<<2)
+#define NCIN_FXF_START (1<<2) // GUESSED NAME
 
 struct NCINEntry
 {
@@ -150,7 +154,7 @@ inline void zCinFX_clamp_bone_index(S32*, RpAtomic*)
 #endif
 void zCinFX_Generic_Upd(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit); // UNUSED
 void zCinFX_GenNCINInput_Upd(const zCutsceneMgr* csnmgr, NCINEntry* fxrec, S32 killit); // UNUSED
-void zCinFX_CycleOnce_Upd(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit); // UNUSED
+void zCinFX_CycleOnce_Upd(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit);
 #if DEBUG || RELEASE
 void zCinFX_IndexInput_Twk(const char* prefix_root, NCINEntry* fxrec);
 void zCinFX_BasicInput_Twk(const char* prefix_root, NCINEntry* fxrec);

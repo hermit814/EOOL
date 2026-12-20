@@ -23,8 +23,9 @@
 #include "xSndMgr.h"
 #include "xTRC.h"
 
-#define NUM_FRO_ATTACK_STATES 21
+#define NUM_FRO_ATTACK_STATES 21 // GUESSED NAME
 
+// GUESSED NAMES
 struct fist_curve_node
 {
     F32 time;
@@ -304,11 +305,11 @@ void zFrozonePlayer::Init(xEntAsset* asset)
     finish_snow_config.gravity = -2.0f;
     finish_snow_config.glow = 0.8f;
 
-    iceHitList[0] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_hit"), NULL);
-    iceHitList[1] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_hit_big"), NULL);
-    iceWhiff = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_whiff"), NULL);
+    iceHitList[0] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_hit"));
+    iceHitList[1] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_hit_big"));
+    iceWhiff = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_whiff"));
 
-    FistModel = xModelInstanceAlloc((RpAtomic*)xSTFindAsset(HASH_iced_foe_iceblooms, NULL), NULL, 0);
+    FistModel = xModelInstanceAlloc((RpAtomic*)xSTFindAsset(HASH_iced_foe_iceblooms), NULL, 0);
     FistModel->modelID = HASH_iced_foe_iceblooms;
 
     static const fist_curve_node fistCurve[] = {

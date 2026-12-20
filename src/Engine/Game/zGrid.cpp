@@ -18,6 +18,11 @@ xGrid npcs_grid;
 xGrid grabbable_grid;
 static S32 zGridInitted;
 
+#if IN_JUL19
+inline void hack_flag_shadows(zScene*)
+{
+}
+#else
 static U32 special_models[] = {
     HASH_console_boomerang_monitor_glowcard_rs,
     0x0FD1D253,
@@ -99,6 +104,7 @@ static void hack_flag_shadows(zScene* s)
         }
     }
 }
+#endif
 
 void zGridReset(zScene* s)
 {
@@ -129,9 +135,8 @@ void zGridInit(zScene* s)
     F32 grsizez = MAX(0.001f, ebox->upper.z - ebox->lower.z);
     F32 defr = 2.5f;
     F32 min_csize = 4.0f * defr;
-    xGridInit(
-        &colls_grid, ebox, MAX(1.0f, MIN(32.0f, std::floorf(grsizex / min_csize))),
-        MAX(1.0f, MIN(32.0f, std::floorf(grsizez / min_csize))), 1);
+    xGridInit(&colls_grid, ebox, MAX(1.0f, MIN(32.0f, std::floorf(grsizex / min_csize))),
+              MAX(1.0f, MIN(32.0f, std::floorf(grsizez / min_csize))), 1);
 
     xBox osobox = *ebox;
     osobox.lower.x -= 1.0f;
@@ -142,19 +147,16 @@ void zGridInit(zScene* s)
     grsizez = MAX(0.001f, osobox.upper.z - osobox.lower.z);
 
     min_csize *= 6.0f;
-    xGridInit(
-        &colls_oso_grid, &osobox, MAX(1.0f, MIN(8.0f, std::floorf(grsizex / min_csize))),
-        MAX(1.0f, MIN(8.0f, std::floorf(grsizez / min_csize))), 2);
+    xGridInit(&colls_oso_grid, &osobox, MAX(1.0f, MIN(8.0f, std::floorf(grsizex / min_csize))),
+              MAX(1.0f, MIN(8.0f, std::floorf(grsizez / min_csize))), 2);
 
-    xGridInit(
-        &grabbable_grid, &osobox, MAX(1.0f, MIN(8.0f, std::floorf(grsizex / min_csize))),
-        MAX(1.0f, MIN(8.0f, std::floorf(grsizez / min_csize))), 4);
+    xGridInit(&grabbable_grid, &osobox, MAX(1.0f, MIN(8.0f, std::floorf(grsizex / min_csize))),
+              MAX(1.0f, MIN(8.0f, std::floorf(grsizez / min_csize))), 4);
 
     defr = 5.0f;
     min_csize = 4.0f * defr;
-    xGridInit(
-        &npcs_grid, ebox, MAX(1.0f, MIN(16.0f, std::floorf(grsizex / min_csize))),
-        MAX(1.0f, MIN(16.0f, std::floorf(grsizez / min_csize))), 3);
+    xGridInit(&npcs_grid, ebox, MAX(1.0f, MIN(16.0f, std::floorf(grsizex / min_csize))),
+              MAX(1.0f, MIN(16.0f, std::floorf(grsizez / min_csize))), 3);
 
     zGridInitted = TRUE;
 
@@ -189,9 +191,15 @@ void zGridUpdateEnt(xEnt* ent)
 
     bool oversize = false;
     xGrid* grid = ent->gridb.grid;
+#if RAT || ROTU
     if ((ent->chkby &
          (k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_PC | k_XENT_COLLTYPE_INHIBIT | k_XENT_COLLTYPE_UNK_0x80)) ||
         ent->baseType == eBaseTypePickup || zReactiveIsReactive(*ent)) {
+#else
+    if ((ent->chkby &
+         (k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_PC | k_XENT_COLLTYPE_UNK_0x80)) ||
+        ent->baseType == eBaseTypePickup || zReactiveIsReactive(*ent)) {
+#endif
         if (grid) {
             if (!oversize) {
                 xGridUpdate(grid, ent);

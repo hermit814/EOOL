@@ -22,8 +22,12 @@ const zHitSourceMapEntry zHitSourceMap[zHS_COUNT + 1] = {
     { "THROW", zHS_THROW },
     { "WATER", zHS_WATER },
     { "DEATHPLANE", zHS_DEATHPLANE },
+#if !RAT && !ROTU
+    { "INCREDI", zHS_INCREDI },
+#endif
     { "KNOCKBACK", zHS_KNOCKBACK },
     { "LASERBEAM", zHS_LASERBEAM },
+#if RAT || ROTU
     { "INFINITE_FALL", zHS_INFINITE_FALL },
     { "ICE_GLIDE", zHS_ICE_GLIDE_LEVEL1 },
     { "INCREDISLAM", zHS_INCREDISLAM_LEVEL1 },
@@ -34,6 +38,7 @@ const zHitSourceMapEntry zHitSourceMap[zHS_COUNT + 1] = {
     { "PUNCH5", zHS_PUNCH_FRO_2_LEVEL1 },
     { "LEDGE_UP", zHS_LEDGE_UP },
     { "DODGE_ROLL", zHS_DODGE_ROLL_LEVEL1 },
+#endif
     { NULL, zHS_GENERAL }
 };
 
@@ -55,8 +60,12 @@ U32 zHitSourceCCs[zHS_COUNT] = {
     'TH\0\0',
     'WA\0\0',
     'DP\0\0',
+#if !RAT && !ROTU
+    'IA\0\0',
+#endif
     'KB\0\0',
     'LB\0\0',
+#if RAT || ROTU
     'IF\0\0',
     'IG\0\0',
     'IS\0\0',
@@ -67,6 +76,7 @@ U32 zHitSourceCCs[zHS_COUNT] = {
     'P5\0\0',
     'LU\0\0',
     'DR\0\0'
+#endif
 };
 
 U32 zHitTargetCCs[zHT_COUNT] = {
@@ -77,7 +87,9 @@ U32 zHitTargetCCs[zHT_COUNT] = {
     '\0\0R\0',
     '\0\0E\0',
     '\0\0V\0',
+#if RAT || ROTU
     '\0\0C\0'
+#endif
 };
 
 S32 getSourceCCIdx(U32 value)
@@ -95,7 +107,8 @@ S32 getSourceCCIdx(U32 value)
 }
 
 #if DEBUG || RELEASE
-// UNUSED: needed to match (speculative code)
+#if RAT || ROTU
+// UNUSED (reconstruction)
 char* zHitSourceNames[zHS_COUNT] = {
     "zHS_EVENT",
     "zHS_GENERAL",
@@ -126,6 +139,7 @@ char* zHitSourceNames[zHS_COUNT] = {
     "zHS_LEDGE_UP",
     "zHS_DODGE_ROLL"
 };
+#endif
 
 char* zHitTargetNames[zHT_COUNT] = {
     "zHT_GENERAL",

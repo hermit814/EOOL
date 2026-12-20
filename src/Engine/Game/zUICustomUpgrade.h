@@ -47,9 +47,9 @@ private:
     zUIText** upgrades;
     zUIText** counts;
 #if ROTU
-    zUIText* leftDescText;
-    zUIText* rightDescText;
-    zUIText* continueText;
+    zUIText* leftDescText; // GUESSED NAME
+    zUIText* rightDescText; // GUESSED NAME
+    zUIText* continueText; // GUESSED NAME
 #endif
     xBase* soundFXLeft;
     xBase* soundFXRight;

@@ -139,7 +139,7 @@ void zUICustomUpgrade::StaticSetup()
 }
 #elif DEBUG || RELEASE
 DECOMP_FORCEACTIVE("zUICustomUpgrade.cpp", "playerCount == 1 || playerCount == 2", "%s", "!(port[0] == port[1] )",
-                   "zPlayerContainer.h", "index >= 0 && index < numPlayers");
+                   "zPlayerContainer.h", "index >= 0 && index < numPlayers")
 #endif
 
 zUICustomUpgrade::zUICustomUpgrade(zUI* ui) : zUICustom(ui)
@@ -413,7 +413,6 @@ bool zUICustomUpgrade::HandleEvent(xBase* from, U32 toEvent, const F32* toParam,
     zUIText* ui_text = (zUIText*)ui;
     S32 currentval = 0;
     U32 toUpgrade;
-
     switch (toEvent) {
 #if ROTU
     case eEventUISetMotion:
@@ -442,7 +441,6 @@ bool zUICustomUpgrade::HandleEvent(xBase* from, U32 toEvent, const F32* toParam,
         doUpdate = true;
         zUI::bAllowSelectInput = true;
         break;
-
     case eEventVisible:
     {
         char buffer[256];

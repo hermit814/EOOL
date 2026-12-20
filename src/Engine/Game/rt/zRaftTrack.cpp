@@ -24,10 +24,8 @@ void zRaftTrack::load(const asset_type& a)
     fastTrackCount = 0;
 
     if (!id) return;
-
     xBase* obj = zSceneFindObject(asset->track);
     if (!obj) return;
-
     if (obj->baseType == eBaseTypeGroup) {
         xGroup* group = (xGroup*)obj;
         for (U32 i = 0, end = xGroupGetCount(group); i < end; i++) {
@@ -89,7 +87,7 @@ void zRaftTrack::load(xBase& data, xDynAsset& asset, size_t asset_size)
     ((zRaftTrack&)data).load((const asset_type&)asset);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zRaftTrack::sceneExit()
 {
     xTWEAK_REMOVE("Widgets|Raft Track");

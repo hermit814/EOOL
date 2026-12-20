@@ -9,9 +9,7 @@
 #include "xIM.h"
 #include "xMath.h"
 #include "xMemory.h"
-#include "xRenderState.h"
 #include "xScene.h"
-#include "xSpacePartitionTree.h"
 #include "xstransvc.h"
 #include "zCombat.h"
 #include "zGlobals.h"
@@ -20,21 +18,31 @@
 #include "zReactiveAnimation.h"
 #include "zRenderState.h"
 #include "zScene.h"
+#if RAT || ROTU
+#include "xRenderState.h"
+#include "xSpacePartitionTree.h"
+#endif
+#if IN_JUL19
+#include "xRenderBuffer.h"
+#include "zEvent.h"
+#endif
 
 #include <string.h>
 
 void xLaserBoltEmitter::init(size_t max_bolts, const char* debug_name, bool)
 {
+#if !IN_JUL19
     owner = NULL;
+#endif
     bolt_raster = NULL;
     memset(fxsize, 0, sizeof(fxsize));
-    bolts.init(max_bolts, eMemMgrTag_LaserBolt);
+    static_queue_init(bolts, max_bolts, eMemMgrTag_LaserBolt);
     debug_init(debug_name);
 }
 
 void xLaserBoltEmitter::set_texture(U32 id)
 {
-    set_texture((RwTexture*)xSTFindAsset(id, NULL));
+    set_texture((RwTexture*)xSTFindAsset(id));
 }
 
 void xLaserBoltEmitter::set_texture(RwTexture* texture)
@@ -58,7 +66,11 @@ void xLaserBoltEmitter::reset()
         effect_data* itfx = fx[FX_WHEN_KILL];
         effect_data* endfx = itfx + fxsize[FX_WHEN_KILL];
         for (; itfx != endfx; ++itfx) {
+#if IN_JUL19
+            emit_fx(*itfx, b, b.hit_dist, b.hit_dist, SECS_PER_VBLANK);
+#else
             emit_fx(FX_WHEN_KILL, *itfx, b, b.hit_dist, b.hit_dist, SECS_PER_VBLANK);
+#endif
         }
     }
 
@@ -73,7 +85,9 @@ void xLaserBoltEmitter::reset()
 void xLaserBoltEmitter::refresh_config()
 {
     ialpha = cfg.kill_dist <= cfg.fade_dist ? 0.0f : 255.0f / (cfg.kill_dist - cfg.fade_dist);
+#if !IN_JUL19
     ilength = 1.0f / cfg.length;
+#endif
 }
 
 void xLaserBoltEmitter::emit(const xVec3& loc, const xVec3& dir)
@@ -90,7 +104,9 @@ void xLaserBoltEmitter::emit(const xVec3& loc, const xVec3& dir)
     b.hit_ent = NULL;
     b.emitted = 0.0f;
     b.context = NULL;
+#if !IN_JUL19
     b.sound = XSNDMGR_INVALID_SND_HANDLE;
+#endif
 
     if (cfg.rand_ang > 0.0f) {
         perturb_dir(b.dir, cfg.rand_ang);
@@ -105,7 +121,11 @@ void xLaserBoltEmitter::emit(const xVec3& loc, const xVec3& dir)
     effect_data* itfx = fx[FX_WHEN_LAUNCH];
     effect_data* endfx = itfx + fxsize[FX_WHEN_LAUNCH];
     for (; itfx != endfx; ++itfx) {
+#if IN_JUL19
+        emit_fx(*itfx, b, 0.0f, 0.0f, SECS_PER_VBLANK);
+#else
         emit_fx(FX_WHEN_LAUNCH, *itfx, b, 0.0f, 0.0f, SECS_PER_VBLANK);
+#endif
     }
 }
 
@@ -122,24 +142,32 @@ void xLaserBoltEmitter::update(F32 dt)
 
         update(b, dt);
 
+#if !IN_JUL19
         if (++ci >= cfg.hit_interval) {
             ci -= cfg.hit_interval;
             if (b.dist < b.hit_dist && b.dist >= cfg.safe_dist) {
                 collide_update(b);
             }
         }
+#endif
 
-        b.loc.AddScale(b.origin, b.dir, b.dist >= b.hit_dist ? b.hit_dist : b.dist);
+        xVEC3ADDSCALE(b.loc, b.origin, b.dir, b.dist >= b.hit_dist ? b.hit_dist : b.dist);
 
         if (b.dist >= cfg.kill_dist) {
+#if !IN_JUL19
             if (b.sound != XSNDMGR_INVALID_SND_HANDLE) {
                 xSndMgrStop(b.sound);
             }
+#endif
 
             effect_data* itfx = fx[FX_WHEN_KILL];
             effect_data* endfx = itfx + fxsize[FX_WHEN_KILL];
             for (; itfx != endfx; ++itfx) {
+#if IN_JUL19
+                emit_fx(*itfx, b, b.hit_dist, b.hit_dist, dt);
+#else
                 emit_fx(FX_WHEN_KILL, *itfx, b, b.hit_dist, b.hit_dist, dt);
+#endif
             }
 
             bolts.erase(it, bolts.end());
@@ -148,17 +176,37 @@ void xLaserBoltEmitter::update(F32 dt)
 
         update_fx(b, prev_dist, dt);
 
+#if IN_JUL19
+        if (b.dist >= b.hit_dist && b.hit_ent) {
+            apply_damage(b);
+            b.hit_ent = NULL;
+        }
+
+        if (++ci >= cfg.hit_interval) {
+            ci -= cfg.hit_interval;
+            if (b.dist < b.hit_dist && b.dist >= cfg.safe_dist) {
+                collide_update(b);
+            }
+        }
+#endif
+
         if (!collided && b.dist >= b.hit_dist) {
             effect_data* itfx = fx[FX_WHEN_IMPACT];
             effect_data* endfx = itfx + fxsize[FX_WHEN_IMPACT];
             for (; itfx != endfx; ++itfx) {
+#if IN_JUL19
+                emit_fx(*itfx, b, b.hit_dist, b.hit_dist, dt);
+#else
                 emit_fx(FX_WHEN_IMPACT, *itfx, b, b.hit_dist, b.hit_dist, dt);
+#endif
             }
 
+#if !IN_JUL19
             if (b.hit_ent) {
                 apply_damage(b);
                 b.hit_ent = NULL;
             }
+#endif
         }
     }
 
@@ -169,6 +217,32 @@ void xLaserBoltEmitter::render()
 {
     debug_render();
 
+#if IN_JUL19
+    S32 used;
+    RwIm3DVertex* verts = get_vert_buffer(used);
+    RwIm3DVertex* v = verts;
+
+    if (cfg.flags & FLAG_BRIGHT) {
+        xFXHighDynamicRangeBrighten(true);
+    }
+
+    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, bolt_raster);
+    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void*)cfg.blend_src);
+    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void*)cfg.blend_dst);
+
+    for (static_queue<bolt>::iterator it = bolts.begin(); it != bolts.end(); ++it) {
+        if (used - (v - verts) < 6) {
+            flush_verts(verts, v - verts);
+            v = verts;
+        }
+
+        v = render(*it, v);
+    }
+
+    if (v != verts) {
+        flush_verts(verts, v - verts);
+    }
+#else
     S32 bolts_size = bolts.size();
     if (bolts_size <= 0) {
         return;
@@ -263,12 +337,17 @@ void xLaserBoltEmitter::render()
         uv += 6;
     }
 
+#if RAT || ROTU
     zRenderState(eRenderStateLaserBolt);
+#else
+    zRenderState(SDRS_LaserBolt);
+#endif
 
     if (cfg.flags & FLAG_BRIGHT) {
-        xFXHighDynamicRangeBrighten(true, false);
+        xFXHighDynamicRangeBrighten(true);
     }
 
+#if RAT || ROTU
     if (cfg.blend_src != rwBLENDSRCALPHA || cfg.blend_dst != rwBLENDINVSRCALPHA) {
         xRenderStateBlendModesSet((RwBlendFunction)cfg.blend_src, (RwBlendFunction)cfg.blend_dst);
     }
@@ -280,9 +359,31 @@ void xLaserBoltEmitter::render()
     if (cfg.blend_src != rwBLENDSRCALPHA || cfg.blend_dst != rwBLENDINVSRCALPHA) {
         xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
     }
+#else
+    if (cfg.blend_src != rwBLENDSRCALPHA) {
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void*)cfg.blend_src);
+    }
+
+    if (cfg.blend_dst != rwBLENDINVSRCALPHA) {
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void*)cfg.blend_dst);
+    }
+
+    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, bolt_raster);
+    xIMRender(lock, NULL);
+    xIMUnlock(lock);
+
+    if (cfg.blend_src != rwBLENDSRCALPHA) {
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void*)rwBLENDSRCALPHA);
+    }
+
+    if (cfg.blend_dst != rwBLENDINVSRCALPHA) {
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void*)rwBLENDINVSRCALPHA);
+    }
+#endif
+#endif
 
     if (cfg.flags & FLAG_BRIGHT) {
-        xFXHighDynamicRangeBrighten(false, false);
+        xFXHighDynamicRangeBrighten(false);
     }
 }
 
@@ -312,17 +413,26 @@ void xLaserBoltEmitter::pre_collide(bolt& b)
 
     xCollis coll;
     coll.flags = 0x300;
+#if IN_JUL19
+    xRayHitsSceneFlags(&scene, &ray, &coll, k_XENT_COLLTYPE_PC, k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_ENV);
+#else
     xRayHitsSceneFlags(&scene, &ray, &coll, k_XENT_COLLTYPE_PC, k_XENT_COLLTYPE_ENV);
+#endif
 
     if (coll.flags & k_HIT_IT) {
         b.hit_dist = coll.dist + cfg.safe_dist;
         b.hit_norm = coll.norm;
+#if IN_JUL19
+        b.hit_ent = (xEnt*)coll.optr;
+#else
         b.hit_ent = NULL;
+#endif
     }
 
     log_collide_statics(coll.flags & k_HIT_IT);
 }
 
+#if !IN_JUL19
 namespace
 {
     inline F32 ray_vs_sphere(F32 ox, F32 oy, F32 oz, F32 dx, F32 dy, F32 dz, F32 cx, F32 cy, F32 cz, F32 r)
@@ -345,6 +455,7 @@ namespace
         return ray_vs_sphere(origin.x, origin.y, origin.z, dir.x, dir.y, dir.z, center.x, center.y, center.z, radius);
     }
 
+#if RAT || ROTU
     zPlayer* ray_hits_player(const xRay3& ray, F32& dist, xVec3& norm)
     {
         zPlayer* hit_player = NULL;
@@ -352,7 +463,7 @@ namespace
         dist = ray.max_t;
 
         for (S32 i = 0; i < CURPLAYERS.size(); i++) {
-            const xSphere* player_spheres[5];
+            const xSphere* player_spheres[zPlayer::MAX_EXTRA_SPHERES];
             S32 player_spheres_size = CURPLAYERS[i]->GetCollisionSpheres(player_spheres);
             const xSphere** o = player_spheres;
             const xSphere** endo = o + player_spheres_size;
@@ -375,14 +486,46 @@ namespace
 
         return hit_player;
     }
+#else
+    bool ray_hits_player(const xRay3& ray, F32& dist, xVec3& norm)
+    {
+        const xSphere* hit = NULL;
+        dist = ray.max_t;
+
+        const xSphere* player_spheres[zPlayer::MAX_EXTRA_SPHERES];
+        S32 player_spheres_size = ZPLAYER->GetCollisionSpheres(player_spheres);
+        const xSphere** o = player_spheres;
+        const xSphere** endo = o + player_spheres_size;
+        for (; o != endo; ++o) {
+            F32 t = ray_vs_sphere(ray.origin, ray.dir, (*o)->center, (*o)->r);
+            if (t >= ray.min_t && t < dist) {
+                dist = t;
+                hit = *o;
+            }
+        }
+
+        if (hit) {
+            norm.x = ray.origin.x + ray.dir.x * dist - hit->center.x;
+            norm.y = ray.origin.y + ray.dir.y * dist - hit->center.y;
+            norm.z = ray.origin.z + ray.dir.z * dist - hit->center.z;
+            norm.normalize();
+            return true;
+        }
+
+        return false;
+    }
+#endif
 }
+#endif
 
 void xLaserBoltEmitter::collide_update(bolt& b)
 {
     xScene& scene = *xglobals->sceneCur;
+#if !IN_JUL19
     if (b.dist <= 0.0f) {
         return;
     }
+#endif
 
     xRay3 ray;
     ray.origin = b.origin;
@@ -394,8 +537,30 @@ void xLaserBoltEmitter::collide_update(bolt& b)
         ray.min_t = cfg.safe_dist;
     }
 
+#if IN_JUL19
+    zEntSimpleObj* reactive_hits[8];
+    S32 reactive_hits_size = zReactiveHitTestRay(reactive_hits, 8, ray);
+    for (S32 i = 0; i < reactive_hits_size; i++) {
+        zReactiveDamage(*reactive_hits[i], zHS_LASER, cfg.damage);
+    }
+
+    xCollis player_coll;
+    player_coll.flags = k_HIT_CALC_DIST | k_HIT_CALC_NORM;
+    xRayHitsBound(&ray, &ZPLAYER->bound, &player_coll);
+    if (player_coll.flags & k_HIT_IT) {
+        ray.max_t = player_coll.dist;
+    }
+
+    xCollis scene_coll;
+    scene_coll.flags = 0x300;
+    xRayHitsSceneFlags(&scene, &ray, &scene_coll, k_XENT_COLLTYPE_PC, k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_NPC);
+#else
     xVec3 player_hit_norm;
+#if RAT || ROTU
     zPlayer* player_hit = ray_hits_player(ray, ray.max_t, player_hit_norm);
+#else
+    bool player_hit = ray_hits_player(ray, ray.max_t, player_hit_norm);
+#endif
 
     xCollis scene_coll;
     scene_coll.flags = 0x300;
@@ -404,17 +569,39 @@ void xLaserBoltEmitter::collide_update(bolt& b)
     if (scene_coll.flags & k_HIT_IT) {
         ray.max_t = scene_coll.dist;
     }
+#endif
 
     if (scene_coll.flags & k_HIT_IT) {
+#if IN_JUL19
+        b.hit_dist = scene_coll.dist;
+#else
         b.hit_dist = ray.max_t;
+#endif
         b.hit_norm = scene_coll.norm;
         b.hit_ent = (xEnt*)scene_coll.optr;
-    } else if (player_hit) {
+    }
+#if IN_JUL19
+    else if (player_coll.flags & k_HIT_IT) {
+        b.hit_dist = player_coll.dist;
+        b.hit_norm = player_coll.norm;
+        b.hit_ent = ZPLAYER;
+    }
+#else
+    else if (player_hit) {
         b.hit_dist = ray.max_t;
         b.hit_norm = player_hit_norm;
+#if RAT || ROTU
         b.hit_ent = player_hit;
+#else
+        b.hit_ent = ZPLAYER;
+#endif
     }
+#endif
 
+#if IN_JUL19
+    b.prev_check_dist = b.dist;
+    log_collide_dynamics((scene_coll.flags & k_HIT_IT) || (player_coll.flags & k_HIT_IT));
+#else
     zEntSimpleObj* reactive_hits[8];
     S32 reactive_hits_size = zReactiveHitTestRay(reactive_hits, 8, ray);
     for (S32 i = 0; i < reactive_hits_size; i++) {
@@ -423,10 +610,61 @@ void xLaserBoltEmitter::collide_update(bolt& b)
 
     b.prev_check_dist = b.dist;
     log_collide_dynamics((scene_coll.flags & k_HIT_IT) || player_hit);
+#endif
 }
+
+#if IN_JUL19
+RwIm3DVertex* xLaserBoltEmitter::render(bolt& b, RwIm3DVertex* vert)
+{
+    F32 dist0 = b.prev_dist - cfg.length;
+    if (dist0 < 0.0f) {
+        dist0 = 0.0f;
+    }
+
+    F32 dist1 = b.dist <= b.hit_dist ? b.dist : b.hit_dist;
+    if (dist0 >= dist1) {
+        return vert;
+    }
+
+    xVec3 loc0 = b.origin + b.dir * dist0;
+    xVec3 loc1 = b.origin + b.dir * dist1;
+    xMat4x3& cam_mat = xglobals->cam->mat;
+    xVec3 dir = loc1;
+    dir -= loc0;
+    dir.safe_normalize(cam_mat.up);
+
+    xVec3 right = dir.cross(cam_mat.at);
+    F32 len2 = right.length2();
+    if (xfeq0(len2)) {
+        right.assign(1.0f, 0.0f, 0.0f);
+    } else {
+        right *= 1.0f / xsqrt(len2);
+    }
+
+    xVec3 half_right = right * (0.5f * cfg.radius);
+    U8 alpha;
+    if (b.dist <= cfg.fade_dist) {
+        alpha = 0xFF;
+    } else {
+        alpha = (U8)(255.5f - ialpha * (b.dist - cfg.fade_dist));
+    }
+
+    set_bolt_verts(vert, loc0, loc1, alpha, half_right);
+    return vert + 6;
+}
+
+RwIm3DVertex* xLaserBoltEmitter::get_vert_buffer(S32& size)
+{
+    size = IRENDER_NUM_VERTEX;
+    return gRenderBuffer.m_vertex;
+}
+#endif
 
 void xLaserBoltEmitter::apply_damage(bolt& b)
 {
+#if IN_JUL19
+    zEntEvent(b.hit_ent, eEventHit, cfg.damage);
+#else
     zCombatDamageInfo com;
     com.from = owner;
     com.damage = (S32)cfg.damage;
@@ -451,6 +689,7 @@ void xLaserBoltEmitter::apply_damage(bolt& b)
     }
 
     zCombatDamage(b.hit_ent, com);
+#endif
 }
 
 void xLaserBoltEmitter::reset_fx(fx_when_enum when)
@@ -465,13 +704,19 @@ void xLaserBoltEmitter::reset_fx(fx_when_enum when)
 void xLaserBoltEmitter::update_fx(bolt& b, F32 prev_dist, F32 dt)
 {
     F32 tail_dist = b.dist - cfg.length;
+#if !IN_JUL19
     F32 head_dist = b.dist <= b.hit_dist ? b.dist : b.hit_dist;
+#endif
 
     if (b.dist < cfg.length) {
         effect_data* itfx = fx[FX_WHEN_BIRTH];
         effect_data* endfx = itfx + fxsize[FX_WHEN_BIRTH];
         for (; itfx != endfx; ++itfx) {
+#if IN_JUL19
+            emit_fx(*itfx, b, 0.0f, 0.0f, dt);
+#else
             emit_fx(FX_WHEN_BIRTH, *itfx, b, 0.0f, 0.0f, dt);
+#endif
         }
     } else if (tail_dist < b.hit_dist) {
         effect_data* itfx = fx[FX_WHEN_TAIL];
@@ -483,31 +728,52 @@ void xLaserBoltEmitter::update_fx(bolt& b, F32 prev_dist, F32 dt)
         }
 
         for (; itfx != endfx; ++itfx) {
+#if IN_JUL19
+            emit_fx(*itfx, b, from_dist, to_dist, dt);
+#else
             emit_fx(FX_WHEN_TAIL, *itfx, b, from_dist, to_dist, dt);
+#endif
         }
     }
 
+#if IN_JUL19
+    if (b.dist < b.hit_dist) {
+#else
     if (prev_dist < b.hit_dist) {
+#endif
         effect_data* itfx = fx[FX_WHEN_HEAD];
         effect_data* endfx = itfx + fxsize[FX_WHEN_HEAD];
         for (; itfx != endfx; ++itfx) {
+#if IN_JUL19
+            emit_fx(*itfx, b, prev_dist, b.dist, dt);
+#else
             emit_fx(FX_WHEN_HEAD, *itfx, b, prev_dist, head_dist, dt);
+#endif
         }
     }
-
+#if IN_JUL19
+    else if (tail_dist < b.hit_dist) {
+#else
     if (b.dist >= b.hit_dist && tail_dist < b.hit_dist) {
+#endif
         effect_data* itfx = fx[FX_WHEN_DEATH];
         effect_data* endfx = itfx + fxsize[FX_WHEN_DEATH];
         for (; itfx != endfx; ++itfx) {
+#if IN_JUL19
+            emit_fx(*itfx, b, b.hit_dist, b.hit_dist, dt);
+#else
             emit_fx(FX_WHEN_DEATH, *itfx, b, b.hit_dist, b.hit_dist, dt);
+#endif
         }
 
+#if !IN_JUL19
         if (b.sound != XSNDMGR_INVALID_SND_HANDLE) {
             xSndMgrSetVolume(b.sound, ilength * (b.hit_dist - tail_dist), false);
         }
     } else if (b.dist >= b.hit_dist && b.sound != XSNDMGR_INVALID_SND_HANDLE) {
         xSndMgrStop(b.sound);
         b.sound = XSNDMGR_INVALID_SND_HANDLE;
+#endif
     }
 }
 
@@ -528,7 +794,7 @@ void xLaserBoltEmitter::emit_decal(effect_data& effect, bolt& b, F32, F32 to_dis
         break;
     }
 
-    mat.pos.AddScale(b.origin, b.dir, to_dist);
+    xVEC3ADDSCALE(mat.pos, b.origin, b.dir, to_dist);
     effect.data.decal->emit(mat, -1);
 }
 
@@ -559,9 +825,14 @@ void xLaserBoltEmitter::emit_decal_dist(effect_data& effect, bolt& b, F32 from_d
         break;
     }
 
+#if RAT || ROTU
     xVec3 dloc;
     dloc.Scale(b.dir, effect.irate);
     mat.pos.AddScale(b.origin, b.dir, start_dist);
+#else
+    xVec3 dloc = b.dir * effect.irate;
+    mat.pos = b.origin + b.dir * start_dist;
+#endif
 
     for (S32 i = 0; i < total; i++, mat.pos += dloc) {
         if (effect.data.decal->full()) {
@@ -572,16 +843,17 @@ void xLaserBoltEmitter::emit_decal_dist(effect_data& effect, bolt& b, F32 from_d
     }
 }
 
+#if !IN_JUL19
 void xLaserBoltEmitter::emit_sound(fx_when_enum when, effect_data& effect, bolt& b, F32, F32, F32)
 {
     switch (when) {
     case FX_WHEN_LAUNCH:
     case FX_WHEN_IMPACT:
-        xSndMgrPlay(effect.data.sound, 0, &b.loc, NULL, NULL, NULL, NULL);
+        xSndMgrPlay(effect.data.sound, 0, &b.loc);
         break;
     case FX_WHEN_HEAD:
         if (b.sound == XSNDMGR_INVALID_SND_HANDLE) {
-            b.sound = xSndMgrPlay(effect.data.sound, 0x800, &b.loc, NULL, NULL, NULL, NULL);
+            b.sound = xSndMgrPlay(effect.data.sound, 0x800, &b.loc);
         }
         break;
     case FX_WHEN_BIRTH:
@@ -591,3 +863,4 @@ void xLaserBoltEmitter::emit_sound(fx_when_enum when, effect_data& effect, bolt&
         break;
     }
 }
+#endif

@@ -92,7 +92,6 @@ void zNPCProjectileMetalSheet::Update(F32 dt)
         if (!IsActive()) {
             return;
         }
-
         modelFrame->pos.Add(dpos);
         xBoundUpdate(&bound);
         break;
@@ -181,7 +180,7 @@ void zNPCProjectileMetalSheet::FlyAway(const xVec3& dir)
     }
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zNPCProjectileMetalSheet::GetCurrentDirection(xVec3& dir)
 {
     dir.Sub(prevPosition, prevPrevPosition);
@@ -219,7 +218,6 @@ void zNPCProjectileMetalSheet::Collide(const xVec3& dpos, F32)
             if (CURPLAYERS[i]->Get_defeated()) {
                 continue;
             }
-
             const xSphere* extra_spheres[zPlayer::MAX_EXTRA_SPHERES];
             S32 num_spheres = CURPLAYERS[i]->GetCollisionSpheres(extra_spheres);
             for (S32 j = 0; j < num_spheres; j++) {
@@ -236,11 +234,11 @@ void zNPCProjectileMetalSheet::Collide(const xVec3& dpos, F32)
         }
 
 #if ROTU
-        if (xSweptSphereToNPC(&sws, xglobals->sceneCur, owner, k_XENT_COLLTYPE_PC, 0)) {
+        if (xSweptSphereToNPC(&sws, xglobals->sceneCur, owner, k_XENT_COLLTYPE_PC)) {
             xSweptSphereGetResults(&sws);
             zNPC::zNPCCommon* npc = (zNPC::zNPCCommon*)sws.optr;
             if (npc->GetNPCType() != eNPCType_RobotTank) {
-                npc->damage(zCombatDamageInfo(NULL, npc->get_combat()->maximumHitPoints, zHS_GENERAL, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0));
+                npc->damage(zCombatDamageInfo(NULL, npc->get_combat()->maximumHitPoints, zHS_GENERAL, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
             }
             Hit();
             return;

@@ -36,11 +36,15 @@ struct ztaskbox : xBase
     void load(const asset_type& a);
     void read(xSerial& s);
     void write(xSerial& s);
+#if RAT || ROTU
     void start_talk(zNPC::zNPCBaseIN2* npc);
+#else
+    void start_talk(zNPC::base* npc);
+#endif
     void stop_talk();
     void enable();
     void disable();
-    bool enabled(); // UNUSED
+    bool enabled();
     void reset();
     void initiate();
     void succeed();

@@ -9,6 +9,13 @@
 #include "zGlobals.h"
 #include "zPlayer.h"
 #include "zScene.h"
+#if !RAT && !ROTU
+#include "zMain.h"
+#endif
+#if IN_JUL19
+#include "zGame.h"
+#include "zUIIncredibles.h"
+#endif
 #if ROTU
 #include "zHashes.h"
 #include "zUICustomLevelManager.h"
@@ -59,16 +66,23 @@ void zPortalLoad(zPortal* ent, xSerial* s)
 void zPortalEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, U32)
 {
     xASSERT_L(113, to);
-
     switch (toEvent) {
+#if IN_JUL19
+    case UNUSED_eEventLevelEnd:
+        zUIIncrediblesSetPauseType(PAUSE_NORMAL);
+        zGamePause();
+        break;
+#endif
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         zPortalReset((zPortal*)to);
         break;
     case eEventTeleportPlayer:
 #if RAT
         zSceneSwitch((zPortal*)to, toParam[0] != 0.0f, toParam[1] != 0.0f, 0);
-#else
+#elif ROTU
         if (CURPLAYERS.GetMrI()->IsDead() && CURPLAYERS.GetFrozone()->IsDead()) {
             break;
         }
@@ -85,8 +99,22 @@ void zPortalEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, 
         }
 
         zSceneSwitch((zPortal*)to, toParam[0] != 0.0f, toParam[1] != 0.0f, playerNum);
+#else
+        if (ZPLAYER->IsDead()) {
+            break;
+        }
+
+#if IN_JUL19
+        zSceneSwitch((zPortal*)to, 0);
+#else
+        if ((globals.demoType != zDT_PUBLICITY && globals.demoType != zDT_E3) ||
+            ((zPortal*)to)->passet->sceneID == globals.sceneCur->sceneID) {
+            zSceneSwitch((zPortal*)to, toParam[0] != 0.0f);
+        }
+#endif
 #endif
 
+#if RAT || ROTU
         if (toParam[1] == 0.0f) {
 #if ROTU
             if (!zUIIncrediblesSceneIsCompleted(zUIIncrediblesGetCurrentSceneNumber())) {
@@ -96,6 +124,7 @@ void zPortalEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, 
             }
 #endif
         }
+#endif
 
 #if ROTU
         CURPLAYERS[playerNum]->Portaling(((zPortal*)to)->passet->sceneID);

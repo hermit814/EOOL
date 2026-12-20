@@ -13,6 +13,6 @@ void zCombatSystemFrameStart();
 void zCombatSystemUpdate(F32 dt);
 void zCombatSystemRenderEffects();
 void zCombatSystemUpdateEntity(xEnt* ent, F32 dt);
-void zCombatHitChooser(xAnimPlay*, xAnimState* state, void* object); // UNUSED
+void zCombatHitChooser(xAnimPlay*, xAnimState* state, void* object);
 
 #endif

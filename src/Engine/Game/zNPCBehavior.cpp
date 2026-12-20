@@ -43,11 +43,9 @@ F32 move::turn_to_face(const xVec3* direction, F32 dt, F32 turning_speed)
     if (!direction) {
         return 0.0f;
     }
-
     if (turning_speed == -1.0f) {
         turning_speed = turn_speed;
     }
-
     return apply_angle_diff(get_angle_difference(direction), dt, turning_speed);
 }
 
@@ -65,7 +63,6 @@ F32 move::turn_to_face_pos(xVec3* pos, F32 dt, F32 turning_speed)
 F32 move::apply_angle_diff(F32 angle_difference, F32 dt, F32 turning_speed)
 {
     F32 delta_angle = CLAMP(angle_difference, -turning_speed * dt, turning_speed * dt);
-
     xMat3x3 drot;
     xMat3x3Rot(&drot, &xVec3::m_UnitAxisY, delta_angle);
     xMat3x3Mul(&owner->frame->mat, &owner->frame->oldmat, &drot);
@@ -106,13 +103,11 @@ void move::accelerate(F32 dt, const xVec3& direction, bool change_anim_speed, F3
         owner->model->Anim->Single->State->Speed = owner->model->Anim->Single->CurrentSpeed;
     }
 }
-
 void move::stop()
 {
     xVec3Init(owner->frame->setDpos(), 0.0f, 0.0f, 0.0f);
     speed = 0.0f;
 }
-
 void move::setup()
 {
     F32 turn_speed_degrees;
@@ -122,12 +117,10 @@ void move::setup()
     owner->GetParameter("MinSpeed", &min_speed, 4.0f);
     owner->GetParameter("Acceleration", &acceleration, 10.0f);
 }
-
 void move::reset()
 {
     speed = 0.0f;
 }
-
 #if DEBUG || RELEASE
 void move::add_tweaks(const char* prefix)
 {
@@ -143,14 +136,14 @@ void move::add_tweaks(const char* prefix)
 }
 #endif
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void take_damage::create_anim_table(xAnimTable* table)
 {
     xAnimTableNewState(table, "TD_T_Hit01", AnimState_CopyOnWrite | AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, zCombatHitChooser);
     xAnimTableNewState(table, "TD_T_HitMelee01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void take_damage::enter_state(const zNPCCommonBehavior*)
 {
     setAnimState("TD_T_Hit01", 0.3f, NULL);
@@ -160,7 +153,7 @@ void take_damage::enter_state(const zNPCCommonBehavior*)
     direction.y = 0.0f;
 }
 
-// UNUSED: needed to match (code from Incredibles GC)
+// UNUSED (code from Incredibles GC)
 bool take_damage::damage(zCombatDamageInfo& damageInfo)
 {
     hasBeenDamaged = true;
@@ -168,7 +161,7 @@ bool take_damage::damage(zCombatDamageInfo& damageInfo)
     direction = damageInfo.direction;
 
     if (owner->get_current_behavior() == this && damageInfo.source != zHS_THROW) {
-        zCombatDamage(owner, zCombatDamageInfo(damageInfo.from, 0, zHS_THROW, zHT_GENERAL, damageInfo.knockback, xVec3::m_Null, xVec3::m_Null, 0));
+        zCombatDamage(owner, zCombatDamageInfo(damageInfo.from, 0, zHS_THROW, zHT_GENERAL, damageInfo.knockback, xVec3::m_Null, xVec3::m_Null));
     }
 
     return false;

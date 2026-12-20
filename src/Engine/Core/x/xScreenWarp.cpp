@@ -15,6 +15,8 @@
 #include "iMath.h"
 #if ROTU
 #include "xSpacePartitionTree.h"
+#elif INCREDIBLES
+#include "zMain.h"
 #endif
 
 #include <stdio.h>
@@ -183,7 +185,7 @@ namespace {
     F32 uvmap_ydelta;
     U32 common_warp_ids[MAX_TYPE];
 
-#define MAX_WARPS 128
+#define MAX_WARPS 128 // GUESSED NAME
 
     warper warp_buffer[MAX_WARPS];
     warper warp_lists[MAX_TYPE];
@@ -339,12 +341,15 @@ namespace {
                 loc.y *= uvmap_yscale;
 
                 F32 s;
+#if IN_JUL19
+                s = warp->life * warp->iduration;
+#else
                 if (warp->flags & FLAG_8) {
                     s = 0.5f;
                 } else {
                     s = warp->life * warp->iduration;
                 }
-
+#endif
                 animate_cb(uvmap, *warp, loc, radius, intensity, iz, s);
             }
         }
@@ -360,18 +365,20 @@ namespace {
             for (warper* warp = warp_lists[type].next; warp != NULL; warp = warp->next) {
                 if (warp->flags & FLAG_2) {
                     const xVec2* loc = (warp->flags & FLAG_1) ? warp->ploc2 : &warp->loc2;
-                    printf("Warp %d: %s, L=<%f,%f>, R=%f, I=%f, F=%f\n", warp - warp_buffer, type_name, loc->x, loc->y, warp->radius, warp->intensity, warp->freq);
+                    printf("Warp %d: %s, L=<%f,%f>, R=%f, I=%f, F=%f\n", warp - warp_buffer,
+                           type_name, loc->x, loc->y, warp->radius, warp->intensity, warp->freq);
                 } else {
                     const xVec3* loc = (warp->flags & FLAG_1) ? warp->ploc3 : &warp->loc3;
-                    printf("const xVec3 loc%02d = { %ff, %ff, %ff };\n", warp - warp_buffer, loc->x, loc->y, loc->z);
-                    printf("emit(loc%02d, %ff, 1e9f, TYPE_WARBLE, %ff, %ff);\n", warp - warp_buffer, warp->radius, warp->intensity, warp->freq);
+                    printf("const xVec3 loc%02d = { %ff, %ff, %ff };\n", warp - warp_buffer, loc->x,
+                           loc->y, loc->z);
+                    printf("emit(loc%02d, %ff, 1e9f, TYPE_WARBLE, %ff, %ff);\n", warp - warp_buffer,
+                           warp->radius, warp->intensity, warp->freq);
                 }
             }
         }
     }
 
     void test_emit();
-
     void debug_emit(const tweak_info&)
     {
         test_emit();
@@ -403,7 +410,11 @@ namespace {
     void test_emit()
     {
         xVec3 center;
+#if RAT || ROTU
         center = xEntGetFrame(CURPLAYERS[0])->pos;
+#else
+        center = xEntGetFrame(ZPLAYER)->pos;
+#endif
         center.y += tweak::test::emit_height;
         xVec3 offset;
         random_sphere_offset(offset, tweak::test::emit_random_offset);
@@ -424,7 +435,11 @@ namespace {
     {
         if (tweak::test_infinite::on) {
             xVec3 center;
+#if RAT || ROTU
             center = xEntGetFrame(CURPLAYERS[0])->pos;
+#else
+            center = xEntGetFrame(ZPLAYER)->pos;
+#endif
             center.y += tweak::test::emit_height;
             if (debug_warp == NULL) {
                 debug_warp = emit(center, tweak::test_infinite::radius, tweak::test_infinite::duration, (type_enum)tweak::test_infinite::type, tweak::test_infinite::intensity, tweak::test_infinite::freq, FLAG_INFINITE);
@@ -437,7 +452,6 @@ namespace {
                 debug_warp = NULL;
             }
         }
-
         if (tweak::test::repeat_every <= 0.0f) return;
 
         debug_emit_time += dt;
@@ -450,7 +464,6 @@ namespace {
     inline void debug_init()
     {
     }
-
     inline void debug_update(F32)
     {
     }
@@ -461,7 +474,6 @@ namespace {
     void render_uvmap(RwCamera*);
 
 }
-
 void xScreenWarp::scene_enter()
 {
     uvmap_uscale = 1.0f;
@@ -538,8 +550,10 @@ void xScreenWarp::render(RwCamera* cam)
         return;
 
     uvmap_buffer = (xVec2*)xMEMPUSHTEMP_L((17 * 17 + 1) * sizeof(xVec2), 0, 647);
+#if !IN_JUL19
     if (uvmap_buffer == NULL)
         return;
+#endif
 
     render_this_frame = animate_uvmap(uvmap_buffer, cam);
 
@@ -575,7 +589,6 @@ warper* xScreenWarp::emit(const xVec3& loc, F32 radius, F32 duration, type_enum 
     if (warp_stack == NULL) {
         return NULL;
     }
-
     xASSERT_L(721, (type >= 0) && (type < MAX_TYPE));
     warper* warp = create_warp(radius, duration, type, intensity, freq, flags);
 
@@ -641,7 +654,6 @@ namespace {
     {
         const F32 randumag = tweak::warble::mag / 16.0f;
         const F32 randvmag = tweak::warble::mag / 16.0f;
-
         F32 random_u, random_v;
         if (warp.flags & FLAG_INFINITE) {
             random_u = base_intensity * randumag;
@@ -802,7 +814,6 @@ namespace {
 
         S32 istart, iend, jstart, jend;
         get_uvmap_range(istart, iend, jstart, jend, loc.x, loc.y, radius);
-
         F32 dthetax = tweak::heat::dthetax / 16.0f;
         F32 dthetay = tweak::heat::dthetay / 16.0f;
         const F32 dxcos0 = tweak::heat::dxcos0;
@@ -835,7 +846,6 @@ namespace {
                 if (dist2 < 1.0f) {
                     uv->x += (1.0f - dist2) * sin0;
                 }
-
                 tempcos = cos0;
                 cos0 = dycos0 * cos0 - dysin0 * sin0;
                 sin0 = dycos0 * sin0 + dysin0 * tempcos;
@@ -904,13 +914,18 @@ namespace {
 
     void render_uvmap(RwCamera*)
     {
+#if !IN_JUL19
+#if !IN_SEP12 && !IN_SEP13 && !IN_SEP16
         void* junk_buffer = xMEMPUSHTEMP_L((FB_XRES * FB_YRES * 2 + 31) / 4, 0, 1347);
+#endif
         void* frame_buffer_raw = xMEMPUSHTEMP_L(FB_XRES * FB_YRES * 2 + 31, 0, 1348);
         if (frame_buffer_raw == NULL) return;
 
         void* frame_buffer = (void*)(((U32)frame_buffer_raw + 31) & ~31);
 
+#if RAT || ROTU
         GXDrawDone();
+#endif
         GXSetTexCopySrc(0, 0, FB_XRES, FB_YRES);
         GXSetTexCopyDst(FB_XRES, FB_YRES, GX_TF_RGB565, GX_FALSE);
         GXCopyTex(frame_buffer, GX_FALSE);
@@ -921,7 +936,6 @@ namespace {
         GXSetProjection(mProjection, GX_ORTHOGRAPHIC);
 
         GXSetCurrentMtx(GX_PNMTX0);
-
         Mtx44 mIdentity;
         MTXIdentity(mIdentity);
         GXLoadPosMtxImm(mIdentity, GX_PNMTX0);
@@ -955,8 +969,10 @@ namespace {
         GXSetNumTexGens(1);
         GXSetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY);
 
+#if RAT || ROTU
         RwBlendFunction oldSrcBlend, oldDestBlend;
         xRenderStateBlendModesGet(&oldSrcBlend, &oldDestBlend);
+#endif
         GXSetBlendMode(GX_BM_BLEND, GX_BL_ONE, GX_BL_ZERO, GX_LO_SET);
 
         S32 dx = (S32)FB_XRES / 16, dy = (S32)FB_YRES / 16;
@@ -979,9 +995,14 @@ namespace {
 
         GXDrawDone();
         xMEMPOPTEMP(frame_buffer_raw);
+#if !IN_SEP12 && !IN_SEP13 && !IN_SEP16
         xMEMPOPTEMP(junk_buffer);
+#endif
 
+#if RAT || ROTU
         xRenderStateBlendModesSet(oldSrcBlend, oldDestBlend);
+#endif
+#endif
     }
 
 }

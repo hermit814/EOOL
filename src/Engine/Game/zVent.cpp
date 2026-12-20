@@ -51,7 +51,6 @@ void zVent::load(const asset_type& a)
         xBase* obj = zSceneFindObject(asset->ventType);
         ventType = (zVentType*)obj;
     }
-
     xASSERT_L(99, ventType);
 
     state = eVentStateIdle;
@@ -113,7 +112,6 @@ struct cbVentHitsBoulder
     bool fDestroyBoulders;
 
     cbVentHitsBoulder(xBase* owner, const xBox& box, const xMat4x3& mat, F32 boulderInfluence, bool fDestroyBoulders) : owner(owner), box(box), mat(mat), boulderInfluence(boulderInfluence), fDestroyBoulders(fDestroyBoulders) {}
-
     bool operator()(xEnt& ent)
     {
         if (ent.baseType != eBaseTypeBoulder)
@@ -136,7 +134,6 @@ struct cbVentHitsBoulder
             xMat3x3RMulVec(&force, &mat, &force);
             xVec3AddTo(&boulder->force, &force);
         }
-
         return true;
     }
 };
@@ -198,7 +195,7 @@ void zVent::update(F32 dt)
         xCollis collide;
         memset(&collide, 0, sizeof(collide));
         if (checkHitPlayer(CURPLAYERS[i], &collide)) {
-            zCombatDamageInfo params(this, asset->damagePoints, zHS_FIRE, zHT_GENERAL, asset->dir, xVec3::m_Null, xVec3::m_Null, 0);
+            zCombatDamageInfo params(this, asset->damagePoints, zHS_FIRE, zHT_GENERAL, asset->dir, xVec3::m_Null, xVec3::m_Null);
             zCombatDamage(CURPLAYERS[i], params);
         }
     }
@@ -206,7 +203,6 @@ void zVent::update(F32 dt)
     if (asset->boulderInfluence > 0.0f) {
         xBound bnd;
         xBoundFromOBB(bnd, *(xVec3*)&asset->lowerLeftX, asset->upperRight, &mat);
-
         xBox box;
         box.upper = asset->upperRight;
         box.lower.x = asset->lowerLeftX;
@@ -278,7 +274,7 @@ void zVent::load(xBase& data, xDynAsset& asset, size_t asset_size)
     ((zVent&)data).load((const asset_type&)asset);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zVent::sceneExit()
 {
     xTWEAK_REMOVE("Widgets|Vent");
@@ -423,7 +419,6 @@ void zVent::addTweaks()
     zAUTOTWEAK(prefix, "Timer|warning time", &a.warnTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
     zAUTOTWEAK(prefix, "Timer|damage time", &a.damageTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
     zAUTOTWEAK(prefix, "Damage Points", &a.damagePoints, 0, 100, NULL, NULL, 0x2);
-
     {
         char _buffer[128];
         strcpy(_buffer, prefix);

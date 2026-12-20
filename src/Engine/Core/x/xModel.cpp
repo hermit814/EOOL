@@ -2,7 +2,9 @@
 #include "xModel.h"
 
 #include "containers.h"
+#if !IN_JUL19
 #include "iAsync.h"
+#endif
 #include "xDebugTweak.h"
 #include "xEnt.h"
 #include "xFile.h"
@@ -25,6 +27,10 @@
 
 #include "decomp.h"
 
+#if CRASH_SUPPORT
+#include "crash/zDebugView.h"
+#endif
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -43,7 +49,9 @@ S32 xModelLookupCount;
 xModelPipeLookup* xModelLookupList;
 S32 xModelInstStaticAlloc;
 S32 xModelBucketEnabled;
+#if RAT || ROTU
 S32 xModelAlphaBucketEnabled = TRUE;
+#endif
 
 #if DEBUG
 U32 xModelPoolStressDisable = 1 << eModelPoolStressor_MainLoop;
@@ -52,12 +60,10 @@ void xModelPoolStressTestEnable(eModelPoolStressor stressor)
 {
     xModelPoolStressDisable &= ~(1 << stressor);
 }
-
 void xModelPoolStressTestDisable(eModelPoolStressor stressor)
 {
     xModelPoolStressDisable |= 1 << stressor;
 }
-
 bool xModelPoolStressTesting()
 {
     return xModelPoolStressDisable == 0;
@@ -67,23 +73,33 @@ bool xModelPoolStressTesting()
 #if DEBUG || RELEASE
 static void _xModelPipeBlendFlagsToString(U32 flag, char*& buffer); // UNUSED
 
-DECOMP_FORCEACTIVE("Layer %i%c", "Alpha Discard %i%c");
+DECOMP_FORCEACTIVE("Layer %i%c", "Alpha Discard %i%c")
 #endif
 
+#if RAT || ROTU
 xModelPipe modelDefaultPipe = { 0 };
+#elif !IN_JUL19
+xModelPipe modelDefaultPipe = { 0, 0, 0x80 };
+#endif
 
 xModelPipe xModelGetPipe(RpAtomic* model)
 {
+#if IN_JUL19
+    static xModelPipe zeroPipe = { 0 };
+#endif
+
     for (S32 i = 0; i < xModelLookupCount; i++) {
         if (xModelLookupList[i].model == model) {
             return xModelLookupList[i].Pipe;
         }
     }
+#if IN_JUL19
+    return zeroPipe;
+#else
     return modelDefaultPipe;
+#endif
 }
-
 static RwCamera* CameraCreate(S32 width, S32 height, S32 zBuffer);
-
 void xModelInit()
 {
 #if DEBUG || RELEASE
@@ -119,13 +135,12 @@ void xModelPoolInit(U32 count, U32 numMatrices)
     xModelPool* curr;
     xModelPool** prev;
     xModelInstance* inst;
-
     if (numMatrices < 1) {
         numMatrices = 1;
     }
 
-    buffer = (U8*)xMEMALLOC_L(sizeof(xModelPool) + count * numMatrices * sizeof(RwMatrix) + count * sizeof(xModelInstance),
-                              16, eMemMgrTag_Model, 'XMDL', 359);
+    buffer = (U8*)xMEMALLOC_L(
+        sizeof(xModelPool) + count * numMatrices * sizeof(RwMatrix) + count * sizeof(xModelInstance), 16, eMemMgrTag_Model, 'XMDL', 359);
 
     mat = (RwMatrix*)buffer; buffer += count * numMatrices * sizeof(RwMatrix);
     pool = (xModelPool*)buffer;
@@ -160,6 +175,21 @@ void xModelPoolInit(U32 count, U32 numMatrices)
 #endif
 }
 
+bool xModelInstanceAvailable(S32 bones, S32 need)
+{
+    S32 mats = bones + 1;
+    for (xModelPool* pool = sxModelPoolList; pool; pool = pool->Next) {
+        if (mats <= (S32)pool->NumMatrices) {
+            for (xModelInstance* m = pool->List; m; m = m->Next) {
+                if (--need <= 0) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
 xModelInstance* xModelInstanceAllocReuse(RpAtomic* data, void* object, U16 flags, U8 boneIndex, U8* boneRemap, xModelInstance* reuse_instance)
 {
     xASSERT_L(515, data);
@@ -173,7 +203,8 @@ xModelInstance* xModelInstanceAllocReuse(RpAtomic* data, void* object, U16 flags
 
     if (reuse_instance) {
         dude = reuse_instance;
-        xASSERT_L(546, dude->BoneCount + 1 + ((flags & ModelInstance_ChildTransform) != 0) <= (S32)matCount);
+        xASSERT_L(546,
+                  dude->BoneCount + 1 + ((flags & ModelInstance_ChildTransform) != 0) <= (S32)matCount);
     } else {
         if (xModelInstStaticAlloc) {
             if (flags & ModelInstance_NoMatrices) {
@@ -204,11 +235,11 @@ xModelInstance* xModelInstanceAllocReuse(RpAtomic* data, void* object, U16 flags
                 iprintf("xModelInstanceAlloc failed...\n");
                 return NULL;
             }
-
             dude = found->List;
             found->List = dude->Next;
 
-            xASSERT_FMT_L(597, dude->modelID == 0xffffffff, "Model from free list is not marked free - model %s", xSTAssetName(dude->modelID));
+            xASSERT_FMT_L(597, dude->modelID == 0xffffffff,
+                          "Model from free list is not marked free - model %s", xSTAssetName(dude->modelID));
 
 #if DEBUG || RELEASE
             poolUsed[found->NumMatrices]++;
@@ -261,10 +292,13 @@ xModelInstance* xModelInstanceAllocReuse(RpAtomic* data, void* object, U16 flags
         bool nodestblend = ((dude->Pipe.Flags >> eDESTBLEND_SHIFT) & 0xf) == 0;
         bool noreallywewantitthisway = forceopaque || (nosrcblend && nodestblend);
         if (!noreallywewantitthisway) {
+#if RAT || ROTU
             dude->Pipe.Layer = 21;
+#else
+            dude->Pipe.Layer = 19;
+#endif
         }
     }
-
     dude->anim_coll.verts = NULL;
     dude->sortBias = 0;
 
@@ -284,7 +318,7 @@ void xModelDebugPrintPoolUsage()
 #endif
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("ModelPool:", "  %dx%d", "\n");
+DECOMP_FORCEACTIVE("ModelPool:", "  %dx%d", "\n")
 #endif
 
 #define cFreeID 0xFFFFFFFF
@@ -309,7 +343,6 @@ void xModelInstanceFree(xModelInstance* modelInst, bool animFree)
     xModelInstance* child;
     xModelInstance* curr;
     xModelInstance** prev;
-
     xASSERT_FMT_L(730, modelInst->modelID != cFreeID, "Programming Bug: Duplicate Free of Model Instance. From file %s (%d), %s", file, line, function);
     xASSERT_FMT_L(731, modelInst->Next == NULL || modelInst->Next->modelID != cFreeID, "Programming Bug: Duplicate Free of Model Instance. From file %s (%d), %s", file, line, function);
 #if DEBUG || RELEASE
@@ -336,7 +369,11 @@ void xModelInstanceFree(xModelInstance* modelInst, bool animFree)
         *prev = curr->Next;
     }
 
+#if RAT || ROTU
     if (modelInst->Anim && animFree) {
+#else
+    if (modelInst->Anim) {
+#endif
         xAnimPoolFree(modelInst->Anim);
         modelInst->Anim = NULL;
     }
@@ -348,7 +385,6 @@ void xModelInstanceFree(xModelInstance* modelInst, bool animFree)
         poolUsed[modelInst->Pool->NumMatrices]--;
 #endif
     }
-
 #if DEBUG || RELEASE
     modelInst->modelID = cFreeID;
 #endif
@@ -358,9 +394,10 @@ void xModelInstanceAttach(xModelInstance* inst, xModelInstance* parent)
 {
     xModelInstance* curr;
 
+#if RAT || ROTU
     if (!inst || !parent)
         return;
-
+#endif
     curr = parent;
     while (curr->Next) {
         curr = curr->Next;
@@ -385,13 +422,14 @@ void xModelUpdate(xModelInstance* modelInst, F32 timeDelta)
             xAnimPlayUpdate(modelInst->Anim, timeDelta);
         }
 
+#if RAT || ROTU
         if (modelInst->LightKitBlend) {
             modelInst->BlendTimeRemaining -= timeDelta;
             if (modelInst->BlendTimeRemaining <= 0.0f) {
                 modelInst->LightKitBlend = NULL;
             }
         }
-
+#endif
         modelInst = modelInst->Next;
     }
 
@@ -402,7 +440,6 @@ void xModelEvalSingle(xModelInstance* modelInst, xBox* combinedAnimBound)
 {
     S32 i;
     U16 flags = modelInst->Flags;
-
     if (flags & ModelInstance_Eval) {
         modelInst->Flags &= (U16)~ModelInstance_AnimCollValid;
 
@@ -415,7 +452,8 @@ void xModelEvalSingle(xModelInstance* modelInst, xBox* combinedAnimBound)
 
             if (flags & ModelInstance_ShareSkeleton) {
                 xASSERT_L(891, modelInst->BoneCount == dad->BoneCount);
-                xMemoryCopyUpA128(modelInst->Mat, dad->Mat, (modelInst->BoneCount + 1) * sizeof(RwMatrix));
+                xMemoryCopyUpA128(modelInst->Mat, dad->Mat,
+                                  (modelInst->BoneCount + 1) * sizeof(RwMatrix));
             } else if (flags & ModelInstance_RemapSkeleton) {
                 U8* remap = modelInst->BoneRemap;
                 xASSERT_L(898, remap);
@@ -434,7 +472,8 @@ void xModelEvalSingle(xModelInstance* modelInst, xBox* combinedAnimBound)
                 }
 
                 if (flags & ModelInstance_ChildTransform) {
-                    xMat4x3Mul((xMat4x3*)modelInst->Mat, (xMat4x3*)&modelInst->Mat[modelInst->BoneCount + 1], (xMat4x3*)modelInst->Mat);
+                    xMat4x3Mul((xMat4x3*)modelInst->Mat,
+                               (xMat4x3*)&modelInst->Mat[modelInst->BoneCount + 1], (xMat4x3*)modelInst->Mat);
                 }
             }
         }
@@ -450,7 +489,6 @@ void xModelEvalSingle(xModelInstance* modelInst, xBox* combinedAnimBound)
 #else
             xMat4x3& mat = *(xMat4x3*)modelInst->Mat;
 #endif
-
             xMat3x3 temp_mat = mat;
             xMat3x3MulScale(&mat, &mat, &modelInst->Scale);
 #if RAT
@@ -462,7 +500,8 @@ void xModelEvalSingle(xModelInstance* modelInst, xBox* combinedAnimBound)
             (xMat3x3&)mat = temp_mat;
         } else {
 #if RAT
-            iModelAnimBoundWorld(&modelInst->animBound, combinedAnimBound, modelInst->Data, modelMat, modelMat + 1);
+            iModelAnimBoundWorld(&modelInst->animBound, combinedAnimBound, modelInst->Data,
+                                 modelMat, modelMat + 1);
 #else
             iModelAnimBoundWorld(&modelInst->animBound, combinedAnimBound, modelInst->Data, modelInst->Mat, modelInst->Mat + 1);
 #endif
@@ -499,7 +538,6 @@ void xModelRenderSingle(xModelInstance* modelInst)
         xModelRenderLogSetEntity((xEnt*)modelInst->Object);
     }
 #endif
-
     if ((modelInst->Flags & (ModelInstance_Render | ModelInstance_NoRender)) == ModelInstance_Render) {
         bool reset = false;
         xMat3x3 tmpmat;
@@ -521,7 +559,11 @@ void xModelRenderSingle(xModelInstance* modelInst)
         }
 
         if (!xModelCullSingle(modelInst)) {
+#if RAT || ROTU
             xLightKit_Enable(*modelInst, xglobals->currWorld);
+#else
+            xLightKit_Enable(modelInst->LightKit, xglobals->currWorld);
+#endif
 
             if (modelInst->RedMultiplier != 1.0f || modelInst->GreenMultiplier != 1.0f || modelInst->BlueMultiplier != 1.0f) {
                 reset = true;
@@ -541,7 +583,8 @@ void xModelRenderSingle(xModelInstance* modelInst)
                 for (U16 i = 0; i < a->NumSingle; i++)
                     if (a->Single[i].SingleFlags & AnimSingle_Morph) {
                         if (a->Single[i].State) {
-                            xMorphRender((xMorphSeqFile*)a->Single[i].State->Data->RawData[0], modelInst->Mat, xAnimFileRawTime(a->Single[i].State->Data, a->Single[i].Time));
+                            xMorphRender((xMorphSeqFile*)a->Single[i].State->Data->RawData[0],
+                                         modelInst->Mat, xAnimFileRawTime(a->Single[i].State->Data, a->Single[i].Time));
                         }
                         break;
                     }
@@ -559,10 +602,19 @@ void xModelRenderSingle(xModelInstance* modelInst)
                     it = it->Parent;
                 }
 #endif
-
+#if RAT || ROTU
                 xLightAddLocal(modelInst);
+#endif
+#if CRASH_SUPPORT
+                zDebugView_ModelPreRender(modelInst); // debug displays: untextured, full bright...
+#endif
                 iModelRender(modelInst->Data, modelInst->Mat);
+#if CRASH_SUPPORT
+                zDebugView_ModelPostRender(modelInst);
+#endif
+#if RAT || ROTU
                 xLightRemoveLocal(modelInst);
+#endif
             }
         }
 
@@ -592,7 +644,6 @@ void xModelRender(xModelInstance* modelInst)
             S32 asdf = 1234;
         }
     }
-
     static U32 check_ent = 0;
     if (check_ent) {
         if (modelInst->Object && ((xEnt*)modelInst->Object)->id == check_ent) {
@@ -612,7 +663,7 @@ void xModelRender(xModelInstance* modelInst)
     xSTATS_END(t0, model_render);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xModelRender2D(xModelInstance* modelInst, basic_rect<F32>* sr, xVec3* from, xVec3* to, F32)
 {
     RwCamera* camera;
@@ -647,7 +698,7 @@ void xModelRender2D(xModelInstance* modelInst, basic_rect<F32>* sr, xVec3* from,
     shearmat.right.y = 0.0f;
     shearmat.right.z = 0.0f;
     shearmat.up.x = 0.0f;
-    shearmat.up.y = 448.0f * viewscale / 480.0f;
+    shearmat.up.y = 448.0f * viewscale / SCREEN_HEIGHT;
     shearmat.up.z = 0.0f;
     shearmat.at.x = shearX;
     shearmat.at.y = shearY;
@@ -683,7 +734,6 @@ void xModelRender2D(const xModelInstance& model, const basic_rect<F32>& r, const
     if (r.w <= 0.0f || r.h <= 0.0f || r.x + r.w < 0.0f || r.x > 1.0f || r.y + r.h < 0.0f || r.y > 1.0f) {
         return;
     }
-
     camera = RwCameraGetCurrentCamera();
     frame = RwCameraGetFrame(camera);
     cammat = RwFrameGetLTM(frame);
@@ -723,7 +773,8 @@ void xModelRender2D(const xModelInstance& model, const basic_rect<F32>& r, const
         vscale.x = model.Scale.x;
         vscale.y = model.Scale.y;
         vscale.z = model.Scale.z;
-        xASSERT_MSG_L(1409, !xfeq0(model.Scale.y) && !xfeq0(model.Scale.z), "Scales cannot be equal to 0 for HUD elements");
+        xASSERT_MSG_L(1409, !xfeq0(model.Scale.y) && !xfeq0(model.Scale.z),
+                      "Scales cannot be equal to 0 for HUD elements");
     } else {
         vscale.assign(1.0f, 1.0f, 1.0f);
     }
@@ -809,7 +860,9 @@ void xModel_SceneExit(RpWorld* world)
 
     RpWorldRemoveCamera(world, subcamera);
 
+#if !IN_JUL19
     iModelDeInit();
+#endif
 }
 
 void xModelAnimCollStart(xModelInstance& m)
@@ -817,7 +870,6 @@ void xModelAnimCollStart(xModelInstance& m)
     m.Flags = (m.Flags & ~ModelInstance_AnimCollValid) | ModelInstance_AnimColl;
     if (m.anim_coll.verts)
         return;
-
     U32 size = iModelVertCount(m.Data);
     if (size) {
         m.anim_coll.verts = (xVec3*)xMEMALLOC_L(size * sizeof(xVec3), 0, eMemMgrTag_Model, 'XMDL', 1637);
@@ -898,7 +950,6 @@ void xModelGetBoneLocationScaled(xVec3& loc, const xModelInstance& model, size_t
         temp_mat.pos = root_mat->pos;
         root_mat = &temp_mat;
     }
-
     if (index == 0) loc = root_mat->pos;
     else {
         const xMat4x3& anim_mat = *(const xMat4x3*)(model.Mat + index);
@@ -906,11 +957,30 @@ void xModelGetBoneLocationScaled(xVec3& loc, const xModelInstance& model, size_t
     }
 }
 
+void xModelGetBoneMatScaled(xMat4x3& mat, const xModelInstance& model, size_t index)
+{
+    xASSERT(index <= model.BoneCount);
+    xMat4x3 temp_mat;
+    const xMat4x3* root_mat = (const xMat4x3*)model.Mat;
+    if (model.Scale.x != 0.0f) {
+        xMat3x3MulScaleC(&temp_mat, root_mat, model.Scale.x, model.Scale.y, model.Scale.z);
+        temp_mat.pos = root_mat->pos;
+        root_mat = &temp_mat;
+    }
+    if (index == 0) mat = *root_mat;
+    else {
+        const xMat4x3& anim_mat = *(const xMat4x3*)(model.Mat + index);
+        xMat4x3Mul(&mat, &anim_mat, root_mat);
+    }
+}
+
 S32 xModelSphereCull(xSphere* sphere)
 {
+#if !IN_JUL19
     if (sphere == NULL) {
         return TRUE;
     }
+#endif
 
     return RwCameraFrustumTestSphere(RwCameraGetCurrentCamera(), (RwSphere*)sphere) == rwSPHEREOUTSIDE;
 }
@@ -995,7 +1065,6 @@ S32 xModelBoxCull(xBox* box)
             result = rwSPHEREOUTSIDE;
             break;
         }
-
         if (centerDot > -nearDot) {
             result = rwSPHEREBOUNDARY;
         }
@@ -1066,7 +1135,6 @@ outside:
             *shadowOutside = TRUE;
             return TRUE;
         }
-
         frustumPlane++;
     }
 
@@ -1074,21 +1142,23 @@ outside:
     return TRUE;
 }
 
+#if IN_JUL19
+S32 BoxEnable = TRUE;
+#else
 xTWEAKABLE S32 BoxEnable = TRUE;
+#endif
 
 S32 xModelCullGroup(xModelInstance* minst)
 {
     if (BoxEnable && minst->BoneCount) {
         return xModelBoxCull(&minst->combinedAnimBound);
     }
-
     return xModelSphereCull(iModelWorldBoundSphere(minst->Data, minst->Mat));
 }
 
 S32 xModelCullGroupPlusShadow(xModelInstance* minst, F32 shadowDepth, S32* shadowOutside)
 {
     xVec3 shadVec;
-
     if (BoxEnable && minst->BoneCount) {
         xBox* bbox = &minst->combinedAnimBound;
         shadVec.x = 0.5f * (bbox->upper.x + bbox->lower.x);
@@ -1096,7 +1166,6 @@ S32 xModelCullGroupPlusShadow(xModelInstance* minst, F32 shadowDepth, S32* shado
         shadVec.z = 0.5f * (bbox->upper.z + bbox->lower.z);
         return xModelBoxCullPlusShadow(&minst->combinedAnimBound, &shadVec, shadowOutside);
     }
-
     shadVec.x = minst->Mat->pos.x;
     shadVec.y = minst->Mat->pos.y - 10.0f;
     shadVec.z = minst->Mat->pos.z;
@@ -1110,10 +1179,8 @@ S32 xModelCullSingle(xModelInstance* minst)
         if (!result) {
             iModelSetWorldBoundFromBox(minst->Data, &minst->animBound);
         }
-
         return result;
     }
-
     return xModelSphereCull(iModelWorldBoundSphere(minst->Data, minst->Mat));
 }
 
@@ -1121,26 +1188,53 @@ void xModelSetLightKit(xModelInstance* minst, xLightKit* lightKit, F32 transitio
 {
     while (minst) {
         if ((minst->Pipe.Flags & eLIGHT_MASK) != ePIPELIGHT_PRELIGHTONLY) {
+#if RAT || ROTU
             if (transitionTime) {
                 minst->LightKitBlend = minst->LightKit;
                 minst->BlendDuration = minst->BlendTimeRemaining = transitionTime;
             } else {
                 minst->LightKitBlend = NULL;
             }
-
+#endif
             minst->LightKit = lightKit;
         } else {
             minst->LightKit = NULL;
+#if RAT || ROTU
             minst->LightKitBlend = NULL;
+#endif
         }
-
         minst = minst->Next;
     }
 }
 
-#if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("in->geometry->triangles", "ostream != 0", "istream != 0", "result != 0", "*out != 0");
+void xModelCloneAtomic(RpAtomic** out, S32 out_size, RpAtomic* in)
+{
+    xASSERT(in->geometry->triangles);
+
+#if !IN_JUL19
+    iAsyncLockRWSentry rw_sentry;
 #endif
+
+    RwMemory rwmem = { NULL, 0 };
+    RwStream* ostream = RwStreamOpen(rwSTREAMMEMORY, rwSTREAMWRITE, &rwmem);
+    xASSERT(ostream != 0);
+    RpAtomicStreamWrite(in, ostream);
+    RwStreamClose(ostream, &rwmem);
+
+    RpAtomic** end_out = out + out_size;
+    for (; out != end_out; out++) {
+        RwStream* istream = RwStreamOpen(rwSTREAMMEMORY, rwSTREAMREAD, &rwmem);
+        xASSERT(istream != 0);
+        S32 result = RwStreamFindChunk(istream, rwID_ATOMIC, NULL, NULL);
+        xASSERT(result != 0);
+        *out = RpAtomicStreamRead(istream);
+        xASSERT(*out != 0);
+        RwStreamClose(istream, &rwmem);
+        RpAtomicSetFrame(*out, RwFrameCreate());
+    }
+
+    RwFree(rwmem.start);
+}
 
 bool xModelIsPreinstanced(const xModelInstance* model)
 {
@@ -1154,7 +1248,6 @@ bool xModelGetPipe(U32 modelID, U32 atomicNumber, xModelPipe** pipe)
 {
     S32 j, k;
     U32 subAtomicBits;
-
     *pipe = NULL;
     if (!xModelPipeData) {
         return false;
@@ -1178,9 +1271,7 @@ bool xModelGetPipe(U32 modelID, U32 atomicNumber, xModelPipe** pipe)
     }
     return false;
 }
-
 namespace {
-
 RpAtomic* find_first_atomic(xModelAssetInfo* minf)
 {
     xASSERT_L(2183, minf != 0);
@@ -1190,11 +1281,9 @@ RpAtomic* find_first_atomic(xModelAssetInfo* minf)
     for (; inst != end_inst; inst++) {
         if (!inst->ModelID)
             continue;
-
         void* data = xSTFindAsset(inst->ModelID);
         if (!data)
             continue;
-
         if (*(U32*)data == 'FNIM') {
             RpAtomic* child_atomic = find_first_atomic((xModelAssetInfo*)data);
             if (child_atomic)
@@ -1207,7 +1296,6 @@ RpAtomic* find_first_atomic(xModelAssetInfo* minf)
 }
 
 }
-
 RpAtomic* xModelFindAtomic(U32 id, U32* actual_id)
 {
     RpAtomic* atomic = NULL;
@@ -1226,7 +1314,6 @@ RpAtomic* xModelFindAtomic(U32 id, U32* actual_id)
             }
         }
     }
-
     if (actual_id)
         *actual_id = !atomic ? id : aid;
     return atomic;
@@ -1249,7 +1336,7 @@ enum
     MAX_RL_SORT
 };
 
-const S32 MAX_RENDER_LOG = 1000;
+const S32 MAX_RENDER_LOG = 1000; // GUESSED NAME
 
 struct render_log_entry
 {
@@ -1282,13 +1369,11 @@ public:
     xFile& file;
 
     file_log_stream(xFile& file) : file(file) {}
-
     virtual void write(const char* text)
     {
         iFileWrite(&file, (void*)text, strlen(text));
     }
 };
-
 class print_log_stream : public log_stream
 {
 public:
@@ -1331,7 +1416,6 @@ void dump_log(log_stream& os)
 
     render_output_entry* output_entry_buffer = (render_output_entry*)RwMallocL((log_size + 1) * sizeof(render_output_entry), rwMEMHINTDUR_NADURATION, 2337);
     render_output_entry* output_entries = output_entry_buffer + 1;
-
     switch (render_log_sort_by) {
     case RL_SORT_ENTITY:
         output_entry_buffer->text[0] = "Entity";
@@ -1354,7 +1438,6 @@ void dump_log(log_stream& os)
     output_entry_buffer->log_entry = NULL;
     for (S32 i = 0; i < log_size; i++)
         output_entries[i].log_entry = &render_log[i];
-
     if (render_log_sort_by != RL_SORT_NONE) {
         qsort(output_entries, log_size, sizeof(render_output_entry), compare_log_text);
     }
@@ -1389,7 +1472,6 @@ void dump_log(log_stream& os)
         strcpy(end, "\r\n");
         os.write(buffer);
     }
-
     for (S32 i = 0; i < log_size; i++) {
         const render_output_entry& entry = output_entries[i];
         char* end = print_spaced(buffer, entry.text[0], max_len0, entry.text[1], max_len1);
@@ -1423,7 +1505,6 @@ void xModelRenderLogSetup()
     const char* prefix = "Debugging Options|Render Logging|";
     static char* sort_by_labels[] = { "Render Order", "Model", "Entity" };
     static const tweak_callback cb_dump_log = { on_dump_log };
-
     xAUTOTWEAK_SELECT(prefix, "Sort By", &render_log_sort_by, (const char**)sort_by_labels, (S32*)NULL, MAX_RL_SORT, NULL, NULL, 0, false);
     xAUTOTWEAK_MESSAGE(prefix, "Print Log", "Go!", &cb_dump_log, NULL, 0, false);
     xAUTOTWEAK_MESSAGE(prefix, "Write Log To", render_log_output_file, &cb_dump_log, (void*)render_log_output_file, 0, false);
@@ -1448,7 +1529,6 @@ void xModelRenderLogEnd()
 
         if (iFileOpen(render_log_output_file, flags, &file))
             return;
-
         file_log_stream os(file);
         dump_log(os);
         iFileClose(&file);

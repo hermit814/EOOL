@@ -54,14 +54,11 @@ U32 zUIIncrediblesGetCurrentSceneNumber()
 {
     if (globals.sceneCur->sceneID == IDTAG('M','N','U','S'))
         return 1;
-
     for (S32 i = 1; i < numScenes; i++) {
-        U32 sceneID = IDTAG(
-            scenes[i].levelCode[0], scenes[i].levelCode[1], scenes[i].levelCode[2], scenes[i].levelCode[3]);
+        U32 sceneID = IDTAG(scenes[i].levelCode[0], scenes[i].levelCode[1], scenes[i].levelCode[2], scenes[i].levelCode[3]);
         if (sceneID == globals.sceneCur->sceneID)
             return i;
     }
-
     xFAIL_MSG_L(64, "Error looking up scene");
     return 0;
 }
@@ -70,8 +67,7 @@ U32 zUIIncrediblesGetCurrentSceneNumber()
 U32 zUIGetSceneNumberByID(U32 sceneID)
 {
     for (U32 i = 1; i < numScenes; i++) {
-        U32 id = IDTAG(
-            scenes[i].levelCode[0], scenes[i].levelCode[1], scenes[i].levelCode[2], scenes[i].levelCode[3]);
+        U32 id = IDTAG(scenes[i].levelCode[0], scenes[i].levelCode[1], scenes[i].levelCode[2], scenes[i].levelCode[3]);
         if (id == sceneID)
             return i;
     }
@@ -139,7 +135,7 @@ bool zUIIncrediblesSceneIsUnlocked(U32 level)
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("0");
+DECOMP_FORCEACTIVE("0")
 #endif
 
 #if RAT
@@ -170,7 +166,6 @@ public:
         groups[numSceneGroups].code[1] = sceneID[1];
         numSceneGroups++;
     }
-
     void AddSceneGroup(U32 sceneID)
     {
         char code[2];
@@ -184,7 +179,6 @@ public:
         xASSERT_L(191, index < numSceneGroups);
         return groups[index];
     }
-
     U32 NumGroups() { return numSceneGroups; }
 
 private:
@@ -193,7 +187,6 @@ private:
 };
 
 zUISceneGroups sSceneGroups;
-
 U32 zUISceneNumberFromCounter(xCounter* counter)
 {
     U32 groupIndex = counter->count / 100;

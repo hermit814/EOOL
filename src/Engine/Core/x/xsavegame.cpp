@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include <string.h>
 
+// GUESSED NAMES, except XSG_STG_INIT, XSG_STG_ABORT
 #define XSG_STG_INIT (1<<0)
 #define XSG_STG_LOADCLT (1<<1)
 #define XSG_STG_SAVECLT (1<<2)
@@ -16,7 +17,7 @@
 #define XSG_STG_PROCESS (1<<4)
 #define XSG_STG_ABORT (1<<30)
 
-#define XSG_MAX_LEADERS 3
+#define XSG_MAX_LEADERS 3 // GUESSED NAME
 
 #define XSG_SAVETAG IDTAG('G','D','A','T')
 #define XSG_SAVE_VERSION 1
@@ -25,12 +26,12 @@
 
 #define ISODD(x) ((x)&1)
 
-#define XSG_NOOP
+#define XSG_NOOP // GUESSED NAME
 
 #if DEBUG || RELEASE
-#define XSG_PRINT DBprintf
+#define XSG_PRINT DBprintf // GUESSED NAME
 #else
-#define XSG_PRINT
+#define XSG_PRINT // GUESSED NAME
 #endif
 
 struct st_XSAVEGAME_LEADER
@@ -75,7 +76,6 @@ S32 xSGShutdown()
     }
 
     xASSERT_L(124, g_xsginit>=0);
-
     return g_xsginit;
 }
 
@@ -127,7 +127,7 @@ S32 xSGDone(st_XSAVEGAME_DATA* xsgdata)
         XSG_PRINT(DBML_VDBG, "xSGD: Save Aborted - releasing instance\n");
     }
 
-    XSG_NOOP("EndPoint", 0);
+    XSG_NOOP("EndPoint", 0); // FAKEMATCH: invented arguments
 
     if (xsgdata->isgsess) {
         iSGSessionEnd(xsgdata->isgsess);
@@ -135,7 +135,8 @@ S32 xSGDone(st_XSAVEGAME_DATA* xsgdata)
 
     if (xsgdata->mode == XSG_MODE_SAVE) {
         if (xsgdata->membuf) {
-            XSG_PRINT(DBML_VDBG, "Popping temp alloc for %s sized %d\n", xUtil_idtag2string('XSGS'), xsgdata->memsize);
+            XSG_PRINT(DBML_VDBG, "Popping temp alloc for %s sized %d\n", xUtil_idtag2string('XSGS'),
+                      xsgdata->memsize);
             xMEMPOPTEMP(xsgdata->membuf);
             xsgdata->membuf = NULL;
             xsgdata->memsize = 0;
@@ -144,7 +145,8 @@ S32 xSGDone(st_XSAVEGAME_DATA* xsgdata)
     }
     else if (xsgdata->mode == XSG_MODE_LOAD) {
         if (xsgdata->membuf) {
-            XSG_PRINT(DBML_VDBG, "Popping temp alloc for %s sized %d\n", xUtil_idtag2string('XSGL'), xsgdata->loadsize);
+            XSG_PRINT(DBML_VDBG, "Popping temp alloc for %s sized %d\n", xUtil_idtag2string('XSGL'),
+                      xsgdata->loadsize);
             xMEMPOPTEMP(xsgdata->loadbuf);
             xsgdata->loadbuf = NULL;
             xsgdata->loadsize = 0;
@@ -188,7 +190,7 @@ S32 xSGTgtPhysSlotIdx(st_XSAVEGAME_DATA* xsgdata, S32 tidx)
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("XSG: MemCard has %d free blocks (%d basis)\n");
+DECOMP_FORCEACTIVE("XSG: MemCard has %d free blocks (%d basis)\n")
 #endif
 
 S32 xSGTgtIsFormat(st_XSAVEGAME_DATA* xsgdata, S32 tidx, S32* badEncode)
@@ -197,7 +199,6 @@ S32 xSGTgtIsFormat(st_XSAVEGAME_DATA* xsgdata, S32 tidx, S32* badEncode)
     S32 rc = TRUE;
 
     rc = iSGTgtState(xsgdata->isgsess, tidx);
-
     if (rc & 0x4000000) {
         if (badEncode)
             *badEncode = TRUE;
@@ -232,7 +233,6 @@ S32 xSGTgtSelect(st_XSAVEGAME_DATA* xsgdata, S32 tidx)
 
     return result;
 }
-
 S32 xSGTgtHasGameDir(st_XSAVEGAME_DATA* xsgdata, S32 tidx)
 {
     S32 rc = FALSE;
@@ -250,10 +250,12 @@ S32 xSGTgtHaveRoom(st_XSAVEGAME_DATA* xsgdata, S32 tidx, S32 fsize, S32 slotidx,
     char fname[256] = { 0 };
 
     if (slotidx < 0) {
-        isroom = iSGTgtHaveRoom(xsgdata->isgsess, tidx, fsize, NULL, NULL, bytesNeeded, availOnDisk, needFile);
+        isroom = iSGTgtHaveRoom(xsgdata->isgsess, tidx, fsize, NULL, NULL, bytesNeeded, availOnDisk,
+                                needFile);
     } else {
         strcpy(fname, iSGMakeName(ISG_NGTYP_GAMEFILE, NULL, slotidx));
-        isroom = iSGTgtHaveRoom(xsgdata->isgsess, tidx, fsize, NULL, fname, bytesNeeded, availOnDisk, needFile);
+        isroom = iSGTgtHaveRoom(xsgdata->isgsess, tidx, fsize, NULL, fname, bytesNeeded,
+                                availOnDisk, needFile);
     }
 
     return isroom;
@@ -266,9 +268,15 @@ S32 xSGTgtHaveRoomStartup(st_XSAVEGAME_DATA* xsgdata, S32 tidx, S32 fsize, S32 s
     char fname[256] = { 0 };
 
     if (slotidx < 0) {
+#if IN_SEP13
+        printf("calling iSGTgtHaveRoomStartup that it does on the dev kit\n");
+#endif
         isroom = iSGTgtHaveRoomStartup(xsgdata->isgsess, tidx, fsize, NULL, NULL, bytesNeeded, availOnDisk, needFile);
     } else {
         strcpy(fname, iSGMakeName(ISG_NGTYP_GAMEFILE, NULL, slotidx));
+#if IN_SEP13
+        printf("calling other iSGTgtHaveRoomStartup\n");
+#endif
         isroom = iSGTgtHaveRoomStartup(xsgdata->isgsess, tidx, fsize, NULL, fname, bytesNeeded, availOnDisk, needFile);
     }
 
@@ -288,12 +296,20 @@ void xSGGameSet(st_XSAVEGAME_DATA* xsgdata, S32 gidx)
 S32 xSGGameIsEmpty(st_XSAVEGAME_DATA* xsgdata, S32 gidx)
 {
     S32 exists = xSGGameSize(xsgdata, gidx);
+#if IN_JUL19
+    return exists <= 0;
+#else
     return exists < 0;
+#endif
 }
 
 S32 xSGGameSize(st_XSAVEGAME_DATA* xsgdata, S32 gidx)
 {
+#if IN_JUL19
+    S32 size = 0;
+#else
     S32 size = -1;
+#endif
     const char* da_name = NULL;
 
     if (xSG_chdir_gamedir(xsgdata)) {
@@ -334,7 +350,6 @@ const char* xSGGameLabel(st_XSAVEGAME_DATA* xsgdata, S32 gidx)
         lead = &g_leaders[gidx];
         if (lead) da_name = lead->gameLabel;
     }
-
     return da_name;
 }
 
@@ -388,7 +403,8 @@ S32 xSGAddSaveClient(st_XSAVEGAME_DATA* xsgdata, U32 clttag, void* cltdata, XSGC
     xASSERT_L(688, xsgdata->stkcnt+1 < XSG_MAX_CLIENT);
 
     if (xsgdata->stkcnt + 1 >= XSG_MAX_CLIENT) {
-        XSG_PRINT(DBML_WARN, "xSGASC: Unable to register client %s - max limit exceeded\n", xUtil_idtag2string(clttag));
+        XSG_PRINT(DBML_WARN, "xSGASC: Unable to register client %s - max limit exceeded\n",
+                  xUtil_idtag2string(clttag));
         result = FALSE;
     }
 
@@ -399,7 +415,8 @@ S32 xSGAddSaveClient(st_XSAVEGAME_DATA* xsgdata, U32 clttag, void* cltdata, XSGC
 
             if (clt->idtag == clttag) {
                 result = FALSE;
-                XSG_PRINT(DBML_WARN, "xSGASC: Client %s is duplicate\n", xUtil_idtag2string(clttag));
+                XSG_PRINT(DBML_WARN, "xSGASC: Client %s is duplicate\n",
+                          xUtil_idtag2string(clttag));
                 break;
             }
         }
@@ -434,7 +451,8 @@ S32 xSGAddLoadClient(st_XSAVEGAME_DATA* xsgdata, U32 clttag, void* cltdata, XSGC
         result = FALSE;
     }
     else if (xsgdata->stkcnt + 1 >= XSG_MAX_CLIENT) {
-        XSG_PRINT(DBML_WARN, "xSG:ALC: Unable to register client %s - max limit exceeded\n", xUtil_idtag2string(clttag));
+        XSG_PRINT(DBML_WARN, "xSG:ALC: Unable to register client %s - max limit exceeded\n",
+                  xUtil_idtag2string(clttag));
         result = FALSE;
     }
 
@@ -450,7 +468,8 @@ S32 xSGAddLoadClient(st_XSAVEGAME_DATA* xsgdata, U32 clttag, void* cltdata, XSGC
 
             if (clt->idtag == clttag) {
                 result = FALSE;
-                XSG_PRINT(DBML_WARN, "xSG:ALC: Load Client %s is duplicate\n", xUtil_idtag2string(clttag));
+                XSG_PRINT(DBML_WARN, "xSG:ALC: Load Client %s is duplicate\n",
+                          xUtil_idtag2string(clttag));
                 break;
             }
         }
@@ -458,8 +477,7 @@ S32 xSGAddLoadClient(st_XSAVEGAME_DATA* xsgdata, U32 clttag, void* cltdata, XSGC
 #endif
 
     if (clttag == 0 && xsgdata->dfltloadclt.idtag) {
-        XSG_PRINT(DBML_WARN, "xSG: Default loader client already assigned at 0x%08X, incoming client from 0x%08X ignored\n",
-                  xsgdata->dfltloadclt.cltload, loadfunc);
+        XSG_PRINT(DBML_WARN, "xSG: Default loader client already assigned at 0x%08X, incoming client from 0x%08X ignored\n", xsgdata->dfltloadclt.cltload, loadfunc);
     }
     else if (clttag == 0) {
         XSG_PRINT(DBML_DBG, "xSG: Adding dflt load client (id:0) from 0x%08X\n", loadfunc);
@@ -570,7 +588,7 @@ S32 xSGProcess(st_XSAVEGAME_DATA* xsgdata)
             if (!rc) result = FALSE;
         }
 
-        XSG_NOOP("MidPoint *clients processed* ", 0);
+        XSG_NOOP("MidPoint *clients processed* ", 0); // FAKEMATCH: invented arguments
 
         if (result) {
             rc = xSG_sv_bldchksum(xsgdata);
@@ -623,7 +641,11 @@ S32 xSGWrapup(st_XSAVEGAME_DATA* xsgdata)
 
     if (rc < 0) {
         xsgdata->stage |= XSG_STG_ABORT;
+#if IN_JUL19
+        return FALSE;
+#else
         return rc;
+#endif
     }
 
     if (rc == 0) {
@@ -636,7 +658,11 @@ S32 xSGWrapup(st_XSAVEGAME_DATA* xsgdata)
 
     if (rc < 0) {
         xsgdata->stage |= XSG_STG_ABORT;
+#if IN_JUL19
+        return FALSE;
+#else
         return rc;
+#endif
     }
 
     if (rc == 0) {
@@ -744,7 +770,6 @@ static S32 xSG_cb_leader_load(void* cltdata, st_XSAVEGAME_DATA* original_xsgdata
 {
     st_XSAVEGAME_DATA* xsg = (st_XSAVEGAME_DATA*)cltdata;
     xASSERT_L(1211, xsg);
-
     char fundata[32] = { 0 };
     st_XSAVEGAME_LEADER discard = { 0 };
 
@@ -797,21 +822,20 @@ S32 xSGWriteData(st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_WRITECONTEXT* wctxt, c
     if (is_ok & xsgdata->upd_tally) {
         xsgdata->totamt += cnt;
         if (clt) clt->realamt += cnt;
-        XSG_PRINT(DBML_VDBG, "xSGWR: Updating tally (+%d) Clt %d Tot %d\n", cnt, clt ? clt->realamt : -1, xsgdata->totamt);
+        XSG_PRINT(DBML_VDBG, "xSGWR: Updating tally (+%d) Clt %d Tot %d\n", cnt,
+                  clt ? clt->realamt : -1, xsgdata->totamt);
     } else {
         XSG_PRINT(DBML_VDBG, "xSGWR: Tally update skipped\n");
     }
-
     if (!is_ok) {
         xsgdata->stage |= XSG_STG_ABORT;
         return 0;
     }
-
     return cnt / elesiz;
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("str", "len", "cnt==len");
+DECOMP_FORCEACTIVE("str", "len", "cnt==len")
 #endif
 
 S32 xSGWriteStrLen(const char* str)
@@ -876,7 +900,8 @@ S32 xSGReadData(st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_READCONTEXT* rctxt, cha
 
     if (clt) {
         if (cnt > clt->readremain) {
-            XSG_PRINT(DBML_WARN, "xSGRR: Buffer overread by client '%s'\n", xUtil_idtag2string(clt->idtag));
+            XSG_PRINT(DBML_WARN, "xSGRR: Buffer overread by client '%s'\n",
+                      xUtil_idtag2string(clt->idtag));
             return 0;
         }
     }
@@ -901,7 +926,7 @@ S32 xSGReadData(st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_READCONTEXT* rctxt, cha
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("amt", "safety++<10000", "xSGRS: String buffer insufficient (provided %d; need %d;)\n", "byt=='\\0'");
+DECOMP_FORCEACTIVE("amt", "safety++<10000", "xSGRS: String buffer insufficient (provided %d; need %d;)\n", "byt=='\\0'")
 #endif
 
 S32 xSGReadData(st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_READCONTEXT* rctxt, char* buff, S32 n)
@@ -978,7 +1003,6 @@ S32 xSG_chdir_gamedir(st_XSAVEGAME_DATA* xsgdata)
     if (!rc) {
         result = FALSE;
     }
-
     return result;
 }
 
@@ -1005,7 +1029,11 @@ char* xSG_cm_slotname(st_XSAVEGAME_DATA* xsgdata, S32 slotidx)
 
 static void xSG_areaComposeLabel(char* strbuf, S32, char*, S32)
 {
+#if RAT || ROTU
     char stamp[256] = { 0 };
+#else
+    char stamp[64] = { 0 };
+#endif
     iSGMakeTimeStamp(stamp);
     sprintf(strbuf, "%s", stamp);
 }
@@ -1026,7 +1054,6 @@ S32 xSG_sv_flipinfo(st_XSAVEGAME_DATA* xsgdata)
         cltamt = 0;
         cltmax = 0;
         clt = &xsgdata->cltstk[i];
-
 #if DEBUG
         if (i == 0) {
             xASSERT_L(1776, clt->idtag == LEADER_TAG);
@@ -1036,7 +1063,8 @@ S32 xSG_sv_flipinfo(st_XSAVEGAME_DATA* xsgdata)
         xASSERT_L(1781, clt->cltinfo);
         rc = clt->cltinfo(clt->cltdata, xsgdata, &cltamt, &cltmax);
         if (!rc) {
-            XSG_PRINT(DBML_WARN, "xSGFI: Client (%s) XSGCltInfoFunc failed\n", xUtil_idtag2string(clt->idtag));
+            XSG_PRINT(DBML_WARN, "xSGFI: Client (%s) XSGCltInfoFunc failed\n",
+                      xUtil_idtag2string(clt->idtag));
             result = FALSE;
         } else {
             xASSERT_L(1790, cltamt);
@@ -1068,14 +1096,16 @@ S32 xSG_sv_prepdest(st_XSAVEGAME_DATA* xsgdata)
         result = FALSE;
     } else {
         xsgdata->memsize = xsgdata->cltmax + xsgdata->chdrneed + 16;
-        XSG_NOOP("Preliminary", 0);
-        xsgdata->membuf = (char*)xMEMPUSHTEMP_L(xsgdata->memsize, 'XSGS', 1832);
+        XSG_NOOP("Preliminary", 0); // FAKEMATCH: invented arguments
+        xsgdata->membuf = (char*)xMEMPUSHTEMP_L(xsgdata->memsize,
+                                                'XSGS', 1832);
         xASSERT_L(1833, xsgdata->membuf);
         if (!xsgdata->membuf) {
             XSG_PRINT(DBML_WARN, "xSGPD: Buffered allocation failed\n");
             result = FALSE;
         } else {
-            XSG_PRINT(DBML_VDBG, "xSGPD: Pushed temp alloc for %s sized %d\n", xUtil_idtag2string('XSGS'), xsgdata->memsize);
+            XSG_PRINT(DBML_VDBG, "xSGPD: Pushed temp alloc for %s sized %d\n",
+                      xUtil_idtag2string('XSGS'), xsgdata->memsize);
             memset(xsgdata->membuf, 0, xsgdata->memsize);
             xsgdata->buf_curpos = xsgdata->membuf;
         }
@@ -1103,12 +1133,14 @@ S32 xSG_sv_flipproc(st_XSAVEGAME_DATA* xsgdata)
             rc = clt->cltproc(clt->cltdata, xsgdata, (st_XSAVEGAME_WRITECONTEXT*)clt);
             xASSERT_L(1874, rc);
             if (!rc) {
-                XSG_PRINT(DBML_WARN, "xSGFP: Client (%s) XSGCltProcFunc failed\n", xUtil_idtag2string(clt->idtag));
+                XSG_PRINT(DBML_WARN, "xSGFP: Client (%s) XSGCltProcFunc failed\n",
+                          xUtil_idtag2string(clt->idtag));
                 result = FALSE;
             }
 
             needfill = clt->maxamt - clt->realamt;
-            XSG_PRINT(DBML_VDBG, "xSGFP: Adding %d bytes filler data for client (%s)\n", needfill, xUtil_idtag2string(clt->idtag));
+            XSG_PRINT(DBML_VDBG, "xSGFP: Adding %d bytes filler data for client (%s)\n", needfill,
+                      xUtil_idtag2string(clt->idtag));
 
             while (needfill-- > 0) xSGWriteData(xsgdata, NULL, &bfill, 1);
         }
@@ -1118,7 +1150,8 @@ S32 xSG_sv_flipproc(st_XSAVEGAME_DATA* xsgdata)
             xASSERT_L(1894, rc);
             if (!rc) {
                 result = FALSE;
-                XSG_PRINT(DBML_WARN, "xSGFP: block close failed (%s)\n", xUtil_idtag2string(clt->idtag));
+                XSG_PRINT(DBML_WARN, "xSGFP: block close failed (%s)\n",
+                          xUtil_idtag2string(clt->idtag));
             }
         }
 
@@ -1137,7 +1170,7 @@ S32 xSG_sv_bldchksum(st_XSAVEGAME_DATA* xsgdata)
     char* bufptr = NULL;
     S32 bufamt = 0;
 
-    XSG_NOOP(xsgdata->membuf, xsgdata->memsize);
+    XSG_NOOP(xsgdata->membuf, xsgdata->memsize); // FAKEMATCH: invented arguments
 
     xASSERT_L(1921, xsgdata->readsize==xsgdata->loadsize);
 
@@ -1190,7 +1223,8 @@ S32 xSG_smem_blkclose(st_XSAVEGAME_DATA* xsgdata)
 
     xASSERT_L(1985, xsgdata->memsize <= xsgdata->totamt);
     if (xsgdata->memsize > xsgdata->totamt) {
-        XSG_PRINT(DBML_VDBG, "SaveGame: Module expected %d bytes max; used %d bytes!\n", xsgdata->memsize, xsgdata->totamt);
+        XSG_PRINT(DBML_VDBG, "SaveGame: Module expected %d bytes max; used %d bytes!\n",
+                  xsgdata->memsize, xsgdata->totamt);
     }
 
     last_bufpos = xsgdata->buf_curpos;
@@ -1220,7 +1254,8 @@ S32 xSG_smem_cltopen(st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_CLIENT* clt)
     xASSERT_L(2029, clt);
     xASSERT_L(2030, xsgdata->upd_tally);
 
-    XSG_PRINT(DBML_VDBG, "XSG: Opening Client Data Block Header for '%s'\n", xUtil_idtag2string(clt->idtag));
+    XSG_PRINT(DBML_VDBG, "XSG: Opening Client Data Block Header for '%s'\n",
+              xUtil_idtag2string(clt->idtag));
 
     ival = clt->idtag;
     xSGWriteData(xsgdata, NULL, &ival);
@@ -1231,7 +1266,8 @@ S32 xSG_smem_cltopen(st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_CLIENT* clt)
     clt->buf_sizepos = xsgdata->buf_curpos;
     xSGWriteData(xsgdata, NULL, &dummy);
 
-    XSG_PRINT(DBML_VDBG, "XSG: Client Data Block Header Ready (%s)\n", xUtil_idtag2string(clt->idtag));
+    XSG_PRINT(DBML_VDBG, "XSG: Client Data Block Header Ready (%s)\n",
+              xUtil_idtag2string(clt->idtag));
 
     return result;
 }
@@ -1245,14 +1281,15 @@ S32 xSG_smem_cltclose(st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_CLIENT* clt)
     xASSERT_L(2062, xsgdata);
     xASSERT_L(2063, clt);
 
-    XSG_PRINT(DBML_VDBG, "XSG: Closing Client Data Block Header for '%s'\n", xUtil_idtag2string(clt->idtag));
+    XSG_PRINT(DBML_VDBG, "XSG: Closing Client Data Block Header for '%s'\n",
+              xUtil_idtag2string(clt->idtag));
 
     xsgdata->upd_tally = FALSE;
 
     xASSERT_L(2071, clt->realamt <= clt->needamt);
     if (clt->needamt < clt->realamt) {
-        XSG_PRINT(DBML_WARN, "SaveGame: Client (%s) requested %d bytes but used %d bytes!\n", xUtil_idtag2string(clt->idtag),
-                  clt->needamt, clt->realamt);
+        XSG_PRINT(DBML_WARN, "SaveGame: Client (%s) requested %d bytes but used %d bytes!\n",
+                  xUtil_idtag2string(clt->idtag), clt->needamt, clt->realamt);
     }
 
     last_bufpos = xsgdata->buf_curpos;
@@ -1267,7 +1304,8 @@ S32 xSG_smem_cltclose(st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_CLIENT* clt)
 
     xsgdata->upd_tally = TRUE;
 
-    XSG_PRINT(DBML_VDBG, "XSG: Client Data Block Header Updated ('%s')\n", xUtil_idtag2string(clt->idtag));
+    XSG_PRINT(DBML_VDBG, "XSG: Client Data Block Header Updated ('%s')\n",
+              xUtil_idtag2string(clt->idtag));
 
     return result;
 }
@@ -1277,13 +1315,17 @@ S32 xSG_sv_commit(st_XSAVEGAME_DATA* xsgdata)
     S32 result = TRUE;
     S32 rc = FALSE;
     const char* name = NULL;
+#if RAT || ROTU
     char browselabel[256] = { 0 };
+#else
+    char browselabel[64] = { 0 };
+#endif
 
     xASSERT_L(2116, xsgdata);
     xASSERT_L(2117, !(xsgdata->stage & XSG_STG_ABORT));
     xASSERT_L(2118, xsgdata->mode == XSG_MODE_SAVE);
 
-    XSG_NOOP(0, 0);
+    XSG_NOOP(0, 0); // FAKEMATCH: invented arguments
 
     XSG_PRINT(DBML_VDBG, "Committing Save Game to disk\n");
 
@@ -1291,7 +1333,8 @@ S32 xSG_sv_commit(st_XSAVEGAME_DATA* xsgdata)
     rc = iSGSetupGameDir(xsgdata->isgsess, name, 1);
     if (!rc) result = FALSE;
     else {
-        xSG_areaComposeLabel(browselabel, xsgdata->thumbIconIdx, xsgdata->label, xsgdata->gslot + 1);
+        xSG_areaComposeLabel(browselabel, xsgdata->thumbIconIdx, xsgdata->label,
+                             xsgdata->gslot + 1);
 
         name = iSGMakeName(ISG_NGTYP_GAMEFILE, NULL, xsgdata->gslot);
         rc = iSGSaveFile(xsgdata->isgsess, name, xsgdata->membuf, xsgdata->memsize, 1, browselabel);
@@ -1337,9 +1380,11 @@ S32 xSG_ld_prepload(st_XSAVEGAME_DATA* xsgdata)
     if (xsgdata->loadsize < 1) {
         result = FALSE;
     } else {
-        XSG_PRINT(DBML_VDBG, "xSG_ld_prepload: PrepLoad of file %s sized %d\n", name, xsgdata->loadsize);
+        XSG_PRINT(DBML_VDBG, "xSG_ld_prepload: PrepLoad of file %s sized %d\n", name,
+                  xsgdata->loadsize);
 
-        xsgdata->loadbuf = (char*)xMEMPUSHTEMP_L(xsgdata->loadsize, 'XSGL', 2222);
+        xsgdata->loadbuf = (char*)xMEMPUSHTEMP_L(xsgdata->loadsize,
+                                                 'XSGL', 2222);
         xVALIDATE_L(2223, xsgdata->loadbuf);
         memset(xsgdata->loadbuf, 0, xsgdata->loadsize);
     }
@@ -1406,7 +1451,7 @@ S32 xSG_ld_validate(st_XSAVEGAME_DATA* xsgdata)
 {
     S32 result = TRUE;
 
-    XSG_NOOP(xsgdata->loadbuf, xsgdata->loadsize);
+    XSG_NOOP(xsgdata->loadbuf, xsgdata->loadsize); // FAKEMATCH: invented arguments
 
     xASSERT_L(2328, xsgdata->readsize<=xsgdata->loadsize);
     xsgdata->loadsize = xsgdata->readsize;
@@ -1414,11 +1459,13 @@ S32 xSG_ld_validate(st_XSAVEGAME_DATA* xsgdata)
     xsgdata->walkpos = xsgdata->loadbuf + 16;
     xsgdata->walkremain = xsgdata->loadsize - 16;
 
-    xsgdata->read_chksum = xUtil_crc_update(xsgdata->read_chksum, xsgdata->walkpos, xsgdata->walkremain);
+    xsgdata->read_chksum = xUtil_crc_update(xsgdata->read_chksum, xsgdata->walkpos,
+                                            xsgdata->walkremain);
 
     xASSERT_L(2346, xsgdata->read_chksum == xsgdata->file_chksum);
     if (xsgdata->read_chksum != xsgdata->file_chksum) {
-        XSG_PRINT(DBML_WARN, "xSGLC: Integrity error: Expected: %08X Found %08X\n", xsgdata->file_chksum, xsgdata->read_chksum);
+        XSG_PRINT(DBML_WARN, "xSGLC: Integrity error: Expected: %08X Found %08X\n",
+                  xsgdata->file_chksum, xsgdata->read_chksum);
         result = -1;
     }
 
@@ -1438,7 +1485,6 @@ S32 xSG_ld_findcltblk(st_XSAVEGAME_DATA* xsgdata)
     S32 found = FALSE;
     S32 rc = FALSE;
     st_XSAVEGAME_CLIENT* dfltclt = NULL;
-
     dfltclt = &xsgdata->dfltloadclt;
 
     xsgdata->walkpos = xsgdata->loadbuf;
@@ -1459,8 +1505,8 @@ S32 xSG_ld_findcltblk(st_XSAVEGAME_DATA* xsgdata)
         xSGReadData(xsgdata, NULL, &maxamt);
         xSGReadData(xsgdata, NULL, &actamt);
 
-        XSG_PRINT(DBML_VDBG, "xSG_ld_findcltblk: Clt %s; amount: %d of %d @%08X\n", xUtil_idtag2string(tag), actamt, maxamt,
-                  xsgdata->walkpos);
+        XSG_PRINT(DBML_VDBG, "xSG_ld_findcltblk: Clt %s; amount: %d of %d @%08X\n",
+                  xUtil_idtag2string(tag), actamt, maxamt, xsgdata->walkpos);
 
         for (i = 0; i < xsgdata->stkcnt; i++) {
             clt = &xsgdata->cltstk[i];
@@ -1481,7 +1527,8 @@ S32 xSG_ld_findcltblk(st_XSAVEGAME_DATA* xsgdata)
         if (!found) {
             if (dfltclt->idtag) {
                 xASSERT_L(2445, dfltclt->cltload);
-                XSG_PRINT(DBML_DBG, "xSG: Using Default Load Client for %s\n", xUtil_idtag2string(tag));
+                XSG_PRINT(DBML_DBG, "xSG: Using Default Load Client for %s\n",
+                          xUtil_idtag2string(tag));
 
                 dfltclt->blokpos = xsgdata->walkpos;
                 dfltclt->blokact = actamt;
@@ -1490,9 +1537,11 @@ S32 xSG_ld_findcltblk(st_XSAVEGAME_DATA* xsgdata)
                 dfltclt->readamt = 0;
                 dfltclt->readremain = actamt;
 
-                rc = dfltclt->cltload(dfltclt->cltdata, xsgdata, (st_XSAVEGAME_READCONTEXT*)dfltclt, tag, dfltclt->blokact);
+                rc = dfltclt->cltload(dfltclt->cltdata, xsgdata, (st_XSAVEGAME_READCONTEXT*)dfltclt,
+                                      tag, dfltclt->blokact);
                 if (!rc) {
-                    XSG_PRINT(DBML_WARN, "xSG: Default Loader Client reports error for %s\n", xUtil_idtag2string(tag));
+                    XSG_PRINT(DBML_WARN, "xSG: Default Loader Client reports error for %s\n",
+                              xUtil_idtag2string(tag));
                 }
 
                 if (dfltclt->readremain > 0) {
@@ -1500,8 +1549,8 @@ S32 xSG_ld_findcltblk(st_XSAVEGAME_DATA* xsgdata)
                     xsgdata->walkremain -= dfltclt->readremain + (maxamt - actamt);
                 }
             } else {
-                XSG_PRINT(DBML_WARN, "xSG: SaveGame data block '%s' has no owner (and no default loader client exists\n",
-                          xUtil_idtag2string(tag));
+                XSG_PRINT(DBML_WARN,
+                          "xSG: SaveGame data block '%s' has no owner (and no default loader client exists\n", xUtil_idtag2string(tag));
                 xsgdata->walkpos += maxamt;
                 xsgdata->walkremain -= maxamt;
             }
@@ -1539,11 +1588,13 @@ S32 xSG_ld_flipload(st_XSAVEGAME_DATA* xsgdata)
         clt = &xsgdata->cltstk[i];
         if (clt->cltload && clt->blokact && clt->blokpos) {
             XSG_PRINT(DBML_VDBG, "FlipClient %s ...\n", xUtil_idtag2string(clt->idtag));
-            rc = clt->cltload(clt->cltdata, xsgdata, (st_XSAVEGAME_READCONTEXT*)clt, clt->idtag, clt->blokact);
+            rc = clt->cltload(clt->cltdata, xsgdata, (st_XSAVEGAME_READCONTEXT*)clt, clt->idtag,
+                              clt->blokact);
             xASSERT_L(2546, clt->readremain >= 0);
 
             if (!rc) {
-                XSG_PRINT(DBML_WARN, "FlipClient %s - reports error\n", xUtil_idtag2string(clt->idtag));
+                XSG_PRINT(DBML_WARN, "FlipClient %s - reports error\n",
+                          xUtil_idtag2string(clt->idtag));
                 result = FALSE;
             }
         } else {
@@ -1579,7 +1630,6 @@ S32 XSGAutoData::IsValid()
             this->flg_autodata &= ~1;
         }
     }
-
     return this->flg_autodata & 1;
 }
 
@@ -1596,7 +1646,6 @@ S32 XSGAutoData::SetCache(S32 targ, S32 game, S32 physicalSlot)
     if (!this->isg_monitor) {
         return FALSE;
     }
-
     this->lastTarg = targ;
     this->lastGame = game;
     this->lastPhysicalSlot = physicalSlot;

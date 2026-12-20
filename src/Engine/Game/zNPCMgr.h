@@ -29,7 +29,7 @@ enum ezNPCRumbleType
 
 #define k_MAX_SURROUNDED_BY 32
 
-#if !RAT
+#if !RAT || ALLGAMES_SUPPORT
 struct zNPCMgrGroupTarget
 {
     bool valid;
@@ -88,7 +88,7 @@ S32 zNPCMgr_OrdComp_npcid(void* vkey, void* vitem);
 void zNPCMgr_MGRScreenLog(); // UNUSED
 void zNPCMgr_NPCScreenLog(); // UNUSED
 
-#if !RAT
+#if !RAT || ALLGAMES_SUPPORT
 extern zNPCMgrGroupTarget gNPCMgrGroupTarget;
 #endif
 extern F32 zNPCFreezeTimeTable[NPC_TYPE_COUNT][2];

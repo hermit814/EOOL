@@ -11,8 +11,14 @@ struct xGroup : xBase
     xGroupAsset* asset;
     xBase** item;
     U32 last_index;
+#if RAT || ROTU
     U32 ptr_last_index;
+#endif
     S32 flg_group;
+
+#if !RAT && !ROTU
+    U32 get_any();
+#endif
 };
 
 // xGroup::flg_group
@@ -28,6 +34,7 @@ void xGroupReset(xGroup* ent);
 void xGroupEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
 U32 xGroupGetCount(xGroup* g);
 xBase* xGroupGetItemPtr(xGroup* g, U32 index);
+xBase* xGroupFindItemPtr(xGroup* g, U32 index);
 U32 xGroupGetItem(xGroup* g, U32 index);
 void xGroupUpdate(xBase* to, xScene* sc, F32); // UNUSED
 U32 xGroupGetAny(xGroup* g);

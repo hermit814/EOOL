@@ -19,7 +19,7 @@
 
 #include <string.h>
 
-#define CHEAT_COUNT 16
+#define CHEAT_COUNT 16 // GUESSED NAME
 
 struct EGGItem;
 
@@ -98,7 +98,6 @@ void zGameExtras_SceneReset()
     if (!g_enableGameExtras) {
         return;
     }
-
     EGGItem* egg_next = g_eggBasket;
     while (egg_next->fun_check) {
         EGGItem* egg = egg_next;
@@ -159,17 +158,17 @@ static S32 GE_SceneIsOk(U32 tag_scene); // UNUSED
 static S32 EGG_check_Standard(EGGItem*); // UNUSED
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("HB01");
+DECOMP_FORCEACTIVE("HB01")
 #endif
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 static S32 EGG_check_TEST(EGGItem* egg)
 {
     iprintf("EGGTEST: Check enable called (0x%08X)\n", egg);
     return TRUE;
 }
 
-// UNUSED: needed to match (code from TSSM GC)
+// UNUSED (code from TSSM GC)
 static void EGG_update_TEST(F32 dt, EGGItem* egg)
 {
     static S32 doOnce = TRUE;
@@ -179,19 +178,19 @@ static void EGG_update_TEST(F32 dt, EGGItem* egg)
     }
 }
 
-// UNUSED: needed to match (code from TSSM GC)
+// UNUSED (code from TSSM GC)
 static void EGG_init_TEST(EGGItem* egg)
 {
     iprintf("EGGTEST: Init called (0x%08X)\n", egg);
 }
 
-// UNUSED: needed to match (code from TSSM GC)
+// UNUSED (code from TSSM GC)
 static void EGG_reset_TEST(EGGItem* egg)
 {
     iprintf("EGGTEST: Reset called (0x%08X)\n", egg);
 }
 
-// UNUSED: needed to match (code from TSSM GC)
+// UNUSED (code from TSSM GC)
 static void EGG_done_TEST(EGGItem* egg)
 {
     iprintf("EGGTEST: Done called (0x%08X)\n", egg);
@@ -353,9 +352,11 @@ static void AddToCheatPressed(U32 button)
 
 void zGameCheatsUpdate(F32 dt)
 {
+#if !IN_JUL19
     if (GCN_DEMO_PARAM) {
         return;
     }
+#endif
 
     if (zGameModeGet() != eGameMode_Pause) {
         return;
@@ -376,6 +377,7 @@ void zGameCheatsUpdate(F32 dt)
     }
 #endif
 
+#if RAT || ROTU
     S32 startover = FALSE, i = -1; xTRCPadGetPadPort(i, TRC_PadActive);
     if ((mPad[i].pressed & ~(k_XPAD_B | k_XPAD_C | k_XPAD_L1 | k_XPAD_R1)) || (mPad[i].on & ~(k_XPAD_B | k_XPAD_C | k_XPAD_L1 | k_XPAD_R1)))
         startover = TRUE;
@@ -386,6 +388,18 @@ void zGameCheatsUpdate(F32 dt)
         if (sCheatTimer <= 0.0f) startover = TRUE;
         else return;
     }
+#else
+    S32 startover = FALSE;
+    if ((globals.pad0->pressed & ~(k_XPAD_B | k_XPAD_C | k_XPAD_L1 | k_XPAD_R1)) || (globals.pad0->on & ~(k_XPAD_B | k_XPAD_C | k_XPAD_L1 | k_XPAD_R1)))
+        startover = TRUE;
+    else if ((globals.pad0->on & (k_XPAD_L1 | k_XPAD_R1)) != (k_XPAD_L1 | k_XPAD_R1))
+        startover = TRUE;
+    else if (!(globals.pad0->pressed & (k_XPAD_B | k_XPAD_C))) {
+        sCheatTimer -= dt;
+        if (sCheatTimer <= 0.0f) startover = TRUE;
+        else return;
+    }
+#endif
 
     if (!startover) {
         if (sCheatInputCount > 32) startover = TRUE;
@@ -399,11 +413,16 @@ void zGameCheatsUpdate(F32 dt)
         return;
     }
 
+#if RAT || ROTU
     {
         S32 i = -1; xTRCPadGetPadPort(i, TRC_PadActive);
         AddToCheatPressed(mPad[i].pressed & (k_XPAD_B | k_XPAD_C));
         sCheatTimer = k_CHEATTIMER_START;
     }
+#else
+    AddToCheatPressed(globals.pad0->pressed & (k_XPAD_B | k_XPAD_C));
+    sCheatTimer = k_CHEATTIMER_START;
+#endif
 
     S32 match = 0;
     GECheat* rec_next = cheatList;

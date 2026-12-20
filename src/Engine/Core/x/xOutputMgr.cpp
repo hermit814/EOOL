@@ -15,7 +15,7 @@ struct xOutModstat
     xOutSeverity trumpsev;
 };
 
-#define XOUT_MAX_MOD_STAT 128
+#define XOUT_MAX_MOD_STAT 128 // GUESSED NAME
 
 static xOutModstat xout_mss[XOUT_MAX_MOD_STAT];
 static S32 xout_sev = xOutSevWarn;
@@ -34,7 +34,6 @@ static void xOutEnable(U32 hval, char* name, xOutSeverity trumpsev)
 {
     U32 k = (hval % XOUT_MAX_MOD_STAT);
     U32 ok = k;
-
     while (xout_mss[k].hval != 0) {
         if (hval == xout_mss[k].hval) {
             xout_mss[k].trumpsev = trumpsev;
@@ -46,7 +45,6 @@ static void xOutEnable(U32 hval, char* name, xOutSeverity trumpsev)
             return;
         }
     }
-
     xout_mss[k].hval = hval;
     xout_mss[k].name = name;
     xout_mss[k].trumpsev = trumpsev;
@@ -74,14 +72,12 @@ S32 xOutEnabled(U32 hval)
 {
     U32 k = (hval % XOUT_MAX_MOD_STAT);
     U32 ok = k;
-
     while (hval != xout_mss[k].hval) {
         k = (k + 1) % XOUT_MAX_MOD_STAT;
         if (k == ok) {
             return FALSE;
         }
     }
-
     return TRUE;
 }
 
@@ -89,7 +85,6 @@ S32 xOutTrumps(U32 hval, xOutSeverity usersev)
 {
     U32 k = (hval % XOUT_MAX_MOD_STAT);
     U32 ok = k;
-
     while (hval != xout_mss[k].hval) {
         k = (k + 1) % XOUT_MAX_MOD_STAT;
         if (k == ok) {
@@ -111,6 +106,7 @@ DECOMP_FORCEACTIVE(
     "\t\t      --empty--\n"
 )
 
+// GUESSED NAME
 #define xOUT_VPRINT(prefix)                     \
     char buf[1024];                             \
     va_list args;                               \

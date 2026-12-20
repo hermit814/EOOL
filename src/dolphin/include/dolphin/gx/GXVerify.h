@@ -17,8 +17,13 @@ typedef enum {
 
 typedef void (*GXVerifyCallback)(GXWarningLevel level, u32 id, char* msg);
 
+#if DEBUG && !defined(GX_RELEASE)
 void GXSetVerifyLevel(GXWarningLevel level);
 GXVerifyCallback GXSetVerifyCallback(GXVerifyCallback cb);
+#else
+#define GXSetVerifyLevel(level) ((void)0)
+#define GXSetVerifyCallback(cb) ((GXVerifyCallback)0)
+#endif
 
 void __GXVerifyVATImm(GXAttr attr, GXCompCnt cnt, GXCompType type, u8 frac);
 

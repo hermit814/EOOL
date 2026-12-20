@@ -30,7 +30,7 @@
 #include "zScene.h"
 #include "zUICustomHUD.h"
 
-#define MAX_FREEZE_RESULTS 32
+#define MAX_FREEZE_RESULTS 32 // GUESSED NAME
 
 namespace
 {
@@ -49,12 +49,14 @@ struct Results
 {
     struct Result
     {
+        // GUESSED NAMES
         T* object;
         F32 dist;
     };
 
     void Freeze(S32 closest, const xCone& cone);
 
+    // GUESSED NAMES
     Result results[MAX_FREEZE_RESULTS];
     S32 count;
 };
@@ -86,6 +88,7 @@ struct FindFreezeEnt
 
     bool operator()(xEnt& ent);
 
+    // GUESSED NAMES
     const xCone* cone;
     Results<T>* results;
 };
@@ -285,7 +288,7 @@ inline T* PushTempArray(S32 count)
     return (T*)xMEMPUSHTEMP(count * sizeof(T), 0);
 }
 
-typedef Results<zNPCProjectile> ProjectileResults;
+typedef Results<zNPCProjectile> ProjectileResults; // GUESSED NAME
 
 bool FreezeGrubCollision(const xCone& cone, ProjectileResults& results)
 {
@@ -364,7 +367,7 @@ bool FreezeGrubCollision(const xCone& cone, ProjectileResults& results)
 
 bool PlayerCollision(zPlayer* player, xRay3& ray)
 {
-    const xSphere* spheres[5];
+    const xSphere* spheres[zPlayer::MAX_EXTRA_SPHERES];
     S32 count = player->GetCollisionSpheres(spheres);
     bool hit = false;
     for (S32 i = 0; i < count; i++) {
@@ -689,7 +692,7 @@ F32 zFrozonePlayerFreeze::GetTurnValue()
     F32 mag = MAX(xabs(x), xabs(y));
     F32 diff = xClampAnglePI_PI(angle - xatan2(player->frame->mat.at.x, player->frame->mat.at.z));
     if (mag > 0.0f && (diff < -5.0f * M_PI / 180.0f || diff > 5.0f * M_PI / 180.0f)) {
-        return mag * CLAMP(diff / (M_PI / 2), -1.0f, 1.0f);
+        return mag * CLAMP(diff / M_PI_2, -1.0f, 1.0f);
     }
     return 0.0f;
 }
@@ -919,7 +922,7 @@ bool zFrozonePlayerIceGlide::CollisionResponse(const xVec3& pos, const SphereCol
             if (found) {
                 stop = ent->baseType != eBaseTypeNPC;
             } else {
-                zCombatDamage(ent, zCombatDamageInfo(player, attack->damage, (zHitSource)attack->source, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0));
+                zCombatDamage(ent, zCombatDamageInfo(player, attack->damage, (zHitSource)attack->source, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
                 combat->hitObjects[combat->hitObjectCount] = ent;
                 combat->hitObjectCount++;
                 player->Rumble(4);
@@ -1035,7 +1038,7 @@ void zFrozonePlayerIceGlide::Move(xScene* s, F32 dt, xEntFrame* frame)
         F32 angle = player->GetAngleCameraSpace(xatan2(x, y));
         F32 mag = MAX(xabs(x), xabs(y));
         F32 diff = xClampAnglePI_PI(angle - frame->rot.angle);
-        F32 turn = CLAMP(diff / (M_PI / 2), -1.0f, 1.0f);
+        F32 turn = CLAMP(diff / M_PI_2, -1.0f, 1.0f);
         F32 move = speed * dt;
         F32 speedScale = 1.0f;
 
@@ -1410,7 +1413,7 @@ void zFrozonePlayerBridge::AddInternalTransitions(xAnimTable* table)
 
 void zFrozonePlayerBridge::AddActionTransitions(xAnimTable* table)
 {
-    zCommonPlayerActionsNormalTransitions(manager, table, "BridgeDone01", 1000, 0.15f, 0, 0);
+    zCommonPlayerActionsNormalTransitions(manager, table, "BridgeDone01", 1000, 0.15f);
     manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, "Bridge*");
     manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, "Bridge*");
     manager->AddStandardTransitionsTo(ezCommonPlayerActions_Defeated, table, "Bridge*");

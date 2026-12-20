@@ -3,7 +3,11 @@
 
 #include <rwcore.h>
 
+#if IN_SEP12 || IN_SEP13
+static RwImage* ImageForwardDiff(RwImage* srcImage)
+#else
 static RwImage* ImageForwardDiff(RwImage* srcImage, F32 range_scale)
+#endif
 {
     RwImage* dstImage;
     RwRGBA* dst;
@@ -34,11 +38,35 @@ static RwImage* ImageForwardDiff(RwImage* srcImage, F32 range_scale)
     dstImage = RwImageCreate(width, height, 32);
     RwImageAllocatePixels(dstImage);
 
+#if IN_SEP12 || IN_SEP13
+    peak = 0;
+    src = RwImageGetPixels(srcImage) + uStep - 1;
+    for (iv = 0; iv < width; iv++) {
+        for (iu = 0; iu < height; iu++) {
+            diff = (iu ? *(src - uStep) : src[uWrap]) - *src;
+            if (diff > peak) {
+                peak = diff;
+            } else if (diff < -peak) {
+                peak = -diff;
+            }
+            diff = (iv ? *(src - vStep) : src[vWrap]) - *src;
+            if (diff > peak) {
+                peak = diff;
+            } else if (diff < -peak) {
+                peak = -diff;
+            }
+            src += uStep;
+        }
+    }
+    src = RwImageGetPixels(srcImage) + uStep - 1;
+    dst = (RwRGBA*)RwImageGetPixels(dstImage);
+    scale = peak ? 0x7F00 / peak : 0;
+#else
     peak = 127;
     src = RwImageGetPixels(srcImage) + uStep - 1;
     dst = (RwRGBA*)RwImageGetPixels(dstImage);
     scale = range_scale * (peak ? 0x7F00 / peak : 0);
-
+#endif
     for (iv = 0; iv < width; iv++) {
         for (iu = 0; iu < height; iu++) {
             diff = (iu ? *(src - uStep) : src[uWrap]) - *src;
@@ -55,7 +83,11 @@ static RwImage* ImageForwardDiff(RwImage* srcImage, F32 range_scale)
 
 static RwRaster* CreateRasterIA8MipmapFromImage32(RwImage* image, RwUInt8 intensComp, RwUInt8 alphaComp); // UNUSED
 
+#if IN_SEP12 || IN_SEP13
+RwTexture* TextureDiffBumpRGBA8(RwTexture* tex)
+#else
 RwTexture* TextureDiffBumpRGBA8(RwTexture* tex, F32 range_scale)
+#endif
 {
     RwImage* bumpImage;
     RwImage* diffImage;
@@ -68,7 +100,11 @@ RwTexture* TextureDiffBumpRGBA8(RwTexture* tex, F32 range_scale)
         bumpImage->cpPixels[i * 4 + 3] = bumpImage->cpPixels[i * 4];
     }
 
+#if IN_SEP12 || IN_SEP13
+    diffImage = ImageForwardDiff(bumpImage);
+#else
     diffImage = ImageForwardDiff(bumpImage, range_scale);
+#endif
     RwImageDestroy(bumpImage);
     if (!diffImage) {
         return NULL;
@@ -79,6 +115,7 @@ RwTexture* TextureDiffBumpRGBA8(RwTexture* tex, F32 range_scale)
     return tex;
 }
 
+#if !IN_SEP12 && !IN_SEP13
 RwTexture* TextureDiffBumpRGBA8(RwTexture* tex, RwTexture* bump)
 {
     RwImage* bumpImage;
@@ -120,3 +157,4 @@ RwTexture* TextureDiffBumpRGBA8(RwTexture* tex, RwTexture* bump)
     bump->raster = raster;
     return tex;
 }
+#endif

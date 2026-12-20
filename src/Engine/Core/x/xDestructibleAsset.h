@@ -32,11 +32,13 @@ struct xDestructibleAsset
     U32 nstates;
     U32 hit_points;
     U32 hit_filter;
+#if RAT || ROTU
     U32 hit_filter_excluded;
     U32 healthPoints;
     U32 expPoints;
     F32 healthChance;
     F32 expChance;
+#endif
     U32 launch_flag;
     U32 behaviour;
     U32 flags;
@@ -46,6 +48,7 @@ struct xDestructibleAsset
     xDestructibleAssetState* states;
 };
 
+// GUESSED NAME
 #define xDestructibleAssetNextState(d_states, anim_list)                                          \
 {                                                                                                 \
     (d_states)++;                                                                                 \

@@ -42,7 +42,6 @@ void zUIUserString::DoReset()
         xASSERT_L(58, length <= maxLength);
     }
 }
-
 void zUIUserString::DoHandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget,
                                   U32 toParamWidgetID)
 {
@@ -100,6 +99,12 @@ void zUIUserString::DoHandleEvent(xBase* from, U32 toEvent, const F32* toParam, 
         break;
 
     case eEventUISendStringAsCheat:
+#if IN_JUL19
+        if (zCheatProcess(textBuffer))
+            zEntEvent(this, this, eEventUICheatOK);
+        else
+            zEntEvent(this, this, eEventUICheatBad);
+#else
         if (stricmp(textBuffer, "YourNameInLights") == 0)
             zEntEvent(this, this, eEventUISignalCreditCode);
         else
@@ -117,11 +122,16 @@ void zUIUserString::DoHandleEvent(xBase* from, U32 toEvent, const F32* toParam, 
                 break;
 
             case zCheatStatus_HILogo:
+#if RAT || ROTU
                 xSndMgrPauseSounds(xSndCat_MUSIC, true);
+#endif
                 zEntEvent(this, this, eEventUISignalHILogo);
+#if RAT || ROTU
                 xSndMgrPauseSounds(xSndCat_MUSIC, false);
+#endif
                 break;
             }
+#endif
         break;
 
     default:

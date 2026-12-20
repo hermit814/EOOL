@@ -26,6 +26,7 @@ public:
     static void handle_event(xBase*, xBase* to, U32 event, const F32*, xBase* widget_param, U32);
 };
 
+// GUESSED NAMES
 #define MAX_UBER_LASERS 5
 #define MAX_UBER_LASER_TRAILS 40
 
@@ -42,7 +43,11 @@ enum uber_state
     FADE
 };
 
+#if RAT || ROTU
 class uber_laser : public zLightweight<uber_laser, MAX_UBER_LASERS>
+#else
+class uber_laser : public lightweight<uber_laser, MAX_UBER_LASERS>
+#endif
 {
 public:
     struct config
@@ -80,10 +85,15 @@ public:
         F32 ring_speed_min;
         F32 target_time_grow;
         F32 rot_slow;
+#if !IN_JUL19
         S16 target_damage;
         S16 explode_damage;
         S16 beam_damage;
+#endif
         xColor color;
+#if IN_JUL19
+        xColor explosion_color;
+#endif
         energy_system::config charge_config;
         energy_system::config fire_config;
     };
@@ -109,8 +119,12 @@ private:
     F32 explosion_size;
     F32 explosion_grow;
     F32 explosion_alpha;
+#if IN_JUL19
+    xModelInstance* orb_model;
+#else
     xModelInstance* orb_model_inner;
     xModelInstance* orb_model_outer;
+#endif
     xModelInstance* model;
     energy_system charge;
     energy_system fire;
@@ -136,24 +150,43 @@ public:
 #if DEBUG || RELEASE
     static void add_tweaks(config* cfg, const char* prefix);
 #endif
+#if RAT || ROTU
     static void Setup();
+#else
+    static void setup();
+#endif
     uber_laser();
-    void orient(const xVec3& start_pos, const xVec3& end_pos); // UNUSED
+    void orient(const xVec3& start_pos, const xVec3& end_pos);
     uber_laser(xEnt* owner, const xVec3& start, const xVec3& end, F32, xTWEAKABLE config* cfg);
     void start_ring();
     void stop_ring();
     void update_ring(F32 dt);
+#if RAT || ROTU
     void Update(F32 dt);
     void Destroy();
+#else
+    void update(F32 dt);
+    void destroy();
+#endif
     uber_laser& operator=(const uber_laser& ulaser);
+#if RAT || ROTU
     void Render() const;
     static void PostRenderStart();
     void PostRender2d() const;
     static void PostRenderEnd();
+#else
+    void render() const;
+    static void post_render_start();
+    void post_render_2d() const;
+    static void post_render_end();
+#endif
 
     void stop_firing() { xSndMgrStop(shoot_sound); state = FADE; time = 0.0f; }
     static bool state_change(F32 time) { return time < 0.0f; }
 
+#if !RAT && !ROTU
+    F32 get_time() { return time; }
+#endif
     uber_state get_state() { return state; }
 };
 

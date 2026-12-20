@@ -18,6 +18,9 @@
 #include "zPlayer.h"
 #include "zRenderState.h"
 #include "zScene.h"
+#if !RAT && !ROTU
+#include "zMain.h"
+#endif
 #if ROTU
 #include "xSpacePartitionTree.h"
 #endif
@@ -116,6 +119,7 @@ void zGrass::scene_enter()
         return;
     }
 
+#if !IN_JUL19
     grass->dist_fade = globals.sceneCur->parameters->grassDistFade;
     if (grass->dist_fade <= 1.0f)
         grass->dist_fade = default_dist_fade;
@@ -126,6 +130,7 @@ void zGrass::scene_enter()
         grass->dist_cull = default_dist_cull;
     else if (grass->dist_cull > 50.0f)
         grass->dist_cull = 50.0f;
+#endif
 
     grass->knolls = knolls;
     grass->knolls_size = knolls_size;
@@ -145,7 +150,6 @@ void zGrass::scene_enter()
 void zGrass::scene_exit()
 {
     if (!grass) return;
-
     grass->destroy_caches();
     grass->destroy_white_light();
 }
@@ -158,7 +162,6 @@ void zGrass::setup()
 void zGrass::reset()
 {
     if (!grass) return;
-
     knoll_type* knoll = grass->knolls;
     knoll_type* const end_knoll = knoll + grass->knolls_size;
     for (; knoll != end_knoll; knoll++)
@@ -192,10 +195,12 @@ void zGrass::render()
     if (!grass) return;
     if (debug::disable_render) return;
 
+#if !IN_JUL19
     if (debug::force_dist_default) {
         grass->dist_fade = default_dist_fade;
         grass->dist_cull = default_dist_cull;
     }
+#endif
 
     grass->refresh_visibility();
     grass->refresh_view_area();
@@ -237,7 +242,6 @@ void zGrass::event_handler(xBase*, xBase* to, U32 event, const F32*, xBase*, U32
     if (!w->knoll) {
         return;
     }
-
     switch (event) {
     case eEventVisible:
     case eEventFastVisible:
@@ -264,26 +268,26 @@ void zGrass::create_knolls(knoll_type*& knolls, S32& knolls_size)
         }
 
         xDynAssetValidate_L(319, *asset, asset_size, asset_type, asset_type::type_name());
-        zGrassMeshAsset* mesh = (zGrassMeshAsset*)xSTFindAsset(asset->mesh, NULL);
-        xASSERT_FMT_L(322, mesh != 0, "%s %s - Could not find grass mesh: 0x%08x.", asset_type::type_name(), xSTAssetNameOrID(asset->id), asset->mesh);
+        zGrassMeshAsset* mesh = (zGrassMeshAsset*)xSTFindAsset(asset->mesh);
+        xASSERT_FMT_L(322, mesh != 0, "%s %s - Could not find grass mesh: 0x%08x.",
+                      asset_type::type_name(), xSTAssetNameOrID(asset->id), asset->mesh);
         if (!mesh) {
             continue;
         }
-
         U32 model_id;
         RpAtomic* atomic = xModelFindAtomic(asset->model, &model_id);
-        xASSERT_FMT_L(329, atomic != 0, "%s %s - Could not find grass model: 0x%08x.", asset_type::type_name(), xSTAssetNameOrID(asset->id), model_id);
+        xASSERT_FMT_L(329, atomic != 0, "%s %s - Could not find grass model: 0x%08x.",
+                      asset_type::type_name(), xSTAssetNameOrID(asset->id), model_id);
         if (!atomic) {
             continue;
         }
-
         xModelPipe pipe = xModelGetPipe(atomic);
         bool prelight_only = (pipe.Flags & eLIGHT_MASK) == ePIPELIGHT_PRELIGHTONLY;
-        xASSERT_FMT_L(336, prelight_only, "%s %s - Grass model is not prelit: %s.", asset_type::type_name(), xSTAssetNameOrID(asset->id), xSTAssetNameOrID(model_id));
+        xASSERT_FMT_L(336, prelight_only, "%s %s - Grass model is not prelit: %s.",
+                      asset_type::type_name(), xSTAssetNameOrID(asset->id), xSTAssetNameOrID(model_id));
         if (!prelight_only) {
             continue;
         }
-
         knolls_size++;
     }
 
@@ -292,14 +296,13 @@ void zGrass::create_knolls(knoll_type*& knolls, S32& knolls_size)
     }
 
     knolls = xMEMNEW(eMemMgrTag_Grass, 0) knoll_type[knolls_size];
-
     knoll_type* knoll = knolls;
     for (S32 i = 0; i < asses; i++) {
         U32 asset_size;
         asset_type* asset = (asset_type*)xSTFindAssetByType('DYNA', i, &asset_size);
         if (asset->type != type) continue;
 
-        zGrassMeshAsset* mesh = (zGrassMeshAsset*)xSTFindAsset(asset->mesh, NULL);
+        zGrassMeshAsset* mesh = (zGrassMeshAsset*)xSTFindAsset(asset->mesh);
         if (!mesh) continue;
 
         U32 model_id;
@@ -311,7 +314,6 @@ void zGrass::create_knolls(knoll_type*& knolls, S32& knolls_size)
         if (!prelight_only) {
             continue;
         }
-
         if (asset->width_min < 0.1f)
             asset->width_min = 0.1f;
         if (asset->height_min < 0.25f)
@@ -371,7 +373,9 @@ void zGrass::destroy_atomic(RpAtomic* atomic)
     RwFrame* frame = RpAtomicGetFrame(atomic);
     RpAtomicSetFrame(atomic, NULL);
 
+#if RAT || ROTU
     _rwFrameSyncDirty();
+#endif
     if (frame)
         RwFrameDestroy(frame);
     RpAtomicDestroy(atomic);
@@ -381,7 +385,6 @@ void zGrass::create_caches()
 {
     caches_size = 0;
     RpAtomic* atomics_found[MAX_CACHES];
-
     knoll_type* knoll = knolls, * end_knoll = knoll + knolls_size;
     for (; knoll != end_knoll; knoll++) {
         RpAtomic** t = atomics_found;
@@ -400,7 +403,6 @@ void zGrass::create_caches()
                 break;
             }
         }
-
         knoll->cache_index = caches_size - 1;
     }
 
@@ -409,7 +411,6 @@ void zGrass::create_caches()
     }
 
     caches = xMEMNEW(eMemMgrTag_Grass, 0) grass_cache[caches_size];
-
     grass_cache* cache = caches, * end_cache = cache + caches_size;
     RpAtomic** atomic = atomics_found;
     for (; cache != end_cache; cache++, ++atomic) {
@@ -526,7 +527,6 @@ void zGrass::refresh_grid_cell_boxes()
             if (!tri->emit) {
                 continue;
             }
-
             xASSERT_L(628, tri->knoll_index < knolls_size);
             xASSERT_L(629, tri->cache_index < caches_size);
             const knoll_type& knoll = knolls[tri->knoll_index];
@@ -589,7 +589,6 @@ void zGrass::partition_meshes()
         if (zupper < knoll->mesh->max.z) zupper = knoll->mesh->max.z;
         world_mesh.tri_size += knoll->mesh->numFaces;
     }
-
     grid.ylower = ylower;
     grid.yupper = yupper;
 
@@ -612,7 +611,6 @@ void zGrass::partition_meshes()
 
     world_mesh.tri = xMEMNEW(eMemMgrTag_Grass, 0) grass_mesh_tri[world_mesh.tri_size];
     xASSERT_L(731, world_mesh.tri != 0);
-
     grass_mesh_tri* otri, * const end_otri = world_mesh.tri + world_mesh.tri_size;
 
     otri = world_mesh.tri;
@@ -625,13 +623,12 @@ void zGrass::partition_meshes()
             const xVec3& p1 = knoll.vert[itri->b].position;
             const xVec3& p2 = knoll.vert[itri->c].position;
             S32 grid_index = get_grid_index(p0, p1, p2);
-
             otri->sort_key = (grid_index << 16) | (knoll.cache_index << 8) | i;
             otri->source_index = itri - knoll.tri;
         }
     }
-
-    quicksort_int(world_mesh.tri, world_mesh.tri_size, sizeof(grass_mesh_tri), (U8*)&world_mesh.tri->sort_key - (U8*)world_mesh.tri);
+    quicksort_int(world_mesh.tri, world_mesh.tri_size, sizeof(grass_mesh_tri),
+                  (U8*)&world_mesh.tri->sort_key - (U8*)world_mesh.tri);
 
     S32 tri_index = 0, tri_total = 0;
     for (S32 i = 0; i < grid_size; i++) {
@@ -641,7 +638,6 @@ void zGrass::partition_meshes()
             S32 grid_index = (U32)otri->sort_key >> 16;
             if (grid_index != i) break;
         }
-
         S32 tri_size = tri_index - grid.cells[i].first_tri;
         xASSERT_L(768, tri_size <= 255);
         grid.cells[i].tri_size = tri_size;
@@ -703,13 +699,11 @@ void zGrass::emit_clones(clone_node*& clones, clone_node*& last_clone, const gra
         if (height < height_min) {
             continue;
         }
-
         F32 rand_width = rand_width_min + rand_width_scale * xurand();
         F32 width = rand_width;
         if (width < width_min) {
             continue;
         }
-
         // BUG: shadows the int orient
         F32 orient = 2.0f * M_PI * xurand();
 
@@ -791,7 +785,6 @@ void zGrass::populate_cell(view_cell& vcell, S32 grid_index)
         if (!tri->emit) {
             continue;
         }
-
         clone_node* clones;
         clone_node* last_clone;
         emit_clones(clones, last_clone, *tri);
@@ -922,8 +915,13 @@ void zGrass::fade_cell_alpha(view_cell& vcell)
 {
     vcell.flags |= vcell.FLAG_FADED;
 
+#if IN_JUL19
+    F32 dist_fade = default_dist_fade, dist_fade2 = xsqr(dist_fade);
+    F32 dist_cull = default_dist_cull, dist_cull2 = xsqr(dist_cull);
+#else
     F32 dist_fade = this->dist_fade, dist_fade2 = xsqr(dist_fade);
     F32 dist_cull = this->dist_cull, dist_cull2 = xsqr(dist_cull);
+#endif
     F32 tscale = 255.99f / (dist_cull2 - dist_fade2);
     F32 xcenter = view_area.center.x, zcenter = view_area.center.z;
     for (clone_node* clone = vcell.clones; clone; clone = clone->next) {
@@ -958,9 +956,15 @@ void zGrass::process_view_area()
     F32 zlower = 5.0f * originz;
     F32 xstart = xlower - view_area.center.x;
     F32 zstart = zlower - view_area.center.z;
+#if IN_JUL19
+    F32 min_dist = default_dist_fade - 5.0f;
+    F32 min_dist2 = xsqr(min_dist);
+    F32 max_dist = 5.0f + default_dist_cull;
+#else
     F32 min_dist = dist_fade - 5.0f;
     F32 min_dist2 = xsqr(min_dist);
     F32 max_dist = 5.0f + dist_cull;
+#endif
     F32 max_dist2 = xsqr(max_dist);
     F32 z = zstart;
     for (S32 viz = 0; viz != sizez; viz++, z += 5.0f) {
@@ -1003,7 +1007,6 @@ void zGrass::process_view_area()
             if (!(vcell.flags & vcell.FLAG_INSTANCED)) {
                 populate_cell(vcell, grid_index);
             }
-
             if (vcell.culling == rwSPHEREINSIDE) {
                 for (clone_node* clone = vcell.clones; clone; clone = clone->next)
                     clone->culling = rwSPHEREINSIDE;
@@ -1011,7 +1014,6 @@ void zGrass::process_view_area()
             else if (cull_clones(vcell.clones)) {
                 continue;
             }
-
             vcell.flags |= vcell.FLAG_VISIBLE;
 
             if (xzdist2 <= min_dist2)
@@ -1029,7 +1031,11 @@ void zGrass::refresh_view_area()
     else
         view_area.center = zCamGetMatrix().pos;
 
+#if IN_JUL19
+    const F32 radius = 5.0f + default_dist_cull;
+#else
     F32 radius = 5.0f + dist_cull;
+#endif
     F32 xmin = view_area.center.x - radius;
     F32 xmax = view_area.center.x + radius;
     F32 zmin = view_area.center.z - radius;
@@ -1054,19 +1060,29 @@ void zGrass::refresh_view_area()
 
 void zGrass::begin_render()
 {
+#if RAT || ROTU
     zRenderState(eRenderStateGrass);
 
     old_light_kit = *xLightKit_GetCurrent(globals.currWorld);
+#else
+    zRenderState(SDRS_Grass);
+
+    old_light_kit = xLightKit_GetCurrent(globals.currWorld);
+#endif
     xLightKit_Enable(&white_light.kit, globals.currWorld);
 
+#if !IN_JUL19
     xRenderStateSetAlphaDiscard(alpha_compare);
+#endif
 }
 
 void zGrass::end_render()
 {
     xLightKit_Enable(old_light_kit, globals.currWorld);
 
+#if !IN_JUL19
     xRenderStateResetAlphaDiscard();
+#endif
 }
 
 void zGrass::render_clones(RpAtomic* atomic, clone_node** output, S32 size)
@@ -1083,7 +1099,9 @@ void zGrass::render_clones(RpAtomic* atomic, clone_node** output, S32 size)
         atomic->worldBoundingSphere = *(RwSphere*)&output[i]->sphere;
         RpMaterialSetColor(material, (RwRGBA*)&output[i]->color);
 
+#if !IN_JUL19
         RwGameCubeSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_GEQUAL, alpha_compare);
+#endif
 
         RpAtomicRender(atomic);
     }
@@ -1098,11 +1116,11 @@ void zGrass::render_view_area()
     debug::clones_rendered = 0;
 #endif
 
-    clone_node** output_buffer = (clone_node**)xMEMPUSHTEMP_L(sizeof(clone_node*) * MAX_CLONES * caches_size, 0, 1357);
+    clone_node** output_buffer = (clone_node**)xMEMPUSHTEMP_L(
+        sizeof(clone_node*) * MAX_CLONES * caches_size, 0, 1357);
     S32 output_size[MAX_CACHES];
     for (S32 i = 0; i < caches_size; i++)
         output_size[i] = 0;
-
     for (S32 viz = 0; viz != sizez; viz++) {
         for (S32 vix = 0; vix != sizex; vix++) {
             view_cell& vcell = vcells[viz][vix];
@@ -1119,7 +1137,6 @@ void zGrass::render_view_area()
                     debug::clones_rendered++;
                     continue;
                 }
-
                 debug::clones_rendered++;
 #endif
 
@@ -1218,7 +1235,6 @@ namespace {
         RwIm3DVertexSetPos(&vert, loc.x, loc.y, loc.z);
         RwIm3DVertexSetRGBA(&vert, r, g, b, a);
     }
-
     inline void set_vert(RwIm3DVertex& vert, F32 x, F32 y, F32 z, U8 r, U8 g, U8 b, U8 a)
     {
         RwIm3DVertexSetPos(&vert, x, y, z);
@@ -1253,7 +1269,8 @@ void zGrass::add_knoll_tweaks(knoll_type& knoll)
     xAUTOTWEAK_MEMBER(prefix, knoll., tri_size, 0, 0, NULL, NULL, 0, true);
 
     static const char* orient_labels[asset_type::MAX_ORIENT] = { "Up", "Rotate", "Skew" };
-    xAUTOTWEAK_SELECT_MEMBER(prefix, a., orient, orient_labels, (U8*)NULL, asset_type::MAX_ORIENT, &cb_reset, NULL, 0, true);
+    xAUTOTWEAK_SELECT_MEMBER(prefix, a., orient, orient_labels, (U8*)NULL, asset_type::MAX_ORIENT,
+                             &cb_reset, NULL, 0, true);
 }
 
 void zGrass::debug_render()
@@ -1268,17 +1285,19 @@ void zGrass::debug_render()
                 if ((vcell.flags & (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) != (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) {
                     continue;
                 }
-
                 S32 grid_index = get_grid_index(ix, iz);
                 grid_cell& gcell = grid.cells[grid_index];
                 if (!gcell.tri_size) {
                     continue;
                 }
-
                 if (debug::render_mesh_wireframe) {
                     xDrawSetColor(g_RED);
                     F32 x = 5.0f * ix;
+#if RAT || ROTU
                     F32 y = xEntGetFrame(CURPLAYERS[0])->pos.y;
+#else
+                    F32 y = xEntGetFrame(ZPLAYER)->pos.y;
+#endif
                     F32 z = 5.0f * iz;
                     xDrawBox(x, y - 0.5f, z, 5.0f + x, 0.5f + y, 5.0f + z);
 
@@ -1318,20 +1337,21 @@ void zGrass::debug_render()
                 if ((vcell.flags & (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) != (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) {
                     continue;
                 }
-
                 S32 grid_index = get_grid_index(ix, iz);
                 grid_cell& gcell = grid.cells[grid_index];
                 if (!gcell.tri_size) {
                     continue;
                 }
-
                 total_tris += gcell.tri_size;
             }
         }
-
         total_tris *= tri_passes;
 
+#if RAT || ROTU
         zRenderState(eRenderStateOpaqueModels);
+#else
+        zRenderState(SDRS_OpaqueModels);
+#endif
         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
 
         RwIm3DVertex* vert_buffer = (RwIm3DVertex*)xMEMPUSHTEMP_L(total_tris * 3 * sizeof(RwIm3DVertex), 0, 1619);
@@ -1343,36 +1363,34 @@ void zGrass::debug_render()
                 if ((vcell.flags & (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) != (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) {
                     continue;
                 }
-
                 S32 grid_index = get_grid_index(ix, iz);
                 grid_cell& gcell = grid.cells[grid_index];
                 if (!gcell.tri_size) {
                     continue;
                 }
-
                 const grass_mesh_tri* tri = world_mesh.tri + gcell.first_tri, * const end_tri = tri + gcell.tri_size;
                 for (; tri != end_tri; tri++) {
                     knoll_type& knoll = knolls[tri->knoll_index];
                     const zGrassMeshVertex& v0 = knoll.vert[tri->vert_index[0]];
                     const zGrassMeshVertex& v1 = knoll.vert[tri->vert_index[1]];
                     const zGrassMeshVertex& v2 = knoll.vert[tri->vert_index[2]];
-
                     if (debug::render_mesh_color) {
                         set_vert(*vert++, v0.position, v0.r, v0.g, v0.b, 255);
                         set_vert(*vert++, v1.position, v1.r, v1.g, v1.b, 255);
                         set_vert(*vert++, v2.position, v2.r, v2.g, v2.b, 255);
                     }
-
                     if (debug::render_mesh_density) {
                         set_vert(*vert++, v0.position, 0, v0.a, 0, 255);
                         set_vert(*vert++, v1.position, 0, v1.a, 0, 255);
                         set_vert(*vert++, v2.position, 0, v2.a, 0, 255);
                     }
-
                     if (debug::render_mesh_height) {
-                        set_vert(*vert++, v0.position.x, v0.position.y + v0.height, v0.position.z, v0.a, v0.a, 0, 255);
-                        set_vert(*vert++, v1.position.x, v1.position.y + v1.height, v1.position.z, v1.a, v1.a, 0, 255);
-                        set_vert(*vert++, v2.position.x, v2.position.y + v2.height, v2.position.z, v2.a, v2.a, 0, 255);
+                        set_vert(*vert++, v0.position.x, v0.position.y + v0.height, v0.position.z,
+                                 v0.a, v0.a, 0, 255);
+                        set_vert(*vert++, v1.position.x, v1.position.y + v1.height, v1.position.z,
+                                 v1.a, v1.a, 0, 255);
+                        set_vert(*vert++, v2.position.x, v2.position.y + v2.height, v2.position.z,
+                                 v2.a, v2.a, 0, 255);
                     }
                 }
             }
@@ -1396,7 +1414,11 @@ void zGrass::debug_render()
 
             xDrawSetColor(g_ORANGE);
             F32 x = 5.0f * (ix + grid.originx);
+#if RAT || ROTU
             F32 y = xEntGetFrame(CURPLAYERS[0])->pos.y;
+#else
+            F32 y = xEntGetFrame(ZPLAYER)->pos.y;
+#endif
             F32 z = 5.0f * (iz + grid.originz);
             xDrawBox(x, y - 0.5f, z, 5.0f + x, 0.5f + y, 5.0f + z);
 
@@ -1433,7 +1455,6 @@ void zGrass::debug_render()
                         xDrawSetColor(g_MAGENTA);
                         xDrawSphere(&clone->sphere);
                     }
-
                     clone_count++;
                 }
             }
@@ -1445,7 +1466,6 @@ void zGrass::on_reset(const tweak_info&)
 {
     reset();
 }
-
 void zGrass::on_refresh_density(const tweak_info&)
 {
     grass->refresh_density();

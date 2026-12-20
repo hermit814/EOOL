@@ -16,6 +16,7 @@ struct xSerial;
 
 enum
 {
+    // GUESSED NAMES, except ePlatformTypeMech, ePlatformTypePaddle
     ePlatformTypeER,
     ePlatformTypeOrbit,
     ePlatformTypeSpline,
@@ -32,7 +33,11 @@ enum
     ePlatformTypeFM
 };
 
-#define ZPLATFM_NUMEVENTS 17
+#if RAT || ROTU
+#define ZPLATFM_NUMEVENTS 17 // GUESSED NAME
+#else
+#define ZPLATFM_NUMEVENTS 13 // GUESSED NAME
+#endif
 
 struct zPlatFMRunTime
 {
@@ -44,11 +49,17 @@ struct zPlatFMRunTime
     F32 vms[ZPLATFM_NUMEVENTS];
     F32 dss[ZPLATFM_NUMEVENTS];
     F32 total_change[ZPLATFM_NUMEVENTS];
+#if RAT || ROTU
     xQuat startQuat;
     xQuat destQuat;
+#endif
 };
 
+#if RAT || ROTU
 struct zPlatform : zEnt, zEntAnimData
+#else
+struct zPlatform : zEnt
+#endif
 {
     xPlatformAsset* plat_asset;
     xEntMotion motion;
@@ -65,13 +76,17 @@ struct zPlatform : zEnt, zEntAnimData
     zDestructible* destructible;
     F32 elapsedTime;
     xEntOpacity opacity;
+#if RAT || ROTU
     xSndGroupHandle soundGroupTeeterCreak;
     xSndGroupHandle soundGroupTeeterEnd;
     xSndHandle soundTeeterCreak;
     xSndHandle soundTeeterEnd;
+#endif
     xSndHandle sndID;
+#if RAT || ROTU
     bool hasStoppedRotating;
     bool hasReachedEnd;
+#endif
 };
 
 void genericPlatRender(xEnt* ent);

@@ -10,6 +10,8 @@
 #include "zPlayer.h"
 #if ROTU
 #include "xSpacePartitionTree.h"
+#elif INCREDIBLES
+#include "zMain.h"
 #endif
 
 namespace {
@@ -20,6 +22,7 @@ void emitter_EventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*,
     case eEventStartRumbleEffect:
     {
         xRumble::emitterBase* pEffect = (xRumble::emitterBase*)to;
+#if RAT || ROTU
         S32 startidx = 0;
         while (xTRCPadFindFirst(startidx, TRC_PadActive)) {
             S32 padPort = xTRCPadGetPadPort(startidx);
@@ -27,14 +30,18 @@ void emitter_EventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*,
             xRumble::Manager::Get().Add(&mPad[padPort], pEffect);
             startidx++;
         }
+#else
+        xRumble::Manager::Get().Add(xglobals->pad[(U32)toParam[0]], pEffect);
+#endif
         break;
     }
     case eEventStopRumbleEffect:
     {
         xASSERT_FMT_L(60, (toParam && (toParam[0] >= 0.0f) && (toParam[0] < 4.0f)),
-                     "No such pad exists, so of course it can't rumble");
+                      "No such pad exists, so of course it can't rumble");
 
         xRumble::emitterBase* pEffect = (xRumble::emitterBase*)to;
+#if RAT || ROTU
         S32 startidx = 0;
         while (xTRCPadFindFirst(startidx, TRC_PadActive)) {
             S32 padPort = xTRCPadGetPadPort(startidx);
@@ -42,6 +49,9 @@ void emitter_EventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*,
             xRumble::Manager::Get().Stop(&mPad[padPort], pEffect);
             startidx++;
         }
+#else
+        xRumble::Manager::Get().Stop(xglobals->pad[(U32)toParam[0]], pEffect);
+#endif
         break;
     }
     }
@@ -80,7 +90,11 @@ F32 effectAsset::GetIntensity(F32 currentTime, F32 totalTime) const
         }
     }
     case 2:
+#if IN_JUL19
+        return (1.0f + isin(2.0f * M_PI * param1 * currentTime)) / 2.0f;
+#else
         return (1.0f - icos(2.0f * M_PI * param1 * currentTime)) / 2.0f;
+#endif
     case 3:
         xASSERT_FMT_L(119, totalTime >= 0.0f, "You cannot use fade in/out with infinite length effects");
         if (totalTime - currentTime <= param1) {
@@ -104,7 +118,6 @@ F32 effectAsset::GetIntensity(F32 currentTime, F32 totalTime) const
 void effect::Init(xBase& data, xDynAsset& asset, size_t asset_size)
 {
     xDynAssetValidate_L(150, asset, asset_size, xRumble::effectAsset, "effect:Rumble");
-
     new (&data) effect((effectAsset*)&asset);
 }
 
@@ -112,14 +125,14 @@ effect::effect(effectAsset* pAsset)
     : emitterBase()
 {
     xBaseInit(this, pAsset);
-
     pEffectAsset = pAsset;
     eventFunc = emitter_EventCB;
 
+#if RAT || ROTU
     if (linkCount) {
         link = (xLinkAsset*)((U8*)pAsset + sizeof(effectAsset));
     }
-
+#endif
 #if DEBUG || RELEASE
     AddTweaks();
 #endif
@@ -130,7 +143,6 @@ void effect::AddTweaks()
 {
     char prefix[256];
     sprintf(prefix, "FX|Rumble|Effect|%s|", xSceneID2Name(xglobals->sceneCur, id));
-
     pEffectAsset->AddTweaks(prefix);
 }
 #endif
@@ -146,16 +158,16 @@ boxEmitter::boxEmitter(boxEmitterAsset* pAsset)
     : emitterBase()
 {
     xBaseInit(this, pAsset);
-
     U32 size;
     pEffectAsset = (effectAsset*)xSTFindAsset(pAsset->effectID, &size);
-
     this->pAsset = pAsset;
     eventFunc = emitter_EventCB;
 
+#if RAT || ROTU
     if (linkCount) {
         link = (xLinkAsset*)((U8*)pAsset + sizeof(boxEmitterAsset));
     }
+#endif
 }
 
 inline bool inBox(const xVec3& v, const xVec3& min, const xVec3& max)
@@ -163,23 +175,21 @@ inline bool inBox(const xVec3& v, const xVec3& min, const xVec3& max)
     return v.x >= min.x && v.y >= min.y && v.z >= min.z &&
            v.x <= max.x && v.y <= max.y && v.z <= max.z;
 }
-
 bool boxEmitter::GetIntensity(const xVec3& playerPos, F32& intensity) const
 {
     intensity = 0.0f;
-
-#if RAT || (ROTU && PAL)
+#if RAT || IN2_SEP15
     S32 charIndex = 0;
     if (CURPLAYERS[1]->Get_humanPlayer() && !CURPLAYERS[1]->IsDead())
         charIndex = 1;
-
     if (pAsset->onlyOnFloor && !(CURPLAYERS[charIndex]->collis->colls[0].flags & k_HIT_IT)) {
-#else
+#elif ROTU
     if (pAsset->onlyOnFloor && !(CURPLAYERS[0]->collis->colls[0].flags & k_HIT_IT)) {
+#else
+    if (pAsset->onlyOnFloor && !(ZPLAYER->collis->colls[0].flags & k_HIT_IT)) {
 #endif
         return false;
     }
-
     if (inBox(playerPos, pAsset->minCorner, pAsset->maxCorner)) {
         intensity = pEffectAsset->intensity;
         return true;
@@ -191,7 +201,6 @@ bool boxEmitter::GetIntensity(const xVec3& playerPos, F32& intensity) const
 void sphericalEmitter::Init(xBase& data, xDynAsset& asset, size_t asset_size)
 {
     xDynAssetValidate_L(236, asset, asset_size, xRumble::sphericalEmitterAsset, "effect:Rumble Spherical Emitter");
-
     new (&data) sphericalEmitter((sphericalEmitterAsset*)&asset);
 }
 
@@ -199,43 +208,39 @@ sphericalEmitter::sphericalEmitter(sphericalEmitterAsset* pAsset)
     : emitterBase()
 {
     xBaseInit(this, pAsset);
-
     this->pAsset = pAsset;
     eventFunc = emitter_EventCB;
-
     U32 size;
     pEffectAsset = (effectAsset*)xSTFindAsset(pAsset->effectID, &size);
-
     radiusSqrd = xsqr(pAsset->radius);
     xASSERT_FMT_L(248, pAsset->radius, "The radius cannot be 0");
 
+#if RAT || ROTU
     if (linkCount) {
         link = (xLinkAsset*)((U8*)pAsset + sizeof(sphericalEmitterAsset));
     }
+#endif
 }
 
 bool sphericalEmitter::GetIntensity(const xVec3& playerPos, F32& intensity) const
 {
     intensity = 0.0f;
-
     F32 distSqrd = xVec3Dist2(&playerPos, &pAsset->position);
-
     if (distSqrd > radiusSqrd) {
         return false;
     }
-
     if (pAsset->onlyRumbleOnY && !xeq(pAsset->position.y / playerPos.y, 1.0f, 0.1f)) {
         return false;
     }
-
-#if RAT || (ROTU && PAL)
+#if RAT || IN2_SEP15
     S32 charIndex = 0;
     if (CURPLAYERS[1]->Get_humanPlayer() && !CURPLAYERS[1]->IsDead())
         charIndex = 1;
-
     if (pAsset->onlyOnFloor && !CURPLAYERS[charIndex]->IsFloorColliding()) {
-#else
+#elif ROTU
     if (pAsset->onlyOnFloor && !CURPLAYERS[0]->IsFloorColliding()) {
+#else
+    if (pAsset->onlyOnFloor && !ZPLAYER->IsFloorColliding()) {
 #endif
         return false;
     }
@@ -245,7 +250,6 @@ bool sphericalEmitter::GetIntensity(const xVec3& playerPos, F32& intensity) cons
     } else {
         intensity = pEffectAsset->intensity;
     }
-
     return true;
 }
 
@@ -255,6 +259,7 @@ void sphericalEmitter::UpdatePosition(const xVec3& playerPos) const
     pAsset->position = playerPos;
 }
 
+#if RAT || ROTU
 F32 sphericalEmitter::GetTimeLeft()
 {
     F32 timeLeft = 0.0f;
@@ -267,6 +272,7 @@ F32 sphericalEmitter::GetTimeLeft()
     }
     return timeLeft;
 }
+#endif
 
 FreezableObjectEffect::FreezableObjectEffect()
     : emitterBase()
@@ -275,6 +281,7 @@ FreezableObjectEffect::FreezableObjectEffect()
     pEffectAsset = NULL;
 }
 
+#if RAT || ROTU
 void FreezableObjectEffect::Init(U32 sphereEmitterID)
 {
     mDefaultSphericalEmitterAsset = (sphericalEmitterAsset*)xSTFindAsset(sphereEmitterID);
@@ -292,6 +299,7 @@ void FreezableObjectEffect::Init(U32 sphereEmitterID)
     mModifiableAsset = *mDefaultSphericalEmitterAsset;
     mRadiusSqrd = xsqr(mModifiableAsset.radius);
 }
+#endif
 
 bool FreezableObjectEffect::GetIntensity(const xVec3& position, F32& intensity) const
 {

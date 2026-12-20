@@ -102,7 +102,6 @@ void zUI_Init(zUI* text, zUIAsset* asset)
     if (asset->custom) {
         text->custom = zUICustomAllocate(asset->custom, text);
     }
-
     text->Init();
     text->Reset();
 }
@@ -112,18 +111,29 @@ bool zUI::Blends() const
     return true;
 }
 
+#if IN_JUL19
+void zUI::Signal(zUI* from, U32 event)
+#else
 void zUI::Signal(xBase* from, U32 event)
+#endif
 {
+#if IN_JUL19
+    if (gSysMessageManager_active && pSysMessageManager != this) {
+#else
     if (gSysMessageManager_active &&
         ((pSysMessageManager != this && !pSysMessageManager_Custom->IsSystem(this)) ||
          (pSysMessageManager == this && !pSysMessageManager_Custom->IsSignalAllowed(event)))) {
+#endif
         return;
     }
 
+#if RAT || ROTU
     if (custom && (!custom->IsSignalAllowed(event) || !custom->HandleEvent(from, event, NULL, NULL, 0))) {
+#else
+    if (custom && !custom->HandleEvent(from, event, NULL, NULL, 0)) {
+#endif
         return;
     }
-
     if (!signalHandler) {
         for (S32 i = 0; i < linkCount; i++)
             if (link[i].srcEvent == (U16)event) {
@@ -133,7 +143,7 @@ void zUI::Signal(xBase* from, U32 event)
                     if (link[i].paramWidgetAssetID) {
                         base = zSceneFindObject(link[i].paramWidgetAssetID);
                         if (!base)
-                            base = (xBase*)xSTFindAsset(link[i].paramWidgetAssetID, NULL);
+                            base = (xBase*)xSTFindAsset(link[i].paramWidgetAssetID);
                     }
                     zEntEvent(from, dest, link[i].dstEvent, link[i].param, base, link[i].paramWidgetAssetID);
                 }
@@ -143,7 +153,7 @@ void zUI::Signal(xBase* from, U32 event)
             if (event == link[i].srcEvent) {
                 xBase* base = NULL;
                 if (link[i].paramWidgetAssetID)
-                    base = (xBase*)xSTFindAsset(link[i].paramWidgetAssetID, NULL);
+                    base = (xBase*)xSTFindAsset(link[i].paramWidgetAssetID);
                 zUI* uiFrom = (zUI*)from;
                 signalHandler(uiFrom, link[i].dstAssetID, link[i].dstEvent, link[i].param, base, link[i].paramWidgetAssetID, signalUser);
             }
@@ -152,13 +162,15 @@ void zUI::Signal(xBase* from, U32 event)
 
 void zUI::DoInit()
 {
-    selectedMotion = GetAsset()->selectedMotion == 0 ? NULL : (zUIMotionAsset*)xSTFindAsset(GetAsset()->selectedMotion, NULL);
-    unselectedMotion = GetAsset()->unselectedMotion == 0 ? NULL : (zUIMotionAsset*)xSTFindAsset(GetAsset()->unselectedMotion, NULL);
+    selectedMotion = GetAsset()->selectedMotion == 0 ? NULL : (zUIMotionAsset*)xSTFindAsset(GetAsset()->selectedMotion);
+    unselectedMotion = GetAsset()->unselectedMotion == 0 ? NULL : (zUIMotionAsset*)xSTFindAsset(GetAsset()->unselectedMotion);
     hdrPass = false;
     locked = false;
     forcepreupdate = false;
+#if RAT || ROTU
     padport = -1;
     restoreFocus = true;
+#endif
 }
 
 void zUI::DoSetup()
@@ -237,6 +249,7 @@ void zUI::DoHandleEvent(xBase*, U32 toEvent, const F32* toParam, xBase* toParamW
     case eEventInvisible:
         Invisible();
         break;
+#if !IN_JUL19
     case eEventUIFlipVisibility:
         if (visible) {
             Invisible();
@@ -246,8 +259,11 @@ void zUI::DoHandleEvent(xBase*, U32 toEvent, const F32* toParam, xBase* toParamW
             Signal(eEventVisible);
         }
         break;
+#endif
     case eEventUIReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         Reset();
         break;
     case eEventUIResetMotion:
@@ -276,7 +292,11 @@ void zUI::DoHandleEvent(xBase*, U32 toEvent, const F32* toParam, xBase* toParamW
 
 void zUI::DoUpdate(F32 dt)
 {
+#if RAT || ROTU || IN_JUL19
     if (bAllowInput) {
+#else
+    if (bAllowInput || gTrcPad[0].state != TRC_PadInserted) {
+#endif
         xPad* pad;
         S32 startidx, port;
         TRCState state = TRC_Unknown;
@@ -287,6 +307,7 @@ void zUI::DoUpdate(F32 dt)
         bool pressedDirection;
 
         if (lastFocus || GetAsset()->flags & k_ZUIASSET_ALWAYS_INPUT) {
+#if RAT || ROTU
             startidx = 0;
             while (xTRCPadFindFirstPadState(startidx, TRC_PadStatePresent)) {
                 port = xTRCPadGetPadPort(startidx);
@@ -353,6 +374,13 @@ void zUI::DoUpdate(F32 dt)
                     startidx++;
                     continue;
                 }
+#else
+            pad = globals.pad0;
+            if (gTrcPad[0].state == TRC_PadInserted) {
+#if !IN_JUL19
+                region = xSTGetLocalizationEnum();
+#endif
+#endif
 
                 pressedDirection = false;
                 if (pad->pressed & k_XPAD_UP) {
@@ -373,6 +401,7 @@ void zUI::DoUpdate(F32 dt)
                     pressedDirection = true;
                 }
 
+#if RAT || ROTU
                 if (!pressedDirection) {
                     if (pad->pressed & k_XPAD_START) {
                         if (zUIGetTimer() || pausetype == PAUSE_UPGRADE) {
@@ -442,8 +471,72 @@ void zUI::DoUpdate(F32 dt)
                         Signal(eEventPadPressR2); break;
                     }
                 }
+#elif IN_JUL19
+                if (pad->pressed & k_XPAD_START) {
+                    Signal(eEventPadPressStart);
+                    xTRCClearPadMsg();
+                }
+                if (pad->pressed & k_XPAD_SELECT) {
+                    Signal(eEventPadPressSelect);
+                }
+                if (pad->pressed & k_XPAD_L1) {
+                    Signal(eEventPadPressL1);
+                }
+                if (pad->pressed & k_XPAD_L2) {
+                    Signal(eEventPadPressL2);
+                }
+                if (pad->pressed & k_XPAD_R1) {
+                    Signal(eEventPadPressR1);
+                }
+                if (pad->pressed & k_XPAD_R2) {
+                    Signal(eEventPadPressR2);
+                }
+                if (pad->pressed & k_XPAD_A) {
+                    Signal(eEventPadPressX);
+                }
+                if (pad->pressed & k_XPAD_B) {
+                    Signal(eEventPadPressO);
+                }
+                if (pad->pressed & k_XPAD_D) {
+                    Signal(eEventPadPressTriangle);
+                }
+                if (pad->pressed & k_XPAD_C) {
+                    Signal(eEventPadPressSquare);
+                }
+                if (pad->pressed & k_XPAD_E) {
+                    Signal(eEventPadPressE);
+                }
+#else
+                if (!pressedDirection) {
+                    if (pad->pressed & k_XPAD_START) {
+                        Signal(eEventPadPressStart);
+                        xTRCClearPadMsg();
+                    } else if (pad->pressed & k_XPAD_A) {
+                        Signal(eEventPadPressX);
+                    } else if (pad->pressed & k_XPAD_B) {
+                        Signal(eEventPadPressO);
+                    } else if (pad->pressed & k_XPAD_D) {
+                        Signal(eEventPadPressTriangle);
+                    } else if (pad->pressed & k_XPAD_C) {
+                        Signal(eEventPadPressSquare);
+                    } else if (pad->pressed & k_XPAD_E) {
+                        Signal(eEventPadPressE);
+                    } else if (pad->pressed & k_XPAD_SELECT) {
+                        Signal(eEventPadPressSelect);
+                    } else if (pad->pressed & k_XPAD_L1) {
+                        Signal(eEventPadPressL1);
+                    } else if (pad->pressed & k_XPAD_L2) {
+                        Signal(eEventPadPressL2);
+                    } else if (pad->pressed & k_XPAD_R1) {
+                        Signal(eEventPadPressR1);
+                    } else if (pad->pressed & k_XPAD_R2) {
+                        Signal(eEventPadPressR2);
+                    }
+                }
+#endif
 
                 if (GetAsset()->flags & k_ZUIASSET_AUTO_MENU) {
+#if RAT || ROTU
                     if (pad->pressed & k_XPAD_UP) {
                         AutoMenu(&zUIAsset::autoMenuUp, eEventUIAutoMenuRunUp);
                         break;
@@ -457,18 +550,38 @@ void zUI::DoUpdate(F32 dt)
                         AutoMenu(&zUIAsset::autoMenuRight, eEventUIAutoMenuRunRight);
                         break;
                     }
+#else
+                    if (pad->pressed & k_XPAD_UP) {
+                        AutoMenu(&zUIAsset::autoMenuUp, eEventUIAutoMenuRunUp);
+                    } else if (pad->pressed & k_XPAD_DOWN) {
+                        AutoMenu(&zUIAsset::autoMenuDown, eEventUIAutoMenuRunDown);
+                    }
+
+                    if (pad->pressed & k_XPAD_LEFT) {
+                        AutoMenu(&zUIAsset::autoMenuLeft, eEventUIAutoMenuRunLeft);
+                    } else if (pad->pressed & k_XPAD_RIGHT) {
+                        AutoMenu(&zUIAsset::autoMenuRight, eEventUIAutoMenuRunRight);
+                    }
+#endif
                 }
 
+#if RAT || ROTU
                 pausetype = zUIIncrediblesGetPauseType();
                 startidx++;
+#endif
             }
         }
+#if !IN_JUL19
     }
+#endif
 
     if (visible && motion) {
         motionTime += dt;
         ApplyMotion();
     }
+#if IN_JUL19
+    }
+#endif
 }
 
 void zUI::DoExit()
@@ -480,7 +593,7 @@ void zUI::DoAddTweaks(const char* baseName)
 {
     char buffer[128];
     sprintf(buffer, "%s|X", baseName);
-    xTWEAK(buffer, &current.x, -640.0f, 640.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &current.x, -SCREEN_WIDTH, SCREEN_WIDTH, NULL, NULL, 0x2);
     sprintf(buffer, "%s|Y", baseName);
     xTWEAK(buffer, &current.y, -640.0f, 640.0f, NULL, NULL, 0x2);
 
@@ -489,9 +602,9 @@ void zUI::DoAddTweaks(const char* baseName)
     xTWEAK(buffer, &z, 0.0f, 1000.0f, &cbChangeZ, NULL, 0x2);
 
     sprintf(buffer, "%s|Width", baseName);
-    xTWEAK(buffer, &current.width, 0.0f, 640.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &current.width, 0.0f, SCREEN_WIDTH, NULL, NULL, 0x2);
     sprintf(buffer, "%s|Height", baseName);
-    xTWEAK(buffer, &current.height, 0.0f, 480.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &current.height, 0.0f, SCREEN_HEIGHT, NULL, NULL, 0x2);
 
     sprintf(buffer, "%s|Brightness", baseName);
     xTWEAK(buffer, &current.brightness, 0, 255, NULL, NULL, 0x2);
@@ -575,9 +688,11 @@ F32 zUI::CalcAcceleratedDistance(F32, F32 totalDistance, F32 startTime, F32 endT
 
 void zUI::ApplyMotion()
 {
+#if RAT || ROTU
     if (locked) {
         return;
     }
+#endif
 
     zUIMotionFrame frame;
     xMemorySetV32A32(&frame, 0, sizeof(frame));
@@ -617,8 +732,10 @@ void zUI::ApplyMotion()
                     frame.offsetX += cmd->distX;
                     frame.offsetY += cmd->distY;
                 } else {
-                    frame.offsetX += CalcAcceleratedDistance(motionTime, cmd->distX, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
-                    frame.offsetY += CalcAcceleratedDistance(motionTime, cmd->distY, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
+                    frame.offsetX += CalcAcceleratedDistance(motionTime, cmd->distX, cmd->startTime,
+                                                             cmd->endTime, cmd->accelTime, cmd->decelTime);
+                    frame.offsetY += CalcAcceleratedDistance(motionTime, cmd->distY, cmd->startTime,
+                                                             cmd->endTime, cmd->accelTime, cmd->decelTime);
                 }
             }
             break;
@@ -661,7 +778,8 @@ void zUI::ApplyMotion()
                 if (motionTime >= cmd->endTime) {
                     frame.rotation += cmd->rotation;
                 } else {
-                    frame.rotation += CalcAcceleratedDistance(motionTime, cmd->rotation, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
+                    frame.rotation += CalcAcceleratedDistance(motionTime, cmd->rotation,
+                                                              cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
                 }
 
                 if (frame.rotation && (cmd->centerOffsetX || cmd->centerOffsetY)) {
@@ -741,7 +859,8 @@ void zUI::ApplyMotion()
                 if (motionTime >= cmd->endTime) {
                     frame.brightness = cmd->endBrightness;
                 } else {
-                    F32 brightnessChange = CalcAcceleratedDistance(motionTime, cmd->endBrightness - cmd->startBrightness, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
+                    F32 brightnessChange = CalcAcceleratedDistance(motionTime,
+                                                                   cmd->endBrightness - cmd->startBrightness, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
 
                     frame.brightness = cmd->startBrightness + brightnessChange;
                 }
@@ -759,9 +878,12 @@ void zUI::ApplyMotion()
                     frame.color.g = cmd->endGreen;
                     frame.color.b = cmd->endBlue;
                 } else {
-                    F32 redChange = CalcAcceleratedDistance(motionTime, cmd->endRed - cmd->startRed, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
-                    F32 greenChange = CalcAcceleratedDistance(motionTime, cmd->endGreen - cmd->startGreen, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
-                    F32 blueChange = CalcAcceleratedDistance(motionTime, cmd->endBlue - cmd->startBlue, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
+                    F32 redChange = CalcAcceleratedDistance(motionTime, cmd->endRed - cmd->startRed,
+                                                            cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
+                    F32 greenChange = CalcAcceleratedDistance(motionTime,
+                                                              cmd->endGreen - cmd->startGreen, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
+                    F32 blueChange = CalcAcceleratedDistance(motionTime,
+                                                             cmd->endBlue - cmd->startBlue, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
 
                     frame.color.r = cmd->startRed + redChange;
                     frame.color.g = cmd->startGreen + greenChange;
@@ -781,7 +903,8 @@ void zUI::ApplyMotion()
                     frame.offsetV = cmd->amountV;
                 } else {
                     frame.offsetU = CalcAcceleratedDistance(motionTime, cmd->amountU, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
-                    frame.offsetV = CalcAcceleratedDistance(motionTime, cmd->amountV, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
+                    frame.offsetV = CalcAcceleratedDistance(motionTime, cmd->amountV,
+                                                            cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
                 }
             }
             break;
@@ -789,7 +912,6 @@ void zUI::ApplyMotion()
         default:
             xFAIL_MSG_L(1077, "Invalid UI Motion.  Try repacking your menu files.");
         }
-
         entity += size;
     }
 
@@ -808,8 +930,13 @@ void zUI::ApplyMotion()
             uiMotionBase.link = NULL;
             motion = NULL;
 
+#if IN_JUL19
+            Signal(eEventUIMotionFinished);
+            Signal(in ? eEventUIMotionFinishedIn : eEventUIMotionFinishedOut);
+#else
             Signal(&uiMotionBase, eEventUIMotionFinished);
             Signal(&uiMotionBase, in ? eEventUIMotionFinishedIn : eEventUIMotionFinishedOut);
+#endif
             return;
         } else if (motionLoop) {
             zUIMotionAsset* oldMotion = motion;
@@ -1027,20 +1154,32 @@ void zUI::AutoMenu(U32 zUIAsset::*item, U32 event)
     zUI* ui;
     const zUIAsset* asset = GetAsset();
     U32 id = asset->*item;
+#if IN_JUL19
+    for (;;) {
+#else
     U32 autoMenuLimit = 0;
     for (; autoMenuLimit++ < 32;) {
+#endif
         if (!id)
             return;
         ui = (zUI*)zSceneFindObject(id);
         if (!ui)
             return;
+#if !IN_JUL19
         if (ui == this) {
+#if RAT || ROTU
             return;
+#else
+            break;
+#endif
         }
+#endif
         bool bAllowAutoMenu = ui->visible;
+#if !IN_JUL19
         if (ui->custom) {
             bAllowAutoMenu &= ui->custom->PreAutoMenu();
         }
+#endif
         if (bAllowAutoMenu)
             break;
         id = ui->GetAsset()->*item;
@@ -1049,7 +1188,6 @@ void zUI::AutoMenu(U32 zUIAsset::*item, U32 event)
     if (gSysMessageManager_active && (!pSysMessageManager_Custom->IsSystem(this) || gDontAutoMenu)) {
         return;
     }
-
     if (ui && ui->locked) {
         switch (event) {
         case eEventUIAutoMenuRunUp:
@@ -1059,7 +1197,6 @@ void zUI::AutoMenu(U32 zUIAsset::*item, U32 event)
             ui->AutoMenu(&zUIAsset::autoMenuDown, eEventUIAutoMenuRunDown);
             break;
         }
-
         Signal(eEventUIAutoMenuRun);
         Signal(event);
 

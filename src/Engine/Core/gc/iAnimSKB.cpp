@@ -40,12 +40,14 @@ struct ANMKey {
     U32 prevFrame;
 };
 
+#if RAT || ROTU
 namespace {
 inline F32 QUAT_DECOMPRESS(S16 x, S16 y, S16 z, F32 scale)
 {
     return xsqrt(std::fabsf(1.0f - scale * xsqr(x) - scale * xsqr(y) - scale * xsqr(z)));
 }
 } // namespace
+#endif
 
 void iAnimEvalSKB(iAnimSKBHeader* data, F32 time, U32 flags, xVec3* tran, xQuat* quat)
 {
@@ -53,13 +55,15 @@ void iAnimEvalSKB(iAnimSKBHeader* data, F32 time, U32 flags, xVec3* tran, xQuat*
     xASSERT_L(423, tran);
     xASSERT_L(424, quat);
 #endif
-
     U32 i;
     U32 tidx;
+#if RAT || ROTU
     U32 tranCount = data->TranCount;
+#endif
     U32 bcount = data->BoneCount;
     U32 tcount = data->TimeCount;
     iAnimSKBKey* keys = (iAnimSKBKey*)(data + 1);
+#if RAT || ROTU
     U16* times = (U16*)(keys + data->KeyCount);
     S16* tran1 = (S16*)(times + ((tcount + 1) & ~1));
     U16* offsets = (U16*)(tran1 + ((tranCount * 3 + 1) & ~1));
@@ -73,6 +77,19 @@ void iAnimEvalSKB(iAnimSKBHeader* data, F32 time, U32 flags, xVec3* tran, xQuat*
         tidx += 4;
     while (tidx && timeX <= times[tidx])
         tidx--;
+#else
+    F32* times = (F32*)(keys + data->KeyCount);
+    U16* offsets = (U16*)(times + tcount);
+    if (time < 0.0f) time = 0.0f;
+    if (time > times[tcount - 1]) {
+        time = times[tcount - 1];
+    }
+    tidx = (tcount - 1) & 3;
+    while (times[tidx] < time)
+        tidx += 4;
+    while (tidx && time <= times[tidx])
+        tidx--;
+#endif
     offsets += tidx * bcount;
 
     if (flags & 0x1) {
@@ -102,10 +119,16 @@ void iAnimEvalSKB(iAnimSKBHeader* data, F32 time, U32 flags, xVec3* tran, xQuat*
             quat->v.x = (1.0f / 32767.0f) * k->Quat[0];
             quat->v.y = (1.0f / 32767.0f) * k->Quat[1];
             quat->v.z = (1.0f / 32767.0f) * k->Quat[2];
+#if RAT || ROTU
             quat->s = QUAT_DECOMPRESS(k->Quat[0], k->Quat[1], k->Quat[2], 1.0f / xsqr(32767.0f));
             quat->s = (k->Frame & 0x8000) ? -quat->s : quat->s;
 
             S16* tmpTran = tran1 + k->TranIndex * 3;
+#else
+            quat->s = (1.0f / 32767.0f) * k->Quat[3];
+
+            S16* tmpTran = k->Tran;
+#endif
             tran->x = scalex * tmpTran[0];
             tran->y = scaley * tmpTran[1];
             tran->z = scalez * tmpTran[2];
@@ -118,14 +141,19 @@ void iAnimEvalSKB(iAnimSKBHeader* data, F32 time, U32 flags, xVec3* tran, xQuat*
         F32 scaley = data->Scale[1];
         F32 scalez = data->Scale[2];
         F32 time1, time2, lerp;
-
         for (i = 0; i < bcount; i++) {
             iAnimSKBKey* k = &keys[*offsets];
             offsets++;
 
+#if RAT || ROTU
             time1 = (k[0].Frame & 0x8000) ? (k[0].Frame & ~0x8000) : k[0].Frame;
             time2 = (k[1].Frame & 0x8000) ? (k[1].Frame & ~0x8000) : k[1].Frame;
             lerp = (timeX - time1) / (time2 - time1);
+#else
+            time1 = times[k[0].TimeIndex];
+            time2 = times[k[1].TimeIndex];
+            lerp = (time - time1) / (time2 - time1);
+#endif
 
             RtQuat q1, q2;
             RtQuatSlerpCache qcache;
@@ -133,21 +161,34 @@ void iAnimEvalSKB(iAnimSKBHeader* data, F32 time, U32 flags, xVec3* tran, xQuat*
             q1.imag.x = (1.0f / 32767.0f) * k[0].Quat[0];
             q1.imag.y = (1.0f / 32767.0f) * k[0].Quat[1];
             q1.imag.z = (1.0f / 32767.0f) * k[0].Quat[2];
+#if RAT || ROTU
             q1.real = QUAT_DECOMPRESS(k[0].Quat[0], k[0].Quat[1], k[0].Quat[2], 1.0f / xsqr(32767.0f));
             q1.real = (k[0].Frame & 0x8000) ? -q1.real : q1.real;
+#else
+            q1.real = (1.0f / 32767.0f) * k[0].Quat[3];
+#endif
 
             q2.imag.x = (1.0f / 32767.0f) * k[1].Quat[0];
             q2.imag.y = (1.0f / 32767.0f) * k[1].Quat[1];
             q2.imag.z = (1.0f / 32767.0f) * k[1].Quat[2];
+#if RAT || ROTU
             q2.real = QUAT_DECOMPRESS(k[1].Quat[0], k[1].Quat[1], k[1].Quat[2], 1.0f / xsqr(32767.0f));
             q2.real = (k[1].Frame & 0x8000) ? -q2.real : q2.real;
+#else
+            q2.real = (1.0f / 32767.0f) * k[1].Quat[3];
+#endif
 
             RtQuatSetupSlerpCache(&q1, &q2, &qcache);
             RtQuatSlerp((RtQuat*)quat, &q1, &q2, lerp, &qcache);
 
             xVec3 t1, t2;
+#if RAT || ROTU
             S16* tmpTran0 = tran1 + k[0].TranIndex * 3;
             S16* tmpTran1 = tran1 + k[1].TranIndex * 3;
+#else
+            S16* tmpTran0 = k[0].Tran;
+            S16* tmpTran1 = k[1].Tran;
+#endif
             t1.x = scalex * tmpTran0[0];
             t1.y = scaley * tmpTran0[1];
             t1.z = scalez * tmpTran0[2];
@@ -168,7 +209,11 @@ void iAnimEvalSKB(iAnimSKBHeader* data, F32 time, U32 flags, xVec3* tran, xQuat*
 
 F32 iAnimDurationSKB(iAnimSKBHeader* data)
 {
+#if RAT || ROTU
     return ((U16*)((iAnimSKBKey*)(data + 1) + data->KeyCount))[data->TimeCount - 1] / 30.0f;
+#else
+    return ((F32*)((iAnimSKBKey*)(data + 1) + data->KeyCount))[data->TimeCount - 1];
+#endif
 }
 
 static S32 CmpTime(const void* a, const void* b); // UNUSED
@@ -188,17 +233,25 @@ DECOMP_FORCEACTIVE("iAnimSKB.cpp", "finalData", "%s", "keyIndex < keyCount", "ke
 void _iAnimSKBAdjustTranslate(iAnimSKBHeader* data, U32 bone, F32* starttran, F32* endtran)
 {
     S32 ipos;
+#if RAT || ROTU
     U32 i, idx, keyfirst, keylast, tranCount = data->TranCount, kcount = data->KeyCount, bcount = data->BoneCount,
         tcount = data->TimeCount;
+#else
+    U32 i, idx, keyfirst, keylast, kcount = data->KeyCount, bcount = data->BoneCount, tcount = data->TimeCount;
+#endif
     F32 outScale[3], pos, factor[3], oldmax[3] = { 0.0f, 0.0f, 0.0f }, newmax[3] = { 0.0f, 0.0f, 0.0f }, timefirst,
         timelast;
     iAnimSKBKey* keys = (iAnimSKBKey*)(data + 1);
+#if RAT || ROTU
     S16* times = (S16*)(keys + kcount);
     S16* tran = times + ((tcount + 1) & ~1);
     U16* offsets = (U16*)(tran + ((tranCount * 3 + 1) & ~1));
+#else
+    F32* times = (F32*)(keys + kcount);
+    U16* offsets = (U16*)(times + tcount);
+#endif
 
     xASSERT_L(1446, bone < bcount);
-
     keyfirst = offsets[bone];
     keylast = offsets[bone + (tcount - 2) * bcount] + 1;
 
@@ -208,13 +261,22 @@ void _iAnimSKBAdjustTranslate(iAnimSKBHeader* data, U32 bone, F32* starttran, F3
     for (i = 0; i < kcount; i++)
         for (idx = 0; idx < 3; idx++)
             if (starttran[idx] || endtran[idx]) {
+#if RAT || ROTU
                 S16* tmpTran = tran + keys[i].TranIndex * 3;
+#else
+                S16* tmpTran = keys[i].Tran;
+#endif
                 pos = data->Scale[idx] * tmpTran[idx];
 
                 if (iabs(pos) > oldmax[idx]) oldmax[idx] = iabs(pos);
                 if (i >= keyfirst && i <= keylast) {
+#if RAT || ROTU
                     pos += starttran[idx] + (endtran[idx] - starttran[idx]) *
                         (((keys[i].Frame & 0x8000) ? (F32)(keys[i].Frame & ~0x8000) : (F32)keys[i].Frame) - timefirst) / (timelast - timefirst);
+#else
+                    pos += starttran[idx] + (endtran[idx] - starttran[idx]) *
+                        (times[keys[i].TimeIndex] - timefirst) / (timelast - timefirst);
+#endif
                     if (iabs(pos) > newmax[idx]) newmax[idx] = iabs(pos);
                 }
             }
@@ -232,16 +294,26 @@ void _iAnimSKBAdjustTranslate(iAnimSKBHeader* data, U32 bone, F32* starttran, F3
         for (idx = 0; idx < 3; idx++)
             if (starttran[idx] || endtran[idx]) {
                 if (i >= keyfirst && i <= keylast) {
+#if RAT || ROTU
                     S16* tmpTran = tran + keys[i].TranIndex * 3;
                     ipos = factor[idx] * (data->Scale[idx] * tmpTran[idx] +
                         (starttran[idx] + (endtran[idx] - starttran[idx]) *
                         (((keys[i].Frame & 0x8000) ? (F32)(keys[i].Frame & ~0x8000) : (F32)keys[i].Frame) - timefirst) / (timelast - timefirst)));
-
                     if (ipos < -32767) ipos = -32767;
                     else if (ipos > 32767) ipos = 32767;
 
                     tmpTran[idx] = ipos;
+#else
+                    ipos = factor[idx] * (data->Scale[idx] * keys[i].Tran[idx] +
+                        (starttran[idx] + (endtran[idx] - starttran[idx]) *
+                        (times[keys[i].TimeIndex] - timefirst) / (timelast - timefirst)));
+                    if (ipos < -32767) ipos = -32767;
+                    else if (ipos > 32767) ipos = 32767;
+
+                    keys[i].Tran[idx] = ipos;
+#endif
                 } else if (data->Scale[idx] != outScale[idx]) {
+#if RAT || ROTU
                     S16* tmpTran = tran + keys[i].TranIndex * 3;
                     ipos = data->Scale[idx] * tmpTran[idx] * factor[idx];
 
@@ -249,6 +321,14 @@ void _iAnimSKBAdjustTranslate(iAnimSKBHeader* data, U32 bone, F32* starttran, F3
                     else if (ipos > 32767) ipos = 32767;
 
                     tmpTran[idx] = ipos;
+#else
+                    ipos = data->Scale[idx] * keys[i].Tran[idx] * factor[idx];
+
+                    if (ipos < -32767) ipos = -32767;
+                    else if (ipos > 32767) ipos = 32767;
+
+                    keys[i].Tran[idx] = ipos;
+#endif
                 }
             }
 
@@ -263,24 +343,34 @@ S32 _iAnimSKBNumExtract(iAnimSKBHeader* data, U32 bone)
     U32 i;
     U32 keyfirst;
     U32 keylast;
+#if RAT || ROTU
     U32 tranCount = data->TranCount;
+#endif
     U32 kcount = data->KeyCount;
     U32 bcount = data->BoneCount;
     U32 tcount = data->TimeCount;
     iAnimSKBKey* keys = (iAnimSKBKey*)(data + 1);
+#if RAT || ROTU
     S16* times = (S16*)(keys + kcount);
     S16* tran = times + ((tcount + 1) & ~1);
     U16* offsets = (U16*)(tran + ((tranCount * 3 + 1) & ~1));
+#else
+    F32* times = (F32*)(keys + kcount);
+    U16* offsets = (U16*)(times + tcount);
+#endif
     S32 tranFound = 0, lastTime, currTime;
 
     xASSERT_L(1555, bone < bcount);
-
     keyfirst = offsets[bone];
     keylast = offsets[bone + (tcount - 2) * bcount] + 1;
 
     lastTime = -1;
     for (i = keyfirst; i <= keylast; i++) {
+#if RAT || ROTU
         currTime = (keys[i].Frame & 0x8000) ? (keys[i].Frame & ~0x8000) : keys[i].Frame;
+#else
+        currTime = 30.0f * times[keys[i].TimeIndex];
+#endif
 
         if (lastTime >= 0 && currTime > lastTime + 1) {
             tranFound += currTime - (lastTime + 1);
@@ -296,41 +386,72 @@ S32 _iAnimSKBNumExtract(iAnimSKBHeader* data, U32 bone)
     return tranFound;
 }
 
+S32 _iAnimSKBExtractTranslate(iAnimSKBHeader* data, U32 bone, xVec3* tranArray, S32 tranCount)
+{
+    U8 axis[3];
+    axis[0] = 1;
+    axis[1] = 1;
+    axis[2] = 1;
+    return _iAnimSKBExtractTranslateAxis(data, bone, tranArray, tranCount, axis);
+}
+
 S32 _iAnimSKBExtractTranslateAxis(iAnimSKBHeader* data, U32 bone, xVec3* tranArray, S32 tranCount, U8* axis)
 {
+#if RAT || ROTU
     U32 i, j, keyfirst, keylast, traCount = data->TranCount, kcount = data->KeyCount, bcount = data->BoneCount,
         tcount = data->TimeCount;
     iAnimSKBKey* keys = (iAnimSKBKey*)(data + 1);
     S16* times = (S16*)(keys + kcount);
     S16* tran = times + ((tcount + 1) & ~1);
     U16* offsets = (U16*)(tran + ((traCount * 3 + 1) & ~1));
+#else
+    U32 i, j, keyfirst, keylast, kcount = data->KeyCount, bcount = data->BoneCount, tcount = data->TimeCount;
+    iAnimSKBKey* keys = (iAnimSKBKey*)(data + 1);
+    F32* times = (F32*)(keys + kcount);
+    U16* offsets = (U16*)(times + tcount);
+#endif
     xVec3 currTran;
     xVec3* lastTran;
     S32 tranFound = 0, lastTime, currTime;
 
     xASSERT_L(1632, bone < bcount);
-
     keyfirst = offsets[bone];
     keylast = offsets[bone + (tcount - 2) * bcount] + 1;
 
     lastTime = -1;
     for (i = keyfirst; i <= keylast; i++) {
+#if RAT || ROTU
         currTime = (keys[i].Frame & 0x8000) ? (keys[i].Frame & ~0x8000) : keys[i].Frame;
 
         S16* tmpTran = tran + keys[i].TranIndex * 3;
+#else
+        currTime = 30.0f * times[keys[i].TimeIndex];
+#endif
 
         if (axis[0])
+#if RAT || ROTU
             currTran.x = tmpTran[0] * data->Scale[0];
+#else
+            currTran.x = keys[i].Tran[0] * data->Scale[0];
+#endif
         else
             currTran.x = 0.0f;
 
         if (axis[1])
+#if RAT || ROTU
             currTran.y = tmpTran[1] * data->Scale[1];
+#else
+            currTran.y = keys[i].Tran[1] * data->Scale[1];
+#endif
         else
             currTran.y = 0.0f;
 
         if (axis[2])
+#if RAT || ROTU
             currTran.z = tmpTran[2] * data->Scale[2];
+#else
+            currTran.z = keys[i].Tran[2] * data->Scale[2];
+#endif
         else
             currTran.z = 0.0f;
 
@@ -359,12 +480,15 @@ S32 _iAnimSKBExtractTranslateAxis(iAnimSKBHeader* data, U32 bone, xVec3* tranArr
             tranCount--;
             tranFound++;
         }
-
         lastTime = currTime;
 
         for (j = 0; j < 3; j++) {
             if (axis[j]) {
+#if RAT || ROTU
                 tmpTran[j] = 0;
+#else
+                keys[i].Tran[j] = 0;
+#endif
             }
         }
     }
@@ -407,30 +531,44 @@ static void QuatMul(xQuat* o, xQuat* a, xQuat* b)
 
 S32 _iAnimSKBExtractYaw(iAnimSKBHeader* data, U32 bone, F32* yawArray, S32 yawCount)
 {
+#if RAT || ROTU
     U32 i, j, keyfirst, keylast, tranCount = data->TranCount, kcount = data->KeyCount, bcount = data->BoneCount,
         tcount = data->TimeCount;
     iAnimSKBKey* keys = (iAnimSKBKey*)(data + 1);
     S16* times = (S16*)(keys + kcount);
     S16* tran = times + ((tcount + 1) & ~1);
     U16* offsets = (U16*)(tran + ((tranCount * 3 + 1) & ~1));
+#else
+    U32 i, j, keyfirst, keylast, kcount = data->KeyCount, bcount = data->BoneCount, tcount = data->TimeCount;
+    iAnimSKBKey* keys = (iAnimSKBKey*)(data + 1);
+    F32* times = (F32*)(keys + kcount);
+    U16* offsets = (U16*)(times + tcount);
+#endif
     xQuat currQuat;
     F32 currYaw, lastYaw, lastCurrYaw = M_PI;
     S32 yawFound = 0, lastTime, currTime;
 
     xASSERT_L(1805, bone < bcount);
-
     keyfirst = offsets[bone];
     keylast = offsets[bone + (tcount - 2) * bcount] + 1;
 
     lastTime = -1;
     for (i = keyfirst; i <= keylast; i++) {
+#if RAT || ROTU
         currTime = (keys[i].Frame & 0x8000) ? (keys[i].Frame & ~0x8000) : keys[i].Frame;
+#else
+        currTime = 30.0f * times[keys[i].TimeIndex];
+#endif
 
         currQuat.v.x = (1.0f / 32767.0f) * keys[i].Quat[0];
         currQuat.v.y = (1.0f / 32767.0f) * keys[i].Quat[1];
         currQuat.v.z = (1.0f / 32767.0f) * keys[i].Quat[2];
+#if RAT || ROTU
         currQuat.s = QUAT_DECOMPRESS(keys[i].Quat[0], keys[i].Quat[1], keys[i].Quat[2], 1.0f / xsqr(32767.0f));
         currQuat.s = (keys[i].Frame & 0x8000) ? -currQuat.s : currQuat.s;
+#else
+        currQuat.s = (1.0f / 32767.0f) * keys[i].Quat[3];
+#endif
 
         currYaw = QuatToYaw(&currQuat);
 
@@ -471,6 +609,9 @@ S32 _iAnimSKBExtractYaw(iAnimSKBHeader* data, U32 bone, F32* yawArray, S32 yawCo
         keys[i].Quat[0] = CLAMP((S32)(32767.0f * currQuat.v.x), -32767.0f, 32767.0f);
         keys[i].Quat[1] = CLAMP((S32)(32767.0f * currQuat.v.y), -32767.0f, 32767.0f);
         keys[i].Quat[2] = CLAMP((S32)(32767.0f * currQuat.v.z), -32767.0f, 32767.0f);
+#if !RAT && !ROTU
+        keys[i].Quat[3] = CLAMP((S32)(32767.0f * currQuat.s), -32767.0f, 32767.0f);
+#endif
 
         lastCurrYaw = currYaw;
     }
@@ -480,15 +621,24 @@ S32 _iAnimSKBExtractYaw(iAnimSKBHeader* data, U32 bone, F32* yawArray, S32 yawCo
 
 void _iAnimSKBAdjustYaw(iAnimSKBHeader* data, U32 bone, F32 yawStart, F32 yawEnd)
 {
+#if RAT || ROTU
     U32 i, keyfirst, keylast, tranCount = data->TranCount, kcount = data->KeyCount, bcount = data->BoneCount,
         tcount = data->TimeCount;
+#else
+    U32 i, keyfirst, keylast, kcount = data->KeyCount, bcount = data->BoneCount, tcount = data->TimeCount;
+#endif
     F32 yaw;
     xQuat quatA, quatB;
     F32 timefirst, timelast;
     iAnimSKBKey* keys = (iAnimSKBKey*)(data + 1);
+#if RAT || ROTU
     S16* times = (S16*)(keys + kcount);
     S16* tran = times + ((tcount + 1) & ~1);
     U16* offsets = (U16*)(tran + ((tranCount * 3 + 1) & ~1));
+#else
+    F32* times = (F32*)(keys + kcount);
+    U16* offsets = (U16*)(times + tcount);
+#endif
 
     xASSERT_L(1915, bone < bcount);
 
@@ -503,11 +653,18 @@ void _iAnimSKBAdjustYaw(iAnimSKBHeader* data, U32 bone, F32 yawStart, F32 yawEnd
             quatA.v.x = (1.0f / 32767.0f) * keys[i].Quat[0];
             quatA.v.y = (1.0f / 32767.0f) * keys[i].Quat[1];
             quatA.v.z = (1.0f / 32767.0f) * keys[i].Quat[2];
+#if RAT || ROTU
             quatA.s = QUAT_DECOMPRESS(keys[i].Quat[0], keys[i].Quat[1], keys[i].Quat[2], 1.0f / xsqr(32767.0f));
             quatA.s = (keys[i].Frame & 0x8000) ? -quatA.s : quatA.s;
 
             yaw = yawStart + invTimeDiff * ((yawEnd - yawStart) *
                 (((keys[i].Frame & 0x8000) ? (keys[i].Frame & ~0x8000) : keys[i].Frame) - timefirst));
+#else
+            quatA.s = (1.0f / 32767.0f) * keys[i].Quat[3];
+
+            yaw = yawStart + invTimeDiff * ((yawEnd - yawStart) *
+                (times[keys[i].TimeIndex] - timefirst));
+#endif
 
             YawToQuat(yaw, &quatB);
             QuatMul(&quatA, &quatA, &quatB);
@@ -515,6 +672,9 @@ void _iAnimSKBAdjustYaw(iAnimSKBHeader* data, U32 bone, F32 yawStart, F32 yawEnd
             keys[i].Quat[0] = CLAMP((S32)(32767.0f * quatA.v.x), -32767.0f, 32767.0f);
             keys[i].Quat[1] = CLAMP((S32)(32767.0f * quatA.v.y), -32767.0f, 32767.0f);
             keys[i].Quat[2] = CLAMP((S32)(32767.0f * quatA.v.z), -32767.0f, 32767.0f);
+#if !RAT && !ROTU
+            keys[i].Quat[3] = CLAMP((S32)(32767.0f * quatA.s), -32767.0f, 32767.0f);
+#endif
         }
     }
 }

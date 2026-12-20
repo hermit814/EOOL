@@ -3,7 +3,18 @@
 
 #include "zHud.h"
 
+#if ALLGAMES_SUPPORT
+// ADDED (evilengine, --allgames): part of the Rise of the Underminer player layer (allgames/in2/zIN2Player.h)
+namespace in2
+{
+namespace zHud
+{
+using namespace ::zHud;
+#else
+#line 6
 namespace zHud {
+#endif
+#line 7
 
 class HealthMeter : public hud_element
 {
@@ -23,13 +34,19 @@ public:
     virtual void hide();
 
 private:
+    // GUESSED NAMES
     F32 m_fCurValue;
     F32 m_fMaxValue;
 
 public:
-    U32 m_nCharacter;
+    U32 m_nCharacter; // GUESSED NAME
 };
 
 } // namespace zHud
+#if ALLGAMES_SUPPORT
+} // namespace in2
+#endif
+#line 35
 
 #endif
+#line 37

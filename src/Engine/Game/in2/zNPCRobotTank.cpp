@@ -31,6 +31,7 @@
 #include "zShrapnel.h"
 #include "zUICustomGenericHUD.h"
 
+// GUESSED NAMES
 #define MAX_TANK_ATTACK_PATTERNS 10
 #define MAX_TANK_PATTERN_ACTIONS 10
 #define MAX_TANK_COMBAT_ATTACKS 4
@@ -2016,7 +2017,13 @@ void zNPCRobotTank::NPCFXUpdate(F32 dt)
     }
 
     if (IsBoss()) {
+#if RAT // ADDED (evilengine, --allgames): a Ratatouille scene may have no boss meter
+        if (pUICustomGenericHUDManager && pUICustomGenericHUDManager->get_size_queue()) {
+#else
+#line 2020
         if (pUICustomGenericHUDManager->get_size_queue()) {
+#endif
+#line 2021
             F32 maxHitPoints = get_combat()->maximumHitPoints;
             pUICustomGenericHUDManager->SetRatio(get_combat()->currentHitPoints / maxHitPoints, 0, false);
         }

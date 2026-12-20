@@ -123,7 +123,11 @@ enum en_ZBASETYPE
     eBaseTypeDashCameraSpline,
     eBaseTypeWaterBody,
     eBaseTypeProgressScript,
+#if RAT || ROTU
     eBaseTypeTurn_UNUSED,
+#else
+    eBaseTypeTurn,
+#endif
     eBaseTypeLaunch,
     eBaseTypeSpotlight,
     eBaseTypeInPickup,
@@ -144,8 +148,11 @@ enum en_ZBASETYPE
     eBaseTypeNPCShield,
     eBaseTypeCamPreset,
     eBaseTypeSparkEmitter,
+#if !IN_JUL19
     eBaseTypeTimedSplash,
     eBaseTypeRubbleChunk,
+#endif
+#if RAT || ROTU
     eBaseTypeCameraCurve,
     eBaseTypeLightEffectFlicker,
     eBaseTypeLightEffectStrobe,
@@ -202,11 +209,21 @@ enum en_ZBASETYPE
     eBaseTypeNPCGate,
     eBaseTypePourStream,
 #else
-    eBaseTypeBossBrain,
+    eBaseTypeBossBrain, // GUESSED NAME
 #endif
+#endif
+#if RAT && ALLGAMES_SUPPORT
+    eBaseTypeBossBrain, // ADDED (evilengine, --allgames): Rise of the Underminer's 'effect:Boss Brain'
+#endif
+#if CRASH_SUPPORT
+    eBaseTypeCrashEntity, // 'CENT' (crash/zGoolObject.h)
+    eBaseTypeCrashEnvironment, // 'CENV' (crash/zCrashEnv.h)
+#endif
+#line 215
     eBaseTypeCount
 };
 
 const char* zBaseTypeName(S32 baseTypeIndex);
 
 #endif
+#line 221

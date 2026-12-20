@@ -6,6 +6,13 @@
 class zUIText;
 class zUIModel;
 
+#if ALLGAMES_SUPPORT
+// ADDED (evilengine, --allgames): part of the Rise of the Underminer player layer (allgames/in2/zIN2Player.h)
+namespace in2
+{
+#endif
+#line 9
+// GUESSED NAMES
 enum zUICustomHUDIcon
 {
     eHUDIcon_CloseFollow,
@@ -63,6 +70,7 @@ public:
         return hudOn;
     }
 
+    // GUESSED NAMES
     zUIText* healthPly1Text;
     zUIText* healthPly2Text;
     zUIText* expPointsPly1Text;
@@ -82,5 +90,10 @@ public:
 extern zUICustomHUDManager* pUICustomHUDManager;
 
 void zUICustomHUDParseINI(const char* filename);
+#if ALLGAMES_SUPPORT
+} // namespace in2
+#endif
+#line 87
 
 #endif
+#line 89

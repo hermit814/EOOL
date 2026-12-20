@@ -8,6 +8,7 @@ enum xJawSpeaker
 #if RAT
     exJawSpeaker_Remy,
 #else
+    // GUESSED NAMES
     exJawSpeaker_MrIncredible,
     exJawSpeaker_Frozone,
     exJawSpeaker_Other,
@@ -42,5 +43,10 @@ private:
     xJawHeader header;
     U8 samples[1];
 };
+
+#if !RAT && !ROTU
+void* xJaw_FindData(U32 soundID);
+#endif
+F32 xJaw_EvalData(void* data, F32 time);
 
 #endif

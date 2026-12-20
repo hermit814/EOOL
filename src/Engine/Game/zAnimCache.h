@@ -5,6 +5,7 @@
 
 struct xAnimFile;
 struct xAnimPlay;
+struct zAttackTableState;
 class zCombatAttack;
 
 struct zAnimCacheEntry
@@ -15,6 +16,10 @@ struct zAnimCacheEntry
 };
 
 void zAnimCacheClear();
+#if RAT || ROTU
 void zAnimCacheCreateData(zCombatAttack* attackTableStates, U32 attackTableCount, xAnimPlay* animPlay);
+#else
+void zAnimCacheCreateData(zAttackTableState* attackTableStates, U32 attackTableCount, xAnimPlay* animPlay);
+#endif
 
 #endif

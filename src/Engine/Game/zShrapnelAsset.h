@@ -7,8 +7,13 @@ struct zFrag;
 struct zFragAsset;
 struct zShrapnelAsset;
 
+// GUESSED NAMES
 typedef void (*zShrapnelFragCallback)(zFrag*, zFragAsset*);
+#if RAT || ROTU
 typedef void (*zShrapnelInitCallback)(zShrapnelAsset*, xModelInstance*, xVec3*, xVec3*, zShrapnelFragCallback);
+#else
+typedef void (*zShrapnelInitCallback)(zShrapnelAsset*, xModelInstance*, xVec3*, zShrapnelFragCallback);
+#endif
 
 struct zShrapnelAsset
 {

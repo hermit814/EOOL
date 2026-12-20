@@ -11,14 +11,14 @@
 #define DoAllocate(size, options, file, function, line) DoAllocate(size, options, file, function, line)
 #define DoReallocate(pointer, size, options, file, function, line) DoReallocate(pointer, size, options, file, function, line)
 #define HandleOutOfMemory(size, options, file, function, line) HandleOutOfMemory(size, options, file, function, line)
-#define _SetupDebugBlock(memory, size, file, function, line) SetupDebugBlock(memory, size, file, function, line)
+#define _SetupDebugBlock(memory, size, file, function, line) SetupDebugBlock(memory, size, file, function, line) // GUESSED NAME
 #else
 #define Allocate(size, options, file, function, line) Allocate(size, options)
 #define Reallocate(pointer, size, options, file, function, line) Reallocate(pointer, size, options)
 #define DoAllocate(size, options, file, function, line) DoAllocate(size, options)
 #define DoReallocate(pointer, size, options, file, function, line) DoReallocate(pointer, size, options)
 #define HandleOutOfMemory(size, options, file, function, line) HandleOutOfMemory(size, options)
-#define _SetupDebugBlock(memory, size, file, function, line) SetupDebugBlock(memory, size, NULL, NULL, 0)
+#define _SetupDebugBlock(memory, size, file, function, line) SetupDebugBlock(memory, size, NULL, NULL, 0) // GUESSED NAME
 #endif
 
 namespace {
@@ -38,7 +38,6 @@ void* xMemoryManager::Allocate(U32 size, U32 options, const char* file, const ch
         return &zeroMemoryAddress;
 
     size = xALIGN(size, 4);
-
     void* memory = DoAllocate(size + debugDataSize, options, file, function, line);
     if (!memory) {
         HandleOutOfMemory(size, options, file, function, line);
@@ -70,7 +69,6 @@ void xMemoryManager::Free(void* pointer)
 
     if (IsDebugging()) {
         xASSERT_L(86, IsValidPointer(pointer));
-
         U32 size;
         pointer = RemoveDebugBlock(pointer, &size);
         xMemorySetV32A32(pointer, MEM_DEALLOC_VALUE, size);
@@ -98,7 +96,6 @@ void* xMemoryManager::Reallocate(void* pointer, U32 size, U32 options, const cha
         pointer = RemoveDebugBlock(pointer, NULL);
 
     size = xALIGN(size, 4);
-
     void* newBlock = DoReallocate(pointer, size + debugDataSize, options, file, function, line);
     if (!newBlock) {
         HandleOutOfMemory(size, options, file, function, line);
@@ -114,19 +111,17 @@ void* xMemoryManager::Reallocate(void* pointer, U32 size, U32 options, const cha
 U32 xMemoryManager::GetBlockSize(void* pointer) const
 {
     xASSERT_L(138, Owns(pointer));
-
     if (pointer == &zeroMemoryAddress)
         return 0;
-
     return DoGetBlockSize(pointer) - debugDataSize;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 bool xMemoryManager::InActiveList(const void* pointer, U32) const
 {
     DebugAllocationHeader* list = activeList;
     while (list) {
-        if (pointer >= list + 1 && pointer < xMEMADVANCE(list + 1, list->size))
+        if (pointer >= list && pointer < xMEMADVANCE(list + 1, list->size))
             return true;
         list = list->next;
     }
@@ -149,13 +144,8 @@ void xMemoryManager::DumpActiveList() const
     DebugAllocationHeader* list = activeList;
     S32 count = 0;
     while (list) {
-        printf("%4d: %6d bytes at %08X %s#%d (%s)\n",
-               count,
-               list->size,
-               (U32)(list+1),
-               list->file,
-               list->line,
-               list->function);
+        printf("%4d: %6d bytes at %08X %s#%d (%s)\n", count, list->size, (U32)(list+1), list->file,
+               list->line, list->function);
         list = list->next; count++;
     }
     printf("total: %d\n", count);
@@ -199,7 +189,6 @@ void* xMemoryManager::DoReallocate(void* pointer, U32 size, U32 options, const c
 
     xMemoryCopyUpA32(newBlock, pointer, copySize);
     DoFree(pointer);
-
     return newBlock;
 }
 
@@ -207,7 +196,6 @@ void* xMemoryManager::SetupDebugBlock(void* memory, U32 size, const char* file, 
 {
     DebugAllocationHeader* header = (DebugAllocationHeader*)memory;
     xASSERT_L(260, !IsValidPointer(header+1));
-
     DebugAllocationTrailer* trailer = (DebugAllocationTrailer*)xMEMADVANCE(header+1, size);
 
     header->file = file;
@@ -217,15 +205,12 @@ void* xMemoryManager::SetupDebugBlock(void* memory, U32 size, const char* file, 
     header->next = activeList;
     header->prev = NULL;
     header->manager = this;
-
     if (activeList)
         activeList->prev = header;
-
     activeList = header;
 
     for (S32 i = 0; i < header->NUM_MAGIC; i++)
         header->magic[i] = header->MAGIC;
-
     for (S32 i = 0; i < trailer->NUM_MAGIC; i++)
         trailer->magic[i] = trailer->MAGIC;
 
@@ -247,7 +232,6 @@ void* xMemoryManager::RemoveDebugBlock(void* memory, U32* size)
 
     for (S32 i = 0; i < header->NUM_MAGIC; i++)
         xASSERT_L(303, header->magic[i] == header->MAGIC);
-
     for (S32 i = 0; i < trailer->NUM_MAGIC; i++)
         xASSERT_L(305, trailer->magic[i] == trailer->MAGIC);
 
@@ -255,7 +239,6 @@ void* xMemoryManager::RemoveDebugBlock(void* memory, U32* size)
         header->prev->next = header->next;
     else
         activeList = header->next;
-
     if (header->next)
         header->next->prev = header->prev;
 

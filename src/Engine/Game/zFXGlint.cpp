@@ -54,7 +54,7 @@ void zFX::glint::scene_setup()
 
 S32 zFX::glint::system_id = -1;
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zFX::glint::add_tweaks(const char* prefix, config* glint)
 {
     xAUTOTWEAK_VAR(prefix, glint->min_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
@@ -69,7 +69,6 @@ void zFX::glint::add_tweaks(const char* prefix, config* glint)
     xAUTOTWEAK_VAR(prefix, glint->fade_out, 0.0f, 1.0f, NULL, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, glint->size_delta, -10000.0f, 1000.0f, NULL, NULL, 0, true);
 }
-
 void zFX::glint::emit(const xVec3& position, F32& emit_remaining, F32 dt, config* cfg)
 {
     if (need_setup) {
@@ -104,11 +103,9 @@ void zFX::glint::emit(const xVec3& position, F32& emit_remaining, F32 dt, config
             time_passed += 1.0f / cfg->emit_rate;
             p++;
         }
-
         emit -= count;
     }
 }
-
 S32 zFX::glint::update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*)
 {
     ptank_pool__pos_color_size_rot_uv2& pool = (ptank_pool__pos_color_size_rot_uv2&)pool_;

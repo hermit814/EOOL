@@ -25,7 +25,11 @@ struct SkyDomeInfo
 #endif
 };
 
+#if RAT || ROTU
 #define MAX_SKYDOME_OBJECTS 16
+#else
+#define MAX_SKYDOME_OBJECTS 8
+#endif
 
 static SkyDomeInfo sSkyList[MAX_SKYDOME_OBJECTS];
 static S32 sSkyCount;
@@ -59,8 +63,12 @@ void xSkyDome_AddEntity(xEnt* ent, S32 sortorder, S32 lockY, S32 lockXZ)
         if (sSkyList[i].ent == ent) {
             S32 index = (S32)ent->user_data;
             xASSERT_L(78, index == i);
+#if RAT || ROTU
             inList = true;
             break;
+#else
+            return;
+#endif
         }
     }
     xASSERT_L(83, sSkyCount < MAX_SKYDOME_OBJECTS);
@@ -83,10 +91,15 @@ void xSkyDome_AddEntity(xEnt* ent, S32 sortorder, S32 lockY, S32 lockXZ)
 #endif
         sSkyCount++;
         ent->user_data = (void*)i;
+#if RAT || ROTU
         ent->model->Flags &= (U16)~ModelInstance_Render;
+#endif
     }
 
     ent->render = xSkyDome_EmptyRender;
+#if !RAT && !ROTU
+    ent->model->Flags &= (U16)~ModelInstance_Render;
+#endif
     ent->baseFlags &= (U16)~k_XBASE_RECEIVES_SHADOWS;
 #if RAT
     if (ent->baseType == eBaseTypePlatform) {
@@ -123,11 +136,19 @@ void xSkyDome_Render()
         RwRGBA color = { 0, 0, 0, 0 };
         RwCameraClear(cam, &color, (rwCAMERACLEARZ|rwCAMERACLEARSTENCIL));
         RwCameraBeginUpdateWrapper(cam);
+#if ROTU
         xRenderStateZModesSet(FALSE, FALSE);
+#else
+        RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void*)FALSE);
+        RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)FALSE);
+#endif
 #endif
 
         for (S32 i = 0; i < sSkyCount; i++) {
             xEnt* ent = sSkyList[i].ent;
+#if !RAT && !ROTU
+            ent->render = xSkyDome_EmptyRender;
+#endif
             ent->model->Flags &= (U16)~ModelInstance_Render;
 
             if (!ent->model || !xEntIsVisible(ent)) {
@@ -136,7 +157,6 @@ void xSkyDome_Render()
 
             RwV3d oldpos;
             oldpos = ent->model->Mat->pos;
-
             if (sSkyList[i].lockXZ) {
                 ent->model->Mat->pos.x = cammat->pos.x;
                 ent->model->Mat->pos.z = cammat->pos.z;
@@ -144,19 +164,17 @@ void xSkyDome_Render()
             if (sSkyList[i].lockY) {
                 ent->model->Mat->pos.y = cammat->pos.y;
             }
-
             if (!xModelCullSingle(ent->model)) {
 #if DEBUG || RELEASE
                 if (xModelRenderLogEnabled())
                     xModelRenderLogSetEntity(ent);
 #endif
-
 #if RAT
                 if (useZBuf != sSkyList[i].zReadWrite) {
                     xASSERT_DESIGN_L(202, i != 0 || !sSkyList[i].zReadWrite,
-                                       "ART/DESIGN: Outermost SkyDome layer must have \"Set SkyDome\" parameter 4 set to 0!");
+                                     "ART/DESIGN: Outermost SkyDome layer must have \"Set SkyDome\" parameter 4 set to 0!");
                     xASSERT_DESIGN_L(204, !useZBuf,
-                                       "ART/DESIGN: Got a flat layer (parameter 4 = 0) layer after a non-flat layer");
+                                     "ART/DESIGN: Got a flat layer (parameter 4 = 0) layer after a non-flat layer");
                     useZBuf = sSkyList[i].zReadWrite;
                     if (useZBuf) {
                         zRenderState(eRenderStateSkyDome3D);
@@ -166,10 +184,8 @@ void xSkyDome_Render()
                     zRenderState(eRenderStateSkyDomeFlat);
                 }
 #endif
-
                 iModelRender(ent->model->Data, ent->model->Mat);
             }
-
             ent->model->Mat->pos = oldpos;
         }
 

@@ -11,8 +11,12 @@
 struct xBound;
 struct xEnt;
 
-#define FLAMETHROWER_MAX_PARTICLES 200
-#define MAX_FLAMETHROWERS 10
+#if IN_JUL19
+#define FLAMETHROWER_MAX_PARTICLES 400 // GUESSED NAME
+#else
+#define FLAMETHROWER_MAX_PARTICLES 200 // GUESSED NAME
+#endif
+#define MAX_FLAMETHROWERS 10 // GUESSED NAME
 
 struct zFlameThrowerCfg
 {
@@ -88,33 +92,42 @@ struct FTParticle
 class zFlameThrower
 {
 public:
-    void* operator new(size_t size); // UNUSED
+    void* operator new(size_t size);
     void operator delete(void* mem);
 #if DEBUG || RELEASE
     zFlameThrower(xVec3& startPos, xVec3& endPos, zFlameThrowerCfg& cfg); // UNUSED
-    zFlameThrower(bool _doMgrUpdate, bool _doMgrRender, zFlameThrowerCfg& cfg); // UNUSED
+    zFlameThrower(bool _doMgrUpdate, bool _doMgrRender, zFlameThrowerCfg& cfg);
 #else
     zFlameThrower(xVec3& startPos, xVec3& endPos, const zFlameThrowerCfg& cfg); // UNUSED
-    zFlameThrower(bool _doMgrUpdate, bool _doMgrRender, const zFlameThrowerCfg& cfg); // UNUSED
+    zFlameThrower(bool _doMgrUpdate, bool _doMgrRender, const zFlameThrowerCfg& cfg);
 #endif
     ~zFlameThrower();
-    void Init(); // UNUSED
-    void DoMgrUpdate(bool _doMgrUpdate); // UNUSED
-    void DoMgrRender(bool _doMgrRender); // UNUSED
+    void Init();
+    void DoMgrUpdate(bool _doMgrUpdate);
+    void DoMgrRender(bool _doMgrRender);
     inline bool IsMgrUpdate();
     inline bool IsMgrRender(); // UNUSED
     inline bool IsShutDown();
-    void ShutDown(); // UNUSED
+    void ShutDown();
     void Enable(bool _enabled); // UNUSED
-    void Update(F32 dt, xMat4x3& mat, xVec3 velocity); // UNUSED
+#if IN_JUL19
+    void Update(F32 dt, xMat4x3& mat);
+    void Update(F32 dt);
+#else
+    void Update(F32 dt, xMat4x3& mat, xVec3 velocity);
     void Update(F32 dt, xVec3 velocity);
+#endif
     bool Cull();
     void Render(); // UNUSED
-    void AddTweaks(U32 number); // UNUSED
+    void AddTweaks(U32 number);
     void RemoveTweaks(U32 number);
     void UpdatePTankPool();
     F32 get_collide_distance(const xVec3& position, const xVec3& direction);
+#if IN_JUL19
+    void UpdateParticles(F32 dt);
+#else
     void UpdateParticles(F32 dt, xVec3 velocity);
+#endif
     void UpdateCollision();
     void Collide(const xBound& bound);
     static bool CollisionCB(xEnt& ent);
@@ -181,6 +194,8 @@ public:
     static void EventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, U32);
 };
 
+extern xTWEAKABLE zFlameThrowerCfg FTCfgDefault;
+
 class zFlameThrowerMgr
 {
     bool isFirstGet;
@@ -194,9 +209,13 @@ public:
     static void Create(); // UNUSED
     static void Remove();
     static void Reset();
+#if !RAT && !ROTU
+    void* operator new(size_t size);
+    void operator delete(void* mem);
+#endif
     zFlameThrowerMgr();
-    ~zFlameThrowerMgr(); // UNUSED
-    zFlameThrower* GetMem(size_t size); // UNUSED
+    ~zFlameThrowerMgr();
+    zFlameThrower* GetMem(size_t size);
     void FreeMem(zFlameThrower* mem);
     static void Update(F32 dt);
     void _Update(F32 dt);
@@ -212,7 +231,11 @@ struct collision_particle
     F32 life;
 };
 
+#if RAT || ROTU
 class flamethrower : public zLightweight<flamethrower, MAX_FLAMETHROWERS>
+#else
+class flamethrower : public z::lightweight<flamethrower, MAX_FLAMETHROWERS>
+#endif
 {
     static const S32 max_coll_particle = 10;
 
@@ -234,15 +257,25 @@ public:
                  S32 damage, F32 knockback, F32 damage_radius);
     flamethrower();
 
+#if RAT || ROTU
     static void Setup();
 
     void Update(F32 dt);
+#else
+    static void setup();
+
+    void update(F32 dt);
+#endif
     void collide();
     void collision_emit(const xVec3& position, const xVec3& direction, const xVec3& velocity, F32 dt);
     void collision_update(F32 dt);
 
     void set_length(F32 new_length) { length = new_length; }
+#if RAT || ROTU
     void kill() { SetUsed(false); }
+#else
+    void kill() { set_used(false); }
+#endif
 };
 
 #endif

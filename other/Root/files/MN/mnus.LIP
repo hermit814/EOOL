@@ -1,0 +1,2931 @@
+
+Packer Library Information
+---------------------------
+Library Version        : 1
+
+General Package Information
+---------------------------
+Package File    : C:\RatsAutobuild\rt\BUILD_GC\MN\mnus.HIP
+Created         : Wed Jan 11 01:42:12 2006
+Modified        : Wed Jan 11 01:42:12 2006
+Package Version : HIPA
+Sub-Version     : 2
+Compatible      : 1
+Client Version  : 10.15 (655375)
+# of Layers     : 17
+# of Assets     : 67
+Package Settings:
+                   GameTime               Disabled
+                   Statistics Tracking    Enabled
+                   Extra Info             Available
+                   Layered Sorting        Enabled
+
+Type Totals
+-----------
+Following types are defined using indicated byte totals
+
+processing
+..
++++++++++++++++++
+  Type:  Count #DataBytes  #Pad(Raw)    #Loaded    #Dumped   #Ignored
+  ----:  ----- ----------  ---------    -------    -------   --------
+  TRWT:      0          0          0          0          0          0
+  RANM:      0          0          0          0          0          0
+  TPIK:      0          0          0          0          0          0
+  CSN :      0          0          0          0          0          0
+  CSNM:      0          0          0          0          0          0
+  CTOC:      0          0          0          0          0          0
+  BSP :      0          0          0          0          0          0
+  JSP :      0          0          0          0          0          0
+  TXD :      0          0          0          0          0          0
+  ANIM:      0          0          0          0          0          0
+  ATBL:      0          0          0          0          0          0
+  MINF:      0          0          0          0          0          0
+  MODL:      0          0          0          0          0          0
+  RWTX:      0          0          0          0          0          0
+  TEX :      0          0          0          0          0          0
+  PNG :      0          0          0          0          0          0
+  BMP :      0          0          0          0          0          0
+  TXT :      0          0          0          0          0          0
+  ENV :      1         92          4         96          0          0
+  GRUP:      4        204         20        224          0          0
+  SDF :      0          0          0          0          0          0
+  PORT:      0          0          0          0          0          0
+  TRIG:      0          0          0          0          0          0
+  DPAT:      2        272         16        288          0          0
+  NPC :      0          0          0          0          0          0
+  VIL :      0          0          0          0          0          0
+  VILP:      0          0          0          0          0          0
+  PKUP:      0          0          0          0          0          0
+  PLYR:      2        168         24        192          0          0
+  CAM :      1        136          8        144          0          0
+  CCRV:      0          0          0          0          0          0
+  DOOR:      0          0          0          0          0          0
+  TIMR:      0          0          0          0          0          0
+  TEXT:      0          0          0          0          0          0
+  PICK:      0          0          0          0          0          0
+  PLAT:      0          0          0          0          0          0
+  PEND:      0          0          0          0          0          0
+  MVPT:      0          0          0          0          0          0
+  MRKR:      0          0          0          0          0          0
+  SFX :      0          0          0          0          0          0
+  SND :      0          0          0          0          0          0
+  SNDS:      0          0          0          0          0          0
+  CSSS:      0          0          0          0          0          0
+  MPHT:      0          0          0          0          0          0
+  SPLN:      0          0          0          0          0          0
+  SIMP:      0          0          0          0          0          0
+  TRCK:      0          0          0          0          0          0
+  SLID:      0          0          0          0          0          0
+  SNDI:      0          0          0          0          0          0
+  CNTR:      0          0          0          0          0          0
+  HANG:      0          0          0          0          0          0
+  BUTN:      0          0          0          0          0          0
+  SURF:      0          0          0          0          0          0
+  DSTR:      0          0          0          0          0          0
+  BOUL:      0          0          0          0          0          0
+  MAPR:      0          0          0          0          0          0
+  GUST:      0          0          0          0          0          0
+  VOLU:      0          0          0          0          0          0
+  COND:      4        832         32        864          0          0
+  UI  :      0          0          0          0          0          0
+  UIFT:      0          0          0          0          0          0
+  PRJT:      0          0          0          0          0          0
+  LOBM:      0          0          0          0          0          0
+  FOG :      0          0          0          0          0          0
+  PARS:      0          0          0          0          0          0
+  PARE:      0          0          0          0          0          0
+  EGEN:      0          0          0          0          0          0
+  ALST:      0          0          0          0          0          0
+  LODT:      0          0          0          0          0          0
+  SHDW:      0          0          0          0          0          0
+  DYNA:     50      16292        188      16480          0          0
+  COLL:      0          0          0          0          0          0
+  PARP:      0          0          0          0          0          0
+  LKIT:      0          0          0          0          0          0
+  PIPT:      0          0          0          0          0          0
+  DSCO:      0          0          0          0          0          0
+  JAW :      0          0          0          0          0          0
+  SHRP:      0          0          0          0          0          0
+  FLY :      0          0          0          0          0          0
+  RAW :      0          0          0          0          0          0
+  ZLIN:      0          0          0          0          0          0
+  ARNA:      0          0          0          0          0          0
+  DUPC:      0          0          0          0          0          0
+  NGMS:      0          0          0          0          0          0
+  DTRK:      0          0          0          0          0          0
+  GRSM:      0          0          0          0          0          0
+  CRDT:      0          0          0          0          0          0
+  ONEL:      0          0          0          0          0          0
+  SGRP:      1         48          0         48          0          0
+  NPCS:      0          0          0          0          0          0
+  SDFX:      1         32          0         32          0          0
+  UIM :      1         80          0         80          0          0
+  DEST:      0          0          0          0          0          0
+  SSET:      0          0          0          0          0          0
+  SCRP:      0          0          0          0          0          0
+  PGRS:      0          0          0          0          0          0
+  TEXS:      0          0          0          0          0          0
+  SPLP:      0          0          0          0          0          0
+  SUBT:      0          0          0          0          0          0
+  WIRE:      0          0          0          0          0          0
+  BINK:      0          0          0          0          0          0
+
+  Sums:     67      18156        292      18448          0          0
+
+
+Supported Package Types:
+------------------------
+	TRWT::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RANM::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TPIK::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CSN ::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSNM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CTOC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	JSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXD ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ANIM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ATBL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MINF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MODL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	RWTX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	TEX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PNG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BMP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXT ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ENV ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	GRUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDF ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PORT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRIG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DPAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPC ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VIL ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VILP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PKUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLYR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CAM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CCRV::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DOOR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TIMR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PICK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PEND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MVPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MRKR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SFX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SND ::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SNDS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSSS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MPHT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SPLN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SIMP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRCK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SLID::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SNDI::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CNTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	HANG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BUTN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SURF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BOUL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MAPR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GUST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VOLU::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UI  ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIFT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PRJT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LOBM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FOG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARE::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	EGEN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ALST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LODT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHDW::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DYNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COLL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LKIT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PIPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSCO::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	JAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FLY ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ZLIN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ARNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DUPC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NGMS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DTRK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GRSM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CRDT::Flags00000000
+	{
+		Default Align: 4
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ONEL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SGRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPCS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDFX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DEST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SSET::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SCRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PGRS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXS::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SPLP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SUBT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	WIRE::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BINK::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+
+Layer Information
+-----------------
+Following layers are defined (ordering is load order)
+
+
+Layer #1 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #2 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #3 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #4 is Type 2    (TEXTURE_STRM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #5 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #6 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #7 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #8 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #9 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #10 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #11 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #12 is Type 5    (ANIMATION)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #13 is Type 0    (DEFAULT)
+Referenced Assets:
+	0xA0B80992  (PLYR)  UIS PLAYER                        (          84)
+	0x3E2CE5E6  (PLYR)  UIS PLAYER0                       (          84)
+	0x1622A9E0  (CAM )  UIS START CAM                     (         136)
+	0x6D554C28  (ENV )  UIS ENV                           (          92)
+	0x222C4B50  (GRUP)  UIS START GROUP                   (          20)
+	0xFA53B8EE  (GRUP)  UIS MAINM GROUP                   (          64)
+	0x82E7DF6A  (GRUP)  UIS PREVIEW GROUP                 (          88)
+	0xBABEEB3B  (GRUP)  UIS SIGNOUT CONFIRM GROUP         (          32)
+	0x9179992E  (SDFX)  PRESS START SFX                   (          32)
+	0x83556132  (DPAT)  UIS PRESS START DISP              (         168)
+	0x4D056369  (DPAT)  UIS BLASTDOOR HIDER               (         104)
+	0x899CC42C  (COND)  UIS START EVALUATE                (         216)
+	0xBD68E27F  (COND)  UIS START SCREEN COND             (         280)
+	0x3B575683  (COND)  UIS PREVIEW CHECK                 (          88)
+	0x94E751A0  (COND)  UIS DEMO HIDER                    (         248)
+	0x9B083DB4  (UIM )  UIS HEAVY PULSING                 (          80)
+	0x0928ECC2  (DYNA)  UIS MAINM CURITEM                 (          20)
+	0x9C70BB1E  (DYNA)  UIS PREVIEW CURITEM               (          20)
+	0xB9FEA570  (DYNA)  SCENE                             (         104)
+	0xC6215B5E  (DYNA)  UIS MAINM NEW GAME BOX            (         544)
+	0xECF602FA  (DYNA)  UIS MAINM LOAD GAME BOX           (         544)
+	0xE5DE43CC  (DYNA)  UIS MAINM OPTIONS BOX             (         544)
+	0x2B8C514F  (DYNA)  UIS MAINM PREVIEWS BOX            (         544)
+	0x9F33BDD8  (DYNA)  UIS PREVIEW ITEM 1 BOX            (         544)
+	0xB0C17429  (DYNA)  UIS PREVIEW ITEM 2 BOX            (         544)
+	0xF27E4DB4  (DYNA)  UIS PREVIEW PIC BOX               (         544)
+	0x4A7D325F  (DYNA)  UIS SIGNOUT CONFIRM BOX           (         544)
+	0xC94D07D3  (DYNA)  UIS MAINM UNDERMINER BOX          (         544)
+	0x87169F52  (DYNA)  UIS METAL MAIN TITLE BOX          (         544)
+	0xC46B9EFB  (DYNA)  UIS PRESS START BOX               (         576)
+	0xDC202F5D  (DYNA)  UIS MAINM SCREEN                  (         560)
+	0xBFEFE0D1  (DYNA)  UIS PREVIEW SCREEN                (         432)
+	0x9B7A3064  (DYNA)  UIS SIGNOUT CONFIRM CONTROLLER    (         208)
+	0x8DD413B8  (DYNA)  UIS GPAUSE SCREEN                 (         432)
+	0x68C9AA22  (DYNA)  UIS UI MP SCREEN                  (         624)
+	0x9D269008  (DYNA)  UIS GPAUSE PIXAR SCREEN           (         432)
+	0xF68A8339  (DYNA)  UIS START BACKGROUND              (         144)
+	0x2F2D2C1F  (DYNA)  UIS MAINM FAMILY OUTLINE          (         144)
+	0xF9A4BF2D  (DYNA)  UIS MAINM FAMILY BACKGROUND       (         144)
+	0x4DA48174  (DYNA)  UIS MAINM FAMILY IMAGE            (         144)
+	0x0F5C5720  (DYNA)  UIS PREVIEW PIC IMAGE             (         144)
+	0x8677882F  (DYNA)  _UI_STEAM UII X380 Y130           (         176)
+	0x94781317  (DYNA)  _UI_STEAM UII X460 Y180           (         176)
+	0x86778ABE  (DYNA)  _UI_STEAM UII X380 Y180           (         176)
+	0x94781088  (DYNA)  _UI_STEAM UII X460 Y130           (         176)
+	0x8677CB38  (DYNA)  _UI_STEAM UII X380 Y230           (         176)
+	0x94785391  (DYNA)  _UI_STEAM UII X460 Y230           (         176)
+	0x8677CDC7  (DYNA)  _UI_STEAM UII X380 Y280           (         176)
+	0x94785620  (DYNA)  _UI_STEAM UII X460 Y280           (         176)
+	0x102EFEED  (DYNA)  _UI_STEAM UII X130 Y175           (         176)
+	0x102EFC5E  (DYNA)  _UI_STEAM UII X130 Y125           (         176)
+	0xE2F96BC2  (DYNA)  _UI_STEAM UII X170 Y125           (         176)
+	0xE2F96E51  (DYNA)  _UI_STEAM UII X170 Y175           (         176)
+	0x56052704  (DYNA)  UIS START TEXT                    (         404)
+	0x657897FA  (DYNA)  UIS MAINM NEW GAME TEXT           (         500)
+	0x444A5CCE  (DYNA)  UIS MAINM LOAD GAME TEXT          (         500)
+	0xA3238844  (DYNA)  UIS MAINM OPTIONS TEXT            (         564)
+	0x4B34724D  (DYNA)  UIS MAINM PREVIEWS TEXT           (         532)
+	0xFE6DC95D  (DYNA)  UIS MAINM SELECT                  (         116)
+	0x79E0FC68  (DYNA)  UIS PREVIEW ITEM 1 TEXT           (         500)
+	0x756547DB  (DYNA)  UIS PREVIEW ITEM 2 TEXT           (         500)
+	0x65B43575  (DYNA)  UIS PREVIEW BACK TEXT             (         116)
+	0x2067E6A8  (DYNA)  UIS PREVIEW SELECT TEXT           (         116)
+	0x4D729C28  (DYNA)  UIS SIGNOUT CONFIRM NO TEXT       (         308)
+	0xEDB142DB  (DYNA)  UIS SIGNOUT CONFIRM WARN TEXT     (         116)
+	0x409AA6B6  (DYNA)  UIS SIGNOUT CONFIRM YES TEXT      (         340)
+	0x1018AA8B  (SGRP)  SOUND_UI PRESS START              (          48)
+	------------------------------------
+	Size (base/forLoad)...:        18448 / 18464
+	Size Expected (TOC)...:        20480
+	Amt Asset Data........:        18156
+	Amt Pad (total).......:          292
+	Amt Pad (used)........:          292
+	Amt Read Filler.......:           16
+	====================================
+
+Layer #14 is Type 9    (CUTSCENE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #15 is Type 7    (SRAM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #16 is Type 8    (SNDTOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #17 is Type 10   (CUTSCENETOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Asset Details
+-------------
+AID: 0x0928ECC2  (UIS MAINM CURITEM)
+{
+	    Type:        DYNA
+	    Size:          20
+	  Offset:        7712
+	    Plus:          12
+	   Check:  0xE965C8FE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0F5C5720  (UIS PREVIEW PIC IMAGE)
+{
+	    Type:        DYNA
+	    Size:         144
+	  Offset:       17168
+	    Plus:           0
+	   Check:  0xCF48D868
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1018AA8B  (SOUND_UI PRESS START )
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       24192
+	    Plus:           0
+	   Check:  0x06021D8B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x102EFC5E  (_UI_STEAM UII X130 Y125)
+{
+	    Type:        DYNA
+	    Size:         176
+	  Offset:       18896
+	    Plus:           0
+	   Check:  0xA0E4797A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x102EFEED  (_UI_STEAM UII X130 Y175)
+{
+	    Type:        DYNA
+	    Size:         176
+	  Offset:       18720
+	    Plus:           0
+	   Check:  0xB8427D10
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1622A9E0  (UIS START CAM)
+{
+	    Type:        CAM 
+	    Size:         136
+	  Offset:        5984
+	    Plus:           8
+	   Check:  0xAA9EFA78
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2067E6A8  (UIS PREVIEW SELECT TEXT)
+{
+	    Type:        DYNA
+	    Size:         116
+	  Offset:       23264
+	    Plus:          12
+	   Check:  0x4E9CDC86
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x222C4B50  (UIS START GROUP)
+{
+	    Type:        GRUP
+	    Size:          20
+	  Offset:        6224
+	    Plus:          12
+	   Check:  0x3B47B68C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2B8C514F  (UIS MAINM PREVIEWS BOX)
+{
+	    Type:        DYNA
+	    Size:         544
+	  Offset:        9520
+	    Plus:           0
+	   Check:  0xC5E17730
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2F2D2C1F  (UIS MAINM FAMILY OUTLINE)
+{
+	    Type:        DYNA
+	    Size:         144
+	  Offset:       16736
+	    Plus:           0
+	   Check:  0x6A1E0941
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3B575683  (UIS PREVIEW CHECK)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:        7280
+	    Plus:           8
+	   Check:  0xE002A14B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3E2CE5E6  (UIS PLAYER0)
+{
+	    Type:        PLYR
+	    Size:          84
+	  Offset:        5888
+	    Plus:          12
+	   Check:  0xFDB9FB57
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x409AA6B6  (UIS SIGNOUT CONFIRM YES TEXT)
+{
+	    Type:        DYNA
+	    Size:         340
+	  Offset:       23840
+	    Plus:          12
+	   Check:  0x8C6129E2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x444A5CCE  (UIS MAINM LOAD GAME TEXT)
+{
+	    Type:        DYNA
+	    Size:         500
+	  Offset:       20352
+	    Plus:          12
+	   Check:  0xD4B0534B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4A7D325F  (UIS SIGNOUT CONFIRM BOX)
+{
+	    Type:        DYNA
+	    Size:         544
+	  Offset:       11696
+	    Plus:           0
+	   Check:  0xE92E2259
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4B34724D  (UIS MAINM PREVIEWS TEXT)
+{
+	    Type:        DYNA
+	    Size:         532
+	  Offset:       21440
+	    Plus:          12
+	   Check:  0x0391EC63
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4D056369  (UIS BLASTDOOR HIDER)
+{
+	    Type:        DPAT
+	    Size:         104
+	  Offset:        6656
+	    Plus:           8
+	   Check:  0x279A272B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4D729C28  (UIS SIGNOUT CONFIRM NO TEXT)
+{
+	    Type:        DYNA
+	    Size:         308
+	  Offset:       23392
+	    Plus:          12
+	   Check:  0x93FB43AE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4DA48174  (UIS MAINM FAMILY IMAGE)
+{
+	    Type:        DYNA
+	    Size:         144
+	  Offset:       17024
+	    Plus:           0
+	   Check:  0xA48B1E9C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x56052704  (UIS START TEXT)
+{
+	    Type:        DYNA
+	    Size:         404
+	  Offset:       19424
+	    Plus:          12
+	   Check:  0x07C5C11E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x657897FA  (UIS MAINM NEW GAME TEXT)
+{
+	    Type:        DYNA
+	    Size:         500
+	  Offset:       19840
+	    Plus:          12
+	   Check:  0xDF8C754C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x65B43575  (UIS PREVIEW BACK TEXT)
+{
+	    Type:        DYNA
+	    Size:         116
+	  Offset:       23136
+	    Plus:          12
+	   Check:  0xCC9A9182
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x68C9AA22  (UIS UI MP SCREEN)
+{
+	    Type:        DYNA
+	    Size:         624
+	  Offset:       15536
+	    Plus:           0
+	   Check:  0xD4E652BE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6D554C28  (UIS ENV)
+{
+	    Type:        ENV 
+	    Size:          92
+	  Offset:        6128
+	    Plus:           4
+	   Check:  0x88AB8488
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x756547DB  (UIS PREVIEW ITEM 2 TEXT)
+{
+	    Type:        DYNA
+	    Size:         500
+	  Offset:       22624
+	    Plus:          12
+	   Check:  0x6562FC95
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x79E0FC68  (UIS PREVIEW ITEM 1 TEXT)
+{
+	    Type:        DYNA
+	    Size:         500
+	  Offset:       22112
+	    Plus:          12
+	   Check:  0x1BE89AE3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x82E7DF6A  (UIS PREVIEW GROUP)
+{
+	    Type:        GRUP
+	    Size:          88
+	  Offset:        6320
+	    Plus:           8
+	   Check:  0x0E3CA47A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x83556132  (UIS PRESS START DISP)
+{
+	    Type:        DPAT
+	    Size:         168
+	  Offset:        6480
+	    Plus:           8
+	   Check:  0x976B7BB3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8677882F  (_UI_STEAM UII X380 Y130)
+{
+	    Type:        DYNA
+	    Size:         176
+	  Offset:       17312
+	    Plus:           0
+	   Check:  0x49F672F4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x86778ABE  (_UI_STEAM UII X380 Y180)
+{
+	    Type:        DYNA
+	    Size:         176
+	  Offset:       17664
+	    Plus:           0
+	   Check:  0xA60CEF62
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8677CB38  (_UI_STEAM UII X380 Y230)
+{
+	    Type:        DYNA
+	    Size:         176
+	  Offset:       18016
+	    Plus:           0
+	   Check:  0x267BABEB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8677CDC7  (_UI_STEAM UII X380 Y280)
+{
+	    Type:        DYNA
+	    Size:         176
+	  Offset:       18368
+	    Plus:           0
+	   Check:  0xBCA62000
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x87169F52  (UIS METAL MAIN TITLE BOX)
+{
+	    Type:        DYNA
+	    Size:         544
+	  Offset:       12784
+	    Plus:           0
+	   Check:  0x2674658A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x899CC42C  (UIS START EVALUATE)
+{
+	    Type:        COND
+	    Size:         216
+	  Offset:        6768
+	    Plus:           8
+	   Check:  0x9E441A4F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8DD413B8  (UIS GPAUSE SCREEN)
+{
+	    Type:        DYNA
+	    Size:         432
+	  Offset:       15104
+	    Plus:           0
+	   Check:  0x9F55A9C1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9179992E  (PRESS START SFX)
+{
+	    Type:        SDFX
+	    Size:          32
+	  Offset:        6448
+	    Plus:           0
+	   Check:  0x806BA5EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x94781088  (_UI_STEAM UII X460 Y130)
+{
+	    Type:        DYNA
+	    Size:         176
+	  Offset:       17840
+	    Plus:           0
+	   Check:  0x8DE9BCF2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x94781317  (_UI_STEAM UII X460 Y180)
+{
+	    Type:        DYNA
+	    Size:         176
+	  Offset:       17488
+	    Plus:           0
+	   Check:  0xA10EA37F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x94785391  (_UI_STEAM UII X460 Y230)
+{
+	    Type:        DYNA
+	    Size:         176
+	  Offset:       18192
+	    Plus:           0
+	   Check:  0x16F74AFD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x94785620  (_UI_STEAM UII X460 Y280)
+{
+	    Type:        DYNA
+	    Size:         176
+	  Offset:       18544
+	    Plus:           0
+	   Check:  0x6CF9F534
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x94E751A0  (UIS DEMO HIDER)
+{
+	    Type:        COND
+	    Size:         248
+	  Offset:        7376
+	    Plus:           8
+	   Check:  0x736F9E95
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9B083DB4  (UIS HEAVY PULSING)
+{
+	    Type:        UIM 
+	    Size:          80
+	  Offset:        7632
+	    Plus:           0
+	   Check:  0xBD0419F5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9B7A3064  (UIS SIGNOUT CONFIRM CONTROLLER)
+{
+	    Type:        DYNA
+	    Size:         208
+	  Offset:       14896
+	    Plus:           0
+	   Check:  0x1A2BD3A6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9C70BB1E  (UIS PREVIEW CURITEM)
+{
+	    Type:        DYNA
+	    Size:          20
+	  Offset:        7744
+	    Plus:          12
+	   Check:  0xA73F458D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9D269008  (UIS GPAUSE PIXAR SCREEN)
+{
+	    Type:        DYNA
+	    Size:         432
+	  Offset:       16160
+	    Plus:           0
+	   Check:  0x2FA52B27
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9F33BDD8  (UIS PREVIEW ITEM 1 BOX)
+{
+	    Type:        DYNA
+	    Size:         544
+	  Offset:       10064
+	    Plus:           0
+	   Check:  0x3CAE02C5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA0B80992  (UIS PLAYER)
+{
+	    Type:        PLYR
+	    Size:          84
+	  Offset:        5792
+	    Plus:          12
+	   Check:  0x34F95C97
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA3238844  (UIS MAINM OPTIONS TEXT)
+{
+	    Type:        DYNA
+	    Size:         564
+	  Offset:       20864
+	    Plus:          12
+	   Check:  0xBFFCC093
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB0C17429  (UIS PREVIEW ITEM 2 BOX)
+{
+	    Type:        DYNA
+	    Size:         544
+	  Offset:       10608
+	    Plus:           0
+	   Check:  0x36D27971
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB9FEA570  (SCENE)
+{
+	    Type:        DYNA
+	    Size:         104
+	  Offset:        7776
+	    Plus:           8
+	   Check:  0xEFFD1A02
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBABEEB3B  (UIS SIGNOUT CONFIRM GROUP)
+{
+	    Type:        GRUP
+	    Size:          32
+	  Offset:        6416
+	    Plus:           0
+	   Check:  0xA6411478
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBD68E27F  (UIS START SCREEN COND)
+{
+	    Type:        COND
+	    Size:         280
+	  Offset:        6992
+	    Plus:           8
+	   Check:  0x27625B2E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBFEFE0D1  (UIS PREVIEW SCREEN)
+{
+	    Type:        DYNA
+	    Size:         432
+	  Offset:       14464
+	    Plus:           0
+	   Check:  0xB56CB691
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC46B9EFB  (UIS PRESS START BOX)
+{
+	    Type:        DYNA
+	    Size:         576
+	  Offset:       13328
+	    Plus:           0
+	   Check:  0x869E9050
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC6215B5E  (UIS MAINM NEW GAME BOX)
+{
+	    Type:        DYNA
+	    Size:         544
+	  Offset:        7888
+	    Plus:           0
+	   Check:  0x13F1E076
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC94D07D3  (UIS MAINM UNDERMINER BOX)
+{
+	    Type:        DYNA
+	    Size:         544
+	  Offset:       12240
+	    Plus:           0
+	   Check:  0x437576DA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDC202F5D  (UIS MAINM SCREEN)
+{
+	    Type:        DYNA
+	    Size:         560
+	  Offset:       13904
+	    Plus:           0
+	   Check:  0xED86D700
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE2F96BC2  (_UI_STEAM UII X170 Y125)
+{
+	    Type:        DYNA
+	    Size:         176
+	  Offset:       19072
+	    Plus:           0
+	   Check:  0x7C898BFC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE2F96E51  (_UI_STEAM UII X170 Y175)
+{
+	    Type:        DYNA
+	    Size:         176
+	  Offset:       19248
+	    Plus:           0
+	   Check:  0x468FB46B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE5DE43CC  (UIS MAINM OPTIONS BOX)
+{
+	    Type:        DYNA
+	    Size:         544
+	  Offset:        8976
+	    Plus:           0
+	   Check:  0x88A0A373
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xECF602FA  (UIS MAINM LOAD GAME BOX)
+{
+	    Type:        DYNA
+	    Size:         544
+	  Offset:        8432
+	    Plus:           0
+	   Check:  0xE6D1311B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEDB142DB  (UIS SIGNOUT CONFIRM WARN TEXT)
+{
+	    Type:        DYNA
+	    Size:         116
+	  Offset:       23712
+	    Plus:          12
+	   Check:  0x0858227E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF27E4DB4  (UIS PREVIEW PIC BOX)
+{
+	    Type:        DYNA
+	    Size:         544
+	  Offset:       11152
+	    Plus:           0
+	   Check:  0x90B35D1F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF68A8339  (UIS START BACKGROUND)
+{
+	    Type:        DYNA
+	    Size:         144
+	  Offset:       16592
+	    Plus:           0
+	   Check:  0xE1BCAE64
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF9A4BF2D  (UIS MAINM FAMILY BACKGROUND)
+{
+	    Type:        DYNA
+	    Size:         144
+	  Offset:       16880
+	    Plus:           0
+	   Check:  0xAF4CE08C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA53B8EE  (UIS MAINM GROUP)
+{
+	    Type:        GRUP
+	    Size:          64
+	  Offset:        6256
+	    Plus:           0
+	   Check:  0x23F0BD4F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFE6DC95D  (UIS MAINM SELECT)
+{
+	    Type:        DYNA
+	    Size:         116
+	  Offset:       21984
+	    Plus:          12
+	   Check:  0x31C46817
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+
+Layer Alignment
+---------------
+Index   Type   SectorSize   Aligned?  HIPPosition
+-----   ----   ----------   --------  -----------
+0          1           32        N/A          N/A
+1          1           32        N/A          N/A
+2          1           32        N/A          N/A
+3          2           32        N/A          N/A
+4          3           32        N/A          N/A
+5          3           32        N/A          N/A
+6          3           32        N/A          N/A
+7         11           32        N/A          N/A
+8          4           32        N/A          N/A
+9          4           32        N/A          N/A
+10         4           32        N/A          N/A
+11         5           32        N/A          N/A
+12         0           32        Yes         5792
+13         9           32        N/A          N/A
+14         7           32        N/A          N/A
+15         8           32        N/A          N/A
+16        10           32        N/A          N/A
+
+Asset Alignment
+---------------
+AssetID    Name                                Requested   Aligned?
+-------    ----                                ---------   --------
+0x0928ECC2 UIS MAINM CURITEM                          16        Yes
+0x0F5C5720 UIS PREVIEW PIC IMAGE                      16        Yes
+0x1018AA8B SOUND_UI PRESS START                       16        Yes
+0x102EFC5E _UI_STEAM UII X130 Y125                    16        Yes
+0x102EFEED _UI_STEAM UII X130 Y175                    16        Yes
+0x1622A9E0 UIS START CAM                              16        Yes
+0x2067E6A8 UIS PREVIEW SELECT TEXT                    16        Yes
+0x222C4B50 UIS START GROUP                            16        Yes
+0x2B8C514F UIS MAINM PREVIEWS BOX                     16        Yes
+0x2F2D2C1F UIS MAINM FAMILY OUTLINE                   16        Yes
+0x3B575683 UIS PREVIEW CHECK                          16        Yes
+0x3E2CE5E6 UIS PLAYER0                                16        Yes
+0x409AA6B6 UIS SIGNOUT CONFIRM YES TEXT               16        Yes
+0x444A5CCE UIS MAINM LOAD GAME TEXT                   16        Yes
+0x4A7D325F UIS SIGNOUT CONFIRM BOX                    16        Yes
+0x4B34724D UIS MAINM PREVIEWS TEXT                    16        Yes
+0x4D056369 UIS BLASTDOOR HIDER                        16        Yes
+0x4D729C28 UIS SIGNOUT CONFIRM NO TEXT                16        Yes
+0x4DA48174 UIS MAINM FAMILY IMAGE                     16        Yes
+0x56052704 UIS START TEXT                             16        Yes
+0x657897FA UIS MAINM NEW GAME TEXT                    16        Yes
+0x65B43575 UIS PREVIEW BACK TEXT                      16        Yes
+0x68C9AA22 UIS UI MP SCREEN                           16        Yes
+0x6D554C28 UIS ENV                                    16        Yes
+0x756547DB UIS PREVIEW ITEM 2 TEXT                    16        Yes
+0x79E0FC68 UIS PREVIEW ITEM 1 TEXT                    16        Yes
+0x82E7DF6A UIS PREVIEW GROUP                          16        Yes
+0x83556132 UIS PRESS START DISP                       16        Yes
+0x8677882F _UI_STEAM UII X380 Y130                    16        Yes
+0x86778ABE _UI_STEAM UII X380 Y180                    16        Yes
+0x8677CB38 _UI_STEAM UII X380 Y230                    16        Yes
+0x8677CDC7 _UI_STEAM UII X380 Y280                    16        Yes
+0x87169F52 UIS METAL MAIN TITLE BOX                   16        Yes
+0x899CC42C UIS START EVALUATE                         16        Yes
+0x8DD413B8 UIS GPAUSE SCREEN                          16        Yes
+0x9179992E PRESS START SFX                            16        Yes
+0x94781088 _UI_STEAM UII X460 Y130                    16        Yes
+0x94781317 _UI_STEAM UII X460 Y180                    16        Yes
+0x94785391 _UI_STEAM UII X460 Y230                    16        Yes
+0x94785620 _UI_STEAM UII X460 Y280                    16        Yes
+0x94E751A0 UIS DEMO HIDER                             16        Yes
+0x9B083DB4 UIS HEAVY PULSING                          16        Yes
+0x9B7A3064 UIS SIGNOUT CONFIRM CONTROLLER             16        Yes
+0x9C70BB1E UIS PREVIEW CURITEM                        16        Yes
+0x9D269008 UIS GPAUSE PIXAR SCREEN                    16        Yes
+0x9F33BDD8 UIS PREVIEW ITEM 1 BOX                     16        Yes
+0xA0B80992 UIS PLAYER                                 16        Yes
+0xA3238844 UIS MAINM OPTIONS TEXT                     16        Yes
+0xB0C17429 UIS PREVIEW ITEM 2 BOX                     16        Yes
+0xB9FEA570 SCENE                                      16        Yes
+0xBABEEB3B UIS SIGNOUT CONFIRM GROUP                  16        Yes
+0xBD68E27F UIS START SCREEN COND                      16        Yes
+0xBFEFE0D1 UIS PREVIEW SCREEN                         16        Yes
+0xC46B9EFB UIS PRESS START BOX                        16        Yes
+0xC6215B5E UIS MAINM NEW GAME BOX                     16        Yes
+0xC94D07D3 UIS MAINM UNDERMINER BOX                   16        Yes
+0xDC202F5D UIS MAINM SCREEN                           16        Yes
+0xE2F96BC2 _UI_STEAM UII X170 Y125                    16        Yes
+0xE2F96E51 _UI_STEAM UII X170 Y175                    16        Yes
+0xE5DE43CC UIS MAINM OPTIONS BOX                      16        Yes
+0xECF602FA UIS MAINM LOAD GAME BOX                    16        Yes
+0xEDB142DB UIS SIGNOUT CONFIRM WARN TEXT              16        Yes
+0xF27E4DB4 UIS PREVIEW PIC BOX                        16        Yes
+0xF68A8339 UIS START BACKGROUND                       16        Yes
+0xF9A4BF2D UIS MAINM FAMILY BACKGROUND                16        Yes
+0xFA53B8EE UIS MAINM GROUP                            16        Yes
+0xFE6DC95D UIS MAINM SELECT                           16        Yes
+
+Checksum Validation
+-------------------
+AssetID     Name                             Packed      UnPacked    Status  
+-------     ----                             ------      --------    ------  
+0x0928ECC2  UIS MAINM CURITEM                0xE965C8FE  0xE965C8FE  ok      
+0x0F5C5720  UIS PREVIEW PIC IMAGE            0xCF48D868  0xCF48D868  ok      
+0x1018AA8B  SOUND_UI PRESS START             0x06021D8B  0x06021D8B  ok      
+0x102EFC5E  _UI_STEAM UII X130 Y125          0xA0E4797A  0xA0E4797A  ok      
+0x102EFEED  _UI_STEAM UII X130 Y175          0xB8427D10  0xB8427D10  ok      
+0x1622A9E0  UIS START CAM                    0xAA9EFA78  0xAA9EFA78  ok      
+0x2067E6A8  UIS PREVIEW SELECT TEXT          0x4E9CDC86  0x4E9CDC86  ok      
+0x222C4B50  UIS START GROUP                  0x3B47B68C  0x3B47B68C  ok      
+0x2B8C514F  UIS MAINM PREVIEWS BOX           0xC5E17730  0xC5E17730  ok      
+0x2F2D2C1F  UIS MAINM FAMILY OUTLINE         0x6A1E0941  0x6A1E0941  ok      
+0x3B575683  UIS PREVIEW CHECK                0xE002A14B  0xE002A14B  ok      
+0x3E2CE5E6  UIS PLAYER0                      0xFDB9FB57  0xFDB9FB57  ok      
+0x409AA6B6  UIS SIGNOUT CONFIRM YES TEXT     0x8C6129E2  0x8C6129E2  ok      
+0x444A5CCE  UIS MAINM LOAD GAME TEXT         0xD4B0534B  0xD4B0534B  ok      
+0x4A7D325F  UIS SIGNOUT CONFIRM BOX          0xE92E2259  0xE92E2259  ok      
+0x4B34724D  UIS MAINM PREVIEWS TEXT          0x0391EC63  0x0391EC63  ok      
+0x4D056369  UIS BLASTDOOR HIDER              0x279A272B  0x279A272B  ok      
+0x4D729C28  UIS SIGNOUT CONFIRM NO TEXT      0x93FB43AE  0x93FB43AE  ok      
+0x4DA48174  UIS MAINM FAMILY IMAGE           0xA48B1E9C  0xA48B1E9C  ok      
+0x56052704  UIS START TEXT                   0x07C5C11E  0x07C5C11E  ok      
+0x657897FA  UIS MAINM NEW GAME TEXT          0xDF8C754C  0xDF8C754C  ok      
+0x65B43575  UIS PREVIEW BACK TEXT            0xCC9A9182  0xCC9A9182  ok      
+0x68C9AA22  UIS UI MP SCREEN                 0xD4E652BE  0xD4E652BE  ok      
+0x6D554C28  UIS ENV                          0x88AB8488  0x88AB8488  ok      
+0x756547DB  UIS PREVIEW ITEM 2 TEXT          0x6562FC95  0x6562FC95  ok      
+0x79E0FC68  UIS PREVIEW ITEM 1 TEXT          0x1BE89AE3  0x1BE89AE3  ok      
+0x82E7DF6A  UIS PREVIEW GROUP                0x0E3CA47A  0x0E3CA47A  ok      
+0x83556132  UIS PRESS START DISP             0x976B7BB3  0x976B7BB3  ok      
+0x8677882F  _UI_STEAM UII X380 Y130          0x49F672F4  0x49F672F4  ok      
+0x86778ABE  _UI_STEAM UII X380 Y180          0xA60CEF62  0xA60CEF62  ok      
+0x8677CB38  _UI_STEAM UII X380 Y230          0x267BABEB  0x267BABEB  ok      
+0x8677CDC7  _UI_STEAM UII X380 Y280          0xBCA62000  0xBCA62000  ok      
+0x87169F52  UIS METAL MAIN TITLE BOX         0x2674658A  0x2674658A  ok      
+0x899CC42C  UIS START EVALUATE               0x9E441A4F  0x9E441A4F  ok      
+0x8DD413B8  UIS GPAUSE SCREEN                0x9F55A9C1  0x9F55A9C1  ok      
+0x9179992E  PRESS START SFX                  0x806BA5EB  0x806BA5EB  ok      
+0x94781088  _UI_STEAM UII X460 Y130          0x8DE9BCF2  0x8DE9BCF2  ok      
+0x94781317  _UI_STEAM UII X460 Y180          0xA10EA37F  0xA10EA37F  ok      
+0x94785391  _UI_STEAM UII X460 Y230          0x16F74AFD  0x16F74AFD  ok      
+0x94785620  _UI_STEAM UII X460 Y280          0x6CF9F534  0x6CF9F534  ok      
+0x94E751A0  UIS DEMO HIDER                   0x736F9E95  0x736F9E95  ok      
+0x9B083DB4  UIS HEAVY PULSING                0xBD0419F5  0xBD0419F5  ok      
+0x9B7A3064  UIS SIGNOUT CONFIRM CONTROLLER   0x1A2BD3A6  0x1A2BD3A6  ok      
+0x9C70BB1E  UIS PREVIEW CURITEM              0xA73F458D  0xA73F458D  ok      
+0x9D269008  UIS GPAUSE PIXAR SCREEN          0x2FA52B27  0x2FA52B27  ok      
+0x9F33BDD8  UIS PREVIEW ITEM 1 BOX           0x3CAE02C5  0x3CAE02C5  ok      
+0xA0B80992  UIS PLAYER                       0x34F95C97  0x34F95C97  ok      
+0xA3238844  UIS MAINM OPTIONS TEXT           0xBFFCC093  0xBFFCC093  ok      
+0xB0C17429  UIS PREVIEW ITEM 2 BOX           0x36D27971  0x36D27971  ok      
+0xB9FEA570  SCENE                            0xEFFD1A02  0xEFFD1A02  ok      
+0xBABEEB3B  UIS SIGNOUT CONFIRM GROUP        0xA6411478  0xA6411478  ok      
+0xBD68E27F  UIS START SCREEN COND            0x27625B2E  0x27625B2E  ok      
+0xBFEFE0D1  UIS PREVIEW SCREEN               0xB56CB691  0xB56CB691  ok      
+0xC46B9EFB  UIS PRESS START BOX              0x869E9050  0x869E9050  ok      
+0xC6215B5E  UIS MAINM NEW GAME BOX           0x13F1E076  0x13F1E076  ok      
+0xC94D07D3  UIS MAINM UNDERMINER BOX         0x437576DA  0x437576DA  ok      
+0xDC202F5D  UIS MAINM SCREEN                 0xED86D700  0xED86D700  ok      
+0xE2F96BC2  _UI_STEAM UII X170 Y125          0x7C898BFC  0x7C898BFC  ok      
+0xE2F96E51  _UI_STEAM UII X170 Y175          0x468FB46B  0x468FB46B  ok      
+0xE5DE43CC  UIS MAINM OPTIONS BOX            0x88A0A373  0x88A0A373  ok      
+0xECF602FA  UIS MAINM LOAD GAME BOX          0xE6D1311B  0xE6D1311B  ok      
+0xEDB142DB  UIS SIGNOUT CONFIRM WARN TEXT    0x0858227E  0x0858227E  ok      
+0xF27E4DB4  UIS PREVIEW PIC BOX              0x90B35D1F  0x90B35D1F  ok      
+0xF68A8339  UIS START BACKGROUND             0xE1BCAE64  0xE1BCAE64  ok      
+0xF9A4BF2D  UIS MAINM FAMILY BACKGROUND      0xAF4CE08C  0xAF4CE08C  ok      
+0xFA53B8EE  UIS MAINM GROUP                  0x23F0BD4F  0x23F0BD4F  ok      
+0xFE6DC95D  UIS MAINM SELECT                 0x31C46817  0x31C46817  ok      
+
+
+------MISSING FROM LODSPEC------
+
+
+------MISSING FROM PIPESPEC------
+
+
+------PERSISTENT DATA------
+
+
+#### End of HIP Log Report ####

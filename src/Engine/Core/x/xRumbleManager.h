@@ -5,7 +5,7 @@
 #include "xScrFx.h"
 #include "xPad.h"
 
-#define k_XRUMBLE_MAX_EFFECTS 16
+#define k_XRUMBLE_MAX_EFFECTS 16 // GUESSED NAME
 
 namespace xRumble {
 
@@ -49,7 +49,11 @@ public:
     void StopCameraShake();
 
 private:
+#if RAT || ROTU
     padInfo m_padInfo[4];
+#else
+    padInfo m_padInfo[1];
+#endif
 };
 
 }

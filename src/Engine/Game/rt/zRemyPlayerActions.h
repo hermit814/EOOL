@@ -3,9 +3,10 @@
 
 #include "zCommonPlayerActions.h"
 
-enum ezRemyPlayerActions
+enum ezRemyPlayerActions // GUESSED NAME
 {
     ezRemyPlayerActions_Carry = 0x23,
+    // GUESSED NAMES
     ezRemyPlayerActions_GrabWhif,
     ezRemyPlayerActions_UseGeneric,
     ezRemyPlayerActions_UseAttract,
@@ -90,7 +91,7 @@ public:
     static inline U32 anGrabCB(xAnimTransition* tran, xAnimSingle* anim, void*);
     static inline U32 anGrabDestroyCB(xAnimTransition* tran, xAnimSingle* anim, void*);
     static inline U32 anGrabDoneCB(xAnimTransition* tran, xAnimSingle* anim, void*);
-    static inline U32 anGrabFailed(xAnimTransition* tran, xAnimSingle* anim, void*);
+    static inline U32 anGrabFailed(xAnimTransition* tran, xAnimSingle* anim, void*); // GUESSED NAME
     static inline U32 anGrabKillCB(xAnimTransition* tran, xAnimSingle* anim, void*);
     static inline U32 anGrabThrowLight(xAnimTransition* tran, xAnimSingle* anim, void*);
 
@@ -258,7 +259,6 @@ public:
     void AddPunchTransitionsFrom(xAnimTable* table, const char* fromStates);
 
     PLAYER_ACTION_DEST_CHECK(zRemyPlayerGrabWhif, StartCheck)
-
     PLAYER_ACTION_PUNCH_INTERRUPT_CHECK(zRemyPlayerGrabWhif, StartCheck)
 };
 
@@ -307,7 +307,7 @@ public:
     virtual void AddActionTransitions(xAnimTable* table); // UNUSED
 
     U32 DodgePickupCheck(xAnimTransition* tran, xAnimSingle* anim); // UNUSED
-    // UNUSED: needed to match (speculative code)
+    // UNUSED (reconstruction)
     static U32 anDodgePickupCheck(xAnimTransition* tran, xAnimSingle* anim, void*) { return ((zRemyPlayerDodge*)anim->State->CallbackData)->DodgePickupCheck(tran, anim); }
 };
 

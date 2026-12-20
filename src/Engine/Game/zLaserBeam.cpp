@@ -20,7 +20,6 @@
 #include "xstransvc.h"
 #include "zAutoTweak.h"
 #include "zBase.h"
-#include "zDestructible.h"
 #include "zEntSimpleObj.h"
 #include "zEvent.h"
 #include "zGlobals.h"
@@ -29,9 +28,17 @@
 #include "zOtherAsset.h"
 #include "zPlayer.h"
 #include "zScene.h"
+#if RAT || ROTU
+#include "zDestructible.h"
+#else
+#include "zMain.h"
+#include "zRenderState.h"
+#endif
 #if ROTU
 #include "zNPCMgr.h"
 #endif
+
+#include "decomp.h"
 
 #include <stdio.h>
 
@@ -146,6 +153,16 @@ void render_quad_outline(RwIm3DVertex* v)
 void render_quad_outline(RwIm3DVertex* v);
 #endif
 
+#if !RAT && !ROTU
+inline void set_beam_verts(RwIm3DVertex* vert, const xVec3& loc0, const xVec3& loc1, const xVec3& loc2, const xVec3& loc3, xColor color0, xColor color1)
+{
+    set_vert(vert[0], loc0, 0.0f, 0.0f, color0);
+    set_vert(vert[1], loc1, 0.0f, 1.0f, color1);
+    set_vert(vert[2], loc2, 1.0f, 0.0f, color0);
+    set_vert(vert[3], loc3, 1.0f, 1.0f, color1);
+}
+#endif
+
 void flush_vert_buffer()
 {
     S32 vert_size = vert_buffer - gRenderBuffer.m_vertex;
@@ -171,7 +188,6 @@ void flush_vert_buffer()
             }
             vert_indices_set = index_size;
         }
-
 #if DEBUG || RELEASE
         static bool render_laser_outlines = false;
         xTEMPTWEAKS_BEGIN(prefix)
@@ -184,12 +200,21 @@ void flush_vert_buffer()
         }
 #endif
 
+#if IN_JUL19
+        RwIm3DTransform(vert_buffer, vert_size, NULL, rwIM3D_VERTEXUV | rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA);
+        RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, index_buffer, index_size);
+        RwIm3DEnd();
+#else
         xIMRenderIndexedLegacy(vert_buffer, vert_size, NULL, rwPRIMTYPETRILIST, index_buffer, index_size);
+#endif
     }
 }
 
 void begin_render()
 {
+#if !RAT && !ROTU
+    zRenderState(SDRS_LaserBeam);
+#endif
     vert_buffer = gRenderBuffer.m_vertex;
     end_vert_buffer = vert_buffer + IRENDER_NUM_VERTEX;
     vert_indices_set = 0;
@@ -210,7 +235,6 @@ bool entity_moves(xEnt& ent)
     if (ent.baseType != eBaseTypeStatic) {
         return true;
     }
-
     zEntSimpleObj& simp = (zEntSimpleObj&)ent;
     if (simp.pflags & (k_XENT_IS_MOVING | k_XENT_HAS_VELOCITY | k_XENT_HAS_GRAVITY)) {
         return true;
@@ -221,13 +245,11 @@ bool entity_moves(xEnt& ent)
     if (simp.anim_coll) {
         return true;
     }
-
     if (simp.sflags & 0x1C)
         return true;
     if (simp.destructible) {
         return true;
     }
-
     return false;
 }
 
@@ -274,7 +296,6 @@ void zLaserBeam::update_all(F32 dt)
 #endif
 
     zScene& s = *globals.sceneCur;
-
     zLaserBeam* it = (zLaserBeam*)s.baseList[eBaseTypeLaserBeam];
     zLaserBeam* end = it + s.baseCount[eBaseTypeLaserBeam];
     for (; it != end; it++) {
@@ -289,7 +310,6 @@ void zLaserBeam::update_all(F32 dt)
         it->update_collision(dt);
         it->update_effects(dt);
     }
-
     for (it = additional_lasers; it; it = it->next) {
         if (!it->flag.active) continue;
 
@@ -325,7 +345,6 @@ void zLaserBeam::render_all()
     begin_render();
 
     zScene& s = *globals.sceneCur;
-
     zLaserBeam* it = (zLaserBeam*)s.baseList[eBaseTypeLaserBeam];
     zLaserBeam* end = it + s.baseCount[eBaseTypeLaserBeam];
     for (; it != end; it++) {
@@ -361,7 +380,9 @@ void zLaserBeam::setup()
         flag.active = false;
         activate(-1.0f);
     }
+#if RAT || ROTU
     simpleShadowDecal.Setup(xStrHash("fx_streak1"));
+#endif
 }
 
 void zLaserBeam::reset()
@@ -373,12 +394,13 @@ void zLaserBeam::reset()
 
 void zLaserBeam::update_motionless(F32)
 {
+#if RAT || ROTU
     if (subdiv) {
         all_motion[0] = motion[subdiv - 1];
     }
-
     motion[0].start = get_start_loc();
     motion[0].end = path.target_loc;
+#endif
 
     for (size_t i = 0; i < subdiv; i++) {
         motion[i].dist = motion[i].end_dist;
@@ -397,7 +419,7 @@ void zLaserBeam::update_motion(F32 dt)
     }
 
     ddist = path.target_dist; motion_flags = 0;
-    const F32 old_segment_dist = path.segment_dist; path.segment_dist += ddist;
+    const F32 old_segment_dist = path.segment_dist; path.segment_dist += ddist; // FAKEMATCH: const, declaration order
     subdist = 0.0f;
     if (asset->flags & asset_type::FLAG_ONE_PER_FRAME) {
         path.segment_dist = 0.0f;
@@ -433,9 +455,13 @@ void zLaserBeam::update_motion(F32 dt)
         xASSERT_L(564, attach_ent != 0);
         xASSERT_L(565, attach_ent->model != 0);
         xMat4x3& model_mat = *(xMat4x3*)attach_ent->model->Mat;
+#if RAT || ROTU
         xVec3 right;
         right = model_mat.right;
         xMat3x3LookVec4(model_mat, motion[subdiv - 1].dir, right);
+#else
+        xMat3x3LookVec3(model_mat, motion[subdiv - 1].dir);
+#endif
     }
 }
 
@@ -467,6 +493,18 @@ void zLaserBeam::activate(F32 time)
         subdiv = 1;
         isubdiv = 1.0f;
         motion[0].start = get_start_loc();
+#if IN_JUL19
+        if (path.type == PT_DIRECT) {
+            update_target(0.0f);
+            motion[0].end = path.target_loc;
+            motion[0].heading = motion[0].end - motion[0].start;
+            motion[0].heading.normalize();
+            path.loc = path.target_loc;
+        } else {
+            motion[0].end = path.loc;
+            motion[0].heading = path.heading;
+        }
+#else
         if (path.type == PT_MOVEPOINT) {
             next_point(0.0f);
             motion[0].end = path.loc;
@@ -474,11 +512,11 @@ void zLaserBeam::activate(F32 time)
         } else {
             update_target(0.0f);
             motion[0].end = path.target_loc;
-            motion[0].heading.Sub(motion[0].end, motion[0].start);
+            xVEC3SUB(motion[0].heading, motion[0].end, motion[0].start);
             motion[0].heading.safe_normalize(xVec3::m_UnitAxisZ);
             path.loc = path.target_loc;
         }
-
+#endif
         prev_ribbon_flags = 0;
         ribbon_flags = 1;
         flag.active = true;
@@ -507,7 +545,6 @@ void zLaserBeam::deactivate(F32 time)
     if (!flag.active) {
         return;
     }
-
     if (time == 0.0f) time = asset->fade_out_time;
     if (time <= 0.0f) {
         flag.active = false;
@@ -546,7 +583,7 @@ void zLaserBeam::reload_asset()
 
     if (asset->segment_dist < 0.01f) asset->segment_dist = 0.01f;
 
-    origin.Add(attach_loc, asset->origin);
+    xVEC3ADD(origin, attach_loc, asset->origin);
     attach_bone = -1;
     if (attach_ent && attach_ent->model) {
         if (flag.use_tag) {
@@ -575,7 +612,6 @@ void zLaserBeam::refresh_ribbon()
     if (asset->ribbon.response_curve <= asset_type::MAX_RC)
         asset->ribbon.response_curve = asset_type::RC_DEFAULT;
     U8 rc = asset->ribbon.response_curve;
-
     ribbon_cfg.life_time = asset->ribbon.life_time;
     ribbon_cfg.blend_src = blend_modes[asset->ribbon.blend_mode][0];
     ribbon_cfg.blend_dst = blend_modes[asset->ribbon.blend_mode][1];
@@ -596,15 +632,13 @@ void zLaserBeam::load_attach_to(U32 id)
     if (!id) {
         return;
     }
-
     U32 size;
     location_asset* location = (location_asset*)xSTFindAsset(id, &size);
     if (location && location->valid()) { attach_loc = location->loc; return; }
 
     xBase* ent = zSceneFindObject(id);
     xASSERT_FMT_L(762, (ent != 0) && xEntValidType(ent->baseType),
-                  "Laser Beam %s - attach_to is not a valid entity type: %s", xSTAssetNameOrID(asset),
-                  xSTAssetNameOrID(id));
+                  "Laser Beam %s - attach_to is not a valid entity type: %s", xSTAssetNameOrID(asset), xSTAssetNameOrID(id));
     if (!ent || !xEntValidType(ent->baseType)) return;
     attach_ent = (xEnt*)ent;
 }
@@ -621,7 +655,9 @@ void zLaserBeam::load_target(U32 id)
     else
         load_target_direct();
     path.segment_dist = 0.0f;
+#if RAT || ROTU
     target_offset = asset->target_offset;
+#endif
 }
 
 void zLaserBeam::load_target_direct()
@@ -644,8 +680,13 @@ void zLaserBeam::load_target_movepoint(xMovePoint* mp)
 
 void zLaserBeam::load_target_entity(xEnt* ent)
 {
+#if RAT || ROTU
     path.ent = ent;
     path.type = PT_ENTITY;
+#else
+    path.type = PT_ENTITY;
+    path.ent = ent;
+#endif
 }
 
 void zLaserBeam::load_beam_raster()
@@ -653,7 +694,7 @@ void zLaserBeam::load_beam_raster()
     beam_raster = NULL;
     if (!asset->beam.texture) return;
 
-    RwTexture* texture = (RwTexture*)xSTFindAsset(asset->beam.texture, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(asset->beam.texture);
     if (!texture) return;
     beam_raster = RwTextureGetRaster(texture);
     xFXHighDynamicRangeTunePalette(beam_raster, 1.0f);
@@ -663,7 +704,7 @@ void zLaserBeam::load_ribbon()
 {
     ribbon = NULL;
     if (!asset->ribbon.texture) return;
-    RwTexture* texture = (RwTexture*)xSTFindAsset(asset->ribbon.texture, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(asset->ribbon.texture);
     if (!texture) return;
 
     if (asset->ribbon.life_time <= 0.0f) return;
@@ -694,6 +735,7 @@ xVec3 zLaserBeam::get_start_loc() const
             else
                 loc = *xEntGetPos(attach_ent);
 
+#if RAT || ROTU
             if (path.type == PT_ENTITY) {
                 if (attach_ent->frame) {
                     xVec3 originWorld;
@@ -708,6 +750,9 @@ xVec3 zLaserBeam::get_start_loc() const
             } else {
                 loc += origin;
             }
+#else
+            loc += origin;
+#endif
         }
         return loc;
     }
@@ -727,7 +772,7 @@ void zLaserBeam::next_point(F32 ddist)
                         xSceneID2Name(xglobals->sceneCur, asset->attach_to));
         }
 
-        path.loc.AddScale(get_start_loc(), direction, asset->beam.max_dist);
+        xVEC3ADDSCALE(path.loc, get_start_loc(), direction, asset->beam.max_dist);
         return;
     }
 
@@ -756,7 +801,7 @@ void zLaserBeam::next_point(F32 ddist)
     }
 
     if (!path.spline) {
-        path.loc.AddScale(*path.start_mp->pos, path.heading, path.dist);
+        xVEC3ADDSCALE(path.loc, *path.start_mp->pos, path.heading, path.dist);
         return;
     }
 
@@ -812,6 +857,7 @@ void zLaserBeam::update_target(F32 dt)
     case PT_ENTITY: {
         path.target_loc = xEntGetFrame(path.ent)->pos;
 
+#if RAT || ROTU
         xVec3 targetOffsetWorld;
         if (path.ent->frame) {
             xMat3x3 entRotMat;
@@ -822,6 +868,7 @@ void zLaserBeam::update_target(F32 dt)
         }
 
         path.target_loc += targetOffsetWorld;
+#endif
         path.offset = path.target_loc;
         path.offset -= path.loc;
         path.target_dist = path.offset.length();
@@ -842,7 +889,9 @@ void zLaserBeam::update_target(F32 dt)
         path.target_loc.x = start_loc.x + dir.x * asset->beam.max_dist;
         path.target_loc.y = start_loc.y + dir.y * asset->beam.max_dist;
         path.target_loc.z = start_loc.z + dir.z * asset->beam.max_dist;
+#if RAT || ROTU
         path.target_loc += target_offset;
+#endif
         path.offset = path.target_loc;
         path.offset -= path.loc;
         path.target_dist = path.offset.length();
@@ -968,8 +1017,13 @@ void zLaserBeam::update_ribbon()
     if (motion[0].dist < motion[0].end_dist)
         ribbon_flags = 1;
     else if (!(ribbon_flags & prev_ribbon_flags & 1)) {
+#if RAT || ROTU
         xVec3 safety = { 0.0f, 1.0f, 0.0f }, tan;
         tan.cross(norm, motion[0].heading);
+#else
+        xVec3 safety = { 0.0f, 1.0f, 0.0f };
+        xVec3 tan = norm.cross(motion[0].heading);
+#endif
         tan.safe_normalize(safety);
 
         if ((motion[0].flags & 1) && (prev_ribbon_flags & 1)) {
@@ -981,7 +1035,6 @@ void zLaserBeam::update_ribbon()
         } else {
             ribbon->insert(motion[0].end, tan, asset->ribbon.scale, 1.0f, ribbon_flags);
         }
-
         prev_ribbon_flags = ribbon_flags;
         ribbon_flags = 0;
     } else {
@@ -997,9 +1050,13 @@ void zLaserBeam::update_ribbon()
         else if (motion[i].dist < motion[i].end_dist)
             ribbon_flags = 1;
         else {
+#if RAT || ROTU
             xVec3 tan;
             tan.cross(norm, motion[i].heading);
             tan.normalize();
+#else
+            xVec3 tan = norm.cross(motion[i].heading).normal();
+#endif
             ribbon->insert(motion[i].end, tan, asset->ribbon.scale, 1.0f, ribbon_flags);
             prev_ribbon_flags = ribbon_flags;
             ribbon_flags = 0;
@@ -1017,13 +1074,16 @@ struct cb_beam_hits_ent
     U8 chkby;
 
     cb_beam_hits_ent(xRay3& ray, xCollis& coll, U32 owner_id, U8 chkby) : ray(&ray), coll(&coll), owner_id(owner_id), chkby(chkby) {}
-
     bool operator()(xEnt& ent)
     {
         if (ent.id == owner_id) return true;
         if (!(ent.chkby & chkby)) return true;
+#if RAT || ROTU
         if (!(ent.collType & k_XENT_COLLTYPE_NPC) && !(ent.collType & k_XENT_COLLTYPE_DYN) && !(ent.collType & k_XENT_COLLTYPE_STAT)) return true;
         if (!xEntIsVisible(&ent) && !zDestructibleGetFromEntity(&ent)) return true;
+#else
+        if (!(ent.collType & k_XENT_COLLTYPE_NPC)) return true;
+#endif
 
         xCollis temp_coll;
         temp_coll.flags = coll->flags;
@@ -1032,10 +1092,14 @@ struct cb_beam_hits_ent
         if (temp_coll.dist > coll->dist) return true;
 
         if (ent.collLev == k_XENT_COLLLEV_MODEL) {
+#if RAT || ROTU
             if (ent.collModel)
                 xRayHitsModel(ray, ent.collModel, &temp_coll);
             else
                 xRayHitsModel(ray, ent.model, &temp_coll);
+#else
+            xRayHitsModel(ray, ent.model, &temp_coll);
+#endif
             if (!(temp_coll.flags & k_HIT_IT)) return true;
             if (temp_coll.dist > coll->dist) return true;
         }
@@ -1043,6 +1107,7 @@ struct cb_beam_hits_ent
         xMemoryCopyUpA32(coll, &temp_coll, sizeof(xCollis));
         coll->optr = &ent;
 
+#if RAT || ROTU
         switch (ent.bound.type) {
         case k_XBOUNDTYPE_SPHERE:
             ray->max_t = coll->dist + 0.5f * ent.bound.sph.r;
@@ -1050,28 +1115,34 @@ struct cb_beam_hits_ent
         default:
             ray->max_t = coll->dist;
         }
+#else
+        ray->max_t = coll->dist;
+#endif
 
         return true;
     }
 };
 
 } // namespace
-
 void zLaserBeam::store_motion(motion_data& m)
 {
     m.start = get_start_loc();
     m.end = path.loc;
     m.heading = path.heading;
 
+#if RAT || ROTU
     xVec3 offset;
     offset.Sub(m.end, m.start);
+#else
+    xVec3 offset = m.end - m.start;
+#endif
     F32 dist2 = offset.length2();
     if (xfeq0(dist2)) {
         m.end_dist = 0.0f;
         m.dir.assign(0.0f, 1.0f, 0.0f);
     } else {
         m.end_dist = xsqrt(dist2);
-        m.dir.Scale(offset, 1.0f / m.end_dist);
+        xVEC3SCALE(m.dir, offset, 1.0f / m.end_dist);
     }
     m.dist = m.end_dist;
 }
@@ -1096,6 +1167,7 @@ void zLaserBeam::collide(motion_data& m)
     xQuickCullForRay(&bound.qcd, &ray);
 
     if ((asset->flags & asset_type::FLAG_COLLIDE_PLAYER) || asset->damage.player > 0.0f) {
+#if RAT || ROTU
         for (S32 i = 0; i < CURPLAYERS.size(); i++) {
             if (xQuickCullIsects(&bound.qcd, &CURPLAYERS[i]->bound.qcd)) {
                 xCollis temp_coll;
@@ -1122,16 +1194,46 @@ void zLaserBeam::collide(motion_data& m)
                 }
             }
         }
+#else
+        if (xQuickCullIsects(&bound.qcd, &ZPLAYER->bound.qcd)) {
+            xRayHitsBound(&ray, &ZPLAYER->bound, &coll);
+            if (coll.flags & k_HIT_IT) {
+                coll.optr = ZPLAYER;
+                ray.max_t = coll.dist;
+            }
+
+            if (ZPLAYER->numExtraSpheres > 0) {
+                xCollis temp_coll = { 0 };
+                temp_coll.flags = coll.flags;
+                xBound secondBound;
+                xBoundFromSphere(secondBound, ZPLAYER->extraSpheres[0]);
+                xRayHitsBound(&ray, &secondBound, &temp_coll);
+                if ((temp_coll.flags & k_HIT_IT) && (!(coll.flags & k_HIT_IT) || temp_coll.dist < coll.dist)) {
+                    coll.flags |= k_HIT_IT;
+                    coll.optr = ZPLAYER;
+#if !IN_JUL19
+                    coll.dist = temp_coll.dist;
+#endif
+                    ray.max_t = temp_coll.dist;
+                }
+            }
+        }
+#endif
     }
 
     U8 chkby = 0;
+#if RAT || ROTU
     chkby |= k_XENT_COLLTYPE_NPC;
+#else
+    if ((asset->flags & asset_type::FLAG_COLLIDE_NPC) || asset->damage.npc > 0.0f) {
+        chkby |= k_XENT_COLLTYPE_NPC;
+    }
+#endif
     if (asset->flags & asset_type::FLAG_COLLIDE_OTHER)
         chkby |= k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN;
     if (asset->damage.other > 0.0f) {
         chkby |= k_XENT_COLLTYPE_DYN;
     }
-
     if (chkby) {
         cb_beam_hits_ent cb(ray, coll, asset->attach_to, chkby);
 
@@ -1147,7 +1249,9 @@ void zLaserBeam::collide(motion_data& m)
     if (asset->flags & asset_type::FLAG_COLLIDE_ENV) {
         xCollis temp_coll;
         temp_coll.flags = coll.flags;
+#if RAT || ROTU
         temp_coll.flags |= k_HIT_IGNORE_INVISIBLE;
+#endif
         xRayHitsEnv(&ray, globals.sceneCur->env, &temp_coll);
         if (temp_coll.dist < coll.dist) {
             xMemoryCopyUpA32(&coll, &temp_coll, sizeof(xCollis));
@@ -1156,10 +1260,15 @@ void zLaserBeam::collide(motion_data& m)
     }
 
     if (coll.flags & k_HIT_IT) {
+#if RAT || ROTU
         if (!(asset->flags & asset_type::FLAG_CONTINUOUS)) {
             m.dist = coll.dist;
             m.end.AddScale(m.start, m.dir, m.dist);
         }
+#elif IN_JUL19
+        m.dist = coll.dist;
+        m.end = m.start + m.dir * m.dist;
+#endif
         apply_damage(m, (xEnt*)coll.optr);
     }
 }
@@ -1193,34 +1302,36 @@ void zLaserBeam::apply_damage(const motion_data& m, xEnt* ent)
                     xVec3 perpDisp;
                     xVec3Sub(&perpDisp, (xVec3*)&ent->model->Mat->pos, &m.start);
                     F32 parallelComp = xVec3Dot(&m.dir, &perpDisp);
-                    perpDisp.AddScale(m.dir, -parallelComp);
+                    xVEC3ADDSCALED(&perpDisp, &m.dir, -parallelComp);
                     if (xVec3Dot(&perpDisp, &knockback_perp) < 0.0f || (asset->flags & asset_type::FLAG_DAMAGE_DIR_RIGHT)) {
                         xVec3Inv(&knockback_perp, &knockback_perp);
                     }
                 }
-
+#if RAT || ROTU
                 if (xfeq0(knockback_perp.x) && xfeq0(knockback_perp.z)) {
                     knockback_perp.Sub(ent->frame->mat.pos, ent->frame->oldmat.pos);
                     knockback_perp.y = 0.0f;
                     knockback_perp.safe_normalize(xVec3::m_Null);
                     knockback_perp.Scale(-asset->knockback);
                 }
-
-                zCombatDamageInfo params(this, asset->damage.player, zHS_LASERBEAM, zHT_GENERAL, knockback_perp, xVec3::m_Null, xVec3::m_Null, 0);
+#endif
+                zCombatDamageInfo params(this, asset->damage.player, zHS_LASERBEAM, zHT_GENERAL, knockback_perp, xVec3::m_Null, xVec3::m_Null);
                 zCombatDamage(ent, params);
             } else {
-                zCombatDamageInfo params(this, asset->damage.player, zHS_LASERBEAM, zHT_GENERAL, knockback_vel, xVec3::m_Null, xVec3::m_Null, 0);
+                zCombatDamageInfo params(this, asset->damage.player, zHS_LASERBEAM, zHT_GENERAL, knockback_vel, xVec3::m_Null, xVec3::m_Null);
                 zCombatDamage(ent, params);
             }
         }
     }
+#if RAT || ROTU
     else if (ent->baseType == eBaseTypeNPC) {
         zNPC::zNPCCommon* npc = (zNPC::zNPCCommon*)ent;
-        zCombatDamageInfo params(this, npc->get_combat()->currentHitPoints, zHS_LASERBEAM, zHT_GENERAL, knockback_vel, xVec3::m_Null, xVec3::m_Null, 0);
+        zCombatDamageInfo params(this, npc->get_combat()->currentHitPoints, zHS_LASERBEAM, zHT_GENERAL, knockback_vel, xVec3::m_Null, xVec3::m_Null);
         zCombatDamage(ent, params);
     }
+#endif
     else if (asset->damage.other > 0.0f) {
-        zCombatDamageInfo params(this, asset->damage.other, zHS_LASERBEAM, zHT_GENERAL, knockback_vel, xVec3::m_Null, xVec3::m_Null, 0);
+        zCombatDamageInfo params(this, asset->damage.other, zHS_LASERBEAM, zHT_GENERAL, knockback_vel, xVec3::m_Null, xVec3::m_Null);
         zCombatDamage(ent, params);
     }
 }
@@ -1232,7 +1343,7 @@ void zLaserBeam::render_beam_card(const motion_data& beam, xColor color)
 
     xVec3Sub(&perp, &cam_mat.pos, &beam.start);
     F32 dirComp = xVec3Dot(&perp, &beam.dir);
-    perp.AddScale(beam.dir, -dirComp);
+    xVEC3ADDSCALED(&perp, &beam.dir, -dirComp);
     xVec3Cross(&right, &perp, &beam.dir);
     F32 right_mag2 = right.length2();
     if (xfeq0(right_mag2)) {
@@ -1241,13 +1352,18 @@ void zLaserBeam::render_beam_card(const motion_data& beam, xColor color)
         right *= 1.0f / xsqrt(right_mag2);
     }
 
+#if RAT || ROTU
     xVec3 half_right;
     half_right.Scale(right, 0.5f * asset->beam.thickness);
+#else
+    xVec3 half_right = right * (0.5f * asset->beam.thickness);
+#endif
 
     if (vert_buffer == end_vert_buffer) {
         flush_vert_buffer();
     }
 
+#if RAT || ROTU
     xVec3 beamVert;
     beamVert.Sub(beam.start, half_right);
     set_vert(vert_buffer[0], beamVert, 0.0f, 0.0f, color);
@@ -1257,6 +1373,9 @@ void zLaserBeam::render_beam_card(const motion_data& beam, xColor color)
     set_vert(vert_buffer[2], beamVert, 1.0f, 0.0f, color);
     beamVert.Add(beam.end, half_right);
     set_vert(vert_buffer[3], beamVert, 1.0f, 1.0f, color);
+#else
+    set_beam_verts(vert_buffer, beam.start - half_right, beam.start + half_right, beam.end - half_right, beam.end + half_right, color, color);
+#endif
 
     vert_buffer += 4;
 }
@@ -1297,7 +1416,9 @@ void zLaserBeam::dispatch(xBase*, U32 event, const F32* argf, xBase*, U32)
 {
     switch (event) {
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         reset();
         break;
     case eEventOn:
@@ -1316,30 +1437,10 @@ void zLaserBeam::cb_dispatch(xBase* from, xBase* to, U32 event, const F32* argf,
     e.dispatch(from, event, argf, argw, argwi);
 }
 
-// UNUSED: needed to match (speculative code)
-void zLaserBeam::renderShadow(motion_data& motionData)
-{
-    xMat4x3 mat;
-    xVec3 perpDir;
-    xBox box;
-    xVec2 radius;
-
-    xMat4x3Identity(&mat);
-    mat.pos.Average(motionData.start, motionData.end);
-
-    xVec3Cross(&perpDir, &xVec3::m_UnitAxisX, &motionData.dir);
-    perpDir.safe_normalize(xVec3::m_UnitAxisZ);
-    mat.at = perpDir;
-    xVec3Cross(&mat.right, &mat.up, &mat.at);
-
-    box.upper = motionData.start;
-    box.lower = motionData.end;
-    box.lower.y -= 10.0f;
-
-    radius.x = asset->beam.thickness;
-    radius.y = motionData.dist * 0.5f;
-    simpleShadowDecal.CastDecalBox(&mat, 1.0f, radius, box, true, true);
-}
+DECOMP_FORCEBLOCK((xVec3* v, const xVec3& a) {
+    v->Average(a, a);
+})
+DECOMP_FORCEFLOAT(10.0f)
 
 #if DEBUG || RELEASE
 namespace {
@@ -1362,15 +1463,14 @@ const tweak_callback cb_tweak_color_anim = { zLaserBeam::on_change_color_anim };
 void copy_color_anim(zLaserBeam::debug_info& debug, const zLaserBeamAsset& asset, S32 type)
 {
     xASSERT_L(1825, (type >= 0) && (type < asset.MAX_CA));
-    memcpy((U8*)&debug + color_anim_range[type].debug_offset, (const U8*)&asset + color_anim_range[type].asset_offset,
-           color_anim_range[type].size);
+    memcpy((U8*)&debug + color_anim_range[type].debug_offset,
+           (const U8*)&asset + color_anim_range[type].asset_offset, color_anim_range[type].size);
 }
-
 void copy_color_anim(zLaserBeamAsset& asset, const zLaserBeam::debug_info& debug, S32 type)
 {
     xASSERT_L(1832, (type >= 0) && (type < asset.MAX_CA));
-    memcpy((U8*)&asset + color_anim_range[type].asset_offset, (const U8*)&debug + color_anim_range[type].debug_offset,
-           color_anim_range[type].size);
+    memcpy((U8*)&asset + color_anim_range[type].asset_offset,
+           (const U8*)&debug + color_anim_range[type].debug_offset, color_anim_range[type].size);
 }
 
 } // namespace
@@ -1484,15 +1584,13 @@ void zLaserBeam::refresh_color_anim_tweaks()
     if (asset->color_anim_type == debug->color_anim_tweaking) {
         return;
     }
-
     char prefix[128];
     sprintf(prefix, "FX|Laser Beam|%s|color_anim_data|", debug->name);
 
     if (debug->color_anim_tweaking != -1) {
-        xDebugRemoveTweaks(prefix, NULL, NULL);
+        xDebugRemoveTweaks(prefix);
         copy_color_anim(*debug, *asset, debug->color_anim_tweaking);
     }
-
     copy_color_anim(*asset, *debug, asset->color_anim_type);
 
     switch (asset->color_anim_type) {
@@ -1547,10 +1645,17 @@ void zLaserBeam::on_rotate_attach_to(const tweak_info& info)
 void zLaserBeam::on_move_player(const tweak_info& info)
 {
     zLaserBeam& owner = *(zLaserBeam*)info.context;
+#if RAT || ROTU
     xVec3& pos = *(xVec3*)&CURPLAYERS[0]->model->Mat->pos;
     pos = owner.get_start_loc();
     CURPLAYERS[0]->frame->oldmat.pos = pos;
     CURPLAYERS[0]->frame->mat.pos = pos;
+#else
+    xVec3& pos = *(xVec3*)&ZPLAYER->model->Mat->pos;
+    pos = owner.get_start_loc();
+    ZPLAYER->frame->oldmat.pos = pos;
+    ZPLAYER->frame->mat.pos = pos;
+#endif
 }
 
 void zLaserBeam::on_change_color_anim(const tweak_info& info)

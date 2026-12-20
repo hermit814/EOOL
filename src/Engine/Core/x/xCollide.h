@@ -54,10 +54,9 @@ struct xParabola
 inline void xParabolaEvalPos(const xParabola* p, xVec3* pos, F32 time)
 {
     xVec3Copy(pos, &p->initPos);
-    pos->AddScale(p->initVel, time);
+    xVEC3ADDSCALED(pos, &p->initVel, time);
     pos->y -= 0.5f * p->gravity * time * time;
 }
-
 inline void xParabolaEvalVel(const xParabola* p, xVec3* vel, F32 time)
 {
     xVec3Copy(vel, &p->initVel);
@@ -73,9 +72,10 @@ typedef enum _xCollsIdx
     k_XCOLLS_IDX_REAR,
     k_XCOLLS_IDX_RIGHT,
     k_XCOLLS_IDX_COUNT
-} xCollsIdx;
+} xCollsIdx; // GUESSED NAME
 
 // xCollis::flags
+// GUESSED NAMES, except k_HIT_IT, k_HIT_CALC_HDNG, k_HIT_CALC_TRI
 #define k_HIT_IT ((U32)(1 << 0))
 #define k_HIT_CALC_DIST ((U32)(1 << 8))
 #define k_HIT_CALC_NORM ((U32)(1 << 9))
@@ -90,7 +90,7 @@ xCollsIdx xCollideGetCollsIdx(const xCollis* coll, const xVec3* tohit, const xMa
 xCollsIdx xCollideGetCollsIdxWithNormal(const xCollis* coll, const xVec3* tohit, const xVec3* normal, const xMat3x3* mat); // UNUSED
 U32 xSphereHitsSphere(const xSphere* a, const xSphere* b, xCollis* coll);
 U32 xSphereHitsBox(const xSphere* a, const xBox* b, xCollis* coll);
-U32 xSphereHitsOBB(const xSphere* a, const xBox* b, const xMat4x3* m, xCollis* coll); // UNUSED
+U32 xSphereHitsOBB(const xSphere* a, const xBox* b, const xMat4x3* m, xCollis* coll);
 U32 xSphereHitsOBB_nu(const xSphere* s, const xBox* b, const xMat4x3* m, xCollis* coll);
 U32 xSphereHitsOBB_nu(const xSphere* sph, const xBox* box, const xMat4x3* mat, const xMat3x3* nmat, const xVec3* scale, xCollis* coll); // UNUSED
 U32 xSphereHitsModel(const xSphere* b, const xModelInstance* m, xCollis* coll);
@@ -128,7 +128,9 @@ void xBoxForModel(xBox& o, const xModelInstance* m, bool childModels);
 void xBoxForIModelLocal(xBox& o, const RpAtomic* imodel, bool initBox);
 void xBoxForModelLocal(xBox& o, const xModelInstance* m, bool childModels);
 void xSphereForModel(xSphere& o, const xModelInstance* model, bool childModels);
+#if !IN_JUL19
 U32 xRayHitsModelSingle(const xRay3* r, const xModelInstance* m, xCollis* coll);
+#endif
 U32 xRayHitsModel(const xRay3* r, const xModelInstance* m, xCollis* coll);
 #if RAT
 U32 xRayHitsJSP(const xRay3* r, const xJSPHeader* jsp, xCollis* coll);
@@ -147,11 +149,14 @@ bool xOBBHitsModel(const xBox& box, const xMat4x3& mat, const xModelInstance* mo
 
 inline bool xSphereHitsSphere(const xVec3& loc1, F32 r1, const xVec3& loc2, F32 r2)
 {
+#if RAT || ROTU
     F32 dist2 = loc2.Distance2(loc1);
+#else
+    F32 dist2 = (loc2 - loc1).length2();
+#endif
     F32 max_dist = r1 + r2;
     return dist2 <= max_dist * max_dist;
 }
-
 inline bool xSphereHitsSphere(const xSphere& o1, const xSphere& o2)
 {
     return xSphereHitsSphere(o1.center, o1.r, o2.center, o2.r);
@@ -168,13 +173,12 @@ inline bool xSphereHitsOBB(const xVec3& c, F32 r, const xBox& b, const xMat4x3& 
     xMat4x3ToLocal(&lc, &mat, &c);
     return xSphereHitsBox(lc, r, b);
 }
-
 inline bool xSphereHitsOBB(const xSphere& o, const xBox& b, const xMat4x3& mat)
 {
     return xSphereHitsOBB(o.center, o.r, b, mat);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 inline bool xVecHitsSphere(const xVec3& v, const xVec3& c, F32 r)
 {
     F32 dx = v.x - c.x;
@@ -183,20 +187,20 @@ inline bool xVecHitsSphere(const xVec3& v, const xVec3& c, F32 r)
     return dx * dx + dy * dy + dz * dz <= r * r;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 inline bool xVecHitsSphere(const xVec3& v, const xSphere& o)
 {
     return xVecHitsSphere(v, o.center, o.r);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 inline bool xVecHitsBox(const xVec3& v, const xBox& b)
 {
     return v.x >= b.lower.x && v.y >= b.lower.y && v.z >= b.lower.z &&
            v.x <= b.upper.x && v.y <= b.upper.y && v.z <= b.upper.z;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 inline bool xVecHitsOBB(const xVec3& v, const xBox& b, const xMat4x3& mat)
 {
     xVec3 loc;

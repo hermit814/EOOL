@@ -13,7 +13,9 @@ public:
     virtual bool PreRender();
     virtual void PostRender();
 #if DEBUG || RELEASE
+#if RAT || ROTU
     virtual void AddTweaks(const char* baseName);
+#endif
 #endif
     virtual void PreApplyMotionFrame(zUIMotionFrame* frame);
 

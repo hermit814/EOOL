@@ -17,7 +17,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define TOTAL_BONUS ((U32)80)
+#define TOTAL_BONUS ((U32)80) // GUESSED NAME
 
 enum
 {
@@ -204,7 +204,6 @@ bool zUICustomArtworkManager::HandleEvent(xBase* from, U32 toEvent, const F32*, 
             delayScroll = true;
             break;
         }
-
         timeBeforeScroll = ARTWORK_SCROLL_TIMER;
 
         if (displayIndex > 0) {
@@ -225,7 +224,6 @@ bool zUICustomArtworkManager::HandleEvent(xBase* from, U32 toEvent, const F32*, 
             delayScroll = true;
             break;
         }
-
         timeBeforeScroll = ARTWORK_SCROLL_TIMER;
 
         if (displayIndex + numItems < TOTAL_BONUS) {
@@ -273,7 +271,6 @@ void zUICustomArtworkManager::PreUpdate(F32 dt)
 void zUICustomArtworkManager::AddTweaks(const char* baseName)
 {
     char buffer[128];
-
     sprintf(buffer, "%s|ARTWORK_SCROLL_TIMER", baseName);
     xTWEAK(buffer, &ARTWORK_SCROLL_TIMER, 0.0f, 10000.0f, NULL, NULL, 0x2);
 }

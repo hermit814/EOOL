@@ -13,6 +13,7 @@
 #include "zINPC.h"
 #include "zPlayer.h"
 
+// GUESSED NAMES
 enum eSimpletonState
 {
     eSimpletonState_MoveTo,
@@ -55,7 +56,6 @@ bool zCompLogicSimpleton::SystemEvent(xBase* from, xBase* to, U32 to_event, cons
         } else {
             gSimpletonMoveToSteeringParams.maxSpeed = to_param[0];
         }
-
         return false;
     }
     case eEventNPCPatrol:
@@ -69,7 +69,6 @@ bool zCompLogicSimpleton::SystemEvent(xBase* from, xBase* to, U32 to_event, cons
         } else {
             gSimpletonMoveToSteeringParams.maxSpeed = to_param[0];
         }
-
         return false;
     }
     case eEventSetBoundAvoidance:
@@ -161,7 +160,6 @@ void zSimpletonMoveTo::Update(zNPCBase* owner, F32 dt)
     xVec3* NPCPos = &compNPCEntity->frame->mat.pos;
 
     zCompSteeringBasic* steering = (zCompSteeringBasic*)owner->GetSteeringComponent();
-
     F32 boundRadius = compNPCEntity->bound.sph.r;
     xVec3 distanceVec;
     distanceVec.Sub(*NPCPos, *movePointPos);
@@ -286,7 +284,6 @@ void zSimpletonPatrol::Update(zNPCBase* owner, F32 dt)
             SwitchState(eSimpletonState_Idle);
             return;
         }
-
         if (steering) {
             steering->SetParameters(&gSimpletonMoveToSteeringParams);
             steering->SetArriverV(curMovePoint->pos);

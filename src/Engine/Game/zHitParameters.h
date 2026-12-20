@@ -7,6 +7,7 @@ enum zHitSource
 {
     zHS_EVENT,
     zHS_GENERAL,
+#if RAT || ROTU
     zHS_EXPLOSION,
     zHS_MELEE_HIGH,
     zHS_MELEE_MID,
@@ -71,10 +72,39 @@ enum zHitSource
     zHS_ENEMY_DAMAGE,
     zHS_ENEMY_FLYBACK,
 #if ROTU
-    zHS_FREEZE,
+    zHS_FREEZE, // GUESSED NAME
+#endif
+#else
+    zHS_PROJECTILE,
+    zHS_EXPLOSION,
+    zHS_LASER,
+    zHS_ENERGY,
+    zHS_FIRE,
+    zHS_SURFACE,
+    zHS_MELEE_HIGH,
+    zHS_MELEE_MID,
+    zHS_MELEE_LOW,
+    zHS_MELEE_UP,
+    zHS_MELEE_BACK,
+    zHS_MELEE_DIZZY,
+    zHS_THROW,
+    zHS_WATER,
+    zHS_DEATHPLANE,
+    zHS_INCREDI,
+    zHS_KNOCKBACK,
+    zHS_LASERBEAM,
+#if !IN_JUL19
+    zHS_INFINITE_FALL,
+#endif
 #endif
     zHS_COUNT,
     zHS_FORCE_INT = -1
+#if RAT && ALLGAMES_SUPPORT
+    // ADDED (evilengine, --allgames): Frozone's freeze, which Rise of the Underminer's NPCs react to. Ratatouille's
+    // hit tables stay their size, so it's kept out of their range; nothing in Ratatouille hits with it.
+    , zHS_FREEZE = -2
+#endif
+#line 102
 };
 
 enum zHitTarget
@@ -86,7 +116,9 @@ enum zHitTarget
     zHT_RIGHT,
     zHT_ENTITY,
     zHT_ENV,
+#if RAT || ROTU
     zHT_CRITICAL,
+#endif
     zHT_COUNT
 };
 
@@ -127,3 +159,4 @@ extern char* zHitTargetNames[zHT_COUNT];
 S32 getSourceCCIdx(U32 value);
 
 #endif
+#line 156

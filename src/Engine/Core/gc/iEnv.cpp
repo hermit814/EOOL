@@ -55,11 +55,12 @@ static RpMTEffect* sEffectLightMap;
 static void iEnvMatOrderSetup(iEnv* env);
 static void iEnvMatOrderRenderGC(iEnv* env, bool alpha);
 
-static RpAtomic* SetPipelineCB(RpAtomic* atomic, void*)
+static RpAtomic* SetPipelineCB(RpAtomic* atomic, void* data)
 {
     xASSERT_L(200, sPipeWorld);
     xASSERT_L(201, sPipeCamera);
 
+#if RAT || ROTU
     RpMaterialList* matList = &atomic->geometry->matList;
     for (S32 i = 0; i < matList->numMaterials; i++) {
         U32 matEffect = RpMatFXMaterialGetEffects(matList->materials[i]);
@@ -87,6 +88,11 @@ static RpAtomic* SetPipelineCB(RpAtomic* atomic, void*)
             RpMultiTextureSetCoords(multiTexture, 1, 0);
         }
     }
+#else
+    if (data) {
+        RpAtomicSetPipeline(atomic, (RxPipeline*)data);
+    }
+#endif
 
     return atomic;
 }
@@ -110,6 +116,7 @@ DECOMP_FORCEACTIVE("ENV", "EnvRWLoadBSP, tri stripped? ok\n", "EnvRWLoadBSP, tri
 DECOMP_FORCEACTIVE("env", "... iEnvLoadFromRwStream ...\n", "chunkHeaderInfo version= 0x%x\n", "*always*")
 #endif
 
+#if RAT || ROTU
 void iEnvStartup()
 {
     sEffectLightMap = RpGameCubeMTEffectCreate(2, 2, 0, 0, 0);
@@ -131,6 +138,7 @@ void iEnvStartup()
     config->texGens[1] = sTexGenIdentity;
     config->texGens[1].srcParam = rpGX_TG_TEX1;
 }
+#endif
 
 void iEnvLoadBegin(iEnv* env, S32 dataType, S32 count)
 {
@@ -241,11 +249,12 @@ void iBuildJSPBound(const xClumpCollBSPTree* colltree, xBox& box)
         }
     }
 }
-
 void iEnvLoadEnd(iEnv* env, S32 dataType)
 {
     if (dataType == 0) {
+#if RAT || ROTU
         iEnvMatOrderSetup(env);
+#endif
 
         RpWorldRemoveCamera(sPipeWorld, sPipeCamera);
         iCameraDestroy(sPipeCamera);
@@ -301,7 +310,116 @@ void iEnvLightingBasics(iEnv*, xEnvAsset*)
 {
 }
 
-static void Jsp_ClumpRender(RpClump* clump, xJSPNodeInfo* nodeInfo); // UNUSED
+static void Jsp_ClumpRender(RpClump* clump, xJSPNodeInfo* nodeInfo)
+{
+    S32 backcullon = TRUE;
+    S32 zbufferon = TRUE;
+    RwLLLink* cur = rwLinkListGetFirstLLLink(&clump->atomicList);
+    RwLLLink* end = rwLinkListGetTerminator(&clump->atomicList);
+
+    while (cur != end) {
+        RpAtomic* apAtom = rwLLLinkGetData(cur, RpAtomic, inClumpLink);
+
+        if (rwObjectGetFlags(apAtom) & rpATOMICRENDER) {
+            RwFrame* frame = RpAtomicGetFrame(apAtom);
+
+            if (!xModelSphereCull(iModelWorldBoundSphere(apAtom, &frame->ltm))) {
+                if (backcullon) {
+                    if (nodeInfo->nodeFlags & 0x4) {
+                        backcullon = FALSE;
+                        RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLNONE);
+                    }
+                } else {
+                    if (!(nodeInfo->nodeFlags & 0x4)) {
+                        backcullon = TRUE;
+                        RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLBACK);
+                    }
+                }
+
+                if (zbufferon) {
+                    if (nodeInfo->nodeFlags & 0x2) {
+                        zbufferon = FALSE;
+#if RAT || ROTU
+                        xRenderStateZModesSet(FALSE, TRUE);
+#else
+                        RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)FALSE);
+#endif
+                    }
+                } else {
+                    if (!(nodeInfo->nodeFlags & 0x2)) {
+                        zbufferon = TRUE;
+#if RAT || ROTU
+                        xRenderStateZModesSet(TRUE, TRUE);
+#else
+                        RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)TRUE);
+#endif
+                    }
+                }
+
+                U32 flagValue;
+                if (nodeInfo->nodeFlags & 0x2) {
+                    flagValue = 0;
+                } else {
+                    flagValue = (nodeInfo->nodeFlags >> 14) & 0x3;
+                }
+
+                U8 alphaDiscard;
+                switch (flagValue) {
+                case 0:
+#if IN_JUL19
+                    alphaDiscard = 0;
+#else
+                    alphaDiscard = 1;
+#endif
+                    break;
+                case 1:
+                    alphaDiscard = 100;
+                    break;
+                case 2:
+                    alphaDiscard = 150;
+                    break;
+                case 3:
+                    alphaDiscard = 200;
+                    break;
+                }
+
+                if (alphaDiscard) {
+#if IN_JUL19
+                    RwGameCubeSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_GEQUAL, alphaDiscard);
+                    _rwDlRenderStateSetZCompLoc(FALSE);
+#else
+                    xRenderStateSetAlphaDiscard(alphaDiscard);
+#endif
+                }
+
+                RpAtomicRender(apAtom);
+
+                if (alphaDiscard) {
+#if IN_JUL19
+                    RwGameCubeSetAlphaCompare(GX_GEQUAL, 0, GX_AOP_AND, GX_ALWAYS, 0);
+                    _rwDlRenderStateSetZCompLoc(TRUE);
+#else
+                    xRenderStateResetAlphaDiscard();
+#endif
+                }
+            }
+        }
+
+        cur = rwLLLinkGetNext(cur);
+        nodeInfo++;
+    }
+
+    if (!backcullon)
+        RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLBACK);
+    if (!zbufferon) {
+#if RAT || ROTU
+        xRenderStateZModesSet(TRUE, TRUE);
+#else
+        RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)TRUE);
+#endif
+    }
+}
+
 static RpCollisionTriangle* testWorldTriangleCB(RpIntersection*, RpWorldSector*, RpCollisionTriangle* collTriangle, RwReal, void*); // UNUSED
 static RpCollisionTriangle* emptyWorldTriangleCB(RpIntersection*, RpWorldSector*, RpCollisionTriangle* collTriangle, RwReal, void*); // UNUSED
 
@@ -321,6 +439,7 @@ void iEnvRender(iEnv* env, bool alpha)
     xASSERT_L(986, env);
     xASSERT_L(987, env->world);
 
+#if RAT || ROTU
     xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
 
     if (env->jsp_count > 0) {
@@ -330,6 +449,24 @@ void iEnvRender(iEnv* env, bool alpha)
     }
 
     lastEnv = env;
+#else
+    if (!alpha) {
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void*)rwBLENDSRCALPHA);
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void*)rwBLENDINVSRCALPHA);
+
+        if (env->jsp_count > 0) {
+            for (S32 i = 0; i < env->jsp_count; i++) {
+                if (iEnvIsJSPVisible(env, i)) {
+                    Jsp_ClumpRender(env->jsp_list[i]->clump, env->jsp_list[i]->jspNodeList);
+                }
+            }
+        } else {
+            RpWorldRender(env->world);
+        }
+
+        lastEnv = env;
+    }
+#endif
 }
 
 #if DEBUG || RELEASE
@@ -441,7 +578,6 @@ static S32 CmpMatOrder(const void* a, const void* b)
     } else if (amat->surfaceProps.diffuse < bmat->surfaceProps.diffuse) {
         return -1;
     }
-
     if (sColorCompare) {
         U32 acol = *(U32*)&amat->color;
         U32 bcol = *(U32*)&bmat->color;
@@ -455,6 +591,7 @@ static S32 CmpMatOrder(const void* a, const void* b)
     return 0;
 }
 
+#if RAT || ROTU
 static void iEnvMatOrderSetup(iEnv* env)
 {
     S32 i, currJSPNode = 0, currMatGroup = 0;
@@ -616,6 +753,7 @@ static void iEnvMatOrderRenderGC(iEnv* env, bool alpha)
         xRenderStateZModesSet(TRUE, TRUE);
     }
 }
+#endif
 
 void iEnvLightPreRender(iEnv* env, RpLight* light)
 {

@@ -21,6 +21,17 @@
 #include <string.h>
 
 namespace {
+#if IN_JUL19
+    const S32 MAX_PTANKS_COLOR_MAT = 4;
+    const S32 MAX_PTANKS_COLOR_MAT_UV2 = 8;
+    const S32 MAX_PTANKS_POS_COLOR_SIZE = 12;
+    const S32 MAX_PTANKS_POS_COLOR_SIZE_UV2 = 16;
+    const S32 MAX_PTANKS_POS_COLOR_SIZE_ROT = 12;
+    const S32 MAX_PTANKS_POS_COLOR_SIZE_ROT_UV2 = 4;
+    const S32 MAX_PTANKS = MAX_PTANKS_COLOR_MAT + MAX_PTANKS_COLOR_MAT_UV2 + MAX_PTANKS_POS_COLOR_SIZE +
+                           MAX_PTANKS_POS_COLOR_SIZE_UV2 + MAX_PTANKS_POS_COLOR_SIZE_ROT +
+                           MAX_PTANKS_POS_COLOR_SIZE_ROT_UV2;
+#else
     S32 MAX_PTANKS_COLOR_MAT = 4;
     S32 MAX_PTANKS_COLOR_MAT_UV2 = 8;
     S32 MAX_PTANKS_POS_COLOR_SIZE = 12;
@@ -30,6 +41,7 @@ namespace {
     S32 MAX_PTANKS = MAX_PTANKS_COLOR_MAT + MAX_PTANKS_COLOR_MAT_UV2 + MAX_PTANKS_POS_COLOR_SIZE +
                      MAX_PTANKS_POS_COLOR_SIZE_UV2 + MAX_PTANKS_POS_COLOR_SIZE_ROT +
                      MAX_PTANKS_POS_COLOR_SIZE_ROT_UV2;
+#endif
 
     bool inited;
     U32 current_sequence_index;
@@ -48,13 +60,23 @@ namespace {
 
     struct group_data
     {
+#if IN_JUL19
+        size_t max_size;
+#else
         S32 max_size;
+#endif
         U32 create_flags;
         ptank_context* ptanks;
         ptank_context** buckets;
+#if IN_JUL19
+        size_t size;
+        size_t used;
+        size_t buckets_used;
+#else
         S32 size;
         S32 used;
         S32 buckets_used;
+#endif
     };
 
     group_data groups[MAX_PGT] = {
@@ -99,15 +121,23 @@ namespace {
         }
     }
 
+#if !IN_JUL19
     void adjust_block_sizes()
     {
         switch (xglobals->sceneCur->sceneID) {
+#if RAT || ROTU
         case IDTAG('B','3','0','1'):
         case IDTAG('B','3','1','1'):
         case IDTAG('B','3','1','2'):
             MAX_PTANKS_COLOR_MAT = 24;
             MAX_PTANKS_COLOR_MAT_UV2 = 4;
             MAX_PTANKS_POS_COLOR_SIZE = 12;
+#else
+        case IDTAG('N','J','0','2'):
+            MAX_PTANKS_COLOR_MAT = 4;
+            MAX_PTANKS_COLOR_MAT_UV2 = 8;
+            MAX_PTANKS_POS_COLOR_SIZE = 20;
+#endif
             MAX_PTANKS_POS_COLOR_SIZE_UV2 = 16;
             MAX_PTANKS_POS_COLOR_SIZE_ROT = 12;
             MAX_PTANKS_POS_COLOR_SIZE_ROT_UV2 = 8;
@@ -121,14 +151,15 @@ namespace {
             MAX_PTANKS_POS_COLOR_SIZE_ROT_UV2 = 8;
             break;
         }
-
         MAX_PTANKS = MAX_PTANKS_COLOR_MAT + MAX_PTANKS_COLOR_MAT_UV2 + MAX_PTANKS_POS_COLOR_SIZE +
                      MAX_PTANKS_POS_COLOR_SIZE_UV2 + MAX_PTANKS_POS_COLOR_SIZE_ROT +
                      MAX_PTANKS_POS_COLOR_SIZE_ROT_UV2;
     }
+#endif
 
     void init_groups()
     {
+#if !IN_JUL19
         adjust_block_sizes();
 
         groups[PGT_COLOR_MAT].max_size = MAX_PTANKS_COLOR_MAT;
@@ -137,13 +168,13 @@ namespace {
         groups[PGT_POS_COLOR_SIZE_UV2].max_size = MAX_PTANKS_POS_COLOR_SIZE_UV2;
         groups[PGT_POS_COLOR_SIZE_ROT].max_size = MAX_PTANKS_POS_COLOR_SIZE_ROT;
         groups[PGT_POS_COLOR_SIZE_ROT_UV2].max_size = MAX_PTANKS_POS_COLOR_SIZE_ROT_UV2;
+#endif
 
         S32 total = 0;
         for (group_data* it = groups, *end = it + MAX_PGT; it != end; ++it) {
             xASSERT_L(348, it->max_size > 0);
             total += it->max_size;
         }
-
         size_t ptanks_size = total * sizeof(ptank_context);
         size_t buckets_size = (total + 2 * MAX_PGT) * sizeof(ptank_context*);
         U8* mem = (U8*)xMEMALLOC_L(ptanks_size + buckets_size, 0, eMemMgrTag_Particle, 0, 353);
@@ -163,20 +194,20 @@ namespace {
     RpAtomic* create_ptank(U32 flags)
     {
         flags |= rpPTANKDFLAGARRAY;
+#if !IN_JUL19
         iAsyncLockRWSentry rw_sentry;
+#endif
         U32 plat_flags = 0;
 
         RpAtomic* ptank = RpPTankAtomicCreate(BLOCK_SIZE, flags, plat_flags);
         if (!ptank) {
             return NULL;
         }
-
         RwFrame* frame = RwFrameCreate();
         if (!frame) {
             RpPTankAtomicDestroy(ptank);
             return NULL;
         }
-
         RwMatrixSetIdentity(RwFrameGetMatrix(frame));
         RpAtomicSetFrame(ptank, frame);
         RpPTankAtomicSetVertexAlpha(ptank, TRUE);
@@ -194,7 +225,9 @@ namespace {
         if (ptank) {
             RwFrame* frame = RpAtomicGetFrame(ptank);
             RpAtomicSetFrame(ptank, NULL);
+#if RAT || ROTU
             _rwFrameSyncDirty();
+#endif
             if (frame) {
                 RwFrameDestroy(frame);
             }
@@ -205,6 +238,7 @@ namespace {
     void render_ptank(const ptank_context& context, S32& render_flags)
     {
         S32 xor_flags = render_flags ^ context.flags;
+#if RAT || ROTU
         S32 noztest = context.flags & ptank_pool::FLAG_NOZTEST;
         S32 zwrite = context.flags & ptank_pool::FLAG_ZWRITE;
 
@@ -219,15 +253,40 @@ namespace {
         if ((xor_flags & ptank_pool::FLAG_NOZTEST) || (xor_flags & ptank_pool::FLAG_ZWRITE)) {
             xRenderStateZModesSet(zwrite, !noztest);
         }
+#else
+        if (xor_flags & ptank_pool::FLAG_NOZTEST) {
+            S32 noztest = context.flags & ptank_pool::FLAG_NOZTEST;
+            render_flags = (render_flags & ~ptank_pool::FLAG_NOZTEST) | noztest;
+            RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void*)!noztest);
+        }
 
-        U32 oldtest = xFXHighDynamicRangeBrightenPtank(context.ptank, (context.flags & ptank_pool::FLAG_BRIGHT) != 0, -1);
+        if (xor_flags & ptank_pool::FLAG_ZWRITE) {
+            S32 zwrite = context.flags & ptank_pool::FLAG_ZWRITE;
+            render_flags = (render_flags & ~ptank_pool::FLAG_ZWRITE) | zwrite;
+            RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)zwrite);
+        }
+
+        RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void*)!(context.flags & ptank_pool::FLAG_NOZTEST));
+#endif
+
+#if IN_JUL19
+        U32 oldtest = xFXHighDynamicRangeBrightenPtank(context.ptank,
+                                                       (context.flags & ptank_pool::FLAG_BRIGHT) != 0);
+#else
+        U32 oldtest = xFXHighDynamicRangeBrightenPtank(context.ptank,
+                                                       (context.flags & ptank_pool::FLAG_BRIGHT) != 0, -1);
+#endif
 
         RpAtomicRender(context.ptank);
 
         xFXHighDynamicRangeRestorePtank(context.ptank, oldtest);
     }
 
+#if IN_JUL19
+    inline size_t create_ptanks(group_data& group, size_t want)
+#else
     inline S32 create_ptanks(group_data& group, S32 want)
+#endif
     {
         S32 old_group_size = group.size;
         if (group.size + want > group.max_size) want = group.max_size - group.size;
@@ -238,7 +297,6 @@ namespace {
                 xFAIL_MSG_L(470, "Ran out of memory allocating PTank");
                 break;
             }
-
             it->flags = ptank_pool::FLAG_NOZTEST;
             it->next = *group.buckets;
             *group.buckets = it;
@@ -281,9 +339,14 @@ void xPTankPoolSceneEnter()
     init_groups();
 
     for (group_data* it = groups, *end = it + MAX_PGT; it != end; ++it) {
+#if IN_JUL19
+        size_t want = 0.5f + it->max_size;
+#else
         S32 want = 0.5f + it->max_size;
+#endif
         S32 size = create_ptanks(*it, want);
-        xASSERT_MSG_L(532, (want == size), "Ran out of memory pre-allocating ptank pools.  This is not fatal, but it's bad.");
+        xASSERT_MSG_L(532, (want == size),
+                      "Ran out of memory pre-allocating ptank pools.  This is not fatal, but it's bad.");
     }
 
 #if DEBUG || RELEASE
@@ -314,7 +377,7 @@ void xPTankPoolRender()
     for (S32 i = 0; i < MAX_PGT; i++) {
         char name[128];
         sprintf(name, "FX|PTank|graph|blocks_used %d|", i);
-        xDebugGraphAdd(name, groups[i].used);
+        xDebugGraphAdd(name, (S32)groups[i].used);
     }
 
     for (S32 i = 0; i < MAX_PGT; i++) {
@@ -323,7 +386,11 @@ void xPTankPoolRender()
 #endif
 
     xASSERT_L(594, inited);
+#if RAT || ROTU
     zRenderState(eRenderStateXPTankPool);
+#else
+    zRenderState(SDRS_XPTankPool);
+#endif
     xFXHighDynamicRangeBrighten(true);
 
     ptank_context* ptanks = (ptank_context*)xMEMPUSHTEMP_L(MAX_PTANKS * sizeof(ptank_context), 0, 606);
@@ -345,7 +412,6 @@ void xPTankPoolRender()
                     p->flags |= 0x20000;
                 }
             }
-
             g->used = 0;
             sort_buckets(*g);
         }
@@ -359,10 +425,20 @@ void xPTankPoolRender()
             render_ptank(*ptank, render_flags);
     }
 
+#if RAT || ROTU
     if ((render_flags & ptank_pool::FLAG_NOZTEST) || (render_flags & ptank_pool::FLAG_ZWRITE)) {
         // BUG: should restore ZWrite off, ZTest on
         xRenderStateZModesSet(render_flags & ptank_pool::FLAG_NOZTEST, !(render_flags & ptank_pool::FLAG_ZWRITE));
     }
+#else
+    if (render_flags & ptank_pool::FLAG_NOZTEST) {
+        RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void*)TRUE);
+    }
+
+    if (render_flags & ptank_pool::FLAG_ZWRITE) {
+        RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)FALSE);
+    }
+#endif
 
     xMEMPOPTEMP(ptanks);
 
@@ -381,7 +457,6 @@ void ptank_pool::grab_block(ptank_group_type type)
     if (group.used >= group.size && create_ptanks(group, 1) < 1) {
         return;
     }
-
     ptank_context** end = group.buckets + group.buckets_used;
 
     for (ptank_context** it = group.buckets + 2; it < end; ++it) {

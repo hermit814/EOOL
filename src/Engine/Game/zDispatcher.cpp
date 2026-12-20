@@ -46,14 +46,18 @@
 #include "zCompStateMachine.h"
 #include "zMiniGameManager.h"
 #include "zMiniME.h"
-#else
-#include "zCommonPlayer.h"
 #endif
 #if ROTU
 #include "xSpacePartitionTree.h"
 #include "zBulletTime.h"
+#include "zCommonPlayer.h"
 #include "zUICustomHUD.h"
 #include "zUICustomUpgrade.h"
+#endif
+#if !RAT && !ROTU
+#include "zBulletTime.h"
+#include "zUICustom.h"
+#include "zUICustomBattleModeSelectScene.h"
 #endif
 
 #include "decomp.h"
@@ -62,6 +66,7 @@
 #include <string.h>
 
 #define ZDSP_LOOP_SAFETY 31000
+// GUESSED NAMES
 #define MAX_WORLDS 20
 #define MAX_TASKS 10
 
@@ -136,6 +141,9 @@ static void ZDSP_instInitDep(st_ZDISPATCH_DATA*, zScene*);
 static void ZDSP_instReset(st_ZDISPATCH_DATA* dspdata, zScene* zscn);
 static void ZDSP_readAsset(st_ZDISPATCH_DATA*);
 static S32 ZDSP_doCommand(st_ZDISPATCH_DATA*, st_ZDISPATCH_CONTEXT* cmdCtxt);
+#if IN_JUL19
+static void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
+#endif
 static void WRAP_xsnd_setMusicVolume(S32 volLevel);
 static void WRAP_xsnd_setSFXVolume(S32 volLevel);
 static void WRAP_xpad_setVibrate(S32); // UNUSED
@@ -147,10 +155,10 @@ static void ZDSP_db_drawinfo(); // UNUSED
 static void ZDSP_db_messages(); // UNUSED
 static void ZDSP_db_keystroke(); // UNUSED
 
-#define ZDSP_DB_CMD(cmd) DBprintf(DBML_DBG, "ZDSP: Processing Command %s\n", ZDSP_db_cmdStr(cmd))
+#define ZDSP_DB_CMD(cmd) DBprintf(DBML_DBG, "ZDSP: Processing Command %s\n", ZDSP_db_cmdStr(cmd)) // GUESSED NAME
 #else
 #define ZDSP_db_cmdStr(cmd) (cmd)
-#define ZDSP_DB_CMD(cmd)
+#define ZDSP_DB_CMD(cmd) // GUESSED NAME
 #endif
 
 void zDispatcherParseINI(xIniFile* ini)
@@ -171,7 +179,6 @@ void zDispatcherParseINI(xIniFile* ini)
             worlds[i].prefix[1] = 'X';
         } else {
             strcpy(value, value_);
-
             char* ltok;
             char* tok = xStrTok(value, " ", &ltok);
             worlds[i].prefix[0] = tok[0];
@@ -184,7 +191,6 @@ void zDispatcherParseINI(xIniFile* ini)
                     worlds[i].tasks[j].id[1] = tok[1];
                     worlds[i].tasks[j].id[2] = tok[2];
                     worlds[i].tasks[j].id[3] = tok[3];
-
                     tok += 4;
                 } else {
                     worlds[i].tasks[j].id[0] = worlds[i].prefix[0];
@@ -269,7 +275,7 @@ st_ZDISPATCH_DATA* zDispatcher_memPool(S32 cnt)
     xVALIDATE_L(308, cnt);
     if (cnt < 1) return pool;
 
-    pool = (st_ZDISPATCH_DATA*)xMEMALLOC_L(cnt * (S32)sizeof(st_ZDISPATCH_DATA), 0, eMemMgrTag_Message, IDTAG('Z','D','S','P'), 311);
+    pool = (st_ZDISPATCH_DATA*)xMEMALLOC_L(cnt * (S32)sizeof(st_ZDISPATCH_DATA), 0, eMemMgrTag_Message, IDTAG('Z','D','S','P'), 311); // FAKEMATCH: cast
     xVALIDATE_L(312, pool);
     memset(pool, 0, cnt * sizeof(st_ZDISPATCH_DATA));
 
@@ -286,7 +292,7 @@ st_ZDISPATCH_DATA* zDispatcher_getInst(st_ZDISPATCH_DATA* pool, S32 idx)
 }
 
 #if DEBUG
-DECOMP_FORCEACTIVE("%s(%d) : (idx<depot->raw_cnt) in '%s'\n");
+DECOMP_FORCEACTIVE("%s(%d) : (idx<depot->raw_cnt) in '%s'\n")
 #endif
 
 void zDispatcher_Init(st_ZDISPATCH_DATA* dspdata, xBaseAsset* bass)
@@ -325,7 +331,6 @@ static void ZDSP_instInit(st_ZDISPATCH_DATA* dspdata, xBaseAsset* bass)
     } else {
         dspdata->link = NULL;
     }
-
     ZDSP_readAsset(dspdata);
 }
 
@@ -403,6 +408,7 @@ static S32 ZDSP_doCommand(st_ZDISPATCH_DATA*, st_ZDISPATCH_CONTEXT* cmdCtxt)
         ZDSP_DB_CMD(ZDSP_CMD_CTRL_CFGSET);
         if (result) *(S32*)result = 0;
         break;
+#if RAT || ROTU
     case ZDSP_CMD_CTRL_VIBE_P1_GET:
         ZDSP_DB_CMD(ZDSP_CMD_CTRL_VIBE_P1_GET);
         xVALIDATE_L(714, result);
@@ -484,6 +490,34 @@ static S32 ZDSP_doCommand(st_ZDISPATCH_DATA*, st_ZDISPATCH_CONTEXT* cmdCtxt)
         }
         break;
     }
+#else
+    case ZDSP_CMD_CTRL_VIBE_P1_GET:
+        *(S32*)result = zVarEntryCB_VibrationOn(NULL);
+        break;
+    case ZDSP_CMD_CTRL_VIBE_P1_SET:
+        iv = *(S32*)indata;
+        globals.option_vibration = iv;
+#if IN_JUL19
+        xPadRumbleEnable(0, iv);
+#else
+        xPadRumbleEnable(globals.currentActivePad, iv);
+
+        if (iv) {
+            static xRumble::effectAsset effectAsset;
+
+            memset(&effectAsset, 0, sizeof(effectAsset));
+            effectAsset.version = xRumble::effectAsset::VERSION;
+            effectAsset.time = 0.25f;
+            effectAsset.intensity = 1.0f;
+            effectAsset.id = xStrHash("VibrationSet");
+            effectAsset.type = 0;
+            effectAsset.rumbleInPause = 1;
+            static xRumble::effect effect(&effectAsset);
+            xRumble::Manager::Get().Add(globals.pad0, &effect);
+        }
+#endif
+        break;
+#endif
     case ZDSP_CMD_CTRL_SUBTSET:
         ZDSP_DB_CMD(ZDSP_CMD_CTRL_SUBTSET);
         globals.option_subtitles = iv = *(S32*)indata;
@@ -491,7 +525,7 @@ static S32 ZDSP_doCommand(st_ZDISPATCH_DATA*, st_ZDISPATCH_CONTEXT* cmdCtxt)
     case ZDSP_CMD_SNDMOD_GET:
         ZDSP_DB_CMD(ZDSP_CMD_SNDMOD_GET);
         xVALIDATE_L(831, result);
-        *(S32*)result = zVarEntryCB_SndMode(NULL);
+        *(S32*)result = zVarEntryCB_SndMode();
         break;
     case ZDSP_CMD_SNDMOD_SET:
         ZDSP_DB_CMD(ZDSP_CMD_SNDMOD_SET);
@@ -502,67 +536,67 @@ static S32 ZDSP_doCommand(st_ZDISPATCH_DATA*, st_ZDISPATCH_CONTEXT* cmdCtxt)
             DBprintf(DBML_WARN, "Unsupported sound mode: %d\n", iv);
         }
 
-        if (result) *(S32*)result = zVarEntryCB_SndMode(NULL);
+        if (result) *(S32*)result = zVarEntryCB_SndMode();
         break;
     case ZDSP_CMD_MUSVOL_GET:
         ZDSP_DB_CMD(ZDSP_CMD_MUSVOL_GET);
         xVALIDATE_L(857, result);
-        *(S32*)result = zVarEntryCB_SndMusicVol(NULL);
+        *(S32*)result = zVarEntryCB_SndMusicVol();
         break;
     case ZDSP_CMD_MUSVOL_SET:
         ZDSP_DB_CMD(ZDSP_CMD_MUSVOL_SET);
         WRAP_xsnd_setMusicVolume(*(S32*)indata);
-        if (result) *(S32*)result = zVarEntryCB_SndMusicVol(NULL);
+        if (result) *(S32*)result = zVarEntryCB_SndMusicVol();
         break;
     case ZDSP_CMD_MUSVOL_INCR:
         ZDSP_DB_CMD(ZDSP_CMD_MUSVOL_INCR);
-        iv = zVarEntryCB_SndMusicVol(NULL);
+        iv = zVarEntryCB_SndMusicVol();
         if (indata) iv += *(S32*)indata;
         else iv++;
 
         WRAP_xsnd_setMusicVolume(iv);
 
-        if (result) *(S32*)result = zVarEntryCB_SndMusicVol(NULL);
+        if (result) *(S32*)result = zVarEntryCB_SndMusicVol();
         break;
     case ZDSP_CMD_MUSVOL_DECR:
         ZDSP_DB_CMD(ZDSP_CMD_MUSVOL_DECR);
-        iv = zVarEntryCB_SndMusicVol(NULL);
+        iv = zVarEntryCB_SndMusicVol();
         if (indata) iv -= *(S32*)indata;
         else iv--;
 
         WRAP_xsnd_setMusicVolume(iv);
 
-        if (result) *(S32*)result = zVarEntryCB_SndMusicVol(NULL);
+        if (result) *(S32*)result = zVarEntryCB_SndMusicVol();
         break;
     case ZDSP_CMD_SFXVOL_GET:
         ZDSP_DB_CMD(ZDSP_CMD_SFXVOL_GET);
         xVALIDATE_L(905, result);
-        *(S32*)result = zVarEntryCB_SndFXVol(NULL);
+        *(S32*)result = zVarEntryCB_SndFXVol();
         break;
     case ZDSP_CMD_SFXVOL_SET:
         ZDSP_DB_CMD(ZDSP_CMD_SFXVOL_SET);
         WRAP_xsnd_setSFXVolume(*(S32*)indata);
-        if (result) *(S32*)result = zVarEntryCB_SndFXVol(NULL);
+        if (result) *(S32*)result = zVarEntryCB_SndFXVol();
         break;
     case ZDSP_CMD_SFXVOL_INCR:
         ZDSP_DB_CMD(ZDSP_CMD_SFXVOL_INCR);
-        iv = zVarEntryCB_SndFXVol(NULL);
+        iv = zVarEntryCB_SndFXVol();
         if (indata) iv += *(S32*)indata;
         else iv++;
 
         WRAP_xsnd_setSFXVolume(iv);
 
-        if (result) *(S32*)result = zVarEntryCB_SndFXVol(NULL);
+        if (result) *(S32*)result = zVarEntryCB_SndFXVol();
         break;
     case ZDSP_CMD_SFXVOL_DECR:
         ZDSP_DB_CMD(ZDSP_CMD_SFXVOL_DECR);
-        iv = zVarEntryCB_SndFXVol(NULL);
+        iv = zVarEntryCB_SndFXVol();
         if (indata) iv -= *(S32*)indata;
         else iv--;
 
         WRAP_xsnd_setSFXVolume(iv);
 
-        if (result) *(S32*)result = zVarEntryCB_SndFXVol(NULL);
+        if (result) *(S32*)result = zVarEntryCB_SndFXVol();
         break;
     case ZDSP_CMD_GSTATE_GET:
         ZDSP_DB_CMD(ZDSP_CMD_GSTATE_GET);
@@ -597,7 +631,6 @@ static S32 ZDSP_doCommand(st_ZDISPATCH_DATA*, st_ZDISPATCH_CONTEXT* cmdCtxt)
         DBprintf(DBML_WARN, "Unknown command %d\n", cmd);
         break;
     }
-
     return isok;
 }
 
@@ -608,7 +641,9 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
 
     switch (toEvent) {
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         ZDSP_instReset(dspdata, globals.sceneCur);
         break;
     case eEventMusicNewSong:
@@ -620,9 +655,11 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
     case eEventMusicTempSongStop:
         zMusicTempSongStopEvent();
         break;
+#if !IN_JUL19
     case eEventDispatcher_DisableAutoSave:
         globals.autoSaveFeature = false;
         break;
+#endif
     case eEventDispatcher_PadCfg_PresetA:
         ZDSP_injectCmd(dspdata, ZDSP_CMD_CTRL_CFGSET, 0);
         break;
@@ -635,6 +672,7 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
     case eEventDispatcher_PadCfg_PresetD:
         ZDSP_injectCmd(dspdata, ZDSP_CMD_CTRL_CFGSET, 3);
         break;
+#if RAT || ROTU
     case eEventDispatcher_PadVibrateOn_P1:
     {
         S32 old_vibration = globals.option_vibration_p1;
@@ -659,12 +697,29 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
         }
         break;
     }
+#else
+    case eEventDispatcher_PadVibrateOn_P1:
+    {
+#if !IN_JUL19
+        S32 old_vibration = globals.option_vibration;
+#endif
+        ZDSP_injectCmd(dspdata, ZDSP_CMD_CTRL_VIBE_P1_SET, 1);
+#if !IN_JUL19
+        if (toParamWidget && !old_vibration) {
+            zEntEvent(toParamWidget, eEventStartRumbleEffect, globals.currentActivePad);
+        }
+#endif
+        break;
+    }
+#endif
     case eEventDispatcher_PadVibrateOff_P1:
         ZDSP_injectCmd(dspdata, ZDSP_CMD_CTRL_VIBE_P1_SET, 0);
         break;
+#if RAT || ROTU
     case eEventDispatcher_PadVibrateOff_P2:
         ZDSP_injectCmd(dspdata, ZDSP_CMD_CTRL_VIBE_P2_SET, 0);
         break;
+#endif
     case eEventDispatcher_SubtitlesOn:
         ZDSP_injectCmd(dspdata, ZDSP_CMD_CTRL_SUBTSET, 1);
         break;
@@ -728,6 +783,9 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
     case eEventDispatcher_SetPauseState_Pause:
     case eEventDispatcher_SetPauseState_Options:
     case eEventDispatcher_SetPauseState_Count:
+#if !RAT && !ROTU
+    case eEventDispatcher_SetGameState_Play:
+#endif
     case eEventDispatcher_SetGameState_LoseChance:
     case eEventDispatcher_SetGameState_GameOver:
     case eEventDispatcher_SetGameState_SceneSwitch:
@@ -736,6 +794,7 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
     case eEventDispatcher_SetGameState_Exit:
         zGameStateSwitchEvent(toEvent);
         break;
+#if RAT || ROTU
     case eEventDispatcher_SetGameState_Play:
     {
         ePauseType pauseType = zUIIncrediblesGetPauseType();
@@ -767,12 +826,14 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
         break;
     case eEventSetActiveNavigationMesh:
     {
-        xASSERT_FMT_L(1269, toParamWidget, "Dispatcher event SetActiveNavigationMesh expects a NavigationMesh type widget as a parameter");
+        xASSERT_FMT_L(1269, toParamWidget,
+                      "Dispatcher event SetActiveNavigationMesh expects a NavigationMesh type widget as a parameter");
         xASSERT_FMT_L(1270, toParamWidget->baseType == eBaseTypeNavigationMesh, "Dispatcher event SetActiveNavigationMesh expects a NavigationMesh type widget as a parameter");
         zNavigationMesh* navMesh = (zNavigationMesh*)toParamWidget;
         navMesh->SetNavigationMeshActive();
         break;
     }
+#endif
     case eEventDispatcher_PauseGame_Safe:
         if (zGameOkToPause())
             zGamePause();
@@ -794,20 +855,24 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
     case eEventDispatcher_UserSelectNo:
     case eEventDispatcher_UserSelectBack:
     case eEventDispatcher_UserSelectionReset:
+#if !IN_JUL19
     case eEventDispatcher_LoadSavePromptDead:
     case eEventDispatcher_PromptExiting:
     case eEventDispatcher_PromptForceExit:
+#endif
         zSaveLoad_DispatchCB(toEvent, toParam);
         break;
     case eEventDispatcher_StoreCheckPoint:
     {
+#if RAT || ROTU
 #if RAT
         zPlayerCheckPoint checkPoints[4];
 #else
         zPlayerCheckPoint checkPoints[2];
 #endif
         if (CURPLAYERS.size() > 1) {
-            xASSERT_FMT_L(1321, toParamWidget->baseType == eBaseTypeGroup, "Sorry, there are multiple players, so you must send the event to a group of pointers. This is going to crash");
+            xASSERT_FMT_L(1321, toParamWidget->baseType == eBaseTypeGroup,
+                          "Sorry, there are multiple players, so you must send the event to a group of pointers. This is going to crash");
             xGroup* pointerGroup = (xGroup*)toParamWidget;
             xASSERT_FMT_L(1323, pointerGroup->asset->itemCount == CURPLAYERS.size(), "There are %i players in the scene, but %i pointers in your group. Please make those numbers equal. This will crash", CURPLAYERS.size(), pointerGroup->asset->itemCount);
             for (S32 i = 0; i < CURPLAYERS.size(); i++) {
@@ -822,13 +887,25 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
             xVec3Copy(&checkPoints[0].position, &pointerAsset->loc);
             checkPoints[0].rotation = DEG2RAD(pointerAsset->yaw);
         }
+#else
+        pointer_asset* pointerAsset = (pointer_asset*)toParamWidget;
+#endif
 
         if (dspdata->last_checkpoint_hit != toParamWidget) {
             zUIIncrediblesHitCheckPoint();
             dspdata->last_checkpoint_hit = toParamWidget;
         }
 
+#if RAT || ROTU
         zSceneStoreCheckPoint(checkPoints, 0);
+#else
+        if (!pointerAsset->valid()) {
+            xSTAssetName(from->id);
+        } else {
+            zSceneStoreCheckPoint(pointerAsset->loc, DEG2RAD(pointerAsset->yaw), 0);
+            zSceneDiskSpin(1.0f);
+        }
+#endif
         break;
     }
     case eEventDispatcher_ShowHud:
@@ -875,7 +952,13 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
         xTextureManager::Get().FreeMemory();
         eFMVFile fmv = (eFMVFile)(U32)toParam[0];
 
+#if !RAT && !ROTU
+        if (globals.demoType == zDT_NONE) {
+#endif
         zUIIncrediblesPlayedMovie(fmv);
+#if IN_JUL19
+        zFMVPlay(zFMVFileGetName(fmv), k_XPAD_A | k_XPAD_START, 0.1f);
+#else
         const zFMVFile* file = zFMVFileGetFile(fmv);
         if (file) {
             U32 buttons = k_XPAD_A | k_XPAD_START;
@@ -885,10 +968,18 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
             else
                 buttons |= k_XPAD_C;
 
+#if RAT || ROTU
             const char* pMovieFileName = file->fileName; buttons |= k_XPAD_D;
+#else
+            const char* pMovieFileName = file->fileName;
+#endif
 
-            zFMVPlay(pMovieFileName, buttons, 0.1f, file->subtitleID, true, true, false);
+            zFMVPlay(pMovieFileName, buttons, 0.1f, file->subtitleID, true, true);
         }
+#endif
+#if !RAT && !ROTU
+        }
+#endif
         break;
     }
     case eEventDispatcherScreenAdjustON:
@@ -912,10 +1003,14 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
     case eEventCameraFXShake:
         xCameraFXShake(toParam[0], toParam[1], toParam[2], toParam[3], 0.0f, NULL, NULL, false);
         break;
-#if ROTU
+#if !RAT
     case eEventBulletTime:
         if (!zBulletTime_IsActive()) {
+#if IN_JUL19
+            zBulletTime_Activate(toParam[1] ? true : false);
+#else
             zBulletTime_Activate(toParam[1] ? true : false, true);
+#endif
             zBulletTime_SetTimer(toParam[0]);
         }
         break;
@@ -947,31 +1042,42 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
         }
         break;
     case eEventWarpGo:
-#if RAT
-        if (toParam[1] != 0.0f)
+#if IN_JUL19
+        if (toParamWidget && toParamWidget->baseType == eBaseTypeCounter)
 #else
+#if ROTU
         if (toParam[0] == 101.0f)
             zUIIncrediblesWarp(IDTAG('U','T','0','1'));
         else if (toParam[1] != 0.0f)
+#else
+        if (toParam[1] != 0.0f)
 #endif
             zUIIncrediblesWarp(*(U32*)toParam);
 #if RAT
         else if (toParam[2] == 1.0f && toParamWidget && toParamWidget->baseType == eBaseTypeCounter)
-            zUIIncrediblesWarpDirect(zUIGetSceneNumberByID(zMiniGameManagerGetSceneID((xCounter*)toParamWidget)));
+            zUIIncrediblesWarpDirect(
+                zUIGetSceneNumberByID(zMiniGameManagerGetSceneID((xCounter*)toParamWidget)));
 #endif
         else if (toParamWidget && toParamWidget->baseType == eBaseTypeCounter)
+#endif
             zUIIncrediblesWarp((xCounter*)toParamWidget);
         else if (toParam[0] != 0.0f)
             zUIIncrediblesWarpDirect(toParam[0]);
         else {
+#if !IN_JUL19
             xRumble::Manager::Get().Reset();
+#endif
             zUIIncrediblesWarp(SCENE_ID_MNU_START);
         }
         break;
     case eEventSceneEnableDraw:
+#if IN_JUL19
+        zSceneEnableDrawing(globals.sceneCur, true);
+#else
         if (!globals.sceneCur->pendingPortal || globals.sceneCur->pendingPortal->passet->sceneID == globals.sceneCur->sceneID) {
             zSceneEnableDrawing(globals.sceneCur, true);
         }
+#endif
         break;
     case eEventSceneDisableDraw:
         zSceneEnableDrawing(globals.sceneCur, false);
@@ -998,28 +1104,51 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
         if (globals.autoSaveFeature)
             zSaveLoad_TriggerAutoSave();
         break;
+#if !IN_JUL19
     case eEventUIXboxDemoExitToLauncher:
         if (GCN_DEMO_PARAM) {
             ResetButton::ResetSystem();
         }
         break;
+#endif
     case eEventOpenBonus:
+#if IN_JUL19
+        zUIIncrediblesOpenBonus(toParam[0]);
+#else
         if (toParam[0] < 0.0f)
             zUIIncrediblesPlayedMovie(-toParam[0]);
         else
             zUIIncrediblesOpenBonus(toParam[0]);
+#endif
         break;
     case UNUSED_eEventFlagLevel:
-        xFAIL_MSG_L(1636, "I was assured this event was not being used... It certainly doesn't do anything, so why send it this event?");
+        xFAIL_MSG_L(1636,
+                    "I was assured this event was not being used... It certainly doesn't do anything, so why send it this event?");
+#if IN_JUL19
+        zUIIncrediblesFlagLevel();
+#endif
         break;
     case eEventUIResetUnlockables:
         zUIIncrediblesResetGame();
         break;
     case UNUSED_eEventUIGetBattleScenes:
+#if RAT || ROTU
         xASSERT_FMT_L(1644, 0, "Battle Mode is removed. How did you get here!?");
+#elif IN_JUL19
+        ((zUICustomBattleModeSelectSceneManager*)pBattleSceneManager)->getBattleScenes();
+        ((zUICustomBattleModeSelectSceneManager*)pBattleSceneManager)->fromUIText = (zUIText*)toParamWidget;
+#else
+        ((zUICustomBattleModeSelectSceneManager*)pBattleSceneManager)->fromUIText = (zUIText*)toParamWidget;
+        ((zUICustomBattleModeSelectSceneManager*)pBattleSceneManager)->getBattleScenes();
+#endif
         break;
+#if !IN_JUL19
     case UNUSED_eEventUIIsBattleScene:
+#if RAT || ROTU
         xASSERT_FMT_L(1647, 0, "Battle Mode is removed. How did you get here!?");
+#else
+        zUIIncredibles_IsBattleScene((zUI*)toParamWidget);
+#endif
         break;
     case eEventUIUnlock:
         xASSERT_L(1652, toParamWidget);
@@ -1029,6 +1158,8 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
         xASSERT_L(1656, toParamWidget);
         ((zUI*)toParamWidget)->locked = true;
         break;
+#endif
+#if RAT || ROTU
     case eEventCameraFocusOnAI:
         globals.cameraAIFocus = TRUE;
         break;
@@ -1039,6 +1170,7 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
     case eEventCameraYTrackingReset:
         zCamSetYTracking(toEvent == eEventCameraYTrackingOn);
         break;
+#endif
 #if RAT
     case eEventEnable:
     case eEventCookingMinigameStart:
@@ -1054,13 +1186,16 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
         zSceneReset();
         globals.mgManager->Reset();
         break;
-#else
+#endif
+#if ROTU
     case eEventPlayerWalkOnDisable:
         zCommonPlayer::WalkOnEnable(false);
         break;
     case eEventPlayerWalkOnEnable:
         zCommonPlayer::WalkOnEnable(true);
         break;
+#endif
+#if !RAT
     case eEventEnable:
     case eEventDisable:
 #endif
@@ -1083,7 +1218,13 @@ static void WRAP_xsnd_setMusicVolume(S32 volLevel)
     xVALIDATE_L(1715, volLevel>=0);
     F32 flt_snd = 0.1f * volLevel;
     flt_snd = CLAMP(flt_snd, 0.0f, 1.0f);
+#if RAT || ROTU
     xSndMixerSetVolume(xSndMixerFader_MUSIC_GROUP, flt_snd);
+#elif IN_JUL19
+    xSndMgrSetVolume(xSndCat_MUSIC, flt_snd);
+#else
+    xSndMgrSetUserVolume(xSndCat_MUSIC, flt_snd);
+#endif
 }
 
 static void WRAP_xsnd_setSFXVolume(S32 volLevel)
@@ -1091,7 +1232,15 @@ static void WRAP_xsnd_setSFXVolume(S32 volLevel)
     xVALIDATE_L(1725, volLevel>=0);
     F32 flt_snd = 0.1f * volLevel;
     flt_snd = CLAMP(flt_snd, 0.0f, 1.0f);
+#if RAT || ROTU
     xSndMixerSetVolume(xSndMixerFader_SFX_GROUP, flt_snd);
+#elif IN_JUL19
+    xSndMgrSetVolume(xSndCat_GAME_3D, flt_snd);
+    xSndMgrSetVolume(xSndCat_GAME_2D, flt_snd);
+    xSndMgrSetVolume(xSndCat_UI, flt_snd);
+#else
+    xSndMgrSetUserVolume(xSndCat_ALL_BUT_MUSIC, flt_snd);
+#endif
 }
 
 #if DEBUG
@@ -1113,27 +1262,39 @@ static void ZDSP_db_screenlog()
 }
 
 DECOMP_FORCEACTIVE("ZDSP_DB: Keystroke: ", "X\n", "O\n", "Tri\n", "Square\n", "R1\n", "R2\n", "L1\n", "L2\n", "Up\n", "Down\n",
-                   "Left\n", "Right\n", "\n");
+                   "Left\n", "Right\n", "\n")
 #endif
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("task > 0", "Use 1..n ordering for tasks");
+DECOMP_FORCEACTIVE("task > 0", "Use 1..n ordering for tasks")
 #endif
 
 void zDispatcher_FindWorldTask(U32 sceneID, S32& world, S32& task)
 {
+#if IN_JUL19
+    char c0 = sceneID >> 24;
+    char c1 = (sceneID >> 16) & 0xFF;
+    char c2 = (sceneID >> 8) & 0xFF;
+    char c3 = sceneID & 0xFF;
+#else
     char sceneName[4];
     sceneName[0] = sceneID >> 24;
     sceneName[1] = (sceneID >> 16) & 0xFF;
     sceneName[2] = (sceneID >> 8) & 0xFF;
     sceneName[3] = sceneID & 0xFF;
+#endif
 
     world = 0;
     task = 0;
 
     for (S32 i = 0; i < MAX_WORLDS; i++) {
         for (S32 j = 0; j < MAX_TASKS; j++) {
+#if IN_JUL19
+            if (c0 == worlds[i].tasks[j].id[0] && c1 == worlds[i].tasks[j].id[1] && c2 == worlds[i].tasks[j].id[2] &&
+                c3 == worlds[i].tasks[j].id[3]) {
+#else
             if (*(U32*)sceneName == *(U32*)worlds[i].tasks[j].id) {
+#endif
                 world = i + 1;
                 task = j + 1;
                 return;

@@ -1,0 +1,405 @@
+# maxX=32 maxY=32 minX=32 minY=32 maxLevels=0 tilable=1 palettize=2 dither=1 k=-4 L=0
+UI_Accept-Button.tif
+UI_Cancel-Button.tif
+UI_Circle-Button.tif
+UI_Action_X_Button.tif
+UI_Action_Y_Button.tif
+UI_CheckPoint.tif
+UI_LevelOpen.tif
+buttons_xbox_black.tif
+UI_CIRCLE.png
+UI_SQUARE.png
+UI_CROSS.png
+UI_TRIANGLE.png
+ui_blastdoor_corner.tif
+ui_xblive_panel.tif
+ui_blastdoor_corner2.tif
+ui_blastdoor_corner3.tif
+ui_blastdoor_corner4.tif
+ui_in_logo_light_small.png
+ui_in_logo_dark_small.png
+ui_bubble_small_glow.tif
+ui_bubble_small.tif
+UI_Press_to_upgrade_button.tif
+UI_box_UL.tif
+UI_box_UR.tif
+UI_box_U.tif
+UI_box_L.tif
+UI_box_R.tif
+UI_box_BL.tif
+UI_box_BR.tif
+UI_box_B.tif
+UI_checkmark_button.tif
+UI_uncheckmark_button.tif
+ui_box_line_corner.tif
+ui_box_line_side.tif
+
+# maxX=64 maxY=32 minX=64 minY=32 maxLevels=0 tilable=1 palettize=2 dither=1 k=-4 L=0
+ui_alpha_dropshadow.tif
+
+
+# maxX=64 maxY=64 minX=64 minY=64 maxLevels=0 tilable=1 palettize=2 dither=1 k=-4 L=0
+UI_hex-a-gon.bmp
+UI_TV_lines.bmp
+UI_blue-box.bmp
+UI_clear-box.bmp
+UI_dark-box.bmp
+UI_blue-box.tif
+UI_clear-box.tif
+UI_dark-box.tif
+UI_Arrow.tif
+UI_MAP_LOCATOR.tif
+UI_MAP_OVERLAY.tif
+UI_Static.tif
+UI_PowerEffect.tif
+UI_Directional_Arrow.tif
+UI_Directional_Arrow_left_right.tif
+UI_Directional_Arrow_up_down.tif
+UI_box_blue_center.tif
+UI_box_blue_corner.tif
+UI_box_blue_side.tif
+ui_smoke_tan_64.tif
+
+# maxX=32 maxY=32 minX=32 minY=32 maxLevels=0 tilable=1 palettize=2 dither=1 k=-4 L=0
+ui_hud_ai_stunned_star.tif
+ui_main_star.tif
+
+# maxX=64 maxY=64 minX=64 minY=64 maxLevels=0 tilable=1 palettize=2 dither=1 k=-4 L=0
+ui_arrowdown.tif
+ui_arrowup_glow.tif
+ui_arrowdown_glow.tif
+ui_aura.tif
+ui_arrowup.tif
+ui_hud_ai_follow.tif
+ui_hud_ai_stunned.tif
+ui_nuke_enabled_fro.tif
+ui_hud_ai_closefollow.tif
+ui_nuke_disabled_mri.tif
+ui_nuke_disabled_fro.tif
+ui_nuke_unavailable_mri.tif
+ui_nuke_unavailable_fro.tif
+ui_hud_ai_guard.tif
+ui_nuke_enabled_mri.tif
+ui_bkg_button_tab.tif
+UI_metal_box.tif
+UI_metal_box_clear.tif
+UI_metal_box_dark.tif
+ExplosionFlash_Tan_64.tif
+
+# maxX=64 maxY=64 minX=64 minY=64 maxLevels=0 tilable=1 palettize=0 dither=1 k=-4 L=0
+ui_bkg_border_tooth_01.tif
+ui_bkg_border_tooth_02.tif
+ui_main_lamp.tif
+ui_main_wheel.tif
+ui_main_moon.tif
+ui_main_headlights.tif
+ui_main_scroll.tif
+ui_main_signlight.tif
+
+# maxX=128 maxY=128 minX=128 minY=128 maxLevels=2 tilable=1 palettize=1 dither=1 k=-4 L=0
+UI IMAGE SCENE OM01.tif
+UI IMAGE SCENE OM03.tif
+UI IMAGE SCENE OM04.tif
+UI IMAGE SCENE LD01.tif
+UI IMAGE SCENE LD04.tif
+UI IMAGE SCENE NJ01.tif
+UI IMAGE SCENE NJ02.tif
+UI IMAGE SCENE NJ03.tif
+UI IMAGE SCENE NI01.tif
+UI IMAGE SCENE NI03.tif
+UI IMAGE SCENE CI03.tif
+UI IMAGE SCENE FT02.tif
+UI IMAGE SCENE FT03.tif
+UI IMAGE SCENE FT04.tif
+UI IMAGE SCENE FT01.tif
+UI IMAGE SCENE RS01.tif
+UI IMAGE SCENE RS02.tif
+UI IMAGE SCENE HS01.tif
+ui_blastdoor_lock.tif
+ui_blastdoor_lock2.tif
+ui_blastdoor_lock_alpha.tif
+ui_alpha_spotlight.tif
+ui_incredimeter_16.tif
+ui_portrait_fro.tif
+ui_portrait_mri.tif
+ui_hud.tif
+ui_alpha_spotlight_backup.tif
+ui_hud_bossmeter_icon.tif
+ui_hud_bossmeter_icon_01.tif
+ui_hud_bossmeter_icon_02.tif
+ui_hud_bossmeter_icon_03.tif
+ui_hud_bossmeter_border.tif
+ui_hud_logo_fro.tif
+ui_hud_logo_mri.tif
+ui_main_truck.tif
+ui_main_trucksign.tif
+ui_main_cobbles.tif
+
+# maxX=32 maxY=64 minX=32 minY=64 maxLevels=0 tilable=1 palettize=0 dither=1 k=-4 L=0
+ui_white_box.tif
+
+# maxX=512 maxY=256 minX=512 minY=256 maxLevels=0 tilable=1 palettize=1 dither=1 k=-4 L=0
+UI_Map.tif
+ui_blastdoor_bkg.tif
+ui_blastdoor_bkg2.tif
+ui_gpause_menu.tif
+ui_main_store.tif
+ui_main_bkg.tif
+ui_main_bkg2.tif
+
+# maxX=256 maxY=256 minX=256 minY=256 maxLevels=0 tilable=1 palettize=2 dither=1 k=-4 L=0
+UI_Controller.tif
+UI_Keyboard.tif
+
+# maxX=512 maxY=512 minX=128 minY=128 maxLevels=0 tilable=1 palettize=1 dither=1 k=-4 L=0
+ui_bkg_nomanisan.tif
+ui_memory_piggybank_01.bmp
+ui_memory_piggybank_02.bmp
+ui_memory_piggybank_03.bmp
+ui_memory_piggybank_04.bmp
+ui_memory_piggybank_05.bmp
+ui_memory_piggybank_06.bmp
+ui_memory_piggybank_07.bmp
+ui_memory_piggybank_08.bmp
+
+# maxX=512 maxY=512 minX=512 minY=512 maxLevels=0 tilable=1 palettize=1 dither=1 k=-4 L=0
+ui_bkg_main.tif
+ui_bkg_main2.tif
+ui_bkg_loading.tif
+
+
+# maxX=256 maxY=256 minX=256 minY=256 maxLevels=0 tilable=1 palettize=0 dither=1 k=-4 L=0
+ui_bkg_loading_sky.tif
+ui_bkg_loading_day.tif
+ui_bkg_loading_night.tif
+ui_bkg_loading_text.tif
+
+# maxX=256 maxY=512 minX=256 minY=512 maxLevels=0 tilable=1 palettize=0 dither=1 k=-4 L=0
+ui_main_store2.tif
+
+# maxX=512 maxY=512 minX=128 minY=128 maxLevels=0 tilable=1 palettize=1 dither=1 k=-4 L=0
+UI BONUS 1.tif
+UI BONUS 2.tif
+UI BONUS 3.tif
+UI BONUS 4.tif
+UI BONUS 5.tif
+UI BONUS 6.tif
+UI BONUS 7.tif
+UI BONUS 8.tif
+UI BONUS 9.tif
+UI BONUS 10.tif
+UI BONUS 11.tif
+UI BONUS 12.tif
+UI BONUS 13.tif
+UI BONUS 14.tif
+UI BONUS 15.tif
+UI BONUS 16.tif
+UI BONUS 17.tif
+UI BONUS 18.tif
+UI BONUS 19.tif
+UI BONUS 20.tif
+UI BONUS 21.tif
+UI BONUS 22.tif
+UI BONUS 23.tif
+UI BONUS 24.tif
+UI BONUS 25.tif
+UI BONUS 26.tif
+UI BONUS 27.tif
+UI BONUS 28.tif
+UI BONUS 29.tif
+UI BONUS 30.tif
+UI BONUS 31.tif
+UI BONUS 32.tif
+UI BONUS 33.tif
+UI BONUS 34.tif
+UI BONUS 35.tif
+UI BONUS 36.tif
+UI BONUS 37.tif
+UI BONUS 38.tif
+UI BONUS 39.tif
+UI BONUS 40.tif
+UI BONUS 41.tif
+UI BONUS 42.tif
+UI BONUS 43.tif
+UI BONUS 44.tif
+UI BONUS 45.tif
+UI BONUS 46.tif
+UI BONUS 47.tif
+UI BONUS 48.tif
+UI BONUS 49.tif
+UI BONUS 50.tif
+UI BONUS 51.tif
+UI BONUS 52.tif
+UI BONUS 53.tif
+UI BONUS 54.tif
+UI BONUS 55.tif
+UI BONUS 56.tif
+UI BONUS 57.tif
+UI BONUS 58.tif
+UI BONUS 59.tif
+UI BONUS 60.tif
+UI BONUS 61.tif
+UI BONUS 62.tif
+UI BONUS 63.tif
+UI BONUS 64.tif
+UI BONUS 65.tif
+UI BONUS 66.tif
+UI BONUS 67.tif
+UI BONUS 68.tif
+UI BONUS 69.tif
+UI BONUS 70.tif
+UI BONUS 71.tif
+UI BONUS 72.tif
+UI BONUS 73.tif
+UI BONUS 74.tif
+UI BONUS 75.tif
+UI BONUS 76.tif
+UI BONUS 77.tif
+UI BONUS 78.tif
+UI BONUS 79.tif
+UI BONUS 80.tif
+UI BONUS 81.tif
+UI BONUS 82.tif
+UI BONUS 83.tif
+UI BONUS 84.tif
+UI BONUS 85.tif
+UI BONUS 86.tif
+UI BONUS 87.tif
+UI BONUS 88.tif
+UI BONUS 89.tif
+UI BONUS 90.tif
+UI BONUS 91.tif
+UI BONUS 92.tif
+UI BONUS 93.tif
+UI BONUS 94.tif
+UI BONUS 95.tif
+UI BONUS 96.tif
+UI BONUS 97.tif
+UI BONUS 98.tif
+UI BONUS 99.tif
+UI BONUS 100.tif
+UI BONUS NO.tif
+UI BONUS NO 1.tif
+UI BONUS NO 2.tif
+UI BONUS HI.tif
+UI BONUS PIXAR.tif
+
+# maxX=64 maxY=32 minX=64 minY=32 maxLevels=0 tilable=1 palettize=1 dither=1 k=-4 L=0
+UI BONUS THUMB 1.tif
+UI BONUS THUMB 2.tif
+UI BONUS THUMB 3.tif
+UI BONUS THUMB 4.tif
+UI BONUS THUMB 5.tif
+UI BONUS THUMB 6.tif
+UI BONUS THUMB 7.tif
+UI BONUS THUMB 8.tif
+UI BONUS THUMB 9.tif
+UI BONUS THUMB 10.tif
+UI BONUS THUMB 11.tif
+UI BONUS THUMB 12.tif
+UI BONUS THUMB 13.tif
+UI BONUS THUMB 14.tif
+UI BONUS THUMB 15.tif
+UI BONUS THUMB 16.tif
+UI BONUS THUMB 17.tif
+UI BONUS THUMB 18.tif
+UI BONUS THUMB 19.tif
+UI BONUS THUMB 20.tif
+UI BONUS THUMB 21.tif
+UI BONUS THUMB 22.tif
+UI BONUS THUMB 23.tif
+UI BONUS THUMB 24.tif
+UI BONUS THUMB 25.tif
+UI BONUS THUMB 26.tif
+UI BONUS THUMB 27.tif
+UI BONUS THUMB 28.tif
+UI BONUS THUMB 29.tif
+UI BONUS THUMB 30.tif
+UI BONUS THUMB 31.tif
+UI BONUS THUMB 32.tif
+UI BONUS THUMB 33.tif
+UI BONUS THUMB 34.tif
+UI BONUS THUMB 35.tif
+UI BONUS THUMB 36.tif
+UI BONUS THUMB 37.tif
+UI BONUS THUMB 38.tif
+UI BONUS THUMB 39.tif
+UI BONUS THUMB 40.tif
+UI BONUS THUMB 41.tif
+UI BONUS THUMB 42.tif
+UI BONUS THUMB 43.tif
+UI BONUS THUMB 44.tif
+UI BONUS THUMB 45.tif
+UI BONUS THUMB 46.tif
+UI BONUS THUMB 47.tif
+UI BONUS THUMB 48.tif
+UI BONUS THUMB 49.tif
+UI BONUS THUMB 50.tif
+UI BONUS THUMB 51.tif
+UI BONUS THUMB 52.tif
+UI BONUS THUMB 53.tif
+UI BONUS THUMB 54.tif
+UI BONUS THUMB 55.tif
+UI BONUS THUMB 56.tif
+UI BONUS THUMB 57.tif
+UI BONUS THUMB 58.tif
+UI BONUS THUMB 59.tif
+UI BONUS THUMB 60.tif
+UI BONUS THUMB 61.tif
+UI BONUS THUMB 62.tif
+UI BONUS THUMB 63.tif
+UI BONUS THUMB 64.tif
+UI BONUS THUMB 65.tif
+UI BONUS THUMB 66.tif
+UI BONUS THUMB 67.tif
+UI BONUS THUMB 68.tif
+UI BONUS THUMB 69.tif
+UI BONUS THUMB 70.tif
+UI BONUS THUMB 71.tif
+UI BONUS THUMB 72.tif
+UI BONUS THUMB 73.tif
+UI BONUS THUMB 74.tif
+UI BONUS THUMB 75.tif
+UI BONUS THUMB 76.tif
+UI BONUS THUMB 77.tif
+UI BONUS THUMB 78.tif
+UI BONUS THUMB 79.tif
+UI BONUS THUMB 80.tif
+UI BONUS THUMB 81.tif
+UI BONUS THUMB 82.tif
+UI BONUS THUMB 83.tif
+UI BONUS THUMB 84.tif
+UI BONUS THUMB 85.tif
+UI BONUS THUMB 86.tif
+UI BONUS THUMB 87.tif
+UI BONUS THUMB 88.tif
+UI BONUS THUMB 89.tif
+UI BONUS THUMB 90.tif
+UI BONUS THUMB 91.tif
+UI BONUS THUMB 92.tif
+UI BONUS THUMB 93.tif
+UI BONUS THUMB 94.tif
+UI BONUS THUMB 95.tif
+UI BONUS THUMB 96.tif
+UI BONUS THUMB 97.tif
+UI BONUS THUMB 98.tif
+UI BONUS THUMB 99.tif
+UI BONUS THUMB 100.tif
+UI BONUS THUMB NO.tif
+UI BONUS THUMB NO 1.tif
+UI BONUS THUMB NO 2.tif
+UI BONUS THUMB HI.tif
+UI BONUS THUMB PIXAR.tif
+
+# maxX=256 maxY=256 minX=256 minY=256 maxLevels=0 tilable=1 palettize=1 dither=0 k=-4.0 L=0
+PLY0.tif
+PLY1.tif
+PLY2.tif
+PLY3.tif
+PLY4.tif
+PLY5.tif
+PLY6.tif
+PLY7.tif
+PLY8.tif
+PLY9.tif
+PLYB.tif

@@ -16,7 +16,9 @@ void psDebugMessageHandler(RwDebugType, const RwChar* str);
 void iVSync();
 void my_dsc(U16 token);
 void iExceptionMemCrash(const char* location, U32 size, const char* optionalString);
+#if RAT || ROTU
 void iSystemRegisterErrorHandlers(); // UNUSED
+#endif
 void iSystemGetWidthHeight(U32& uWidth, U32& uHeight, bool bPALMode);
 void iSystemInit(U32);
 void iSystemInitGraphics();

@@ -18,6 +18,7 @@ struct xVec2
     xVec2& operator*=(F32 f) { x *= f; y *= f; return *this; }
     xVec2 operator*(F32 f) const { xVec2 temp = *this; temp *= f; return temp; }
     xVec2& operator/=(F32 f) { F32 i = 1.0f / f; x *= i; y *= i; return *this; }
+    xVec2 operator/(F32 f) const { xVec2 temp = *this; temp /= f; return temp; }
     F32 dot(const xVec2& c) const { return x * c.x + y * c.y; }
     F32 length() const { return xsqrt(length2()); }
     F32 length2() const { return x * x + y * y; }
@@ -126,7 +127,7 @@ typedef struct _xMat3x2
     xVec2 right;
     xVec2 up;
     xVec2 pos;
-} xMat3x2;
+} xMat3x2; // GUESSED NAME
 
 template <class T>
 struct basic_rect
@@ -159,7 +160,6 @@ struct basic_rect
         left = x; right = x + w;
         top = y; bottom = y + h;
     }
-
     basic_rect& set_bounds(T left, T top, T right, T bottom)
     {
         x = left; w = right - left;
@@ -224,7 +224,6 @@ inline void xVec2Init(xVec2* v, F32 x, F32 y)
     v->x = x;
     v->y = y;
 }
-
 inline void xVec2Copy(xVec2* dst, const xVec2* src)
 {
     *dst = *src;
@@ -258,7 +257,6 @@ inline F32 xVec2Dist(F32 x1, F32 y1, F32 x2, F32 y2)
     F32 dy = y1 - y2;
     return xsqrt(dx * dx + dy * dy);
 }
-
 inline F32 xVec2Dist2(F32 x1, F32 y1, F32 x2, F32 y2)
 {
     F32 dx = x1 - x2, dy = y1 - y2;
@@ -279,25 +277,57 @@ inline F32 xMath2NearestPointOnLine(F32& Px, F32& Py, F32 Cx, F32 Cy, F32 Ax, F3
     F32 ABy = By - Ay;
     F32 ACx = Cx - Ax;
     F32 ACy = Cy - Ay;
-
     F32 AB_AC = ABx * ACx + ABy * ACy;
     if (AB_AC <= 0.0f) {
         Px = Ax;
         Py = Ay;
         return 0.0f;
     }
-
     F32 AB_AB = ABx * ABx + ABy * ABy;
     if (AB_AC >= AB_AB) {
         Px = Bx;
         Py = By;
         return 1.0f;
     }
-
     F32 t = AB_AC / AB_AB;
     Px = Ax + ABx * t;
     Py = Ay + ABy * t;
     return t;
+}
+
+#if INCREDIBLES
+inline F32 xMath2NearestPointOnLine(F32 Cx, F32 Cy, F32 Ax, F32 Ay, F32 Bx, F32 By)
+{
+    F32 ABx = Bx - Ax;
+    F32 ABy = By - Ay;
+    F32 ACx = Cx - Ax;
+    F32 ACy = Cy - Ay;
+
+    F32 AB_AC = ABx * ACx + ABy * ACy;
+    if (AB_AC <= 0.0f) {
+        return 0.0f;
+    }
+
+    F32 AB_AB = ABx * ABx + ABy * ABy;
+    if (AB_AC >= AB_AB) {
+        return 1.0f;
+    }
+
+    return AB_AC / AB_AB;
+}
+#endif
+
+inline F32 xMath2DistancePointToLine(F32& Px, F32& Py, F32 Cx, F32 Cy, F32 Ax, F32 Ay, F32 Bx, F32 By)
+{
+    xMath2NearestPointOnLine(Px, Py, Cx, Cy, Ax, Ay, Bx, By);
+    F32 dx = Px - Cx;
+    F32 dy = Py - Cy;
+    return xsqrt(dx * dx + dy * dy);
+}
+
+inline F32 xMath2DistancePointToLine(xVec2& P, const xVec2& C, const xVec2& A, const xVec2& B)
+{
+    return xMath2DistancePointToLine(P.x, P.y, C.x, C.y, A.x, A.y, B.x, B.y);
 }
 
 #endif

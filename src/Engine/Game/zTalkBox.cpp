@@ -20,7 +20,9 @@
 #include "zEvent.h"
 #include "zGame.h"
 #include "zMusic.h"
+#if RAT || ROTU
 #include "zNPCBaseIN2.h"
+#endif
 #include "zOtherAsset.h"
 #include "zPlayer.h"
 #include "zScene.h"
@@ -28,6 +30,13 @@
 #if ROTU
 #include "xSpacePartitionTree.h"
 #endif
+#if INCREDIBLES
+#include "zGlobals.h"
+#include "zMain.h"
+#include "zNPC.h"
+#endif
+
+#include "decomp.h"
 
 struct ztalkbox::asset_type : xDynAsset
 {
@@ -156,7 +165,6 @@ struct sound_context
     U8 anim;
     U8 pad[3];
 };
-
 struct teleport_context
 {
     bool use_loc;
@@ -164,18 +172,15 @@ struct teleport_context
     xVec3 loc;
     F32 yaw;
 };
-
 struct TriggerPadsContext
 {
     U32 triggerPadTalkBoxID;
     U8 triggerPads;
 };
-
 class state_type
 {
 public:
     state_enum type;
-
     state_type(state_enum type) : type(type) {}
     virtual void start() {}
     virtual void stop() {}
@@ -203,7 +208,11 @@ struct shared_type
     ztalkbox::callback* cb;
     fixed_queue<trigger_pair, 32> triggered;
     F32 volume;
+#if RAT || ROTU
     zNPC::zNPCBaseIN2* speak_npc;
+#else
+    zNPC::base* speak_npc;
+#endif
     U32 speak_player;
 };
 
@@ -212,6 +221,7 @@ shared_type shared;
 inline U32& pad_pressed()
 {
     if ((shared.permit & 0x2) && shared.active && shared.active->flag.visible) {
+#if RAT || ROTU
         S32 j;
         for (j = 0; j < k_XPAD_MAX; j++) {
             if (xTRCPadIsPort(j, TRC_PadActive)) {
@@ -219,6 +229,9 @@ inline U32& pad_pressed()
             }
         }
         return mPad[j].pressed;
+#else
+        return globals.pad0->pressed;
+#endif
     }
 
     static U32 zero;
@@ -232,8 +245,10 @@ void speak_stop()
         zEntEvent(shared.speak_npc, eEventNPCSpeakStop);
         shared.speak_npc = NULL;
     }
-
     if (shared.speak_player) {
+#if !RAT && !ROTU
+        ZPLAYER->SpeakStop();
+#endif
         shared.speak_player = 0;
     }
 }
@@ -249,7 +264,51 @@ void trigger(U32 event)
         zEntEvent(shared.active, shared.active, event);
 }
 
-void trigger_pads(U32 pressed); // UNUSED
+void trigger_pads(U32 pressed)
+{
+    if (pressed & k_XPAD_UP) {
+        trigger(eEventPadPressUp);
+    }
+    if (pressed & k_XPAD_DOWN) {
+        trigger(eEventPadPressDown);
+    }
+    if (pressed & k_XPAD_LEFT) {
+        trigger(eEventPadPressLeft);
+    }
+    if (pressed & k_XPAD_RIGHT) {
+        trigger(eEventPadPressRight);
+    }
+    if (pressed & k_XPAD_START) {
+        trigger(eEventPadPressStart);
+    }
+    if (pressed & k_XPAD_SELECT) {
+        trigger(eEventPadPressSelect);
+    }
+    if (pressed & k_XPAD_R1) {
+        trigger(eEventPadPressR1);
+    }
+    if (pressed & k_XPAD_R2) {
+        trigger(eEventPadPressR2);
+    }
+    if (pressed & k_XPAD_L1) {
+        trigger(eEventPadPressL1);
+    }
+    if (pressed & k_XPAD_L2) {
+        trigger(eEventPadPressL2);
+    }
+    if (pressed & k_XPAD_A) {
+        trigger(eEventPadPressX);
+    }
+    if (pressed & k_XPAD_B) {
+        trigger(eEventPadPressO);
+    }
+    if (pressed & k_XPAD_C) {
+        trigger(eEventPadPressTriangle);
+    }
+    if (pressed & k_XPAD_D) {
+        trigger(eEventPadPressSquare);
+    }
+}
 
 void flush_triggered()
 {
@@ -279,7 +338,6 @@ bool read_bool(const substr& s, bool def)
         { "f", 1 },
         { "off", 3 }
     };
-
     if (def) {
         for (size_t i = 0; i < ARRAY_LENGTH(negative); i++)
             if (icompare(s, negative[i]) == 0) return false;
@@ -349,14 +407,11 @@ void parse_tag_auto_wait(xtextbox::jot& j, const xtextbox&, const xtextbox& ctb,
 {
     if (!shared.active) return;
     if (&shared.active->dialog_box->tb != &ctb) return;
-
     wait_context& c = *(wait_context*)j.context;
     j.context_size = sizeof(wait_context);
-
     xtextbox::tag_entry_list el = xtextbox::read_tag(ti.tag);
     xASSERT_L(476, el.size > 0);
     xASSERT_L(477, icompare(el.entries[0].name, substr::create("auto_wait", 9)) == 0);
-
     const xtextbox::tag_entry& e = el.entries[0];
     if (e.op == '=' && e.args_size && !read_bool(*e.args, true)) {
         c.reset_type();
@@ -365,7 +420,6 @@ void parse_tag_auto_wait(xtextbox::jot& j, const xtextbox&, const xtextbox& ctb,
         el.size--; el.entries++;
         load_wait_context(c, el);
     }
-
     shared.auto_wait = c;
 }
 
@@ -373,7 +427,6 @@ void reset_tag_auto_wait(xtextbox::jot& j, const xtextbox&, const xtextbox& ctb,
 {
     if (!shared.active) return;
     if (&shared.active->dialog_box->tb != &ctb) return;
-
     wait_context& c = *(wait_context*)j.context;
     j.context_size = sizeof(wait_context);
     reset_auto_wait();
@@ -391,9 +444,7 @@ void parse_tag_signal(xtextbox::jot& j, const xtextbox&, const xtextbox& ctb, co
     if (!shared.active) return;
     if (&shared.active->dialog_box->tb != &ctb)
         return;
-
     xASSERT_LE_L(513, sizeof(signal_context), sizeof(j.context));
-
     signal_context& c = *(signal_context*)&j.context;
     c.flags = 0;
 
@@ -401,11 +452,9 @@ void parse_tag_signal(xtextbox::jot& j, const xtextbox&, const xtextbox& ctb, co
     xtextbox::tag_entry_list el = xtextbox::read_tag(ti.tag);
     xASSERT_L(519, el.size > 0);
     xASSERT_L(520, icompare(el.entries[0].name, substr::create("signal", 6)) == 0);
-
     e = &el.entries[0];
     if (e->op != ':')
         return;
-
     S32 v[20];
     size_t r = xtextbox::read_list(*e, v, 20);
     if (!r) c.flags = 0x7fffffff;
@@ -417,7 +466,6 @@ void parse_tag_signal(xtextbox::jot& j, const xtextbox&, const xtextbox& ctb, co
     }
 
     el.entries++; el.size--;
-
     e = xtextbox::find_entry(el, substr::create("need", 4));
     if (e && !(e->op == '=' && e->args_size && read_bool(*e->args, true)))
         c.flags |= 0x80000000;
@@ -449,16 +497,12 @@ bool trigger_signal(const xtextbox::jot& j)
         eEventTalkBox_OnSignal18,
         eEventTalkBox_OnSignal19
     };
-
     const signal_context& c = *(const signal_context*)&j.context;
     if (shared.quitting && !(c.flags & 0x80000000)) return true;
-
     for (size_t i = 0; i < ARRAY_LENGTH(signals); i++) {
         if (c.flags & (1 << i)) trigger(signals[i]);
     }
-
     if (shared.cb) shared.cb->on_signal(c.flags & 0x7fffffff);
-
     return true;
 }
 
@@ -479,7 +523,6 @@ void parse_tag_sound(xtextbox::jot& j, const xtextbox&, const xtextbox& ctb, con
 {
     if (!shared.active) return;
     if (&shared.active->dialog_box->tb != &ctb) return;
-
     sound_context& c = *(sound_context*)j.context;
     j.context_size = sizeof(sound_context);
 
@@ -532,7 +575,6 @@ void reset_tag_sound(xtextbox::jot& j, const xtextbox&, const xtextbox& ctb, con
 {
     if (!shared.active) return;
     if (&shared.active->dialog_box->tb != &ctb) return;
-
     sound_context& c = *(sound_context*)j.context;
     j.context_size = sizeof(sound_context);
     c.soundgroup = (xSndGroupHandle)-1;
@@ -560,21 +602,25 @@ bool trigger_sound(const xtextbox::jot& j)
     case sound_context::ACTION_PUSH:
     default:
         if (c.soundgroup == (xSndGroupHandle)-1) return true;
-
         xASSERT_L(705, shared.active != 0);
-
         F32 fVolume = shared.volume * MAX(c.volume.left, c.volume.right);
         shared.sounds.play(c.soundgroup, 0, NULL, NULL, NULL, &fVolume, NULL);
-
         ztalkbox& talk = *shared.active;
+#if RAT || ROTU
         zNPC::zNPCBaseIN2* npc = NULL;
+#else
+        zNPC::base* npc = NULL;
+#endif
         xEnt* player = NULL;
-
         switch (c.speaker) {
         case 0:
             break;
         case 1:
+#if RAT || ROTU
             player = CURPLAYERS[0];
+#else
+            player = ZPLAYER;
+#endif
             break;
         case 2:
             npc = talk.npc;
@@ -582,8 +628,13 @@ bool trigger_sound(const xtextbox::jot& j)
         default:
             xBase* obj = zSceneFindObject(c.speaker);
             if (obj) {
+#if RAT || ROTU
                 if (obj->baseType == eBaseTypeNPC) npc = (zNPC::zNPCBaseIN2*)obj;
                 else if (obj->baseType == eBaseTypePlayer) player = CURPLAYERS[0];
+#else
+                if (obj->baseType == eBaseTypeNPC) npc = (zNPC::base*)obj;
+                else if (obj->baseType == eBaseTypePlayer) player = ZPLAYER;
+#endif
             }
             break;
         }
@@ -593,6 +644,9 @@ bool trigger_sound(const xtextbox::jot& j)
             zEntEvent(NULL, npc, eEventNPCSpeakStart, params, NULL, c.soundgroup);
             shared.speak_npc = npc;
         } else if (player) {
+#if !RAT && !ROTU
+            ZPLAYER->SpeakStart(c.soundgroup, c.anim - 1);
+#endif
             shared.speak_player = 1;
         }
         break;
@@ -604,11 +658,9 @@ bool trigger_sound(const xtextbox::jot& j)
 void parse_tag_pause(xtextbox::jot&, const xtextbox&, const xtextbox&, const xtextbox::split_tag&)
 {
 }
-
 void reset_tag_pause(xtextbox::jot&, const xtextbox&, const xtextbox&, const xtextbox::split_tag&)
 {
 }
-
 bool trigger_pause(const xtextbox::jot&)
 {
     return true;
@@ -619,17 +671,14 @@ void parse_tag_allow_quit(xtextbox::jot& j, const xtextbox&, const xtextbox&, co
     bool& c = *(bool*)&j.context;
     c = ti.action.size != 1 || ti.action.text[0] != '=' || read_bool(ti.value, true);
 }
-
 void reset_tag_allow_quit(xtextbox::jot& j, const xtextbox&, const xtextbox& ctb, const xtextbox::split_tag&)
 {
     if (!shared.active) return;
     if (&shared.active->dialog_box->tb != &ctb) return;
-
     bool& c = *(bool*)&j.context;
     xASSERT_L(792, shared.active->asset != 0);
     c = shared.active->asset->allow_quit != 0;
 }
-
 bool trigger_allow_quit(const xtextbox::jot& j)
 {
     shared.allow_quit = j.context != 0;
@@ -639,24 +688,19 @@ bool trigger_allow_quit(const xtextbox::jot& j)
 void parse_tag_teleport(xtextbox::jot& j, const xtextbox&, const xtextbox&, const xtextbox::split_tag& ti)
 {
     if (!shared.active) return;
-
     teleport_context& c = *(teleport_context*)j.context;
     U32 id = shared.active->asset->teleport;
     bool value_used = (ti.action.size == 1 && ti.action.text[0] == ':') && ti.value.size;
     if (value_used) id = xStrHash(ti.value.text, ti.value.size);
-
     if (!id) return;
-
     c.use_loc = c.use_yaw = false;
 
     xDynAsset* a = (xDynAsset*)xSTFindAsset(id);
     xASSERT_FMT_L(817, a != 0, "Talk Box %s - Cannot find teleport asset: %.*s",
-                  xSTAssetName((void*)shared.active->asset), value_used ? ti.value.size : 100,
-                  value_used ? ti.value.text : xSTAssetName(id));
+                  xSTAssetName((void*)shared.active->asset), value_used ? ti.value.size : 100, value_used ? ti.value.text : xSTAssetName(id));
     if (!a) {
         return;
     }
-
     if (a->type == xStrHash(location_asset::type_name())) {
         location_asset& ta = *(location_asset*)a;
         c.use_loc = true;
@@ -669,33 +713,37 @@ void parse_tag_teleport(xtextbox::jot& j, const xtextbox&, const xtextbox&, cons
         c.yaw = DEG2RAD(ta.yaw);
     } else {
         xFAIL_FMT_L(840, "Talk Box %s - Teleport asset is not a valid type: %.*s",
-                    xSTAssetName((void*)shared.active->asset), value_used ? ti.value.size : 100,
-                    value_used ? ti.value.text : xSTAssetName(id));
+                    xSTAssetName((void*)shared.active->asset), value_used ? ti.value.size : 100, value_used ? ti.value.text : xSTAssetName(id));
     }
 
     j.context_size = sizeof(teleport_context);
 }
-
 void move_player(const xVec3& loc)
 {
+#if RAT || ROTU
     xVec3& oloc1 = *(xVec3*)&CURPLAYERS[0]->model->Mat->pos;
     xVec3& oloc2 = CURPLAYERS[0]->frame->mat.pos;
+#else
+    xVec3& oloc1 = *(xVec3*)&ZPLAYER->model->Mat->pos;
+    xVec3& oloc2 = ZPLAYER->frame->mat.pos;
+#endif
     oloc1 = oloc2 = loc;
 }
-
 void turn_player(F32 yaw)
 {
+#if RAT || ROTU
     xMat4x3& mat = *(xMat4x3*)CURPLAYERS[0]->model->Mat;
+#else
+    xMat4x3& mat = *(xMat4x3*)ZPLAYER->model->Mat;
+#endif
     xVec3 ypr;
     xMat3x3GetEuler(&mat, &ypr);
     ypr.x = yaw;
     xMat3x3Euler(&mat, &ypr);
 }
-
 bool trigger_teleport(const xtextbox::jot& j)
 {
     if (j.context_size != sizeof(teleport_context)) return true;
-
     const teleport_context& c = *(const teleport_context*)j.context;
     if (c.use_loc) move_player(c.loc);
     if (c.use_yaw) turn_player(c.yaw);
@@ -707,34 +755,41 @@ void parse_tag_trap(xtextbox::jot& j, const xtextbox&, const xtextbox&, const xt
     bool& c = *(bool*)&j.context;
     c = ti.action.size != 1 || ti.action.text[0] != '=' || read_bool(ti.value, true);
 }
-
 void reset_tag_trap(xtextbox::jot& j, const xtextbox&, const xtextbox& ctb, const xtextbox::split_tag&)
 {
     if (!shared.active) return;
     if (&shared.active->dialog_box->tb != &ctb) return;
-
     bool& c = *(bool*)&j.context;
     xASSERT_L(879, shared.active->asset != 0);
     c = shared.active->asset->trap != 0;
 }
 
+#if RAT || ROTU
 bool trigger_trap(const xtextbox::jot&)
 {
     return true;
 }
+#else
+bool trigger_trap(const xtextbox::jot& j)
+{
+    if (j.context) {
+        zPlayerControlOff(CONTROL_OWNER_TALK_BOX);
+    } else {
+        zPlayerControlOn(CONTROL_OWNER_TALK_BOX);
+    }
+    return true;
+}
+#endif
 
 void parse_tag_wait(xtextbox::jot& j, const xtextbox&, const xtextbox& ctb, const xtextbox::split_tag& ti)
 {
     if (!shared.active) return;
     if (&shared.active->dialog_box->tb != &ctb) return;
-
     wait_context& c = *(wait_context*)j.context;
     j.context_size = sizeof(wait_context);
-
     xtextbox::tag_entry_list el = xtextbox::read_tag(ti.tag);
     xASSERT_L(900, el.size > 0);
     xASSERT_L(901, icompare(el.entries[0].name, substr::create("wait", 4)) == 0);
-
     if (el.size == 1 && el.entries[0].args_size == 0) c = shared.auto_wait;
     else load_wait_context(c, el);
 }
@@ -743,7 +798,6 @@ bool trigger_wait(const xtextbox::jot& j)
 {
     const wait_context& c = *(const wait_context*)j.context;
     if (shared.quitting && shared.allow_quit && !c.need) return true;
-
     shared.wait = c;
     return false;
 }
@@ -767,7 +821,6 @@ void parseTagShow(xtextbox::jot& j, const xtextbox&, const xtextbox&, const xtex
     if (splitTag.action.size != 1 || splitTag.action.text[0] != ':' || splitTag.value.size == 0) {
         return;
     }
-
     U32* id = (U32*)j.context;
     *id = xStrHash(splitTag.value.text, splitTag.value.size);
     j.context_size = sizeof(U32);
@@ -835,7 +888,6 @@ void parseTagResetHide(xtextbox::jot& j, const xtextbox&, const xtextbox&, const
     if (splitTag.action.size != 1 || splitTag.action.text[0] != ':' || splitTag.value.size == 0) {
         return;
     }
-
     U32* id = (U32*)j.context;
     *id = xStrHash(splitTag.value.text, splitTag.value.size);
     j.context_size = sizeof(U32);
@@ -858,7 +910,11 @@ xtextbox::tag_type new_tags[] = {
 
 size_t new_tags_size = ARRAY_LENGTH(new_tags);
 
+#if IN_JUL19
+F32 music_fade = 0.3f;
+#else
 F32 music_fade = gDialogueMusicLevel;
+#endif
 F32 music_fade_delay = 0.5f;
 
 void start_audio_effect(ztalkbox& e)
@@ -894,7 +950,6 @@ void deactivate()
 {
     stop_audio_effect();
     if (!shared.active) return;
-
     ztalkbox& e = *shared.active;
     if (e.prompt_box) e.prompt_box->deactivate();
     shared.active = NULL;
@@ -916,30 +971,23 @@ inline bool is_wait_jot(const xtextbox::jot& j)
     return j.tag && j.tag->parse_tag == parse_tag_wait;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 inline bool is_wait_jot(S32 index)
 {
     xASSERT((index > 0) && (index < (int)shared.lt.jots_size()));
+#if RAT || ROTU
     return is_wait_jot(shared.lt.get_jot(index));
+#else
+    return is_wait_jot(shared.lt.jots()[index]);
+#endif
 }
 
-// UNUSED: needed to match (speculative code)
-void update_page()
-{
-    const xtextbox& tb = shared.active->dialog_box->tb;
-    S32 size;
-    S32 jots_size = shared.lt.jots_size();
-    shared.begin_jot = shared.end_jot;
-    tb.yextent(tb.bounds.h, size, shared.lt, shared.begin_jot, -1);
-    if (size == 0 && jots_size > shared.begin_jot) {
-        size = 1;
-    }
+void update_page(); // UNUSED
 
-    shared.page_end_jot = shared.begin_jot + size;
-    if (!is_wait_jot(shared.page_end_jot - 1)) {
-        shared.wait = shared.auto_wait;
-    }
-}
+DECOMP_FORCEBLOCK((S32 index) {
+    shared.lt.jots_size();
+    is_wait_jot(index);
+})
 
 void update_prompts()
 {
@@ -956,7 +1004,6 @@ void update_prompts()
             message = queries[shared.wait.query];
         } else
             message = active.prompt.noskip;
-
         if (message) {
             active.prompt_box->set_text(message);
             if (active.flag.visible)
@@ -965,7 +1012,6 @@ void update_prompts()
             active.prompt_box->deactivate();
         }
     }
-
     if (active.quit_box) {
         if (shared.allow_quit && active.prompt.quit) {
             active.quit_box->set_text(active.prompt.quit);
@@ -989,12 +1035,10 @@ void hide_prompts()
     if (active.quit_box) active.quit_box->deactivate();
 }
 
-typedef bool(*trigger_callback)(const xtextbox::jot&);
-
+typedef bool(*trigger_callback)(const xtextbox::jot&); // GUESSED NAME
 inline bool trigger_jot(const xtextbox::jot& j)
 {
     if (!j.tag) return true;
-
     trigger_callback trigger = (trigger_callback)j.tag->context;
     if (trigger) return trigger(j);
     return true;
@@ -1003,14 +1047,17 @@ inline bool trigger_jot(const xtextbox::jot& j)
 inline bool trigger_jot(S32 index)
 {
     xASSERT_L(1231, (index >= 0) && (index <= (int)shared.lt.jots_size()));
+#if RAT || ROTU
     return trigger_jot(shared.lt.get_jot(index));
+#else
+    return trigger_jot(shared.lt.jots()[index]);
+#endif
 }
 
 class start_state_type : public state_type
 {
 public:
     start_state_type() : state_type(STATE_START) {}
-
     virtual void start()
     {
         shared.begin_jot = shared.end_jot = shared.page_end_jot = 0;
@@ -1018,7 +1065,6 @@ public:
         shared.wait.type.time = true;
         shared.wait.delay = 0.0f;
     }
-
     virtual void stop() {}
 
     virtual state_enum update(xScene&, F32)
@@ -1031,7 +1077,6 @@ class next_state_type : public state_type
 {
 public:
     next_state_type() : state_type(STATE_NEXT) {}
-
     virtual void start()
     {
         if (shared.end_jot == shared.page_end_jot) {
@@ -1049,14 +1094,20 @@ public:
             if (!trigger_jot(shared.end_jot++)) break;
 
         if (shared.end_jot == shared.page_end_jot) {
+#if RAT || ROTU
             const xtextbox::jot* prev = &shared.lt.get_jot(shared.end_jot - 1);
             if (prev->flag.page_break && shared.end_jot - 1 > shared.begin_jot) {
                 prev = &shared.lt.get_jot(shared.end_jot - 2);
             }
+#else
+            const xtextbox::jot* prev = shared.lt.jots() + shared.end_jot - 1;
+            if (prev->flag.page_break && shared.end_jot - 1 > shared.begin_jot) {
+                prev--;
+            }
+#endif
             if (!is_wait_jot(*prev)) shared.wait = shared.auto_wait;
         }
     }
-
     virtual void stop() {}
 
     virtual state_enum update(xScene&, F32)
@@ -1072,13 +1123,11 @@ class wait_state_type : public state_type
 {
 public:
     wait_state_type() : state_type(STATE_WAIT) {}
-
     virtual void start()
     {
         answer_yes = false;
         update_prompts();
     }
-
     virtual void stop()
     {
         if (shared.wait.type.prompt && shared.wait.query == Q_YESNO) {
@@ -1089,7 +1138,6 @@ public:
         shared.wait.delay = 0.0f;
         shared.wait.need = 0;
     }
-
     virtual state_enum update(xScene&, F32 dt)
     {
         U32& pressed = pad_pressed();
@@ -1143,15 +1191,12 @@ public:
 
         return STATE_WAIT;
     }
-
     bool answer_yes;
 };
-
 class stop_state_type : public state_type
 {
 public:
     stop_state_type() : state_type(STATE_STOP) {}
-
     virtual void start() {}
     virtual void stop() {}
 
@@ -1164,11 +1209,13 @@ public:
 inline void stop()
 {
     if (!shared.state) return;
-
     xASSERT_L(1459, shared.active != 0);
     shared.state->stop();
     hide_prompts();
     shared.active->MasterTellSlaves(0);
+#if !RAT && !ROTU
+    zPlayerControlOn(CONTROL_OWNER_TALK_BOX);
+#endif
     trigger(eEventTalkBox_OnStop);
     if (shared.cb) shared.cb->on_stop();
     shared.state = NULL;
@@ -1180,7 +1227,6 @@ inline void stop()
 void stop_wait(ztalkbox& e, const F32* args, size_t args_size)
 {
     if (shared.active != &e) return;
-
     U32 mask = 0;
     for (size_t i = 0; i < args_size; i++) {
         xASSERT_L(1481, args != 0);
@@ -1188,7 +1234,6 @@ void stop_wait(ztalkbox& e, const F32* args, size_t args_size)
         if (v && v < 32)
             mask |= 1 << v;
     }
-
     if (!mask) mask = 0xffffffff;
     e.stop_wait(mask);
 }
@@ -1203,7 +1248,9 @@ void cb_dispatch(xBase*, xBase* to, U32 event, const F32* argf, xBase*, U32)
 
     switch (event) {
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
     case eEventSceneEnd:
         e.reset();
         break;
@@ -1237,12 +1284,21 @@ void cb_dispatch(xBase*, xBase* to, U32 event, const F32* argf, xBase*, U32)
     case eEventClearText:
         e.clear_text();
         break;
+#if RAT || ROTU
     case eEventPadPressX:
     case eEventPadPressSquare:
     case UNUSED_eEventOpenTBox:
     case UNUSED_eEventCloseTBox:
     case eEventTalkBox_OnSignal10:
     case eEventTalkBox_OnSignal11:
+#else
+    case eEventPadPressRight:
+    case eEventPadPressLeft:
+    case UNUSED_eEventOpenTBox:
+    case UNUSED_eEventCloseTBox:
+    case eEventTalkBox_OnSignal18:
+    case eEventTalkBox_OnSignal19:
+#endif
     case eEventTalkBox_OnStart:
     case eEventTalkBox_OnYes:
     case eEventTalkBox_OnNo:
@@ -1255,10 +1311,8 @@ void cb_dispatch(xBase*, xBase* to, U32 event, const F32* argf, xBase*, U32)
 const char* load_text(U32 id)
 {
     if (!id) return NULL;
-
     const char* text = xTextFindString(id);
     if (text == NULL) return NULL;
-
     return text;
 }
 
@@ -1271,27 +1325,24 @@ void ztalkbox::load(const asset_type& a)
     asset = &a;
     eventFunc = cb_dispatch;
     if (linkCount) link = (const xLinkAsset*)(&a + 1);
-
     dialog_box = (ztextbox*)zSceneFindObject(a.dialog_box);
-    xASSERT_FMT_L(1609, dialog_box != 0, "Talk Box %s - Cannot find dialog_box widget: %s", xSTAssetName((void*)&a),
-                  xSTAssetName(a.dialog_box));
-    xASSERT_FMT_L(1612, dialog_box->baseType == eBaseTypeTextBox, "Talk Box %s - dialog_box widget is not a text_box: %s",
+    xASSERT_FMT_L(1609, dialog_box != 0, "Talk Box %s - Cannot find dialog_box widget: %s",
                   xSTAssetName((void*)&a), xSTAssetName(a.dialog_box));
+    xASSERT_FMT_L(1612, dialog_box->baseType == eBaseTypeTextBox,
+                  "Talk Box %s - dialog_box widget is not a text_box: %s", xSTAssetName((void*)&a), xSTAssetName(a.dialog_box));
 
     if (!a.prompt_box) prompt_box = NULL;
     else {
         prompt_box = (ztextbox*)zSceneFindObject(a.prompt_box);
         xASSERT_FMT_L(1619, (prompt_box == 0) || (prompt_box->baseType == eBaseTypeTextBox),
-                      "Talk Box %s - prompt_box widget is not a text_box: %s", xSTAssetName((void*)&a),
-                      xSTAssetName(a.prompt_box));
+                      "Talk Box %s - prompt_box widget is not a text_box: %s", xSTAssetName((void*)&a), xSTAssetName(a.prompt_box));
     }
 
     if (!a.quit_box) quit_box = NULL;
     else {
         quit_box = (ztextbox*)zSceneFindObject(a.quit_box);
         xASSERT_FMT_L(1627, (quit_box == 0) || (quit_box->baseType == eBaseTypeTextBox),
-                      "Talk Box %s - quit_box widget is not a text_box: %s", xSTAssetName((void*)&a),
-                      xSTAssetName(a.quit_box));
+                      "Talk Box %s - quit_box widget is not a text_box: %s", xSTAssetName((void*)&a), xSTAssetName(a.quit_box));
     }
 
     prompt.skip = load_text(a.prompt.skip);
@@ -1335,7 +1386,6 @@ void ztalkbox::set_text(const char* s)
 void ztalkbox::set_text(U32 id)
 {
     if (!id) return;
-
     const char* text = xTextFindString(id);
     if (!text) clear_text();
     else set_text(text);
@@ -1351,7 +1401,6 @@ void ztalkbox::add_text(const char* s)
 void ztalkbox::add_text(U32 id)
 {
     if (!id) return;
-
     const char* text = xTextFindString(id);
     if (text)
         add_text(text);
@@ -1362,21 +1411,36 @@ void ztalkbox::clear_text()
     set_text((const char*)NULL);
 }
 
+#if RAT || ROTU
 void ztalkbox::start_talk(const char* s, callback* cb, zNPC::zNPCBaseIN2* npc)
+#else
+void ztalkbox::start_talk(const char* s, callback* cb, zNPC::base* npc)
+#endif
 {
     this->npc = npc;
 
     xASSERT_L(1737, asset != 0);
     stop_talk();
-    xSndMgrStopSounds(2, false, false);
-    xSndMgrStopSounds(3, false, false);
+#if RAT || ROTU
+    xSndMgrStopSounds(2, false);
+    xSndMgrStopSounds(3, false);
+#else
+    xSndMgrStopSounds(2);
+#endif
     activate(*this);
-
     shared.cb = cb;
     shared.wait_event_mask = 0;
     reset_auto_wait();
     shared.allow_quit = asset->allow_quit != 0;
     shared.quitting = false;
+
+#if !RAT && !ROTU
+    if (asset->trap) {
+        zPlayerControlOff(CONTROL_OWNER_TALK_BOX);
+    } else {
+        zPlayerControlOn(CONTROL_OWNER_TALK_BOX);
+    }
+#endif
 
     MasterTellSlaves(1);
     update_prompts();
@@ -1393,7 +1457,11 @@ void ztalkbox::start_talk(const char* s, callback* cb, zNPC::zNPCBaseIN2* npc)
     shared.state->start();
 }
 
+#if RAT || ROTU
 void ztalkbox::start_talk(U32 text_id, callback* cb, zNPC::zNPCBaseIN2* npc)
+#else
+void ztalkbox::start_talk(U32 text_id, callback* cb, zNPC::base* npc)
+#endif
 {
     if (!text_id) {
         start_talk((const char*)NULL, cb, npc);
@@ -1499,25 +1567,28 @@ void ztalkbox::load(xBase& data, xDynAsset& asset, size_t asset_size)
 void ztalkbox::update_all(xScene& s, F32 dt)
 {
     if (zGameIsPaused()) return;
-
     while (shared.state) {
         shared.delay_events = true;
         state_enum newtype = shared.state->update(s, dt);
         if (newtype == shared.state->type) break;
-
         shared.state->stop();
         if (newtype == STATE_INVALID) { stop(); break; }
-
         shared.state = shared.states[newtype];
         shared.state->start();
         shared.delay_events = false;
         flush_triggered();
     }
-
     if (shared.state && shared.active) {
         ztalkbox& talk = *shared.active;
         xASSERT_L(1930, talk.asset != 0);
         trigger_pads_enum tp = (trigger_pads_enum)talk.triggerPads;
+#if !RAT && !ROTU
+        if ((tp == TP_ACTIVE && !globals.player.ControlOff) ||
+            (tp == TP_TRAPPED && globals.player.ControlOff) ||
+            tp == TP_FORCED_ACTIVE) {
+            trigger_pads(pad_pressed());
+        }
+#endif
     }
 
     shared.delay_events = false;
@@ -1550,6 +1621,11 @@ void ztalkbox::reset_all()
     shared.lt.clear();
     shared.speak_npc = NULL;
     shared.speak_player = 0;
+}
+
+ztalkbox* ztalkbox::get_active()
+{
+    return shared.active;
 }
 
 static xBase* end_conversation_callback(ztalkbox* box, zScene*, void*)

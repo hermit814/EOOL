@@ -53,11 +53,15 @@ void xHierarchyBoundDraw(const xHierarchyBound* bound, U8 mR, U8 mG, U8 mB, U8 m
 void xHierarchyBoundUpdate(xHierarchyBound* bound, const RwMatrix* mats); // UNUSED
 bool xHierarchyBoundTest(const xHierarchyBound* bound, const xSphere* sphere, U16* boundUserData, xIsect* isect, S8* subsphere); // UNUSED
 bool xHierarchyBoundTest(const xHierarchyBound* bound, const xSphereList* spheres, U16* boundUserData, U16* sphereUserData, xIsect* isect, S8* subsphere); // UNUSED
-bool xHierarchyBoundTest(const xHierarchyBound* bound, const xRay3* testRay, U16* boundUserData, xIsect* isect, S8* subsphere); // UNUSED
+bool xHierarchyBoundTest(const xHierarchyBound* bound, const xRay3* testRay, U16* boundUserData, xIsect* isect, S8* subsphere);
 bool xHierarchyBoundTest(const xHierarchyBound* bound, const xBox* box, U16* boundUserData, xIsect* isect, S8* subsphere); // UNUSED
 bool xHierarchyBoundTest(const xHierarchyBound* bound, const xBox* box, const xMat4x3* mat, U16* boundUserData, xIsect* isect, S8* subsphere); // UNUSED
 bool xHierarchyBoundTest(const xHierarchyBound* bound, const xBound* testBound, U16* boundUserData, xIsect* isect, S8* subsphere); // UNUSED
+#if RAT || ROTU
 bool xHierarchyBoundTest(const xHierarchyBound* bound, xSweptSphere* sphere, U16* boundUserData, S8* subsphere, bool skipMasterCheck);
+#else
+bool xHierarchyBoundTest(const xHierarchyBound* bound, xSweptSphere* sphere, U16* boundUserData, S8* subsphere);
+#endif
 
 inline void xHierarchyBoundClear(xHierarchyBound* bound)
 {

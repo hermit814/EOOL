@@ -19,7 +19,9 @@ public:
 #endif
 
     activity_data* activity;
+#if RAT || ROTU
     xEnt* ent;
+#endif
 #if DEBUG || RELEASE
     debug_info* debug;
 #endif

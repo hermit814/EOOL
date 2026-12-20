@@ -19,6 +19,8 @@
 #include "xSpacePartitionTree.h"
 #endif
 
+#include "decomp.h"
+
 #include <string.h>
 
 #define MAX_MAPPER 20
@@ -126,12 +128,10 @@ static void zSurfaceInitDefaultSurface()
 {
     memset(&sDefaultSurfaceAsset, 0, sizeof(sDefaultSurfaceAsset));
     memset(&sDefaultSurfaceProps, 0, sizeof(sDefaultSurfaceProps));
-
     sDefaultSurface.friction = 1.0f;
     sDefaultSurface.state = 0;
     sDefaultSurface.moprops = &sDefaultSurfaceProps;
     sDefaultSurfaceProps.asset = &sDefaultSurfaceAsset;
-
     sDefaultSurfaceAsset.game_damage_type = 0;
     sDefaultSurfaceAsset.game_sticky = 0;
     sDefaultSurfaceAsset.game_damage_flags = 0;
@@ -210,7 +210,6 @@ xSurface* zSurfaceGetSurface(U32 oid, void* optr, xModelInstance* mptr)
     } else {
         surf = zSurfaceGetSurface(oid);
     }
-
     if (surf) {
         return surf;
     }
@@ -268,7 +267,7 @@ xSurface* zSurfaceGetSurface(const xCollis* coll)
     return pDefaultSurface;
 }
 
-// UNUSED: needed to match (code from TSSM GC, BFBB GC)
+// UNUSED (code from TSSM GC, BFBB GC)
 U32 zSurfaceGetSlide(const xSurface* surf)
 {
     xASSERT(surf);
@@ -289,11 +288,10 @@ bool zSurfaceOutOfBounds(const xSurface& s)
         xASSERT_L(358, a);
         return (a->phys_flags & k_ZSURFASSETBASE_OOB) != 0;
     }
-
     return false;
 }
 
-// UNUSED: needed to match (code from TSSM GC, BFBB GC)
+// UNUSED (code from TSSM GC, BFBB GC)
 F32 zSurfaceGetSlideStartAngle(const xSurface* surf)
 {
     xASSERT(surf);
@@ -316,7 +314,6 @@ S32 zSurfaceGetDamageType(const xSurface* surf)
         xASSERT_L(409, sass);
         return sass->game_damage_type;
     }
-
     return 0;
 }
 
@@ -329,22 +326,12 @@ U32 zSurfaceGetStandOn(const xSurface* surf)
         xASSERT_L(448, sass);
         return !(sass->phys_flags & k_ZSURFASSETBASE_NOSTAND);
     }
-
     return 1;
 }
 
-// UNUSED: needed to match (speculative code)
-void zSurfaceSlicken(xSurface* surf, S32 dslick)
-{
-    xASSERT(surf);
-
-    S32 slickness = (S32)(1.0f / surf->friction) + dslick;
-    if (slickness < 1) {
-        slickness = 1;
-    }
-
-    surf->friction = 1.0f / slickness;
-}
+DECOMP_FORCEBLOCK((S32 s) {
+    *(F32*)0 = s;
+})
 
 void zSurfaceSave(xSurface* ent, xSerial* s)
 {
@@ -362,6 +349,7 @@ void zSurfaceLoad(xSurface* ent, xSerial* s)
     xASSERT_L(541, s);
 }
 
+#if !IN_JUL19
 inline void CacheTextureRefs(zSurfacePropTexAnim* texanim)
 {
     texanim->txtr_animList = NULL;
@@ -385,17 +373,16 @@ inline void CacheTextureRefs(zSurfacePropTexAnim* texanim)
         U32 aid_item = xGroupGetItem(grp, i);
         if (!aid_item)
             continue;
-
         void* memptr = xSTFindAsset(aid_item);
         xASSERT_FMT_L(574, aid_item, "Texture Anim Asset '%s' not found", xSceneID2Name(xglobals->sceneCur, aid_item));
         if (!memptr) {
             continue;
         }
-
         RwTexture* txtr = (RwTexture*)memptr;
         texanim->txtr_animList[i] = txtr;
     }
 }
+#endif
 
 void zSurfaceSetup(xSurface* s)
 {
@@ -410,9 +397,9 @@ void zSurfaceSetup(xSurface* s)
             if (!pp->texanim[i].group) {
                 continue;
             }
-
             pp->texanim[i].group_ptr = zSceneFindObject(pp->texanim[i].group);
 
+#if !IN_JUL19
             if (!pp->texanim[i].group_ptr) {
                 continue;
             }
@@ -420,12 +407,15 @@ void zSurfaceSetup(xSurface* s)
             xASSERT_L(610, pp->texanim[i].group_ptr->baseType == eBaseTypeGroup);
 
             CacheTextureRefs(&pp->texanim[i]);
+#endif
         }
 
+#if !IN_JUL19
         if (pp->asset->matfx.dualmapID) {
             void* memptr = xSTFindAsset(pp->asset->matfx.dualmapID);
             pp->txtr_matFXDualMap = (RwTexture*)memptr;
         }
+#endif
     }
 }
 
@@ -464,7 +454,9 @@ static void zSurfaceEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, 
         }
         break;
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         zSurfaceResetSurface(t);
         t->state = 0;
         break;
@@ -558,7 +550,7 @@ static void zSurfaceEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, 
     }
 }
 
-// UNUSED: needed to match (code from TSSM GC, BFBB GC)
+// UNUSED (code from TSSM GC, BFBB GC)
 void zSurfaceGetName(S32 type, char* buffer)
 {
     buffer[0] = '\0';
@@ -717,7 +709,6 @@ inline void zSurfaceUpdateTextureAnim(F32 dt, xSurface*, zSurfaceProps* moprops)
             } else {
                 sfx.trans.x = sfx.min.x;
             }
-
             if (sfx.minmax_spd.y != 0.0f) {
                 sfx.minmax_timer[1] += dt;
 
@@ -752,7 +743,6 @@ inline void zSurfaceUpdateTextureAnim(F32 dt, xSurface*, zSurfaceProps* moprops)
         if (!g) {
             continue;
         }
-
         U32 max = xGroupGetCount(g);
         xASSERT_L(1083, max > 0);
         xASSERT_L(1084, max < 0xFFFFFF);

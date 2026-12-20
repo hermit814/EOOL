@@ -76,7 +76,7 @@ void zShowerParticle::Exit()
     model = NULL;
 }
 
-typedef pool_list<zShowerParticle> particle_list;
+typedef pool_list<zShowerParticle> particle_list; // GUESSED NAME
 
 void zShowerParticle::Update(particle_list& list, xEnt* owner, zShowerCBInterface* collideCallback, F32 dt)
 {
@@ -178,7 +178,7 @@ void zShowerSystem::Setup(xEnt* moveOwner, const ConfigType* cfg)
 
     xLightKit* globalLightKit = GetGlobalLightKit();
 
-    particleList.create(config->maxParticles, xMEMTAG(eMemMgrTag_Shower,) NULL);
+    particleList.create(config->maxParticles, eMemMgrTag_Shower, NULL);
 
     particle_list::node_type* currentNode = particleList.get_buffer();
     particle_list::node_type* const endNode = currentNode + particleList.max_size();

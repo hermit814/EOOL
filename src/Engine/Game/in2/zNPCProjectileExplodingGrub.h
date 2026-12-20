@@ -10,13 +10,17 @@
 struct xModelInstance;
 struct zShrapnelAsset;
 
-#define EGRUB_MAX_PROJECTILES 10
+#define EGRUB_MAX_PROJECTILES 10 // GUESSED NAME
 
 class zNPCProjectileExplodingGrub
     : public zNPCProjectileBase<zNPCProjectileExplodingGrub, eProjectileExplodingGrub, EGRUB_MAX_PROJECTILES>
 {
 public:
     static void StaticSetup();
+#if RAT && (DEBUG || RELEASE)
+    static void AddStaticTweaks() {} // ADDED (evilengine, --allgames): Ratatouille's projectile systems call it
+#endif
+#line 20
 
     virtual F32 GetRadius();
     virtual void Freeze();
@@ -34,6 +38,7 @@ public:
     static xSndGroupHandle launchSoundGroup;
 
 private:
+    // GUESSED NAMES
     xEnt* owner;
     xModelInstance* bugModel;
     xVec3 startPos;
@@ -53,3 +58,4 @@ private:
 };
 
 #endif
+#line 57

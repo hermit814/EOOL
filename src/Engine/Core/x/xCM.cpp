@@ -2,22 +2,27 @@
 #include "xCM.h"
 
 #include "containers.h"
-#include "xDraw.h"
 #include "xEvent.h"
 #include "xFile.h"
 #include "xFont.h"
 #include "xPad.h"
 #include "xRenderState.h"
 #include "xstransvc.h"
-#include "xTRC.h"
 #include "xutil.h"
 #include "zEvent.h"
 #include "zGame.h"
 #include "zGlobals.h"
 #include "zScene.h"
+#if RAT || ROTU
+#include "xDraw.h"
+#include "xTRC.h"
 #include "zUI.h"
+#endif
 #if ROTU
 #include "zUICustom.h"
+#endif
+#if !RAT && !ROTU
+#include "zMenu.h"
 #endif
 
 #include <stdint.h>
@@ -115,6 +120,7 @@ struct xColorUnpack
     U8 r, g, b, a;
 };
 
+#if !IN_JUL19
 static const char* KEY = "xCMChunkHandler";
 
 static void Encrypt(void* buffer_, U32 size, const void* key_, U32 keySize); // UNUSED
@@ -125,7 +131,6 @@ static void Decrypt(void* buffer_, U32 size, const void* key_, U32 keySize)
     const U8* key = (const U8*)key_;
     U8 last = 0;
     U32 keyCurrent = 0;
-
     while (size) {
         *buffer = *buffer ^ last ^ key[keyCurrent];
         last = *buffer;
@@ -134,6 +139,7 @@ static void Decrypt(void* buffer_, U32 size, const void* key_, U32 keySize)
         size--;
     }
 }
+#endif
 
 static void xCMprep(xCreditsData* data)
 {
@@ -141,18 +147,15 @@ static void xCMprep(xCreditsData* data)
     if (hdr->magic != 0xBEEEEEEF) {
         return;
     }
-
-    xCMhunk* hp;
+    xCMhunk* hp; // FAKEMATCH: declaration order
     char* dp;
     xCMcredits* cp;
     xCMpreset* pp;
-
     dp = (char*)(hdr + 1);
     while (dp - (char*)data < hdr->total_size) {
         cp = (xCMcredits*)dp;
         pp = (xCMpreset*)(cp + 1);
         hp = (xCMhunk*)(pp + cp->num_presets);
-
         while ((char*)hp - (char*)cp < cp->credits_size) {
             xASSERT_L(242, hp->preset >= 0 && hp->preset < cp->num_presets);
             xCMpreset* preset = &pp[hp->preset];
@@ -161,7 +164,11 @@ static void xCMprep(xCreditsData* data)
             case CM_ALIGN_LEFT:
             case CM_ALIGN_RIGHT:
             case CM_ALIGN_INNER:
+#if IN_JUL19
+                if (hdr->state == 0) {
+#else
                 if ((hdr->state & 0x1) == 0) {
+#endif
                     if (hp->text1)
                         hp->text1 = (const char*)((uintptr_t)hp->text1 - (uintptr_t)data);
                     if (hp->text2)
@@ -188,14 +195,56 @@ static void xCMprep(xCreditsData* data)
 
             hp = (xCMhunk*)((char*)hp + hp->hunk_size);
         }
-
         dp = (char*)hp;
     }
-
+#if IN_JUL19
+    hdr->state = (hdr->state == 0) ? 1 : 0;
+#else
     U32 newState = ((hdr->state & 0x1) == 0) ? 1 : 0;
     hdr->state &= ~0x1;
     hdr->state |= newState;
+#endif
 }
+
+#if !RAT && !ROTU
+static S32 Im2DRenderQuadAlpha(F32 x1, F32 y1, F32 x2, F32 y2, F32 alpha, F32 z, F32 recipCamZ, F32 uvOffset)
+{
+    RwIm2DVertex vx[4];
+    U8 alphaI = 255.0f * alpha;
+
+    RwIm2DVertexSetScreenX(&vx[0], x1);
+    RwIm2DVertexSetScreenY(&vx[0], y1);
+    RwIm2DVertexSetScreenZ(&vx[0], z);
+    RwIm2DVertexSetIntRGBA(&vx[0], 255, 255, 255, alphaI);
+    RwIm2DVertexSetU(&vx[0], uvOffset, recipCamZ);
+    RwIm2DVertexSetV(&vx[0], uvOffset, recipCamZ);
+
+    RwIm2DVertexSetScreenX(&vx[1], x1);
+    RwIm2DVertexSetScreenY(&vx[1], y2);
+    RwIm2DVertexSetScreenZ(&vx[1], z);
+    RwIm2DVertexSetIntRGBA(&vx[1], 255, 255, 255, alphaI);
+    RwIm2DVertexSetU(&vx[1], uvOffset, recipCamZ);
+    RwIm2DVertexSetV(&vx[1], 1.0f + uvOffset, recipCamZ);
+
+    RwIm2DVertexSetScreenX(&vx[2], x2);
+    RwIm2DVertexSetScreenY(&vx[2], y1);
+    RwIm2DVertexSetScreenZ(&vx[2], z);
+    RwIm2DVertexSetIntRGBA(&vx[2], 255, 255, 255, alphaI);
+    RwIm2DVertexSetU(&vx[2], 1.0f + uvOffset, recipCamZ);
+    RwIm2DVertexSetV(&vx[2], uvOffset, recipCamZ);
+
+    RwIm2DVertexSetScreenX(&vx[3], x2);
+    RwIm2DVertexSetScreenY(&vx[3], y2);
+    RwIm2DVertexSetScreenZ(&vx[3], z);
+    RwIm2DVertexSetIntRGBA(&vx[3], 255, 255, 255, alphaI);
+    RwIm2DVertexSetU(&vx[3], 1.0f + uvOffset, recipCamZ);
+    RwIm2DVertexSetV(&vx[3], 1.0f + uvOffset, recipCamZ);
+
+    RwIm2DRenderPrimitive(rwPRIMTYPETRISTRIP, vx, 4);
+
+    return TRUE;
+}
+#endif
 
 static F32 destX = 0.0f;
 static F32 destY = 0.0f;
@@ -228,7 +277,6 @@ static xColor xCMcolor_scale(xColor color, F32 scale)
     a *= scale;
 
     xColorInit(tmp, (U8)r, (U8)g, (U8)b, (U8)a);
-
     return tmp;
 }
 
@@ -314,62 +362,53 @@ static void xCMdump_hunk(xCMhunk* hunk)
 
 static U32 xCMrender(F32 time, xCreditsData* data)
 {
-    xCMhunk* hp;
-
+    xCMhunk* hp; // FAKEMATCH: declaration order
     xCMheader* hdr = (xCMheader*)data;
-
     if (!hdr || hdr->magic != 0xBEEEEEEF) {
         return FALSE;
     }
-
     char* dp;
     xCMcredits* cp;
     xCMpreset* pp;
-
+#if IN_JUL19
+    if (hdr->state == 1) {
+#else
     if ((hdr->state & 0x1) == 1) {
+#endif
         xCMprep(data);
     }
-
     xprintf("credits time %6.2f\n", time);
-
 #if DEBUG || RELEASE
     if (dumpit)
         xCMdump_header(hdr);
 #endif
-
     dp = (char*)(hdr + 1);
     while (dp - (char*)data < hdr->total_size) {
         cp = (xCMcredits*)dp;
-
 #if DEBUG || RELEASE
         if (dumpit) {
             xCMdump_credits(cp);
         }
 #endif
-
         pp = (xCMpreset*)(cp + 1);
-
 #if DEBUG || RELEASE
         if (dumpit)
             for (U32 i = 0; i < cp->num_presets; i++) {
                 xCMdump_preset(&pp[i]);
             }
 #endif
-
         hp = (xCMhunk*)(pp + cp->num_presets);
         while ((char*)hp - (char*)cp < cp->credits_size) {
 #if DEBUG || RELEASE
             if (dumpit)
                 xCMdump_hunk(hp);
 #endif
-
             if (time >= hp->t0 && time <= hp->t1) {
                 xASSERT_L(1107, hp->t1 - hp->t0 > EPSILON);
                 F32 a = (time - hp->t0) / (hp->t1 - hp->t0);
 
                 xASSERT_L(1111, hp->preset < cp->num_presets);
                 xCMpreset* preset = &pp[hp->preset];
-
                 xASSERT_L(1113, preset->align < CM_ALIGN_MAX);
 
                 F32 nx, ny;
@@ -377,7 +416,6 @@ static U32 xCMrender(F32 time, xCreditsData* data)
 
                 xASSERT_L(1124, cp->fin.end - cp->fin.start > EPSILON);
                 xASSERT_L(1125, cp->fout.end - cp->fout.start > EPSILON);
-
                 F32 x0, x1, y0, y1, ca;
                 if (a < cp->fin.start || a > cp->fout.end)
                     ca = 0.0f;
@@ -397,7 +435,6 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                         RwRaster* raster = RwTextureGetRaster(tex->texture);
                         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void*)raster);
                     }
-
                     nx = tex->x;
                     x0 = nx;
                     y0 = ny;
@@ -409,9 +446,18 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                     x1 *= FB_XRES;
                     y1 *= FB_YRES;
 
+#if !IN_JUL19
                     RwBlendFunction oldSrcBlend, oldDestBlend;
+#if RAT || ROTU
                     xRenderStateBlendModesGet(&oldSrcBlend, &oldDestBlend);
                     xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
+#else
+                    RwRenderStateGet(rwRENDERSTATESRCBLEND, (void*)&oldSrcBlend);
+                    RwRenderStateGet(rwRENDERSTATEDESTBLEND, (void*)&oldDestBlend);
+                    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void*)rwBLENDSRCALPHA);
+                    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void*)rwBLENDINVSRCALPHA);
+#endif
+#endif
 
                     Im2DRenderQuadAlpha(x0, y0, x1, y1, ca, 0.0f, 1000000.0f, 0.0f);
 
@@ -422,30 +468,28 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                     y1 = (ny + preset->box[1].box.y) * FB_YRES;
 
                     xColor color = xCMcolor_scale(preset->box[1].color, ca);
-
                     basic_rect<F32> bounds = { nx, ny, preset->box[1].box.x, preset->box[1].box.y };
                     xCMScaleBounds(bounds);
-
                     xtextbox tb = xtextbox::create(
-                        xfont::create(
-                            preset->box[1].font,
-                            destWidth * NSCREENX(preset->box[1].char_size.x),
-                            destHeight * NSCREENY(preset->box[1].char_size.y),
-                            0.0f,
-                            color),
-                        bounds);
-
+                        xfont::create(preset->box[1].font, destWidth * NSCREENX(preset->box[1].char_size.x), destHeight * NSCREENY(preset->box[1].char_size.y), 0.0f, color), bounds);
                     tb.font.shadowColor.a = color.a;
                     tb.set_text(hp->text2);
                     tb.render();
 
+#if RAT || ROTU
                     xRenderStateBlendModesSet(oldSrcBlend, oldDestBlend);
+#elif !IN_JUL19
+                    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void*)oldSrcBlend);
+                    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void*)oldDestBlend);
+#endif
                     break;
                 }
                 case CM_ALIGN_CENTER: {
+#if RAT || ROTU
                     RwBlendFunction oldSrcBlend, oldDestBlend;
                     xRenderStateBlendModesGet(&oldSrcBlend, &oldDestBlend);
                     xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
+#endif
 
                     nx = 0.5f * (1.0f - preset->box[0].box.x);
                     x0 = nx * FB_XRES;
@@ -454,29 +498,23 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                     y1 = (ny + preset->box[0].box.y) * FB_YRES;
 
                     xColor color = xCMcolor_scale(preset->box[0].color, ca);
-
                     basic_rect<F32> bounds = { nx, ny, preset->box[0].box.x, preset->box[0].box.y };
                     xCMScaleBounds(bounds);
-
                     xtextbox tb = xtextbox::create(
-                        xfont::create(
-                            preset->box[0].font,
-                            destWidth * NSCREENX(preset->box[0].char_size.x),
-                            destHeight * NSCREENY(preset->box[0].char_size.y),
-                            0.0f,
-                            color),
-                        bounds);
-
+                        xfont::create(preset->box[0].font, destWidth * NSCREENX(preset->box[0].char_size.x), destHeight * NSCREENY(preset->box[0].char_size.y), 0.0f, color), bounds);
                     tb.font.shadowColor.a = color.a;
                     tb.set_text(hp->text1);
                     tb.render();
 
+#if RAT || ROTU
                     xRenderStateBlendModesSet(oldSrcBlend, oldDestBlend);
+#endif
                     break;
                 }
                 case CM_ALIGN_LEFT:
                 case CM_ALIGN_RIGHT:
                 case CM_ALIGN_INNER: {
+#if RAT || ROTU
                     nx = 0.5f * (1.0f - preset->box[0].box.x - preset->box[1].box.x - preset->innerspace);
                     x0 = nx * FB_XRES;
                     y0 = ny * FB_YRES;
@@ -486,6 +524,7 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                     RwBlendFunction oldSrcBlend, oldDestBlend;
                     xRenderStateBlendModesGet(&oldSrcBlend, &oldDestBlend);
                     xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
+#endif
 
                     U32 alignL = 0, alignR = 0;
                     if (preset->align == CM_ALIGN_LEFT) {
@@ -496,23 +535,12 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                         alignL = 0x1;
                         alignR = 0x0;
                     }
-
                     {
                         xColor colorL = xCMcolor_scale(preset->box[0].color, ca);
-
                         basic_rect<F32> bounds = { nx, ny, preset->box[0].box.x, preset->box[0].box.y };
                         xCMScaleBounds(bounds);
-
                         xtextbox tb = xtextbox::create(
-                            xfont::create(
-                                preset->box[0].font,
-                                destWidth * NSCREENX(preset->box[0].char_size.x),
-                                destHeight * NSCREENY(preset->box[0].char_size.y),
-                                0.0f,
-                                colorL),
-                            bounds,
-                            alignL);
-
+                            xfont::create(preset->box[0].font, destWidth * NSCREENX(preset->box[0].char_size.x), destHeight * NSCREENY(preset->box[0].char_size.y), 0.0f, colorL), bounds, alignL);
                         tb.font.shadowColor.a = colorL.a;
                         tb.set_text(hp->text1);
                         tb.render();
@@ -520,34 +548,24 @@ static U32 xCMrender(F32 time, xCreditsData* data)
 
                     {
                         xColor colorR = xCMcolor_scale(preset->box[1].color, ca);
-
                         basic_rect<F32> bounds = { nx, ny, preset->box[1].box.x, preset->box[1].box.y };
                         xCMScaleBounds(bounds);
-
                         xtextbox tb = xtextbox::create(
-                            xfont::create(
-                                preset->box[0].font,
-                                destWidth * NSCREENX(preset->box[1].char_size.x),
-                                destHeight * NSCREENY(preset->box[1].char_size.y),
-                                0.0f,
-                                colorR),
-                            bounds,
-                            alignR);
-
+                            xfont::create(preset->box[0].font, destWidth * NSCREENX(preset->box[1].char_size.x), destHeight * NSCREENY(preset->box[1].char_size.y), 0.0f, colorR), bounds, alignR);
                         tb.font.shadowColor.a = colorR.a;
                         tb.set_text(hp->text2);
                         tb.render();
                     }
 
+#if RAT || ROTU
                     xRenderStateBlendModesSet(oldSrcBlend, oldDestBlend);
+#endif
                     break;
                 }
                 }
             }
-
             hp = (xCMhunk*)((char*)hp + hp->hunk_size);
         }
-
         dp = (char*)hp;
     }
 
@@ -565,12 +583,14 @@ static xCreditsData* credits_data = NULL;
 
 void xCMupdate(F32 dt)
 {
+#if !IN_JUL19
     if (!credits_data) {
         return;
     }
-
+#endif
     F32 scale = dtscale;
 
+#if RAT || ROTU
     for (S32 i = 0; i < k_XPAD_MAX; i++)
         if (xTRCPadGetPadStatePort(i) == TRC_PadStateMissingDuringGameplay)
             return;
@@ -579,7 +599,6 @@ void xCMupdate(F32 dt)
     if (globals.sceneCur->sceneID != IDTAG('M','N','U','S')) {
         port = zUIGetPadPortInitiatedPause();
     }
-
     if (port == -1) {
         S32 startidx = 0;
         while (xTRCPadFindFirst(startidx, TRC_PadActive)) {
@@ -594,6 +613,23 @@ void xCMupdate(F32 dt)
         scale *= (mPad[port].analog1.y + 128) / 128.0f;
     else
         scale *= 2.0f * mPad[port].analog1.y / 128.0f + 1.0f;
+#else
+#if !IN_JUL19
+    if (zGameIsPaused() || zMenuRunning())
+#endif
+    {
+        if (xglobals->pad0->analog1.y < 0)
+            scale *= (xglobals->pad0->analog1.y + 128) / 128.0f;
+        else
+            scale *= 2.0f * xglobals->pad0->analog1.y / 128.0f + 1.0f;
+    }
+#endif
+
+#if IN_JUL19
+    if (!credits_data) {
+        return;
+    }
+#endif
 
     credits_time += dt * scale;
 
@@ -613,19 +649,19 @@ static U32 credits_parentID = 0;
 void xCMstart(xCreditsData* data, F32, xBase* parent)
 {
     credits_data = data;
-
     if (!credits_data) {
         return;
     }
 
+#if !IN_JUL19
     xCMheader* hdr = (xCMheader*)credits_data;
     if (hdr->state & 0x2) {
         Decrypt(hdr + 1, hdr->total_size - sizeof(xCMheader), KEY, 12);
         hdr->state &= ~0x2;
     }
+#endif
 
     credits_time = 0.0f;
-
     if (parent)
         credits_parentID = parent->id;
 }
@@ -634,14 +670,14 @@ void xCMstop()
 {
     if (!credits_data)
         return;
-
     credits_time = 10000.0f;
     credits_data = NULL;
-
     if (credits_parentID) {
+#if RAT || ROTU
         if (globals.sceneCur->sceneID == IDTAG('M','N','U','S'))
             zEntEvent(credits_parentID, eEventCreditsEndedBackToMainMenu);
         else if (!zGameIsPaused())
+#endif
             zEntEvent(credits_parentID, eEventCreditsEnded);
 #if ROTU
         else

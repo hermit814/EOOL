@@ -1,0 +1,303 @@
+
+## This is a sample texture specification file
+## Lines starting with ## are comments
+## Blank lines are ignored
+## Lines starting with # (just one) are texture specification lines
+##   You have to specify values for 
+##   maxX, maxY, minX, minY : Resolution limits
+##                maxLevels : Maximum number of mipmap layers
+##                  tilable : 0 for clamped textures, 1 for tiled textures
+##                palettize : 0 for 32 bit textures,
+##                            1 for images that should be reduced to 8 bit (256 colors)
+##			      2 for images that should be reduced to 4 bit (16 colors)	
+##			      3 for images that should be reduced to 8 bit (256 colors) and
+##			          turned into a pink and black checkerboard pattern
+##                   dither : 0 for no dithering, 
+##                            1 for Floyd-Steinberg (spelling?) dithering
+##                        k : This value specifies how far away the texture
+##                            should be before it starts drawing the 
+##                            highest resolution MipMap.  A value of -2 will
+##                            make the high res texture appear at about
+##                            6 meters (what ever that means), and a value
+##                            of -5 will make the high res texture appear
+##                            really far away.  A good value is -4.
+##                        L : This value says what angle at which this
+##                            texture is typically going to be seen.
+##                            0 means perpindicular to line of sight (most
+##                            things).  3 means parallel to line of sight
+##                            (floors and cielings).
+## 
+## Someone else could probably explain the K and L values better.
+## If this file is causing problems let me know (Phil x165)
+## Someone else could probably explain the K and L values better.
+## Someone else could probably explain the K and L values better.
+
+## ===== BEGIN
+
+##Test Primatives
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+1x1_cylinder.tif
+1x1_square.tif
+1x2_cylinder.tif
+1x2_square.tif
+2x2_cylinder.tif
+2x2_square.tif
+2x2xp4_plat.tif
+2x4_cylinder.tif
+2x4_square.tif
+2x4xp4_plat.tif
+2x4xp4_ramp.tif
+2x8xp4_plat.tif
+2x8xp4_ramp.tif
+2x16xp4_plat.tif
+2x16xp4_ramp.tif
+3x3_cylinder.tif
+3x3_square.tif
+3x3_tube.tif
+4x4_cylinder.tif
+4x4_square.tif
+4x4_tube.tif
+4x4L_pipe.tif
+4x4Sramp_pipe.tif
+4x4T_pipe.tif
+4x4x4_pipe.tif
+4x4x10_pipe.tif
+4x4xp4_plat.tif
+4x4xp4_ramp.tif
+4x8xp4_plat.tif
+4x8xp4_ramp.tif
+4x16xp4_plat.tif
+4x16xp4_ramp.tif
+8x8x8_square.tif
+8x8x8_cylinder.tif
+20x20x20_cylinder.tif
+temp_blue_pl.bmp
+2x16xp5_plat.bmp
+4x16xp5_plat.bmp
+temp_yellow_pl.bmp
+2x8xp5_plat.bmp
+4x8xp5_plat.bmp
+2x4xp5_plat.bmp
+4x4xp5_plat.bmp
+2x2xp5_plat.bmp
+6x6x6_square.tif
+5x5x5_square.tif
+pallet_kd.tif
+
+## non level specific
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+
+##level specific
+
+# maxX=8 maxY=8 minX=8 minY=8 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=3
+Ratz_temp_text_two.bmp
+Ratz_temp_text_one.bmp
+
+
+# maxX=64 maxY=64 minX=32 minY=32 maxLevels=3 tilable=2 palettize=1 dither=0 k=-4.0 L=0
+temp_texure.tif
+
+# maxX=64 maxY=64 minX=32 minY=32 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=3
+
+
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+temp_door.tif
+temp_blue.tif
+temp_blue_pl.tif
+temp_terracotta_pl.tif
+temp_moss_pl.tif
+temp_lav_pl.tif
+generic_pipe.tif
+
+# maxX=128 maxY=128 minX=32 minY=32 maxLevels=3 tilable=2 palettize=1 dither=0 k=-4.0 L=0
+light_glow_bc_orange.bmp
+ForceFieldEnergy.bmp
+ND_SpotLightRay_warm.bmp
+swimming_ripples.bmp
+marble_beige.bmp
+red_laser.bmp
+forcefiled_energy.bmp
+Splash_Mist_Clumpy.bmp
+lightning.bmp
+fx_streak1.bmp
+ND_LightRay_warm.bmp
+WallCrackDecal.bmp
+red_ca.tif
+
+# maxX=128 maxY=128 minX=32 minY=32 maxLevels=3 tilable=2 palettize=1 dither=0 k=-4.0 L=0
+Ratz_olive_wine_bottle_NG.tif
+Ratz_olive_oil_bottle_NG.tif
+
+# maxX=128 maxY=128 minX=128 minY=128 maxLevels=0 tilable=2 palettize=2 dither=0 k=-4.0 L=0
+
+
+# maxX=256 maxY=256 minX=256 minY=256 maxLevels=0 tilable=1 palettize=1 dither=0 k=-4.0 L=0
+Ratz_chef_NG.tif
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+arena_light_rays_ni.tif
+blast_mark_ni.tif
+barrel_NI.tif
+barrel_brown_ni.bmp
+barrel_flam.bmp
+Crate_Radioactive_rs.bmp
+console_a_ni.tif
+computer_tape_ni.tif
+computer_tape_NI.tif
+console_glow_ni.tif
+chair_ni.tif
+column_damaged_NI.tif
+dirt_ni.tif
+dirt_blast_hole_ni.tif
+dragonteeth_ni.tif
+energy_panel_ni.tif
+fog_pit_NI.tif
+generator_laser.tif
+generator_laser_gate.tif
+generator_cave_glow_ni.bmp
+lava_ni.tif
+laser_grid_gen_NI.tif
+light_ray_blue_ni.tif
+mechanics_ni.tif
+panels_blue_beige_ni.tif
+panel_slidingdoor_ni.tif
+pipetrimA_ni.tif
+plant_leafy_NI.tif
+pipe_ni.tif
+pipetrim_NI.tif
+panel_ribs_ni.tif
+rubble_concrete_ni.tif
+round_leaf_NI.tif
+spotlight_ni.tif
+sludge_pit_00_NI.tif
+spot_light_glow_ni.tif
+sheetrock_NI.tif
+terminal_glow_ni.tif
+tree_bark_banion_NI.bmp
+vine_dark_NI.tif
+vent_box_ci.tif
+force_field_generator.tif
+env_omnidroid_10.tif
+
+
+# maxX=128 maxY=128 minX=32 minY=32 maxLevels=3 tilable=2 palettize=1 dither=0 k=-4.0 L=0
+computerConsole_ni.tif
+console_monitor_screen_a_ni.tif
+console_monitor_screen_b_ni.tif
+console_monitor_screen_c_ni.tif
+computer_doublewide_glow_ni.bmp
+monitor_glow_screen_a_ni.tif
+monitor_glow_screen_b_ni.tif
+monitor_glow_screen_c_ni.tif
+computerConsole_ci.tif
+
+
+# maxX=128 maxY=128 minX=32 minY=32 maxLevels=3 tilable=2 palettize=2 dither=0 k=-4.0 L=0
+bigpipes_ni.tif
+barbwire_straight_NI.tif
+bullet_holes_ni.tif
+crate_metal_ni.tif
+cave_goo_ni.tif
+concrete_plain_dark_NI.tif
+concrete_lining_ni.tif
+concrete_plain_light_NI.tif
+computer_tape_busted_ni.tif
+console_broken_ni.tif
+console_monitor_screen_damg_ni.tif
+computer_radiotor_broke_ni.tif
+door_slide_NI.tif
+floor_concrete_ni.tif
+floortile_ni.tif
+floor_walkway_ni.tif
+grass_patchy_NI.tif
+grass_dirt_trans_ni.tif
+grass_triangle_NI.tif
+ground_cracked_NI.tif
+generator_laser_energy.tif
+generator_rotor_dead_ni.tif
+generator_rotor_live_ni.tif
+generator_cave_ni.tif
+leaves_groundcover_ni.tif
+leaf_palm_NI.tif
+metal_beams_ni.bmp
+metal_indent_NI.tif
+mining_saw_NI.tif
+metal_brushed_NI.tif
+mechanics_nj.tif
+metal_plate_NI.tif
+monitor_screen_busted_ni.tif
+panel_roof_ni.tif
+panel_rail_ni.tif
+rock_striped_blue_dark_NI.tif
+rock_mossy_ni.tif
+rock_wall_greybrown_ni.tif
+rock_blue_trench_ni.tif
+rock_grey_green_NI.tif
+sludge_pit_02_NI.tif
+tower_outpost_FT.bmp
+tree_leaves_banion_ni.tif
+tree_clump_md_ni.tif
+tree_bark_banion_NI.tif
+tree_bark_banion_greyblue_NI.tif
+vines_hanging_clump_ni.tif
+velo_crash.bmp
+wall_concrete_base_ni.tif
+watersilo_ni.tif
+wall_interior_ni.tif
+wallpiece_dest_ni.tif
+plant_leafy_NJ.tif
+bot_melee_broke_ni.tif
+tree_clump_md_nj.bmp
+vine_dark_NJ.bmp
+bot_melee_broke.bmp
+leafs_ground_NJ.bmp
+mountains_background_ni.tif
+
+
+
+# maxX=128 maxY=128 minX=128 minY=128 maxLevels=0 tilable=2 palettize=2 dither=0 k=-4.0 L=0
+brush_bgpalms_ni.tif
+sun_glow_ni.tif
+rib_light_ni.tif
+
+
+# maxX=256 maxY=256 minX=256 minY=256 maxLevels=0 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+skydome_pink_blue_ni.tif
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

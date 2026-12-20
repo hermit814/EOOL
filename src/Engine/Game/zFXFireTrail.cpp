@@ -34,10 +34,8 @@ void fire_trail::setup()
 
     need_setup = true;
 }
-
 bool fire_trail::need_setup = true;
 S32 fire_trail::system_id;
-
 void fire_trail::scene_setup()
 {
     RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("ExplosionFlash_Tan_64"));
@@ -60,7 +58,6 @@ void fire_trail::scene_setup()
 
     need_setup = false;
 }
-
 void fire_trail::add_tweaks(const char* prefix, config* fire)
 {
     xAUTOTWEAK_VAR(prefix, fire->min_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
@@ -82,21 +79,27 @@ void fire_trail::add_tweaks(const char* prefix, config* fire)
     xAUTOTWEAK_VAR(prefix, fire->size_delta2, -10000.0f, 1000.0f, NULL, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, fire->start_speed, 0.0f, 10000.0f, NULL, NULL, 0, true);
 }
-
-void fire_trail::emit(const xVec3& position, const xVec3& normal, F32& emit_remaining, const xVec3& velocity, F32 dt,
-                      xVec3*, config* cfg)
+void fire_trail::emit(const xVec3& position, const xVec3& normal, F32& emit_remaining, const xVec3& velocity, F32 dt, xVec3*, config* cfg)
 {
     if (need_setup) {
         scene_setup();
     }
 
     F32 time_passed = emit_remaining / cfg->emit_rate;
+#if RAT || ROTU
     emit_remaining += xParticleBatchRequest(system_id, cfg->emit_rate * dt);
 
     dt -= time_passed;
 
     S32 emit = emit_remaining;
     emit_remaining -= emit;
+#else
+    emit_remaining = emit_remaining + cfg->emit_rate * dt;
+
+    dt -= time_passed;
+
+    S32 emit = emit_remaining;
+#endif
 
     while (emit > 0) {
         particle* p;
@@ -110,10 +113,15 @@ void fire_trail::emit(const xVec3& position, const xVec3& normal, F32& emit_rema
         particle* end = p + count;
 
         while (p != end) {
+#if !RAT && !ROTU
+            if (p == end) {
+                break;
+            }
+#endif
             p->life = xurand() * (cfg->max_life - cfg->min_life) + cfg->min_life - dt;
             p->size = xurand() * (cfg->max_size - cfg->min_size) + cfg->min_size;
             p->size += cfg->size_delta * dt / 2.0f;
-            p->vel.Scale(normal, cfg->start_speed);
+            xVEC3SCALE(p->vel, normal, cfg->start_speed);
             p->rot = M_PI * (xurand() - 0.5f);
             p->rot_delta = xurand() * (cfg->max_rot - cfg->min_rot) + cfg->min_rot;
             p->size_delta = cfg->size_delta;
@@ -127,26 +135,36 @@ void fire_trail::emit(const xVec3& position, const xVec3& normal, F32& emit_rema
 
             F32 dir_dot = vel.dot(normal);
             if (dir_dot < 0.0f) {
+#if RAT || ROTU
                 vel.AddScale(normal, -2.0f * dir_dot);
+#else
+                vel -= normal * dir_dot * 2.0f;
+#endif
             }
 
             p->vel += vel;
 
             F32 vel_length = p->vel.length();
             if (vel_length != 0.0f) {
+#if RAT || ROTU
                 p->vel.Scale(MAX(vel_length - cfg->slow * dt, 0.0f) / vel_length);
+#else
+                p->vel = p->vel * (MAX(vel_length - cfg->slow * dt, 0.0f) / vel_length);
+#endif
             }
 
-            p->pos.AddScale(position, velocity, time_passed);
+            xVEC3ADDSCALEDFN(p->pos, position, velocity, time_passed);
             p->cfg = cfg;
-            p->pos.AddScale(p->pos, p->vel, dt);
+            xVEC3ADDSCALEDFN(p->pos, p->pos, p->vel, dt);
 
             xASSERT_L(144, cfg->emit_rate);
             dt -= 1.0f / cfg->emit_rate;
             time_passed += 1.0f / cfg->emit_rate;
             p++;
         }
-
+#if !RAT && !ROTU
+        emit_remaining -= count;
+#endif
         emit -= count;
     }
 }
@@ -162,16 +180,26 @@ S32 fire_trail::update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*)
         p->life -= dt;
 
         if (p->life < 0.0f) {
+#if RAT || ROTU
             *p = *--end;
+#else
+            end--;
+            // BUG: Should be *p = *end
+            *p = end[-1];
+#endif
             continue;
         }
 
         F32 vel_length = p->vel.length();
         if (vel_length != 0.0f) {
+#if RAT || ROTU
             p->vel.Scale(MAX(vel_length - p->cfg->slow * dt, 0.0f) / vel_length);
+#else
+            p->vel = p->vel * (MAX(vel_length - p->cfg->slow * dt, 0.0f) / vel_length);
+#endif
         }
 
-        p->pos.AddScale(p->vel, dt);
+        xVEC3ADDSCALETO(p->pos, p->vel, dt);
 
         p->rot += p->rot_delta * dt;
         p->rot = xDangleClamp(p->rot);
@@ -182,7 +210,9 @@ S32 fire_trail::update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*)
         xIF_SPHERE_VISIBLE(p->pos.m_RwV3d, p->size) {
             pool.next();
             if (!pool.valid()) {
+#if RAT || ROTU
                 end = p;
+#endif
                 break;
             }
 

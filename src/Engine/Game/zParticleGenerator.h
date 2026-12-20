@@ -18,6 +18,7 @@ public:
     };
 
     // need
+    // GUESSED NAMES
     enum
     {
         NEED_SCENE_ENTER = 0x1,
@@ -40,7 +41,11 @@ public:
     virtual void scene_enter() {}
     virtual void scene_exit() {}
     virtual void setup() {}
+#if RAT || ROTU
     virtual void reset();
+#else
+    virtual void reset() {}
+#endif
     virtual void update(F32 dt) {}
     virtual void pre_render() {}
     virtual void render() {}
@@ -62,9 +67,9 @@ public:
 };
 
 #if DEBUG || RELEASE
-#define zPARTICLESYSTEM(type, need, name) zParticleSystem(type, need, name)
+#define zPARTICLESYSTEM(type, need, name) zParticleSystem(type, need, name) // GUESSED NAME
 #else
-#define zPARTICLESYSTEM(type, need, name) zParticleSystem(type, need)
+#define zPARTICLESYSTEM(type, need, name) zParticleSystem(type, need) // GUESSED NAME
 #endif
 
 struct zParticleGenerator : xBase
@@ -78,15 +83,22 @@ struct zParticleGenerator : xBase
 
     zParticleAsset* asset;
     S32 flags;
+#if RAT || ROTU
     F32 lifetime;
+#endif
 
     void create(zParticleSystem&, zParticleAsset& asset);
     virtual void reset();
+#if RAT || ROTU
     virtual void activate(xEnt* = NULL);
     virtual void deactivate(xEnt* = NULL);
     virtual bool cullUpdate();
     virtual void pause();
     virtual void resume();
+#else
+    virtual void activate();
+    virtual void deactivate();
+#endif
     static void event_handler(xBase* from, xBase* to, U32 event, const F32* argf, xBase* toParamWidget,
                               U32 toParamWidgetID);
     static xEnt* get_attach_entity(const zParticleAsset& asset);
@@ -121,6 +133,7 @@ inline void zParticleSystem::update_generators(F32 dt)
         if (!(gen.flags & gen.FLAG_ON)) {
             continue;
         }
+#if RAT || ROTU
         bool cullUpdate = gen.cullUpdate();
         S32 isRunning = gen.flags & gen.FLAG_RUNNING;
 
@@ -140,6 +153,9 @@ inline void zParticleSystem::update_generators(F32 dt)
         if (gen.flags & gen.FLAG_RUNNING) {
             gen.update(dt);
         }
+#else
+        gen.update(dt);
+#endif
     }
 }
 

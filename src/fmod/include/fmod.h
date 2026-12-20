@@ -1,7 +1,13 @@
 #ifndef _FMOD_H_
 #define _FMOD_H_
 
+#if IN_JUL19
+#define FMOD_VERSION 3.72f
+#elif INCREDIBLES
+#define FMOD_VERSION 3.73f
+#else
 #define FMOD_VERSION 3.74f
+#endif
 
 typedef struct FSOUND_SAMPLE FSOUND_SAMPLE;
 typedef struct FSOUND_STREAM FSOUND_STREAM;
@@ -13,6 +19,30 @@ typedef void* (*FSOUND_REALLOCCALLBACK)(void* ptr, unsigned int size);
 typedef void (*FSOUND_FREECALLBACK)(void* ptr);
 
 typedef signed char (*FSOUND_STREAMCALLBACK)(FSOUND_STREAM* stream, void* buff, int len, void* userdata);
+
+enum FMOD_ERRORS
+{
+    FMOD_ERR_NONE,
+    FMOD_ERR_BUSY,
+    FMOD_ERR_UNINITIALIZED,
+    FMOD_ERR_INIT,
+    FMOD_ERR_ALLOCATED,
+    FMOD_ERR_PLAY,
+    FMOD_ERR_OUTPUT_FORMAT,
+    FMOD_ERR_COOPERATIVELEVEL,
+    FMOD_ERR_CREATEBUFFER,
+    FMOD_ERR_FILE_NOTFOUND,
+    FMOD_ERR_FILE_FORMAT,
+    FMOD_ERR_FILE_BAD,
+    FMOD_ERR_MEMORY,
+    FMOD_ERR_VERSION,
+    FMOD_ERR_INVALID_PARAM,
+    FMOD_ERR_NO_EAX,
+    FMOD_ERR_CHANNEL_ALLOC,
+    FMOD_ERR_RECORD,
+    FMOD_ERR_MEDIAPLAYER,
+    FMOD_ERR_CDDEVICE
+};
 
 #define FSOUND_FREE -1
 #define FSOUND_ALL -3
@@ -71,6 +101,7 @@ void FSOUND_Update();
 
 void FSOUND_SetSpeakerMode(unsigned int speakermode);
 
+int FSOUND_GetError();
 float FSOUND_GetVersion();
 void FSOUND_GetMemoryStats(unsigned int* currentalloced, unsigned int* maxalloced);
 

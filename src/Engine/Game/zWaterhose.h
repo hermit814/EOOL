@@ -14,6 +14,7 @@
 struct xBound;
 struct xEnt;
 
+// GUESSED NAMES
 #define WATERHOSE_MAX_PARTICLES 500
 #define WATERHOSE_MAX_LAYERS 1
 #define WATERHOSE_MAX_SEGMENTS 10
@@ -63,17 +64,17 @@ public:
     void operator delete(void* mem);
     void SetSegmentLength(F32 length);
     zWaterhose(xVec3& startPos, xVec3& endPos);
-    zWaterhose(bool _doMgrUpdate, bool _doMgrRender); // UNUSED
+    zWaterhose(bool _doMgrUpdate, bool _doMgrRender);
     ~zWaterhose();
     void Init();
-    void DoMgrUpdate(bool _doMgrUpdate); // UNUSED
-    void DoMgrRender(bool _doMgrRender); // UNUSED
+    void DoMgrUpdate(bool _doMgrUpdate);
+    void DoMgrRender(bool _doMgrRender);
     inline bool IsMgrUpdate();
     inline bool IsMgrRender();
     inline bool IsShutDown();
     void ShutDown();
     void Enable(bool _enabled); // UNUSED
-    void Update(F32 dt, xMat4x3& mat); // UNUSED
+    void Update(F32 dt, xMat4x3& mat);
     void Update(F32 dt);
     bool Cull();
     void Render();
@@ -164,8 +165,12 @@ public:
     static void Create(); // UNUSED
     static void Remove();
     static void Reset();
+#if !RAT && !ROTU
+    void* operator new(size_t size);
+    void operator delete(void* mem);
+#endif
     zWaterhoseMgr();
-    ~zWaterhoseMgr(); // UNUSED
+    ~zWaterhoseMgr();
     zWaterhose* GetMem(size_t size);
     void FreeMem(zWaterhose* mem);
     static void Update(F32 dt);

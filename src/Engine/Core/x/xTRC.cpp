@@ -12,6 +12,9 @@
 #include "zPad.h"
 #include "zPlayer.h"
 #include "zScene.h"
+#if !RAT && !ROTU
+#include "zUIIncredibles.h"
+#endif
 #include "zVar.h"
 #if ROTU
 #include "xSpacePartitionTree.h"
@@ -22,12 +25,15 @@
 
 #include <string.h>
 
+#if RAT || ROTU
 namespace {
+#endif
 TRCPadInfo gTrcPad[k_MAX_TRC_PADS];
 TRCDiskInfo gTrcDisk;
-const char* k_CONTROLLER_MISSING_MESSAGE;
-const char* k_CONTROLLER_INVALID_MESSAGE;
+static const char* k_CONTROLLER_MISSING_MESSAGE;
+static const char* k_CONTROLLER_INVALID_MESSAGE;
 
+#if RAT || ROTU
 inline void xTRCSwapPads(TRCPadInfo& pad0, TRCPadInfo& pad1)
 {
     TRCPadInfo temppad;
@@ -71,7 +77,7 @@ S32 xTRCPadGetArrayIdx(S32 port)
     return -1;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 TRCPadInfo& xTRCPadGetPadFromID(S32 id)
 {
     for (S32 i = 0; i < k_MAX_TRC_PADS; i++) {
@@ -489,14 +495,22 @@ void xTRCPadInsert(S32 i)
         trcpad.id = i;
     }
 }
+#else
+static const xColor yellow = { 0xFF, 0xE6, 0x00, 0xFF };
+#endif
 
 void xTRCInit()
 {
     memset(gTrcPad, 0, sizeof(gTrcPad));
     for (S32 i = 0; i < k_MAX_TRC_PADS; i++) {
+#if RAT || ROTU
         gTrcPad[i].id = -1;
         gTrcPad[i].state = TRC_Unknown;
         gTrcPad[i].padstate = TRC_PadStateUnknown;
+#else
+        gTrcPad[i].id = i;
+        gTrcPad[i].state = TRC_PadMissing;
+#endif
     }
     memset(&gTrcDisk, 0, sizeof(gTrcDisk));
 }
@@ -523,22 +537,33 @@ static U32 pad_message_valid()
 
 static void render_message(const char* s)
 {
+#if RAT || ROTU
     xColor yellow = { 0xFF, 0xE6, 0x00, 0xFF };
-    xtextbox tb = xtextbox::create(xfont::create(0, NSCREENX(19.0f), NSCREENY(22.0f), 0.0f, yellow));
+    xtextbox tb = xtextbox::create(xfont::create(0, NSCREENX(19.0f), NSCREENY(22.0f), 0.0f,
+                                                 yellow));
+#else
+    static xtextbox tb = xtextbox::create(xfont::create(0, NSCREENX(19.0f), NSCREENY(22.0f), 0.0f,
+                                                        yellow));
+#endif
     tb.set_text(s);
     tb.bounds = screen_bounds;
     tb.bounds.contract(0.1f);
     tb.bounds.h = tb.yextent();
     tb.bounds.y = 0.5f - 0.5f * tb.bounds.h;
     xColor c = { 0x00, 0x00, 0x00, 0xC8 };
+#if RAT || ROTU
     U32 mask = iDrawGetFBMSK();
     iDrawSetFBMSK(0);
+#endif
     render_fill_rect(tb.font.clip, c);
+#if RAT || ROTU
     iDrawSetFBMSK(mask);
+#endif
     tb.render();
 }
 
 static char composed_message_text[256];
+static bool is_controller_message;
 static const char* message_text;
 
 void xTRCClearPadMsg()
@@ -547,9 +572,29 @@ void xTRCClearPadMsg()
     composed_message_text[0] = '\0';
 }
 
+#if !RAT && !ROTU && !IN_JUL19
+static bool ShouldDisplayMessage()
+{
+    if (!is_controller_message) {
+        return true;
+    }
+    if (!globals.cmgr && !globals.player.ControlOff) {
+        return true;
+    }
+    if (zGameModeGet() == eGameMode_Pause && zUIIncrediblesGetPauseType() == PAUSE_STATS) {
+        return true;
+    }
+    return false;
+}
+#endif
+
 void xTRCRender()
 {
+#if RAT || ROTU
     if (!globals.cmgr)
+#elif !IN_JUL19
+    if (ShouldDisplayMessage())
+#endif
         if (composed_message_text[0] != '\0')
             render_message(composed_message_text);
         else if (message_text)
@@ -559,6 +604,9 @@ void xTRCRender()
 void xTRCReset()
 {
     xTRCClearPadMsg();
+#if !RAT && !ROTU
+    xglobals->dontShowPadMessageDuringLoadingOrCutScene = false;
+#endif
 }
 
 void xTRCPadGetPressed(TRCState padState, bool& A, bool& B, bool& C, bool& D)
@@ -601,7 +649,9 @@ static S32 DisplayMessage(S32 port, TRCState state)
         break;
     case TRC_PadMissing:
     case TRC_PadInserted:
+#if RAT || ROTU
     case TRC_PadPreInserted:
+#endif
     {
         if (!pad_message_valid()) {
             return FALSE;
@@ -626,22 +676,46 @@ static S32 DisplayMessage(S32 port, TRCState state)
         message_text = k_CONTROLLER_INVALID_MESSAGE;
         break;
     case TRC_DiskNotIdentified:
+#if IN_JUL19
+        message_text = "Please wait... Checking for the 'The Incredibles' Game Disc.";
+#else
         message_text = "{i:k_disk_not_identified}";
+#endif
         break;
     case TRC_DiskTrayOpen:
+#if IN_JUL19
+        message_text = "The Disc Cover is open. If you want to continue the game, please close the Disc Cover.";
+#else
         message_text = "{i:k_disk_cover_open}";
+#endif
         break;
     case TRC_DiskNoDisk:
+#if IN_JUL19
+        message_text = "Please insert the 'The Incredibles' Game Disc.";
+#else
         message_text = "{i:k_disk_no_disk}";
+#endif
         break;
     case TRC_DiskInvalid:
+#if IN_JUL19
+        message_text = "This is not the 'The Incredibles' Game Disc. Please insert the 'The Incredibles' Game Disc.";
+#else
         message_text = "{i:k_disk_wrong_disk}";
+#endif
         break;
     case TRC_DiskRetry:
+#if IN_JUL19
+        message_text = "The Game Disc could not be read. Please read the Nintendo GameCube\x99 Instruction Booklet for more information.";
+#else
         message_text = "{i:k_disk_retry}";
+#endif
         break;
     case TRC_DiskFatal:
+#if IN_JUL19
+        message_text = "An error has occurred. Turn the power off and refer to the Nintendo GameCube\x99 Instruction Booklet for further instructions.";
+#else
         message_text = "{i:k_disk_fatal}";
+#endif
         break;
     default:
         return display;
@@ -650,6 +724,7 @@ static S32 DisplayMessage(S32 port, TRCState state)
     return display;
 }
 
+#if RAT || ROTU
 void xTRCPadDisplayMessage(S32 pad_id, TRCState)
 {
     xASSERT_L(923, pad_id >= 0 && pad_id < k_MAX_TRC_PADS);
@@ -663,6 +738,11 @@ void xTRCPadDisplayMessage(S32 pad_id, TRCState)
         }
     }
 }
+#else
+void xTRCPad(S32 pad_id, TRCState state)
+{
+}
+#endif
 
 void xTRCDisk(TRCState state)
 {
@@ -675,7 +755,7 @@ void xTRCDisk(TRCState state)
 }
 
 #if DEBUG
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xTRCStateToStr(TRCState state, char* txt)
 {
     switch (state) {
@@ -709,7 +789,7 @@ void xTRCStateToStr(TRCState state, char* txt)
     }
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xTRCDebugCB()
 {
     char txt[64];
@@ -733,16 +813,32 @@ void render_mem_card_no_space(S32 needed, S32 available, S32 neededFiles, bool e
     if (neededFiles == 0 && needed > available) {
         error_text = "{i:text_mem_card_no_space_overwrite}";
     }
+#if IN_JUL19
+    else if (neededFiles > 0 && needed > available) {
+        error_text = "{i:text_mem_card_no_space_no_save}";
+    }
+#elif IN_SEP12 || IN_SEP13
+    else if (neededFiles > 0 || needed > available) {
+        error_text = "{i:text_mem_card_no_space_no_save}";
+    }
+#else
     else if (neededFiles > 0 || needed > available || neededFiles == -1) {
         error_text = "{i:text_mem_card_no_space_no_save}";
     }
+#endif
+#if ROTU && JAPANESE
+    if (xSTGetLocalizationEnum() == eRegionJP && neededFiles == 0 && needed <= available) {
+        error_text = "{i:text_mem_card_no_space_overwrite}";
+    }
+#endif
     RenderText(error_text, enabled);
 }
 
 void RenderText(const char* text, bool enabled)
 {
     xColor c1 = { 0xFF, 0xE6, 0x00, 0xFF };
-    static xtextbox tb = xtextbox::create(xfont::create(0, NSCREENX(19.0f), NSCREENY(22.0f), 0.0f, c1));
+    static xtextbox tb = xtextbox::create(xfont::create(0, NSCREENX(19.0f), NSCREENY(22.0f), 0.0f,
+                                                        c1));
     tb.set_text(enabled ? text : "");
     tb.bounds = screen_bounds;
     tb.bounds.contract(0.1f);

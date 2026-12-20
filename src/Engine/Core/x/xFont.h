@@ -83,9 +83,11 @@ public:
     struct tag_entry;
     struct tag_entry_list;
     struct jot_line;
+#if RAT || ROTU
     struct jot_block;
     struct jot_line_block;
     struct context_buffer_block;
+#endif
     class layout;
     friend class layout;
 
@@ -99,7 +101,7 @@ public:
 
     struct tag_type
     {
-        typedef void(*tag_callback)(jot&, const xtextbox&, const xtextbox&, const split_tag&);
+        typedef void(*tag_callback)(jot&, const xtextbox&, const xtextbox&, const split_tag&); // GUESSED NAME
 
         substr name;
         tag_callback parse_tag;
@@ -117,7 +119,9 @@ public:
     };
 
     static callback text_cb;
+#if !IN_JUL19
     static bool japanese_word_breaking;
+#endif
 
     xfont font;
     basic_rect<F32> bounds;
@@ -176,8 +180,10 @@ public:
     static void register_tags(const tag_type* t, size_t size);
     static tag_type* find_format_tag(const substr& s, S32& index);
     static tag_type* find_format_tag(const substr& s) { S32 index; return find_format_tag(s, index); }
+#if !IN_JUL19
     static void set_japanese_word_breaking(bool enabled) { japanese_word_breaking = enabled; }
     static bool get_japanese_word_breaking() { return japanese_word_breaking; }
+#endif
 
 #if DEBUG || RELEASE
     static void log_layout_stats(bool log)
@@ -213,8 +219,12 @@ struct xtextbox::jot
         bool dynamic : 1;
         bool page_break : 1;
         bool stateful : 1;
+#if IN_JUL19
+        U16 dummy : 4;
+#else
         bool japanese_break : 1;
         U16 dummy : 3;
+#endif
     } flag;
     U16 context_size;
     void* context;
@@ -256,7 +266,8 @@ struct xtextbox::jot_line
     bool page_break;
 };
 
-#define JOT_BLOCK_SIZE 16
+#if RAT || ROTU
+#define JOT_BLOCK_SIZE 16 // GUESSED NAME
 
 struct xtextbox::jot_block
 {
@@ -265,7 +276,7 @@ struct xtextbox::jot_block
     bool used;
 };
 
-#define JOT_LINE_BLOCK_SIZE 4
+#define JOT_LINE_BLOCK_SIZE 4 // GUESSED NAME
 
 struct xtextbox::jot_line_block
 {
@@ -281,21 +292,36 @@ struct xtextbox::context_buffer_block
     context_buffer_block* next_block;
     bool used;
 };
+#endif
 
 class xtextbox::layout
 {
     friend class xtextbox;
 
     xtextbox tb;
+#if RAT || ROTU
     jot_block* first_jot_block;
+#else
+    jot _jots[512];
+#endif
     size_t _jots_size;
+#if RAT || ROTU
     jot_line_block* first_line_block;
+#else
+    jot_line _lines[128];
+#endif
     size_t _lines_size;
+#if RAT || ROTU
     context_buffer_block* first_context_buffer;
+#else
+    U8 context_buffer[1024];
+    size_t context_buffer_size;
+#endif
     U16 dynamics[64];
     size_t dynamics_size;
 
 public:
+#if RAT || ROTU
     jot& get_jot(size_t index) const;
     jot& get_new_jot();
     jot_line& get_jot_line(size_t index) const;
@@ -306,6 +332,10 @@ public:
     void free_unused_blocks();
     void* add_context_data(void* data, size_t size);
     void get_max_bounds(F32& maxWidth, F32& maxHeight) const;
+#else
+#define get_jot(i) _jots[i] // ALIAS (evilengine)
+#define get_jot_line(i) _lines[i] // ALIAS (evilengine)
+#endif
     void refresh(const xtextbox& tb, bool force);
     void clear();
     void refresh_end(const xtextbox& tb);
@@ -321,7 +351,13 @@ public:
     bool changed(const xtextbox& ctb);
 
     size_t jots_size() const { return _jots_size; }
+#if RAT || ROTU
     bool has_data() { return first_jot_block != NULL || first_line_block != NULL || first_context_buffer != NULL; }
+#else
+    const jot* jots() const { return _jots; }
+    const jot_line* lines() const { return _lines; }
+    size_t lines_size() const { return _lines_size; }
+#endif
 };
 
 void render_fill_rect(const basic_rect<F32>& bounds, xColor color);

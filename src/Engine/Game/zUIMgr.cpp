@@ -27,6 +27,9 @@
 #if ROTU
 #include "zUICustomHUD.h"
 #endif
+#if IN_JUL19
+#include "zUICustomSysMessage.h"
+#endif
 
 #include <stdio.h>
 
@@ -93,14 +96,14 @@ void OnUpdateTweak(const tweak_info&)
         if (ti->cb == &uiCallbacks) {
             zUI* ui = (zUI*)ti->context;
             xDrawSetColor(0, 255, 0);
-            xDrawLine2D(ui->current.x * FB_XRES * (1.0f / SCREEN_WIDTH), ui->current.y * FB_YRES * (1.0f / SCREEN_HEIGHT),
-                        (ui->current.x + ui->current.width) * FB_XRES * (1.0f / SCREEN_WIDTH), ui->current.y * FB_YRES * (1.0f / SCREEN_HEIGHT));
-            xDrawLine2D(ui->current.x * FB_XRES * (1.0f / SCREEN_WIDTH), ui->current.y * FB_YRES * (1.0f / SCREEN_HEIGHT),
-                        ui->current.x * FB_XRES * (1.0f / SCREEN_WIDTH), (ui->current.y + ui->current.height) * FB_YRES * (1.0f / SCREEN_HEIGHT));
-            xDrawLine2D((ui->current.x + ui->current.width) * FB_XRES * (1.0f / SCREEN_WIDTH), ui->current.y * FB_YRES * (1.0f / SCREEN_HEIGHT),
-                        (ui->current.x + ui->current.width) * FB_XRES * (1.0f / SCREEN_WIDTH), (ui->current.y + ui->current.height) * FB_YRES * (1.0f / SCREEN_HEIGHT));
-            xDrawLine2D(ui->current.x * FB_XRES * (1.0f / SCREEN_WIDTH), (ui->current.y + ui->current.height) * FB_YRES * (1.0f / SCREEN_HEIGHT),
-                        (ui->current.x + ui->current.width) * FB_XRES * (1.0f / SCREEN_WIDTH), (ui->current.y + ui->current.height) * FB_YRES * (1.0f / SCREEN_HEIGHT));
+            xDrawLine2D(ui->current.x * FB_XRES * (1.0f / SCREEN_WIDTH),
+                        ui->current.y * FB_YRES * (1.0f / SCREEN_HEIGHT), (ui->current.x + ui->current.width) * FB_XRES * (1.0f / SCREEN_WIDTH), ui->current.y * FB_YRES * (1.0f / SCREEN_HEIGHT));
+            xDrawLine2D(ui->current.x * FB_XRES * (1.0f / SCREEN_WIDTH),
+                        ui->current.y * FB_YRES * (1.0f / SCREEN_HEIGHT), ui->current.x * FB_XRES * (1.0f / SCREEN_WIDTH), (ui->current.y + ui->current.height) * FB_YRES * (1.0f / SCREEN_HEIGHT));
+            xDrawLine2D((ui->current.x + ui->current.width) * FB_XRES * (1.0f / SCREEN_WIDTH),
+                        ui->current.y * FB_YRES * (1.0f / SCREEN_HEIGHT), (ui->current.x + ui->current.width) * FB_XRES * (1.0f / SCREEN_WIDTH), (ui->current.y + ui->current.height) * FB_YRES * (1.0f / SCREEN_HEIGHT));
+            xDrawLine2D(ui->current.x * FB_XRES * (1.0f / SCREEN_WIDTH),
+                        (ui->current.y + ui->current.height) * FB_YRES * (1.0f / SCREEN_HEIGHT), (ui->current.x + ui->current.width) * FB_XRES * (1.0f / SCREEN_WIDTH), (ui->current.y + ui->current.height) * FB_YRES * (1.0f / SCREEN_HEIGHT));
         }
 }
 #endif
@@ -147,13 +150,13 @@ void zUIMgrInit(zScene* s)
     for (S32 i = 0; i < s->baseCount[eBaseTypeUIController]; i++)
         uiElements[uiElementCount++] = ui7++;
 
+#if !IN_JUL19
     if (xSTGetLocalizationEnum() == eRegionKR) {
         S32 i = 0;
         for (;;) {
             zUIMotionAsset* asset = (zUIMotionAsset*)xSTFindAssetByType('UIM ', i++, NULL);
             if (!asset)
                 break;
-
             zUIMotionCmdAsset* cmd = (zUIMotionCmdAsset*)(asset + 1);
             for (U32 j = 0; j < asset->cmdCount; j++) {
                 switch (cmd->type) {
@@ -178,9 +181,17 @@ void zUIMgrInit(zScene* s)
                 case k_ZUIMOTIONCMD_COLOR: {
                     zUIMotionCmdColor* color = (zUIMotionCmdColor*)cmd;
                     if ((color->startRed == 0x5F || color->startRed == 0x61) && color->startGreen == 0xC5 && color->startBlue == 0xFF)
+#if IN_SEP12 || IN_SEP13
+                        color->startRed = color->startGreen = color->startBlue = 0xFF;
+#else
                         color->startRed = color->startGreen = color->startBlue = 0xDF;
+#endif
                     if ((color->endRed == 0x5F || color->endRed == 0x61) && color->endGreen == 0xC5 && color->endBlue == 0xFF)
+#if IN_SEP12 || IN_SEP13
+                        color->endRed = color->endGreen = color->endBlue = 0xFF;
+#else
                         color->endRed = color->endGreen = color->endBlue = 0xDF;
+#endif
                     cmd = xMEMADVANCE(cmd, (U32)sizeof(zUIMotionCmdColor));
                     break;
                 }
@@ -193,6 +204,7 @@ void zUIMgrInit(zScene* s)
             }
         }
     }
+#endif
 
     zUIMgrUpdateOrder();
 
@@ -241,21 +253,29 @@ void zUIMgrUpdate(F32 dt)
     for (U32 i = 0; i < uiElementCount; i++)
         uiElements[i]->lastFocus = uiElements[i]->focus;
 
+#if RAT || ROTU
     if (afterTimer) {
         afterTimer -= dt;
         if (afterTimer <= 0.0f)
             afterTimer = 0.0f;
     }
+#endif
 
     uiAnyActive = false;
     for (U32 i = 0; i < uiElementCount; i++)
+#if IN_JUL19
+        if (xBaseIsEnabled(uiElements[i]) && (uiElements[i]->visible || uiElements[i]->focus)) {
+#else
         if (xBaseIsEnabled(uiElements[i]) && (uiElements[i]->focus || uiElements[i]->visible)) {
+#endif
             uiElements[i]->Update(dt);
             uiAnyActive = true;
         } else {
+#if !IN_JUL19
             if (uiElements[i]->IsForcePreUpdate())
                 if (uiElements[i]->custom)
                     uiElements[i]->custom->PreUpdate(dt);
+#endif
         }
 }
 
@@ -277,19 +297,37 @@ bool zUIMgrGetScreenLetterBox()
 
 void zUIMgrRender()
 {
+#if RAT || ROTU
     if (!uiAnyActive || screenLetterBoxActive)
         return;
+#else
+    if (!uiAnyActive)
+        return;
+#endif
 
     zUIMgrHDRContext context;
     if (uiHDREnabled)
         zUIMgrSetHDR(context);
 
+#if RAT || ROTU
     zRenderState(eRenderStateUI);
+#else
+    zRenderState(SDRS_UI);
+#endif
 
     for (S32 i = uiElementCount - 1; i >= 0; i--) {
         zUI* ui = uiElements[i];
+#if IN_JUL19
+        if (ui->visible)
+            if (uiHDREnabled && (!gSysMessageManager_active || !ui->forcepreupdate))
+#else
         if (ui->visible && uiElements[i]->current.color.a)
+#if RAT || ROTU
             if (uiHDREnabled || ui->IsForceHDR())
+#else
+            if (uiHDREnabled)
+#endif
+#endif
                 zUIMgrRenderElementHDR(context, ui);
             else
                 ui->Render();
@@ -326,7 +364,6 @@ public:
 };
 
 } // namespace
-
 void zUIMgrUpdateOrder()
 {
     quicksort(uiElements, uiElementCount, sizeof(zUI*), ElementCompare());
@@ -363,8 +400,10 @@ void zUIMgrFinishHDR(zUIMgrHDRContext& context)
     if (context.renderedHDR) {
         RwCamera* currentCamera = RwCameraGetCurrentCamera();
         xFXHighDynamicRangeRender(currentCamera);
+#if RAT || ROTU
     } else {
         xFXHighDynamicRangeRestoreSettings();
+#endif
     }
 
     xRenderFixIMEnd();
@@ -374,13 +413,18 @@ void zUIMgrFinishHDR(zUIMgrHDRContext& context)
 
 void zUIMgrRenderElementHDR(zUIMgrHDRContext& context, zUI* ui)
 {
+#if IN_JUL19
+    if (ui->brighten && ui->current.brightness > 9) {
+#else
     if (ui->brighten) {
+#endif
         bool blends = ui->Blends();
         iDrawSetFBMSK(blends ? 0xFFFFFF : 0);
 
         xColor save = ui->current.color;
         ui->current.color.a = ui->current.color.a * ui->current.brightness / 255;
 
+#if !IN_JUL19
         void* oldAlphaTest, *oldAlphaTestValue;
         RwRenderStateGet(rwRENDERSTATEALPHATESTFUNCTION, &oldAlphaTest);
         RwRenderStateGet(rwRENDERSTATEALPHATESTFUNCTIONREF, &oldAlphaTestValue);
@@ -393,6 +437,7 @@ void zUIMgrRenderElementHDR(zUIMgrHDRContext& context, zUI* ui)
         }
 
         GXSetDstAlpha(GX_TRUE, ui->current.brightness);
+#endif
 
         ui->hdrPass = true;
         ui->Render();
@@ -401,6 +446,7 @@ void zUIMgrRenderElementHDR(zUIMgrHDRContext& context, zUI* ui)
         iDrawSetFBMSK(0xFF000000);
         context.renderedHDR = true;
 
+#if !IN_JUL19
         GXSetDstAlpha(GX_FALSE, 0);
 
         if ((S32)oldAlphaTest >= rwALPHATESTFUNCTIONNEVER)
@@ -408,11 +454,11 @@ void zUIMgrRenderElementHDR(zUIMgrHDRContext& context, zUI* ui)
         else
             RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void*)rwALPHATESTFUNCTIONGREATEREQUAL);
         RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, oldAlphaTestValue);
+#endif
 
         if (!blends)
             return;
     }
-
     ui->Render();
 }
 

@@ -12,7 +12,11 @@ struct xScene;
 #endif
 
 namespace zNPC {
+#if RAT || ROTU
 class zNPCBaseIN2;
+#else
+struct base;
+#endif
 }
 
 struct ztextbox;
@@ -53,7 +57,11 @@ struct ztalkbox : xBase
         const char* yesno;
     } prompt;
     U32 triggerPads;
+#if RAT || ROTU
     zNPC::zNPCBaseIN2* npc;
+#else
+    zNPC::base* npc;
+#endif
 
     static void load_settings(xIniFile& ini);
     static void init();
@@ -61,7 +69,7 @@ struct ztalkbox : xBase
     static void update_all(xScene& s, F32 dt);
     static void render_all();
     static void reset_all();
-    static ztalkbox* get_active(); // UNUSED
+    static ztalkbox* get_active();
     static void permit(U32 add_flags, U32 remove_flags); // UNUSED
     static void end_conversation_all();
 
@@ -72,8 +80,13 @@ struct ztalkbox : xBase
     void add_text(const char* s);
     void add_text(U32 id);
     void clear_text();
+#if RAT || ROTU
     void start_talk(const char* s, callback* cb, zNPC::zNPCBaseIN2* npc);
     void start_talk(U32 text_id, callback* cb, zNPC::zNPCBaseIN2* npc);
+#else
+    void start_talk(const char* s, callback* cb, zNPC::base* npc);
+    void start_talk(U32 text_id, callback* cb, zNPC::base* npc);
+#endif
     void stop_talk();
     void stop_wait(U32 mask);
     void show();

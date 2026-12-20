@@ -31,11 +31,17 @@
 #include "zCineFXTableSceneUW12.h"
 #include "zCineFXTableSceneUW13.h"
 #endif
+#if INCREDIBLES
+#include "zCineFXIN.h"
+#if IN_JUL19
+#include "zFrozoneIce.h"
+#endif
+#endif
 
 #include <stdio.h>
 #include <string.h>
 
-#define MAX_CUTMAP 64
+#define MAX_CUTMAP 64 // GUESSED NAME
 
 struct NCINBeNosey : XCSNNosey
 {
@@ -43,7 +49,11 @@ struct NCINBeNosey : XCSNNosey
     NCINEntry* use_fxtab;
 
     virtual void CanRenderNow();
+#if IN_JUL19
+    virtual void UpdatedAnimated(RpAtomic* model, RwMatrix* animMat, U32 animIndex, U32 dataIndex);
+#else
     virtual void UpdatedAnimated(RpAtomic* model, RwMatrix* animMat, U32 animIndex, U32 dataIndex, U32& visFlags);
+#endif
 
     void Init(const zCutsceneMgr* csnmgr, NCINEntry* fxtab, S32 flags)
     {
@@ -66,7 +76,6 @@ void NCINBeNosey::CanRenderNow()
 
     if (!csnmgr)
         return;
-
     if (!fxtab)
         return;
 
@@ -76,7 +85,6 @@ void NCINBeNosey::CanRenderNow()
         nextrec++;
         if (!fxrec->cb.fxrend)
             continue;
-
         if (!(fxrec->flg_stat & NCIN_FXF_ACTIVE))
             continue;
 
@@ -84,7 +92,11 @@ void NCINBeNosey::CanRenderNow()
     }
 }
 
+#if IN_JUL19
+void NCINBeNosey::UpdatedAnimated(RpAtomic* model, RwMatrix* animMat, U32 animIndex, U32 dataIndex)
+#else
 void NCINBeNosey::UpdatedAnimated(RpAtomic* model, RwMatrix* animMat, U32 animIndex, U32 dataIndex, U32& visFlags)
+#endif
 {
     const zCutsceneMgr* csnmgr = use_csnmgr;
     xASSERT_L(157, csnmgr);
@@ -94,7 +106,6 @@ void NCINBeNosey::UpdatedAnimated(RpAtomic* model, RwMatrix* animMat, U32 animIn
 
     if (!csnmgr)
         return;
-
     if (!fxtab)
         return;
 
@@ -102,16 +113,20 @@ void NCINBeNosey::UpdatedAnimated(RpAtomic* model, RwMatrix* animMat, U32 animIn
     while (nextrec->info.fxTypeID) {
         NCINEntry* fxrec = nextrec;
         nextrec++;
+#if RAT || ROTU
         if (fxrec->index.idx_anim != dataIndex)
             continue;
-
+#endif
         if (!fxrec->cb.fxanim)
             continue;
-
         if (!(fxrec->flg_stat & NCIN_FXF_ACTIVE))
             continue;
 
+#if IN_JUL19
+        fxrec->cb.fxanim(csnmgr, fxrec, model, animMat, animIndex, dataIndex);
+#else
         fxrec->cb.fxanim(csnmgr, fxrec, model, animMat, animIndex, dataIndex, visFlags);
+#endif
     }
 }
 
@@ -176,11 +191,9 @@ static NCINEntry* zCineFXCutscenePickTable(const zCutsceneMgr* csnmgr)
         NCINMap* cutrec = g_cutmap[i];
         if (!cutrec)
             continue;
-
         xASSERT_L(273, cutrec->cinhash);
         if (cutrec->cinhash != csnmgr->csn->Info->AssetID)
             continue;
-
         da_fxtab = cutrec->cinfxtab;
         break;
     }
@@ -235,7 +248,6 @@ void zCineFXCutsceneDone(const xScene*, F32, const zCutsceneMgr* csnmgr)
         nextrec++;
         if (fxrec->flg_stat & NCIN_FXF_DONE)
             continue;
-
         if (!(fxrec->flg_stat & NCIN_FXF_ACTIVE))
             continue;
 
@@ -266,7 +278,6 @@ void zCineFXCutscene(const xScene*, F32, const zCutsceneMgr* csnmgr)
 
         if (csn->Time < fxrec->info.tym_beg)
             continue;
-
         if (fxrec->flg_stat & NCIN_FXF_DONE)
             continue;
 
@@ -351,7 +362,6 @@ static void zCineFXTweakThisTable(const char* prefix_root, NCINEntry* fxtab)
         nextrec++;
         if (!fxrec->info.twk_name)
             continue;
-
         if (!fxrec->info.twk_name[0])
             continue;
 
@@ -373,6 +383,7 @@ static void zCineFXTweakThisTable(const char* prefix_root, NCINEntry* fxtab)
 
 static void AddTables()
 {
+#if RAT || ROTU
     zCineFX_Register_TestTable();
 #if ROTU
     zCineFX_Register_SceneB111();
@@ -394,5 +405,24 @@ static void AddTables()
     zCineFX_Register_SceneUT15();
     zCineFX_Register_SceneUW12();
     zCineFX_Register_SceneUW13();
+#endif
+#else
+    zCineFX_Register_SceneOM01();
+    zCineFX_Register_SceneOM03();
+    zCineFX_Register_SceneOM04();
+    zCineFX_Register_SceneLD04();
+    zCineFX_Register_SceneFT01();
+    zCineFX_Register_SceneFT03();
+    zCineFX_Register_SceneHS01();
+    zCineFX_Register_SceneNJ02();
+    zCineFX_Register_SceneNI03();
+    zCineFX_Register_SceneRS01();
+    zCineFX_Register_SceneRS02();
+    zCineFX_Register_SceneNJ01();
+    zCineFX_Register_SceneNJ03();
+    zCineFX_Register_SceneNI01();
+#if IN_JUL19
+    zCineFX_Register_FrozoneBridge();
+#endif
 #endif
 }

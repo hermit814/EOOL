@@ -12,9 +12,18 @@
 
 #include <stdio.h>
 
+#if RAT || ROTU
 void iLightInit()
 {
 }
+#else
+RpWorld* gLightWorld;
+
+void iLightInit(RpWorld* world)
+{
+    gLightWorld = world;
+}
+#endif
 
 void iLightDeinit()
 {
@@ -42,7 +51,9 @@ iLight* iLightCreate(iLight* light, U32 type)
         return NULL;
     }
 
+#if RAT || ROTU
     RpGameCubeLightSetAttenuation(light->hw, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.1f);
+#endif
 
     RwFrame* frame = RwFrameCreate();
     if (!frame) {
@@ -51,46 +62,107 @@ iLight* iLightCreate(iLight* light, U32 type)
         return NULL;
     }
 
+#if RAT || ROTU
     RpLightSetFlags(light->hw, rpLIGHTLIGHTATOMICS | rpLIGHTLIGHTWORLD);
+#else
+    RpLightSetFlags(light->hw, rpLIGHTLIGHTATOMICS);
+#endif
     RpLightSetFrame(light->hw, frame);
 
     RwFrameUpdateObjects(frame);
 
     light->type = type;
+#if RAT || ROTU
     light->sph.center = xVec3::m_Null;
+#else
+    light->sph.center.x = 0.0f;
+    light->sph.center.y = 0.0f;
+    light->sph.center.z = 0.0f;
+#endif
     light->sph.r = 0.0f;
     light->color.r = 1.0f;
     light->color.g = 1.0f;
     light->color.b = 1.0f;
     light->color.a = 1.0f;
+#if RAT || ROTU
     light->dir = xVec3::m_UnitAxisZ;
     light->coneangle = 0.0f;
 
     light->lightTie.light = light->hw;
+#else
+    light->dir.x = 0.0f;
+    light->dir.y = 0.0f;
+    light->dir.z = 1.0f;
+    light->coneangle = 0.0f;
+#endif
 
     return light;
 }
 
+void iLightModify(iLight* light, U32 flags)
+{
+    if (flags & 0x5) {
+        RwFrame* frame = RpLightGetFrame(light->hw);
+        RwMatrix temp;
+        *(xVec3*)&temp.right = g_O3;
+        *(xVec3*)&temp.up = g_O3;
+        *(xVec3*)&temp.at = light->dir;
+        *(xVec3*)&temp.pos = light->sph.center;
+        RwFrameTransform(frame, &temp, rwCOMBINEREPLACE);
+    }
+
+    if (flags & 0x2) {
+        RpLightSetRadius(light->hw, light->sph.r);
+    }
+
+    if (flags & 0x8) {
+        RpLightSetColor(light->hw, (const RwRGBAReal*)&light->color);
+    }
+
+    if (flags & 0x10) {
+        if (light->type == 2 || light->type == 3) {
+            RpLightSetConeAngle(light->hw, light->coneangle);
+        }
+    }
+}
+
+#if RAT || ROTU
 void iLightSetColor(iLight* light, const xFColor& col)
 {
     light->color = col;
     RpLightSetColor(light->hw, (const RwRGBAReal*)&col);
 }
+#else
+void iLightSetColor(iLight* light, xFColor* col)
+{
+    RpLightSetColor(light->hw, (const RwRGBAReal*)col);
+}
+#endif
 
 void iLightGetColor(iLight* light, xFColor& col)
 {
     col = light->color;
 }
 
+#if RAT || ROTU
 void iLightSetPos(iLight* light, const xVec3& pos)
+#else
+void iLightSetPos(iLight* light, xVec3* pos)
+#endif
 {
     RwFrame* f = RpLightGetFrame(light->hw);
     RwMatrix* m = RwFrameGetMatrix(f);
 
+#if RAT || ROTU
     m->pos.x = pos.x;
     m->pos.y = pos.y;
     m->pos.z = pos.z;
     light->sph.center = pos;
+#else
+    m->pos.x = pos->x;
+    m->pos.y = pos->y;
+    m->pos.z = pos->z;
+#endif
 
     RwMatrixUpdate(m);
 
@@ -131,6 +203,7 @@ void iLightDestroy(iLight* light)
     RpLightDestroy(light->hw);
 }
 
+#if RAT || ROTU
 static RpTie dummyTie;
 static RpWorldSector dummyWorldSector;
 
@@ -167,6 +240,7 @@ void iLightRemoveFromModel(xModelInstance* minst, iLight** lights, S32 numLights
     RpAtomic* atomic = minst->Data;
     rwLinkListRemoveLLLink(&dummyTie.lWorldSectorInAtomic);
 }
+#endif
 
 void iLightEnv(iLight* light, S32 env)
 {
@@ -210,7 +284,11 @@ static tweak_callback positionUpdateCallback;
 void OnUpdateColorTweak(const tweak_info& info)
 {
     iLight* light = (iLight*)info.context;
+#if RAT || ROTU
     iLightSetColor(light, light->color);
+#else
+    iLightSetColor(light, &light->color);
+#endif
 }
 
 void OnUpdateRadiusTweak(const tweak_info& info)
@@ -222,7 +300,11 @@ void OnUpdateRadiusTweak(const tweak_info& info)
 void OnUpdatePositionTweak(const tweak_info& info)
 {
     iLight* light = (iLight*)info.context;
+#if RAT || ROTU
     iLightSetPos(light, light->sph.center);
+#else
+    iLightSetPos(light, &light->sph.center);
+#endif
 }
 
 void iLightAddTweak(iLight* light, const char* name)

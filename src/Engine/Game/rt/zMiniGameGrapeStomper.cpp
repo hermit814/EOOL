@@ -20,7 +20,7 @@
 
 #include <stdio.h>
 
-#define NUM_DECAL_TEXTURES 3
+#define NUM_DECAL_TEXTURES 3 // GUESSED NAME
 
 namespace
 {
@@ -194,7 +194,6 @@ void ResultScreen::Update(F32 dt)
                 change--;
             }
         }
-
         static char scoresBuf[MAX_PLAYERS_PER_SCENE][128];
         sprintf(scoresBuf[j], "Player %d\nScore: %d", j + 1, dispScores[j]);
         scoresText[j]->set_text(scoresBuf[j]);

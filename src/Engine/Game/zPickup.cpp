@@ -27,23 +27,44 @@
 #include "iModel.h"
 #if RAT
 #include "zContextObject.h"
-#else
-#include "zUICustomArtworkManager.h"
 #endif
-#if ROTU
+#if ROTU || ALLGAMES_SUPPORT
 #include "xSpacePartitionTree.h"
 #include "zConfiguration.h"
 #include "zEconomics.h"
+#include "zUICustomArtworkManager.h"
 #include "zUICustomHUD.h"
+#endif
+#if ALLGAMES_SUPPORT
+#include "allgames/in2/zIN2Player.h" // ADDED (evilengine, --allgames)
+#endif
+#line 38
+#if INCREDIBLES
+#include "zDashPlayer.h"
+#include "zMain.h"
+#include "zMrIncrediblePlayer.h"
+#include "zNPCTypes.h"
 #endif
 
 #include "decomp.h"
 
+#if RAT || ROTU
 xTWEAKABLE F32 kFlyToInterfaceTime = 0.7f;
+#else
+xTWEAKABLE F32 kFlyToInterfaceTime = 0.4f;
+#endif
 xTWEAKABLE F32 kFlyToInterfaceX = 0.53f;
+#if RAT || ROTU
 xTWEAKABLE F32 kFlyToInterfaceY = 0.43f;
+#else
+xTWEAKABLE F32 kFlyToInterfaceY = -0.17f;
+#endif
 xTWEAKABLE F32 kFlyToInterfaceZ = 1.0f;
+#if RAT || ROTU
 xTWEAKABLE F32 kFlyToInterfaceScale = 0.06f;
+#else
+xTWEAKABLE F32 kFlyToInterfaceScale = 0.19f;
+#endif
 xTWEAKABLE F32 SpawnDelayTime = 0.1f;
 xTWEAKABLE F32 SPIRAL_DECAY_TIME = 2.0f;
 xTWEAKABLE F32 SPIRAL_DECAY_STEP = 0.2f;
@@ -68,6 +89,9 @@ zSparkEmitterAsset* zPickup::sparkEmitterAsset;
 F32 zPickup::lastdt;
 xFXRibbon zPickup::ribbon[4];
 F32 zPickup::spiralDecay;
+#if IN_JUL19
+bool gSavedState[256];
+#endif
 
 static const xFXRibbon::curve_node ribbon_curve[2] = {
     { 0.0f, { 0xFF, 0x00, 0x00, 0xFF }, 0.05f },
@@ -94,11 +118,15 @@ void zPickup::SceneSetup()
         PICKUP_FADE_DIST_SQR = xsqr(PICKUP_FADE_DIST);
         PICKUP_CULL_DIST_SQR = xsqr(PICKUP_CULL_DIST);
 
+#if !IN_JUL19
         SetupExtras();
+#endif
 
+#if RAT || ROTU
         static zSparkEmitterAsset _sparkEmitterAsset;
         sparkEmitterAsset = &_sparkEmitterAsset;
         sparkEmitterAsset->SetDefaults();
+#endif
 
 #if DEBUG || RELEASE
         xTWEAK("Widgets|Pickups|kFlyToInterfaceTime", &kFlyToInterfaceTime, -9.99f, 9.99f, NULL, NULL, 0);
@@ -118,10 +146,12 @@ void zPickup::SceneExit()
     }
 }
 
+#if !IN_JUL19
 void zPickup::ResetAll()
 {
     ResetExtras();
 }
+#endif
 
 void zPickup::InitDynamic(xBase& obj, xDynAsset& asset, size_t asset_size)
 {
@@ -129,10 +159,13 @@ void zPickup::InitDynamic(xBase& obj, xDynAsset& asset, size_t asset_size)
     ((zPickup&)obj).Init((InstanceAsset&)asset);
 }
 
+#if RAT || ROTU
 bool zPickup::Init(InstanceAsset& asset_)
+#else
+void zPickup::Init(InstanceAsset& asset_)
+#endif
 {
     U32 tmpSize;
-
     xASSERT_L(175, table!=NULL);
 
     this->asset = &asset_;
@@ -141,18 +174,25 @@ bool zPickup::Init(InstanceAsset& asset_)
 
     xASSERT_FMT_L(182, state == eOff, "Initializing a Pickup that is not off!");
     xASSERT_FMT_L(183, model == NULL, "Pickup model not NULL, and it should be!");
+#if RAT || ROTU
     xASSERT_FMT_L(184, effect_model == NULL, "Pickup effect_model not NULL, and it should be!");
 
     state = eOff;
     model = effect_model = NULL;
+#endif
 
     tableEntry = FindTableEntry(asset->typeHash);
     xASSERT_FMT_L(191, tableEntry, "Asset \"%s\"(0x%08x) has an invalid type of pickup with hash: 0x%08x", xSceneID2Name(xglobals->sceneCur, asset->id), asset->id, asset->typeHash);
+#if RAT || ROTU
     if (!tableEntry) {
         CheckIntegrity();
         return false;
     }
-
+#elif !IN_JUL19
+    if (!tableEntry) {
+        return;
+    }
+#endif
     if (!tableEntry->bInitialized) {
         tableEntry->flyingSoundGroupHandle = xSndMgrGetSoundGroup(tableEntry->flyingSoundGroupID);
         tableEntry->usedSoundGroupHandle = xSndMgrGetSoundGroup(tableEntry->usedSoundGroupID);
@@ -167,6 +207,7 @@ bool zPickup::Init(InstanceAsset& asset_)
     RpAtomic* modelData = (RpAtomic*)xSTFindAsset(tableEntry->modelID, &tmpSize);
 
     model = xModelInstanceAlloc(modelData, this, 0);
+#if RAT || ROTU
     CheckIntegrity();
 
     xModelInstanceSetIDSafeDesign_L(218, model, tableEntry->modelID);
@@ -174,11 +215,12 @@ bool zPickup::Init(InstanceAsset& asset_)
         CheckIntegrity();
         return false;
     }
-
+#endif
     model->Flags &= (U16)~ModelInstance_Eval;
     model->Flags |= (U16)ModelInstance_ExternalColor;
     model->modelID = tableEntry->modelID;
 
+#if RAT || ROTU
     if (tableEntry->pulseModelID) {
         modelData = (RpAtomic*)xSTFindAsset(tableEntry->pulseModelID, &tmpSize);
 
@@ -189,7 +231,6 @@ bool zPickup::Init(InstanceAsset& asset_)
             CheckIntegrity();
             return true;
         }
-
         effect_model->Flags &= (U16)~ModelInstance_Eval;
         effect_model->Flags |= (U16)ModelInstance_ExternalColor;
         effect_model->modelID = tableEntry->modelID;
@@ -212,21 +253,38 @@ bool zPickup::Init(InstanceAsset& asset_)
             ribbon[i].set_config(&cfg);
         }
     }
+#elif !IN_JUL19
+    if (tableEntry->pulseModelID) {
+        modelData = (RpAtomic*)xSTFindAsset(tableEntry->pulseModelID, &tmpSize);
+    }
+
+    effect_model = xModelInstanceAlloc(modelData, this, 0);
+    effect_model->Flags &= (U16)~ModelInstance_Eval;
+    effect_model->Flags |= (U16)ModelInstance_ExternalColor;
+    effect_model->modelID = tableEntry->modelID;
+#endif
 
     Reset();
     fx = NULL;
+#if RAT || ROTU
     CheckIntegrity();
     return true;
+#endif
 }
 
 void zPickup::Reset()
 {
+#if RAT || ROTU
     available = true;
+#endif
     state = eResting;
     Pos() = asset->pos;
     model->Scale = 0.0f;
+#if !IN_JUL19
     glow_time = tableEntry->pulseTime;
+#endif
 
+#if RAT || ROTU
     if (asset->typeHash == HASH_Gallery) {
         if (zUIIncrediblesFindCurrentScene()->flags & SCENEFLAGS_GALLERY) {
             state = eOff;
@@ -234,6 +292,7 @@ void zPickup::Reset()
             spiralDecay = 0.0f;
         }
     }
+#endif
 }
 
 void zPickupEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID)
@@ -265,7 +324,9 @@ void zPickup::EventCB(xBase*, U32 toEvent, const F32*, xBase*, U32)
         state = eOff;
         break;
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         Reset();
         break;
     case eEventPickup:
@@ -280,11 +341,25 @@ void zPickup::EventCB(xBase*, U32 toEvent, const F32*, xBase*, U32)
     }
 }
 
+#if RAT || ROTU
 void zPickup::TryBeGrabbedAll(zPlayer* currentPlayer)
+#else
+void zPickup::TryBeGrabbedAll()
+#endif
 {
+#if IN_JUL19
+    for (zPickup* it = PickupsBegin(); it != PickupsEnd(); it++) {
+        if (it->IsNearPlayer(2.0f)) {
+            if (it->CanBeUsed()) {
+                it->BeGrabbed();
+            }
+        }
+    }
+#else
     zPickup* it = PickupsBegin(), *end = PickupsEnd();
     for (S32 i = 0; i < 2; i++) {
         for (; it != end; it++) {
+#if RAT || ROTU
 #if ROTU
             if (it->asset->typeHash == HASH_Gallery) {
 #endif
@@ -299,27 +374,49 @@ void zPickup::TryBeGrabbedAll(zPlayer* currentPlayer)
 #if ROTU
             }
 #endif
+#else
+            if (it->IsNearPlayer(2.0f)) {
+                if (it->CanBeUsed()) {
+                    it->BeGrabbed();
+                }
+            }
+#endif
         }
-
         it = extras;
         end = it + extras_used;
     }
+#endif
 }
 
+#if RAT || ROTU
 inline bool zPickup::IsNearPlayer(zPlayer* player, F32 range) const
+#else
+inline bool zPickup::IsNearPlayer(F32 range) const
+#endif
 {
+#if RAT || ROTU
     F32 playerDist2 = player->bound.sph.center.Distance2(Pos());
+#else
+    F32 playerDist2 = (ZPLAYER->bound.sph.center - Pos()).length2();
+#endif
     return playerDist2 <= xsqr(range);
 }
 
+#if RAT || ROTU
 bool zPickup::CanBeUsed(zPlayer* player) const
+#else
+bool zPickup::CanBeUsed() const
+#endif
 {
+#if RAT || ROTU
     if (!available) {
         return false;
     }
+#endif
     if (state != eResting) {
         return false;
     }
+#if RAT || ROTU
     if (player->IsDead()) {
         return false;
     }
@@ -329,12 +426,28 @@ bool zPickup::CanBeUsed(zPlayer* player) const
     if (tableEntry->powerGain) {
         return true;
     }
+#else
+    if (ZPLAYER->IsDead()) {
+        return false;
+    }
+    if (tableEntry->healthGain && ZPLAYER->NeedsHealth()) {
+        return true;
+    }
+    if (tableEntry->powerGain && ZPLAYER->NeedsIncrediPower()) {
+        return true;
+    }
+#endif
+#if IN_JUL19
+    if (tableEntry->saveFlag && !gSavedState[tableEntry->saveFlag]) {
+#else
     if (tableEntry->saveFlag) {
+#endif
         return true;
     }
     return false;
 }
 
+#if RAT || ROTU
 bool zPickup::CanGalleryPickupBeUsed(zPlayer* player) const
 {
     if (!available) {
@@ -348,9 +461,11 @@ bool zPickup::CanGalleryPickupBeUsed(zPlayer* player) const
     }
     return true;
 }
+#endif
 
 void zPickup::BeUsed()
 {
+#if RAT || ROTU
     if (etype == eHealth) {
         player->GiveHealth(tableEntry->healthGain * pointsMultiplier, true);
     } else {
@@ -358,13 +473,39 @@ void zPickup::BeUsed()
     }
 
     state = eOff;
+#else
+#if IN_JUL19
+    ZPLAYER->GiveHealth(tableEntry->healthGain);
+    stats::add("Health", MIN(tableEntry->healthGain, ZPLAYER->GetCombat()->maximumHitPoints - tableEntry->healthGain));
+#else
+    ZPLAYER->GiveHealth(tableEntry->healthGain, true);
+    if (ZPLAYER->GetCombat()) {
+        stats::add("Health", MIN(tableEntry->healthGain, ZPLAYER->GetCombat()->maximumHitPoints - tableEntry->healthGain));
+    }
+#endif
+
+    ZPLAYER->GiveIncrediPower(tableEntry->powerGain, true);
+
+#if IN_JUL19
+    if (tableEntry->saveFlag) {
+        gSavedState[tableEntry->saveFlag] = true;
+    }
+#endif
+
+    state = eOff;
+    zEntEvent(this, eEventPickup);
+#endif
 
     if (tableEntry->usedSoundGroupHandle != ISND_INVALID_SND_GROUP_HANDLE) {
         xSndMgrPlay(tableEntry->usedSoundGroupHandle, 0, NULL);
     }
 }
 
+#if RAT || ROTU
 void zPickup::BeGrabbed(zPlayer*)
+#else
+void zPickup::BeGrabbed()
+#endif
 {
     grabPos = Pos();
     state = eFlyingToPlayer;
@@ -373,6 +514,10 @@ void zPickup::BeGrabbed(zPlayer*)
     if (tableEntry->flyingSoundGroupHandle != ISND_INVALID_SND_GROUP_HANDLE) {
         xSndMgrPlay(tableEntry->flyingSoundGroupHandle, 0, NULL);
     }
+
+#if !RAT && !ROTU
+    ZPLAYER->pOneLinerSys->Inform(eOL_PICKUP, (void*)NULL, -1.0f);
+#endif
 }
 
 void zPickup::BeGrabbedNoFly(zPlayer*)
@@ -380,7 +525,6 @@ void zPickup::BeGrabbedNoFly(zPlayer*)
     grabPos = Pos();
     state = eOff;
     timer = 0.0f;
-
     if (tableEntry->usedSoundGroupHandle != ISND_INVALID_SND_GROUP_HANDLE) {
         xSndMgrPlay(tableEntry->usedSoundGroupHandle, 0, NULL);
     }
@@ -396,12 +540,14 @@ void zPickup::BeGrabbedNoFly(zPlayer*)
 
 void zPickup::Update(F32 dt)
 {
+#if RAT || ROTU
     CheckIntegrity();
     lastdt = dt;
 
     if (!available) {
         return;
     }
+#endif
     if (zGameIsPaused()) {
         return;
     }
@@ -409,10 +555,12 @@ void zPickup::Update(F32 dt)
         return;
     }
 
+#if RAT || ROTU
     if (delay >= 0.0f) {
         delay -= dt;
         return;
     }
+#endif
 
     switch (state) {
     case eResting:
@@ -420,18 +568,46 @@ void zPickup::Update(F32 dt)
         break;
     case eFlyingToPlayer:
     {
+#if RAT || ROTU
         timer += dt;
         F32 grabDist = player->bound.sph.r;
         xVec3 playerPos = player->bound.sph.center, toPlayer;
         toPlayer.Sub(playerPos, Pos());
+#else
+#if !IN_JUL19
+        if (ZPLAYER->brain_id == PLAYER_TYPE_DASH_COSTUMED || ZPLAYER->brain_id == PLAYER_TYPE_DASH_REGULAR ||
+            (globals.sceneCur->sceneID == IDTAG('O','M','0','4') && ((zMrIncrediblePlayer*)ZPLAYER)->zip.buddy)) {
+            timer += dt;
+            if (timer < 0.5f) {
+                Pos() = ZPLAYER->frame->mat.pos;
+            } else {
+                state = eFlyingToInterface;
+                timer = kFlyToInterfaceTime;
+            }
+            break;
+        }
+#endif
+        timer += dt;
+        F32 grabDist = ZPLAYER->bound.sph.r;
+        xVec3 playerPos = ZPLAYER->bound.sph.center;
+        xVec3 toPlayer = playerPos - Pos();
+#endif
         F32 distToPlayer = toPlayer.normalize();
         if (distToPlayer > grabDist) {
             F32 timeToPlayer = 0.5f - timer;
+#if IN_JUL19
+            F32 speed = timeToPlayer > 0.0f ? distToPlayer / timeToPlayer : 20.0f;
+#else
             F32 speed = timeToPlayer > 0.0f ? distToPlayer / timeToPlayer : 60.0f;
+#endif
             if (speed < 2.4f) {
                 speed = 2.4f;
             }
+#if RAT || ROTU
             Pos().AddScale(toPlayer, speed * dt);
+#else
+            Pos() += toPlayer * speed * dt;
+#endif
         } else {
             state = eFlyingToInterface;
             timer = 0.0f;
@@ -440,7 +616,9 @@ void zPickup::Update(F32 dt)
     }
     }
 
+#if RAT || ROTU
     CheckIntegrity();
+#endif
 }
 
 void zPickup::UpdateFX(F32)
@@ -449,17 +627,24 @@ void zPickup::UpdateFX(F32)
 
 void zPickup::RenderAll()
 {
+#if IN_JUL19
+    zPickup* end = PickupsEnd();
+    for (zPickup* it = PickupsBegin(); it < end; it++) it->Render();
+#else
+#if RAT || ROTU
     zRenderState(eRenderStateDefault);
+#else
+    zRenderState(SDRS_Default);
+#endif
 
     zPickup* it = PickupsBegin(), *end = PickupsEnd();
     for (S32 i = 0; i < 2; i++) {
         for (; it != end; it++) it->Render();
-
         it = extras;
         end = it + extras_used;
     }
+#endif
 }
-
 void zPickup::RenderPostPickedupFX(F32 dist)
 {
     xVec3 pos;
@@ -479,11 +664,14 @@ void zPickup::RenderPostPickedupFX(F32 dist)
 
 void zPickup::Render()
 {
+#if RAT || ROTU
     if (!available) {
         return;
     }
+#endif
 
     if (state == eOff) {
+#if RAT || ROTU
         if (spiralDecay >= EPSILON) {
             spiralDecay -= SPIRAL_DECAY_STEP;
             if (spiralDecay >= 0.0f) {
@@ -496,26 +684,58 @@ void zPickup::Render()
                 spiralDecay = 0.0f;
             }
         }
+#endif
         return;
     }
 
     F32 distanceFadeAlpha;
     if (DistanceCull((xVec3&)model->Mat->pos, distanceFadeAlpha))
         return;
-
+#if RAT || ROTU
     if (effect_model) {
         xMat4x3Copy((xMat4x3*)effect_model->Mat, (xMat4x3*)model->Mat);
     }
+#elif !IN_JUL19
+    xMat4x3Copy((xMat4x3*)effect_model->Mat, (xMat4x3*)model->Mat);
+#endif
 
     *(xMat3x3*)model->Mat = sPickupOrientation;
     if (xModelSphereCull(iModelWorldBoundSphere(model->Data, model->Mat))) {
         return;
     }
 
+#if IN_JUL19
+    model->Alpha = distanceFadeAlpha;
+    iModelRender(model->Data, model->Mat);
+#else
+#if RAT || ROTU
     model->Alpha = 0.3f * distanceFadeAlpha;
     xModelBucket_Add(model, true);
 
     if (effect_model) {
+#else
+    model->Scale.assign(0.0f);
+
+    if ((state == eFlyingToPlayer &&
+         (ZPLAYER->brain_id == PLAYER_TYPE_DASH_COSTUMED || ZPLAYER->brain_id == PLAYER_TYPE_DASH_REGULAR)) ||
+        (globals.sceneCur->sceneID == IDTAG('O','M','0','4') && ((zMrIncrediblePlayer*)ZPLAYER)->zip.buddy)) {
+        if (ZPLAYER->brain_id == PLAYER_TYPE_DASH_COSTUMED || ZPLAYER->brain_id == PLAYER_TYPE_DASH_REGULAR) {
+            (xVec3&)model->Mat->pos += ((zDash::player*)ZPLAYER)->get_velocity() * globals.update_dt;
+        }
+
+        F32 u = timer / 0.5f;
+        u *= u;
+        model->Scale = 11.0f * u + 1.0f;
+        model->Alpha = 1.0f - u;
+        if (model->Scale.y) {
+            model->Mat->pos.y -= model->Scale.y - 1.0f;
+        }
+        effect_model->Mat->pos = model->Mat->pos;
+    } else {
+        model->Alpha = distanceFadeAlpha;
+    }
+    xModelBucket_Add(model, true);
+#endif
         glow_time -= globals.update_dt;
         while (glow_time < 0.0f) {
             glow_time += tableEntry->pulseTime;
@@ -533,8 +753,12 @@ void zPickup::Render()
         effect_scale.assign(u * tableEntry->pulseAddScale + 1.0f);
         effect_model->Alpha = 1.0f - u;
 
+#if RAT || ROTU
         xVec3 delta;
         delta.Sub((xVec3&)effect_model->Mat->pos, globals.cam->mat.pos);
+#else
+        xVec3 delta = (xVec3&)effect_model->Mat->pos - globals.cam->mat.pos;
+#endif
         delta.y = 0.0f;
         F32 ds2 = xsqr(delta.x) + xsqr(delta.z);
         if (ds2 < 0.1f)
@@ -560,11 +784,14 @@ void zPickup::Render()
         effect_model->BlueMultiplier = tableEntry->blue;
         effect_model->GreenMultiplier = tableEntry->green;
         xModelBucket_Add(effect_model, true);
+#if RAT || ROTU
     }
 
     if (asset->typeHash == HASH_Gallery) {
         RenderPostPickedupFX(SPIRAL_DECAY_TIME);
     }
+#endif
+#endif
 }
 
 bool zPickup::DistanceCull(xVec3& pos, F32& distanceFadeAlpha)
@@ -585,6 +812,13 @@ bool zPickup::DistanceCull(xVec3& pos, F32& distanceFadeAlpha)
 
 void zPickup::UpdateFlyToInterfaceAll(F32 dt)
 {
+#if IN_JUL19
+    for (zPickup* it = PickupsBegin(); it < PickupsEnd(); it++) {
+        if (it->state == eFlyingToInterface) {
+            it->FlyToInterface(dt);
+        }
+    }
+#else
     zPickup* it = PickupsBegin(), *end = PickupsEnd();
     for (S32 i = 0; i < 2; i++) {
         for (; it != end; it++) {
@@ -592,17 +826,19 @@ void zPickup::UpdateFlyToInterfaceAll(F32 dt)
                 it->FlyToInterface(dt);
             }
         }
-
         it = extras;
         end = it + extras_used;
     }
+#endif
 }
 
 void zPickup::FlyToInterface(F32 dt)
 {
+#if RAT || ROTU
     if (delay > 0.0f) {
         return;
     }
+#endif
 
     timer += dt;
     F32 timeToDest = kFlyToInterfaceTime - timer;
@@ -611,6 +847,7 @@ void zPickup::FlyToInterface(F32 dt)
         return;
     }
 
+#if RAT || ROTU
     xVec3 destPos, screenPos;
     if (flyToRight) {
         screenPos.x = -kFlyToInterfaceX + 0.01f * xrand_RandomFloat();
@@ -625,7 +862,6 @@ void zPickup::FlyToInterface(F32 dt)
     if (Pos().y - destPos.y < -12.0f) {
         Pos().y = -12.0f + destPos.y;
     }
-
     xVec3 vec;
     vec.Sub(destPos, Pos());
     F32 distToDest = vec.normalize();
@@ -635,6 +871,18 @@ void zPickup::FlyToInterface(F32 dt)
 
     F32 speed = distToDest / timeToDest;
     Pos().AddScale(vec, dt * speed);
+#else
+    xVec3 destPos;
+    xVec3 screenPos = { kFlyToInterfaceX, kFlyToInterfaceY, kFlyToInterfaceZ };
+
+    xMat4x3ToWorld(&destPos, &globals.cam->mat, &screenPos);
+
+    xVec3 vec = destPos - Pos();
+    F32 distToDest = vec.normalize();
+
+    F32 speed = distToDest / timeToDest;
+    Pos() += vec * dt * speed;
+#endif
 
     F32 percent = timer / kFlyToInterfaceTime;
     model->Scale.assign(percent * (kFlyToInterfaceScale - 1.0f) + 1.0f);
@@ -642,20 +890,25 @@ void zPickup::FlyToInterface(F32 dt)
 
 void zPickup::UpdateAll(F32 dt)
 {
+#if RAT || ROTU
     CheckIntegrity();
+#endif
 
     xMat3x3RMulRotY(&sPickupOrientation, &sPickupOrientation, M_PI * dt);
     sPickupOrientation.flags = 3;
 
+#if IN_JUL19
+    for (zPickup* it = PickupsBegin(); it < PickupsEnd(); it++) it->Update(dt);
+#else
     zPickup* it = PickupsBegin(), *end = PickupsEnd();
     for (S32 i = 0; i < 2; i++) {
         for (; it != end; it++) it->Update(dt);
-
         it = extras;
         end = it + extras_used;
     }
 
     UpdateExtras(dt);
+#endif
 }
 
 zPickup::TableEntry* zPickup::FindTableEntry(U32 typeHash)
@@ -678,7 +931,9 @@ DECOMP_FORCEACTIVE(
 #else
 DECOMP_FORCEACTIVE(zPickup::InstanceAsset::type_name())
 #endif
-#else
+#endif
+#if ROTU || ALLGAMES_SUPPORT // ADDED (evilengine, --allgames): Rise of the Underminer's NPCs drop these
+#line 931
 bool zPickup::GenerateExtra(U32 typeHash, eType etype, const xVec3& loc, U32 points, zPlayer* toPlayer)
 {
     CheckIntegrity();
@@ -772,11 +1027,27 @@ bool zPickup::SpawnExtra(U32 type, eType etype, const xVec3& loc, xEnt* killer, 
         S32 p = -1;
         if (killer == player0 && p0Nukes != p0NukeCapacity) {
             player0->GiveNuke(1);
+#if ALLGAMES_SUPPORT
+            if (in2::pUICustomHUDManager) { // ADDED (evilengine, --allgames): only Rise of the Underminer's scenes have it
+                in2::pUICustomHUDManager->PowerUpMRIAdd(p0Nukes + 1);
+            }
+#else
+#line 1024
             pUICustomHUDManager->PowerUpMRIAdd(p0Nukes + 1);
+#endif
+#line 1025
             p = 0;
         } else if (p1Nukes != p1NukeCapacity) {
             player1->GiveNuke(1);
+#if ALLGAMES_SUPPORT
+            if (in2::pUICustomHUDManager) { // ADDED (evilengine, --allgames): only Rise of the Underminer's scenes have it
+                in2::pUICustomHUDManager->PowerUpFROAdd(p1Nukes + 1);
+            }
+#else
+#line 1028
             pUICustomHUDManager->PowerUpFROAdd(p1Nukes + 1);
+#endif
+#line 1029
             p = 1;
         }
 
@@ -867,34 +1138,86 @@ bool zPickup::SpawnExtra(U32 type, eType etype, const xVec3& loc, xEnt* killer, 
             }
         }
 
+#if RAT && ALLGAMES_SUPPORT
+        // ADDED (evilengine, --allgames): two shares, as in Rise of the Underminer (Ratatouille's PLAYER_COUNT counts its
+        // player kinds); with one player, the second share isn't made
+        for (S32 p = 0; p < 2 && p < CURPLAYERS.size(); p++) {
+            GenerateExtra(type, etype, loc, playerPoints[p], flyToHUD == eFlyToHUD ? CURPLAYERS[p] : NULL);
+        }
+#else
+#line 1119
         for (S32 p = 0; p < PLAYER_COUNT; p++) {
             GenerateExtra(type, etype, loc, playerPoints[p], flyToHUD == eFlyToHUD ? CURPLAYERS[p] : NULL);
         }
+#endif
+#line 1122
     }
 
     CheckIntegrity();
     return true;
 }
-#endif
+#elif !IN_JUL19
+bool zPickup::SpawnExtra(U32 type, const xVec3& loc)
+{
+    if (extras_used >= extras_max) {
+        return false;
+    }
+    if (!xModelInstanceAvailable(0, 2)) {
+        return false;
+    }
 
+    zPickup& pickup = extras[extras_used];
+    InstanceAsset& asset = extra_assets[extras_used];
+    extras_used++;
+
+    memset(&asset, 0, sizeof(InstanceAsset));
+    asset.baseType = eBaseTypeInPickup;
+    asset.baseFlags = k_XBASE_IS_ENABLED | k_XBASE_IS_VALID | k_XBASE_IS_VISIBLE_IN_CUTSCENES | k_XBASE_NO_UPDATE_CULL;
+    asset.type = xStrHash(InstanceAsset::type_name());
+    asset.version = InstanceAsset::VERSION;
+    asset.typeHash = type;
+    asset.pos = loc;
+    pickup.Init(asset);
+    return true;
+}
+#endif
+#line 1152
+
+#if !IN_JUL19
 void zPickup::DestroyExtra()
 {
+#if RAT || ROTU
     xASSERT_L(1186, (this >= extras) && (this < (extras + extras_used)));
-
     if (model) {
         xModelInstanceFree_L(model, true, 1189);
         model = NULL;
     }
-
     if (effect_model) {
         xModelInstanceFree_L(effect_model, true, 1194);
         effect_model = NULL;
     }
+#else
+    xModelInstanceFree(model, true);
+    xModelInstanceFree(effect_model, true);
+#endif
 }
 
 void zPickup::SetupExtras()
 {
+#if RAT || ROTU
     extras_max = 100;
+#else
+    switch (globals.sceneCur->sceneID) {
+    case IDTAG('H','S','0','1'):
+    case IDTAG('N','I','0','3'):
+    case IDTAG('N','J','0','3'):
+        extras_max = 16;
+        break;
+    default:
+        extras_max = 0;
+        break;
+    }
+#endif
     if (extras_max > 0) {
         extras = xMEMNEW(eMemMgrTag_Throwable) zPickup[extras_max];
         extra_assets = xMEMNEW(eMemMgrTag_Throwable) InstanceAsset[extras_max];
@@ -907,10 +1230,13 @@ void zPickup::ResetExtras()
     zPickup* it = extras, *end = it + extras_used;
     for (; it != end; it++) {
         it->DestroyExtra();
+#if RAT || ROTU
         it->state = eOff;
+#endif
     }
 
     extras_used = 0;
+#if RAT || ROTU
     it = extras;
     end = it + extras_max;
     for (; it != end; it++) {
@@ -918,11 +1244,14 @@ void zPickup::ResetExtras()
         it->effect_model = NULL;
         it->state = eOff;
     }
+#endif
 }
 
 void zPickup::UpdateExtras(F32)
 {
+#if RAT || ROTU
     CheckIntegrity();
+#endif
 
     for (S32 i = 0; i < extras_used;) {
         if (extras[i].state == eOff) {
@@ -932,14 +1261,19 @@ void zPickup::UpdateExtras(F32)
                 extras[i] = extras[extras_used];
                 extra_assets[i] = extra_assets[extras_used];
                 extras[i].asset = &extra_assets[i];
+#if RAT || ROTU
                 extras[extras_used].state = eOff;
                 extras[extras_used].model = NULL;
                 extras[extras_used].effect_model = NULL;
+#endif
             }
         } else {
             i++;
         }
     }
 
+#if RAT || ROTU
     CheckIntegrity();
+#endif
 }
+#endif

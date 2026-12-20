@@ -4,21 +4,22 @@
 #include "xMath2.h"
 #include "xDebug.h"
 
-// UNUSED: needed to match (speculative code)
-static bool line_vs_square(F32 tx0, F32 ty0, F32 tx1, F32 ty1)
-{
-    F32 tmin, tmax;
-    if (tx0 > ty0) tmin = tx0; else tmin = ty0;
-    if (tx1 < ty1) tmax = tx1; else tmax = ty1;
-    return tmin <= tmax && tmax >= 0.0f && tmin <= 1.0f;
-}
+#include "decomp.h"
+
+static bool line_vs_square(F32 tx0, F32 ty0, F32 tx1, F32 ty1); // UNUSED
+
+DECOMP_FORCEBLOCK(() {
+    *(F32*)0 = 0.0f;
+    *(F32*)0 = 1.0f;
+})
 
 #if DEBUG || RELEASE
-#define SPT_DEBUG_INTERSECT_CELL(c) debug_intersect_cell(c)
+#define SPT_DEBUG_INTERSECT_CELL(c) debug_intersect_cell(c) // GUESSED NAME
 #else
-#define SPT_DEBUG_INTERSECT_CELL(c)
+#define SPT_DEBUG_INTERSECT_CELL(c) // GUESSED NAME
 #endif
 
+// GUESSED NAME
 #define SPT_VISIT_CELL(c, node_list, entry_list, cb, stop)                                        \
 do {                                                                                              \
     SPT_DEBUG_INTERSECT_CELL(c);                                                                  \
@@ -30,6 +31,7 @@ do {                                                                            
     }                                                                                             \
 } while (0)
 
+// GUESSED NAME
 #define SPT_VISIT_CELL_ONCE(c, node_list, entry_list, searchid, cb, stop)                         \
 do {                                                                                              \
     SPT_DEBUG_INTERSECT_CELL(c);                                                                  \
@@ -51,7 +53,7 @@ public:
     enum
     {
         MAX_OWNERS = 4,
-        MAX_DEPTH = 8,
+        MAX_DEPTH = 8, // GUESSED NAME
         INVALID_INDEX = 0xFFFF
     };
 
@@ -93,7 +95,7 @@ public:
         };
     };
 
-    typedef bool (*intersect_callback)(entry_data*, void*);
+    typedef bool (*intersect_callback)(entry_data*, void*); // GUESSED NAME
 
 #if DEBUG || RELEASE
     S32 total_cells_used;
@@ -160,7 +162,11 @@ private:
     void free_children(cell* c);
 
     template <class T>
+#if IN_JUL19
+    void intersect_rect(cell* c, F32 x0, F32 y0, F32 x1, F32 y1, T& cb);
+#else
     bool intersect_rect(cell* c, F32 x0, F32 y0, F32 x1, F32 y1, T& cb);
+#endif
     template <class T>
     inline bool intersect_line_recur(cell* c, S32 a, F32 tx0, F32 ty0, F32 tx1, F32 ty1, T& cb);
 
@@ -233,7 +239,6 @@ inline void xSpacePartitionTree2D::erase(entry_data* e)
 {
     erase_internal(e);
     free_entry(e);
-
 #if DEBUG
     debug_validate();
 #endif
@@ -243,7 +248,6 @@ inline void xSpacePartitionTree2D::move(entry_data* e, F32 x, F32 y, F32 r)
 {
     erase_internal(e);
     insert_internal(e, x - r, y - r, x + r, y + r, 2.0f * r);
-
 #if DEBUG
     debug_validate();
 #endif
@@ -257,7 +261,6 @@ void xSpacePartitionTree2D::intersect_point(F32 x, F32 y, T& cb)
     S32 ix = (S32)x, iy = (S32)y;
     if (ix < 0 || ix >= grid_size_x || iy < 0 || iy >= grid_size_y)
         return;
-
     cell* c = &grid_cell(ix, iy);
     x -= ix; y -= iy;
 
@@ -314,8 +317,12 @@ void xSpacePartitionTree2D::intersect_rect(F32 x0, F32 y0, F32 x1, F32 y1, T& cb
 
     for (S32 gy = gy0; gy <= gy1; ++gy) {
         for (S32 gx = gx0; gx <= gx1; ++gx) {
+#if IN_JUL19
+            intersect_rect(&grid_cell(gx, gy), x0 - gx, y0 - gy, x1 - gx, y1 - gy, cb);
+#else
             if (!intersect_rect(&grid_cell(gx, gy), x0 - gx, y0 - gy, x1 - gx, y1 - gy, cb))
                 break;
+#endif
         }
     }
 }
@@ -413,7 +420,11 @@ inline void xSpacePartitionTree2D::free_children(cell* c)
 }
 
 template <class T>
+#if IN_JUL19
+void xSpacePartitionTree2D::intersect_rect(cell* c, F32 x0, F32 y0, F32 x1, F32 y1, T& cb)
+#else
 bool xSpacePartitionTree2D::intersect_rect(cell* c, F32 x0, F32 y0, F32 x1, F32 y1, T& cb)
+#endif
 {
     F32 code_scale = (F32)(1 << max_depth);
     S32 xcode0 = (S32)(code_scale * x0);
@@ -435,10 +446,17 @@ bool xSpacePartitionTree2D::intersect_rect(cell* c, F32 x0, F32 y0, F32 x1, F32 
         if (diff & bit)
             break;
 
+#if IN_JUL19
+        SPT_VISIT_CELL(c, node_list, entry_list, cb, return);
+
+        if (c->children == INVALID_INDEX)
+            return;
+#else
         SPT_VISIT_CELL(c, node_list, entry_list, cb, return false);
 
         if (c->children == INVALID_INDEX)
             return true;
+#endif
 
         S32 index = ((xcode0 & bit) >> level) | (((ycode0 & bit) >> level) << 1);
         c = cell_list + c->children + index;
@@ -449,7 +467,11 @@ bool xSpacePartitionTree2D::intersect_rect(cell* c, F32 x0, F32 y0, F32 x1, F32 
     S32 index = 0;
 
 descend:
+#if IN_JUL19
+    SPT_VISIT_CELL_ONCE(c, node_list, entry_list, searchid, cb, return);
+#else
     SPT_VISIT_CELL_ONCE(c, node_list, entry_list, searchid, cb, return false);
+#endif
 
     for (;;) {
         if (c->children != INVALID_INDEX) {
@@ -461,7 +483,6 @@ descend:
                 S32 right = left + code_width;
                 S32 top = cc->ycode;
                 S32 bottom = top + code_width;
-
                 if (left <= xcode1 && right > xcode0 && top <= ycode1 && bottom > ycode0) {
                     c = cc;
                     index = 0;
@@ -470,8 +491,11 @@ descend:
             }
         }
 
+#if IN_JUL19
+        if (c == topc) return;
+#else
         if (c == topc) return true;
-
+#endif
         index = c->cid + 1;
         c = cell_list + c->parent;
     }

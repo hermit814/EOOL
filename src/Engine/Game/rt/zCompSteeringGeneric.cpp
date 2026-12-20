@@ -14,6 +14,8 @@
 #include "zGlobals.h"
 #endif
 
+#include "decomp.h"
+
 #include <float.h>
 #include <stdio.h>
 
@@ -43,29 +45,14 @@ void zCompSteeringGenericParams::AddTweaks(const char* parentName, const char* b
     xAUTOTWEAK(prefix, "Wander Jitter per Sec", &wanderJitterPerSec, 0.0f, 1000.0f, NULL, NULL, 0, false);
 }
 #elif DEBUG || RELEASE
-// UNUSED: needed to match (speculative code)
-void zCompSteeringGenericParams::AddTweaks(const char* name)
-{
-    AddTweak(name, "Steering", "__MaxAcc", &maxAcc, 0.0f, 100.0f);
-    AddTweak(name, "Steering", "__Max Speed", &maxSpeed, 0.0f, 100.0f);
-    AddTweak(name, "Steering", "__Turn Spring K", &turnSpringK, 0.0f, 100.0f);
-
-    AddTweak(name, "Steering", "_WallAvoidence On", &wallAvoidenceOn);
-    AddTweak(name, "Steering", "_SphereAvoidence On", &sphereAvoidenceOn);
-    AddTweak(name, "Steering", "_Wander On", &wanderOn);
-    AddTweak(name, "Steering", "_Gravity On", &gravityOn);
-
-    AddTweak(name, "Steering", "WallAvoidence Ratio", &wallAvoidenceRatio, 0.0f, 10.0f);
-    AddTweak(name, "Steering", "WallAvoidence Feeler Length", &wallFeelerLength, 0.0f, 100.0f);
-
-    AddTweak(name, "Steering", "SphereAvoidence Ratio", &sphereAvoidenceRatio, 0.0f, 10.0f);
-    AddTweak(name, "Steering", "SphereAvoidence Range", &sphereAvoidenceRange, 0.0f, 100.0f);
-    AddTweak(name, "Steering", "SphereAvoidence Break Ratio", &sphereAvoidenceBreakRatio, 0.0f, 1.0f);
-
-    AddTweak(name, "Steering", "Wander Ratio", &wanderRatio, 0.0f, 10.0f);
-    AddTweak(name, "Steering", "Wander FOV", &wanderFOV, 0.0f, 1.0f);
-    AddTweak(name, "Steering", "Wander Jitter per Sec", &wanderJitterPerSec, 0.0f, 1000.0f);
-}
+DECOMP_FORCEACTIVE("Steering", "__MaxAcc", "__Max Speed", "__Turn Spring K", "_WallAvoidence On",
+                   "_SphereAvoidence On", "_Wander On", "_Gravity On", "WallAvoidence Ratio",
+                   "WallAvoidence Feeler Length", "SphereAvoidence Ratio", "SphereAvoidence Range",
+                   "SphereAvoidence Break Ratio", "Wander Ratio", "Wander FOV", "Wander Jitter per Sec")
+DECOMP_FORCEFLOAT(0.0f)
+DECOMP_FORCEFLOAT(100.0f)
+DECOMP_FORCEFLOAT(10.0f)
+DECOMP_FORCEFLOAT(1.0f)
 #endif
 
 void zSteeringGenericDynamics::Initialize(zICompNPCEntity* npcEnt)
@@ -147,7 +134,6 @@ void zCompSteeringGeneric::Attached()
     facing = NULL;
 }
 #endif
-
 void zCompSteeringGeneric::Detached()
 {
 }
@@ -157,7 +143,6 @@ void zCompSteeringGeneric::Reset()
 {
 }
 #endif
-
 void zCompSteeringGeneric::Update(xScene*, F32)
 {
 }
@@ -170,14 +155,12 @@ bool zCompSteeringGeneric::SystemEvent(xBase*, xBase*, U32 to_event, const F32*,
             xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 167 : 152, "Switch NPC Walls event sent with a wrong to_param_widget parameter");
             return true;
         }
-
         npcWalls = (zNPCWalls*)to_param_widget;
         return true;
     }
 
     return false;
 }
-
 #if DEBUG || RELEASE
 namespace
 {
@@ -195,7 +178,6 @@ bool renderDestForce;
 #endif
 bool renderTotalForce;
 } // namespace
-
 void zCompSteeringGeneric::AddStaticTweaks()
 {
     const char* prefix = "Components|Steering Generic|";
@@ -514,7 +496,6 @@ F32 zCompSteeringGeneric::GetWanderAcc(xVec3& wanderAcc, zSteeringGenericDynamic
     wanderForceLocal.Scale(prevWanderDir, magForward * params->wanderFOV);
 #else
     F32 magRandom = magForward * params->wanderFOV;
-
     xVec3 wanderForceLocal;
     wanderForceLocal.Scale(prevWanderDir, magRandom);
 #endif
@@ -625,7 +606,6 @@ F32 zCompSteeringGeneric::GetSeekAcc(xVec3& seekAcc, zSteeringGenericDynamics& s
         desiredVelocity.Sub(*destination, *steeringDynamics.pos);
         desiredVelocity.at_normalize();
         desiredVelocity.Scale(Params()->maxSpeed);
-
         xVec3 diffVelocity;
         diffVelocity.Sub(desiredVelocity, *steeringDynamics.vel);
         diffVelocity.y = 0.0f;
@@ -647,7 +627,6 @@ F32 zCompSteeringGeneric::GetSeekAcc(xVec3& seekAcc, zSteeringGenericDynamics& s
         seekAcc.Scale(diffVelocity, accMag);
         return diffVelocityMag;
     }
-
     return 0.0f;
 }
 #endif

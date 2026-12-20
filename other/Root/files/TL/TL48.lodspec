@@ -1,0 +1,124 @@
+## There are an arbitrary number of LODs (each named _LOD1, _LOD2, etc of the original model)
+## This file specifies the distance at which those LODs should occur for a given model type.
+## Eventually we may want to tune this a bit on a per level basis, but worry about that later...
+##
+## Following is an example of per-scene LOD.  If you are packing the output HIP "pg04",
+## it will use this LOD setting instead of the original (note that the OUTPUT filename
+## matters, not the input!).  Per-scene custom LODs must appear ABOVE "generic" LODs,
+## since the code uses the first valid LOD value it finds.  Note it only matches the
+## letters you type in (like a wildcard check), so if you put "scene=pg" by itself, it
+## would use that LOD for all "pg" levels (i.e. pg01, pg02, pgxx, etc).
+
+##################################
+##
+##  SCENE SPECFIC
+##  LOD specifications (distances)
+##
+## # scene=OM01 dist1=50 distoff=90
+
+##not level specific
+
+
+#distoff=40
+flower_yellow_rd_bind.dff
+flower_purple_rd_bind.dff
+flower_red_rd_bind.dff
+flower_purple_rd.dff
+flower_red_rd.dff
+flower_yellow_rd.dff
+vent_rect_rd.dff
+vent_tapered_rd.dff
+wire_ring_rd.dff
+
+
+#distoff=50
+wall_rung_rd.dff
+plant_grass_b_rd_bind.dff
+vent_half_cylinder_rd.dff
+
+#distoff=60
+can_rd.dff
+can_open_rd.dff
+elec_box_A_rd.dff
+elec_box_B_rd.dff
+gutter_mouth_rd.dff
+gutter_bend_rd.dff
+gutter_mid_rd.dff
+plant_bush_A_rd.dff
+plant_stalky_A_rd.dff
+plant_stalky_B_rd.dff
+plant_stalky_a_rd_bind.dff
+plant_stalky_b_rd_bind.dff
+plant_bush_a_rd_bind.dff
+plant_clump_frilly_rd_bind.dff
+plant_clump_rd_bind.dff
+plant_grass_a_rd_bind.dff
+plant_clump_frilly_rd.dff
+plant_clump_rd.dff
+plant_grass_A_rd.dff
+plant_grass_B_rd.dff
+wine_bottle_rd.dff
+
+
+#distoff=80
+box_cardboard_rd.dff
+clothes_towel_rd_bind.dff
+clothes_shirt_rd_bind.dff
+clothes_shorts_rd_bind.dff
+clothes_pin_rd.dff
+clothes_shorts_rd.dff
+clothes_towel_rd.dff
+clothes_shirt_rd.dff
+fence_post_rd.dff
+fencing_iron_B_rd.dff
+fencing_iron_A_rd.dff
+pallet_rd.dff
+plank_rd.dff
+
+
+#distoff=100
+light_bulb_rd.dff
+light_bulb_glow_rd.dff
+chair_plastic_rd.dff
+chair_wire_rd.dff
+table_rd.dff
+
+
+#distoff=300
+lamp_street_rd.dff
+lamp_street_glow_rd.dff
+tree_tall_green_rd.dff
+tree_yellow_rd.dff
+tree_yellow_rd_bind.dff
+tree_tall_green_rd_bind.dff
+
+
+#distoff=1000
+chimney_rd.dff
+chimney_peeling_rd.dff
+chimney_tube_rd.dff
+chimney_orange_cap_rd.dff
+chimney_covered_med_rd.dff
+chimney_covered_tall_rd.dff
+antenna_straight_rd.dff
+antenna_double_rd.dff
+antenna_mix_rd.dff
+
+
+#distoff=5000
+skydome_rd.dff
+eiffel_tower_sk.dff
+moon_rd.dff
+moon_glow_rd.dff
+sign_neon_glow_rd.dff
+glows_bg_rd.dff
+bg_cityscape_rd.dff
+skylight_rd.dff
+skylight_glow_rd.dff
+awnings_rd.dff
+window_accents_rd.dff
+skydome_outerclouds.dff
+skydome_fog_sk.dff
+eiffel_tower_glow.dff
+skydome_clouds_rd.dff
+

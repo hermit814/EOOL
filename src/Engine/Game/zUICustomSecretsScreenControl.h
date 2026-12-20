@@ -10,7 +10,9 @@ public:
 
     virtual void Init();
     virtual void Setup();
+#if !IN_JUL19
     virtual void PostUpdate(F32 dt);
+#endif
     virtual bool PreRender();
     virtual bool HandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
     virtual void Reset();

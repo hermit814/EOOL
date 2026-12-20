@@ -3,8 +3,10 @@
 
 #include "zEnt.h"
 #include "xEntDrive.h"
-#include "xSpacePartitionTree.h"
 #include "xTriggerAsset.h"
+#if RAT || ROTU
+#include "xSpacePartitionTree.h"
+#endif
 
 class xCamTransition;
 
@@ -13,6 +15,7 @@ class xCamTransition;
 enum
 {
     eEntTriggerTypeBox,
+    // GUESSED NAMES
     eEntTriggerTypeSphere,
     eEntTriggerTypeCylinder,
     eEntTriggerTypeCircle,
@@ -42,7 +45,11 @@ struct zEntTrigger : zEnt
     xTriggerAsset& Asset() const { return *(xTriggerAsset*)(asset + 1); }
 };
 
+#if RAT || ROTU
 inline xTriggerAsset& zEntTriggerAsset(const zEntTrigger& trig) { return trig.Asset(); }
+#else
+inline xTriggerAsset& zEntTriggerAsset(const zEntTrigger& trig) { return *(xTriggerAsset*)(trig.asset + 1); }
+#endif
 
 void zEntTriggerSceneEnter();
 void zEntTriggerSceneExit();
@@ -59,6 +66,8 @@ void zEntTriggerDMDrawthem();
 void zEntTriggerDebugModeCB();
 void zEntTriggerDebugDraw(xBase* btrig);
 #endif
+
+#if RAT || ROTU
 bool xRayHitsTrigger(const xVec3& start, const xVec3& end, const xBox& b, bool& end_inside);
 bool xRayHitsTrigger(const xVec3& start, const xVec3& end, const xVec3& dir, F32, const xSphere& s, bool& end_inside);
 
@@ -75,5 +84,6 @@ public:
     static void CheckAgainstEnt(const zEntTrigger& trigger, const xEnt& humanPlayer, S32 closeFace, xVec3& landingPos, xVec3* jumpDirection);
     static void GetTolerance(zEntTrigger* trigger, F32& toleranceLow, F32& toleranceHigh);
 };
+#endif
 
 #endif

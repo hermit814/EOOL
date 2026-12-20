@@ -1,6 +1,7 @@
 #ifndef ZMOVEPOINT_H
 #define ZMOVEPOINT_H
 
+#include "xMemMgr.h"
 #include "xMovePoint.h"
 
 struct zScene;
@@ -12,8 +13,11 @@ struct zMovePoint : xMovePoint
 #endif
 };
 
-typedef S32 (*zMovePointLOSCallback)(void*, xVec3*, const zMovePoint*);
+typedef S32 (*zMovePointLOSCallback)(void*, xVec3*, const zMovePoint*); // GUESSED NAME
 
+#if !RAT && !ROTU
+#define zMovePoint_GetMemPool(cnt, memtag) zMovePoint_GetMemPool(cnt) // ALIAS (evilengine)
+#endif
 zMovePoint* zMovePoint_GetMemPool(S32 cnt, U32 memtag);
 void zMovePointInit(zMovePoint* m, xMovePointAsset* asset);
 S32 zMovePoint_GetCount(); // UNUSED

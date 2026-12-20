@@ -31,7 +31,9 @@ public:
     zUIMotionAsset* selectedMotion;
     zUIMotionAsset* unselectedMotion;
     zUICustom* custom;
+#if RAT || ROTU
     S32 padport;
+#endif
     bool visible;
     bool focus;
     bool lastFocus;
@@ -40,18 +42,24 @@ public:
     bool hdrPass;
     bool locked;
     bool forcepreupdate;
+#if RAT || ROTU
     bool forcehdr;
     bool restoreFocus;
+#endif
 
     zUIMotionAsset* GetMotion() const { return motion; }
     zUIAsset* GetAsset() const { return (zUIAsset*)asset; }
 
     virtual U32 GetSortKey() const = 0;
     virtual bool Blends() const;
+#if !IN_JUL19
     virtual bool IsUIText() { return false; }
     virtual bool IsForcePreUpdate() { return forcepreupdate; }
+#endif
+#if RAT || ROTU
     virtual bool IsForceHDR() { return forcehdr; }
     virtual bool IsRestoreFocus() { return restoreFocus; }
+#endif
     virtual void DoInit();
     virtual void DoSetup();
     virtual void DoReset();
@@ -140,8 +148,11 @@ public:
         }
         DoExit();
     }
-
+#if IN_JUL19
+    void Signal(zUI* from, U32 event);
+#else
     void Signal(xBase* from, U32 event);
+#endif
     void Signal(U32 event)
     {
         Signal(this, event);
@@ -202,6 +213,7 @@ void* zUIAllocStaticMemory(U32 size);
 void zUI_ExpandMotionTweaks(const tweak_info& info);
 #endif
 
+// GUESSED NAMES
 typedef void* (*zUICustomStaticAllocator)(U32, void*);
 typedef void (*zUICustomSignalHandler)(zUI*, U32, U32, const F32*, xBase*, U32, void*);
 

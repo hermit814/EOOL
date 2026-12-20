@@ -8,15 +8,25 @@ struct iAnimSKBHeader {
     void* ExtractedData;
     U16 BoneCount;
     U16 TimeCount;
+#if RAT || ROTU
     U16 KeyCount;
     U16 TranCount;
+#else
+    U32 KeyCount;
+#endif
     F32 Scale[3];
 };
 
 struct iAnimSKBKey {
+#if RAT || ROTU
     U16 Frame;
     U16 TranIndex;
     S16 Quat[3];
+#else
+    U16 TimeIndex;
+    S16 Quat[4];
+    S16 Tran[3];
+#endif
 };
 
 void iAnimEvalSKB(iAnimSKBHeader* data, F32 time, U32 flags, xVec3* tran, xQuat* quat);
@@ -28,7 +38,7 @@ void iAnimSKB_Dump(iAnimSKBHeader* data); // UNUSED
 void _iAnimSKBSwapTranslate(iAnimSKBHeader* data, U32 bonelo, U32 bonehi); // UNUSED
 void _iAnimSKBAdjustTranslate(iAnimSKBHeader* data, U32 bone, F32* starttran, F32* endtran);
 S32 _iAnimSKBNumExtract(iAnimSKBHeader* data, U32 bone);
-S32 _iAnimSKBExtractTranslate(iAnimSKBHeader* data, U32 bone, xVec3* tranArray, S32 tranCount); // UNUSED
+S32 _iAnimSKBExtractTranslate(iAnimSKBHeader* data, U32 bone, xVec3* tranArray, S32 tranCount);
 S32 _iAnimSKBExtractTranslateAxis(iAnimSKBHeader* data, U32 bone, xVec3* tranArray, S32 tranCount, U8* axis);
 F32 QuatToYaw(xQuat* q);
 void YawToQuat(F32 yaw, xQuat* q);

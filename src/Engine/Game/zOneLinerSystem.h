@@ -5,7 +5,8 @@ struct zPlayer;
 
 enum zOneLinerTypes
 {
-#if ROTU
+#if ROTU || ALLGAMES_SUPPORT
+    // GUESSED NAMES
     zOLT_AIGuard = 12,
     zOLT_AIFollow = 13,
     zOLT_AINatural = 14,

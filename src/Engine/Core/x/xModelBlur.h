@@ -31,7 +31,7 @@ public:
     static void update_all(F32 dt);
     static void render_all();
     static void render_enable(bool enabled); // UNUSED
-    static const config_data& get_default_config(); // UNUSED
+    static const config_data& get_default_config();
 
     void create();
     bool activate(F32 lifetime, F32 alpha, const config_data& cfg, xModelInstance* model);
@@ -47,12 +47,16 @@ public:
     bool visible() const;
     void set_lifetime(F32 value, F32 time);
     F32 get_lifetime() const; // UNUSED
-    F32 get_lifetime_goal() const; // UNUSED
+    F32 get_lifetime_goal() const;
     void set_alpha(F32 value, F32 time);
     F32 get_alpha() const; // UNUSED
-    F32 get_alpha_goal() const; // UNUSED
+    F32 get_alpha_goal() const;
+#if RAT || ROTU
 #if DEBUG || RELEASE
     static void add_tweaks(const char* prefix, config_data& cfg); // UNUSED
+#endif
+#else
+    static void add_tweaks(const char* prefix, config_data& cfg) {}
 #endif
     bool update(F32 dt);
     void render();

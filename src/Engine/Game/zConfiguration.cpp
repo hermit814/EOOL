@@ -26,6 +26,12 @@ char* player_model_info[PLAYER_COUNT][4] = {
     { "stomper_bind.MINF", "stomper_bind1.MINF", "stomper_bind.MINF", "stomper_bind.MINF" },
     { "ratball_p3_bind.MINF", "ratball_p3_bind.MINF", "ratball_p3_bind.MINF", "ratball_p3_bind.MINF" },
     { "avoidthestuff_p0_bind.MINF", "avoidthestuff_p0_bind.MINF", "avoidthestuff_p0_bind.MINF", "avoidthestuff_p0_bind.MINF" }
+#if ALLGAMES_SUPPORT
+    // ADDED (evilengine, --allgames): Rise of the Underminer's
+    , { "mr_i_bind.MINF", "mr_i_bind.MINF", "mr_i_bind.MINF", "mr_i_bind.MINF" },
+    { "frozone_bind.MINF", "frozone_bind.MINF", "frozone_bind.MINF", "frozone_bind.MINF" }
+#endif
+#line 29
 };
 
 char* player_lorez_model[PLAYER_COUNT] = {
@@ -38,6 +44,11 @@ char* player_lorez_model[PLAYER_COUNT] = {
     NULL,
     NULL,
     NULL
+#if ALLGAMES_SUPPORT
+    , "mr_i_lorez_bind", // ADDED (evilengine, --allgames)
+    "frozone_lorez_bind"
+#endif
+#line 41
 };
 
 const U32 player_tag[PLAYER_COUNT] = {
@@ -50,8 +61,13 @@ const U32 player_tag[PLAYER_COUNT] = {
     IDTAG('P','L','Y','4'),
     IDTAG('P','L','Y','5'),
     0
+#if ALLGAMES_SUPPORT
+    , IDTAG('P','L','M','1'), // ADDED (evilengine, --allgames)
+    IDTAG('P','L','F','1')
+#endif
+#line 53
 };
-#else
+#elif ROTU
 char* player_model_info[PLAYER_COUNT] = {
     "mr_i_bind.MINF",
     "frozone_bind.MINF"
@@ -66,20 +82,67 @@ const U32 player_tag[PLAYER_COUNT] = {
     IDTAG('P','L','M','1'),
     IDTAG('P','L','F','1')
 };
+#else
+char* player_model_info[PLAYER_COUNT] = {
+    "mr_i_young_bind.MINF",
+    "mr_i_disguise_bind.MINF",
+    "mr_i_fatold_bind.MINF",
+    "mr_i_fatnew_bind.MINF",
+    "mr_i_super_bind.MINF",
+    "elastigirl_young_bind.MINF",
+    "elastigirl_super_bind.MINF",
+    "dash_norm_bind.MINF",
+    "dash_super_bind.MINF",
+    "vi_ball_bind.MINF",
+    "violet_super_bind.MINF"
+};
+
+char* player_lorez_model[PLAYER_COUNT] = {
+    "mr_i_young_lorez_bind",
+    "mr_i_disguise_lorez_bind",
+    "mr_i_fatold_lorez_bind",
+    NULL,
+    "mr_i_super_lorez_bind",
+    NULL,
+    NULL,
+    "dash_norm_lorez_bind",
+    "dash_super_lorez_bind",
+    NULL,
+    NULL
+};
+
+const U32 player_tag[PLAYER_COUNT] = {
+    IDTAG('P','L','Y','0'),
+    IDTAG('P','L','Y','1'),
+    IDTAG('P','L','Y','2'),
+    IDTAG('P','L','Y','3'),
+    IDTAG('P','L','Y','4'),
+    IDTAG('P','L','Y','5'),
+    IDTAG('P','L','Y','6'),
+    IDTAG('P','L','Y','7'),
+    IDTAG('P','L','Y','8'),
+    IDTAG('P','L','Y','9'),
+    IDTAG('P','L','Y','B')
+};
 #endif
+#line 112
 
 struct zConfig_ScenePlayer_MapEntry
 {
     U32 scene_tag;
     U32 scene_mask;
-#if RAT
-    PLAYER_ENUM player_enum[4];
-#else
+#if ROTU
     PLAYER_ENUM player_enum[2];
+#else
+    PLAYER_ENUM player_enum[4];
 #endif
     U32 pointerToPlayer[10];
     S32 playerCount;
     S32 pointerCount;
+#if RAT && ALLGAMES_SUPPORT && CRASH_SUPPORT
+    bool crashPlayer; // ADDED (evilengine, --allgames --crash): PLC1, Crash, is one of the scene's players
+#endif
+#line 125
 };
 
 zConfig_ScenePlayer_MapEntry scene_player_map[COUNT_MAX_SCENES] = { 0 };
@@ -139,7 +202,6 @@ U32 zConfig_getPlayerTagFromEnum(PLAYER_ENUM player)
     return player_tag[player];
 }
 
-// UNUSED: needed to match (code from Incredibles GC, Incredibles PS2)
 void zConfig_setScenePlayer_MapEntry_Fixed(U32 sceneID, U32 _player_tag, U32 idx)
 {
     for (S32 i = 0; i < scene_player_map_max; i++) {
@@ -154,6 +216,30 @@ void zConfig_setScenePlayer_MapEntry_Fixed(U32 sceneID, U32 _player_tag, U32 idx
 
 void zConfig_setScenePlayer_MapEntry(U32 sceneID, U32 _player_tag)
 {
+#if RAT && ALLGAMES_SUPPORT && CRASH_SUPPORT
+    // ADDED (evilengine, --allgames --crash): PLC1 is Crash, a GOOL object from his own pack (PLC1.HIP), not one of
+    // Ratatouille's player tags: his player is made apart, after the others (zAllGames_CreateCrashPlayer)
+    if (_player_tag == ZCONFIG_CRASH_PLAYER_TAG) {
+        for (S32 i = 0; i < scene_player_map_max; i++) {
+            if (sceneID == scene_player_map[i].scene_tag) {
+                scene_player_map[i].crashPlayer = true;
+                return;
+            }
+        }
+        U32 mask = 0xFFFFFFFF;
+        for (S32 i = 0; i < 4; i++)
+            if (((sceneID >> (i * 8)) & 0xFF) == '?')
+                mask &= ~(0xFF << (i * 8));
+        if (scene_player_map_max < COUNT_MAX_SCENES) {
+            scene_player_map[scene_player_map_max].scene_tag = sceneID;
+            scene_player_map[scene_player_map_max].scene_mask = mask;
+            scene_player_map[scene_player_map_max].crashPlayer = true;
+            scene_player_map_max++;
+        }
+        return;
+    }
+#endif
+#line 198
     for (S32 i = 0; i < scene_player_map_max; i++) {
         if (sceneID == scene_player_map[i].scene_tag) {
             scene_player_map[i].player_enum[scene_player_map[i].playerCount] = (PLAYER_ENUM)zConfig_getPlayerEnumIdx(_player_tag);
@@ -175,7 +261,6 @@ void zConfig_setScenePlayer_MapEntry(U32 sceneID, U32 _player_tag)
     scene_player_map_max++;
 }
 
-// UNUSED: needed to match (code from Incredibles GC, Incredibles PS2)
 U32 zConfig_findNextScene(U32 sceneID, U32 numChars, U32& startIdx)
 {
     xASSERT(numChars && numChars < 5);
@@ -222,9 +307,46 @@ U32 zConfig_findNextScene(U32 sceneID, U32 numChars, U32& startIdx)
     return 0;
 }
 
-#if RAT
+#if RAT && ALLGAMES_SUPPORT
+// ADDED (evilengine, --allgames): the scene's own ScenePlayerMapping line wins over a wildcard one ('?' in its scene
+// tag) that also fits it, whichever comes first in the INI; -1 if none fits
+static S32 zConfig_findScenePlayerEntry(U32 sceneID)
+{
+    S32 wildcard = -1;
+    for (S32 i = 0; i < scene_player_map_max; i++) {
+        if (sceneID == scene_player_map[i].scene_tag) {
+            return i;
+        }
+        U32 mask = scene_player_map[i].scene_mask;
+        if (wildcard < 0 && (sceneID & mask) == (mask & scene_player_map[i].scene_tag)) {
+            wildcard = i;
+        }
+    }
+    return wildcard;
+}
+
+#if CRASH_SUPPORT
+// ADDED (evilengine, --allgames --crash): whether PLC1 (Crash) is one of the scene's players
+bool zConfig_sceneHasCrashPlayer(U32 sceneID)
+{
+    S32 entry = zConfig_findScenePlayerEntry(sceneID);
+    return entry >= 0 && scene_player_map[entry].crashPlayer;
+}
+#endif
+#endif
+
+#if !ROTU
+#line 266
 U32 zConfig_getPlayerTag(U32 sceneID, S32 playerIdx)
 {
+#if ALLGAMES_SUPPORT
+    S32 entry = zConfig_findScenePlayerEntry(sceneID);
+    if (entry >= 0 && playerIdx >= 0 && playerIdx < scene_player_map[entry].playerCount) {
+        return player_tag[scene_player_map[entry].player_enum[playerIdx]];
+    }
+    return player_tag[REMY];
+#endif
+#line 268
     for (S32 i = 0; i < scene_player_map_max; i++) {
         U32 mask = scene_player_map[i].scene_mask;
         if ((sceneID & mask) == (mask & scene_player_map[i].scene_tag)) {
@@ -238,9 +360,14 @@ U32 zConfig_getPlayerTag(U32 sceneID, S32 playerIdx)
         }
     }
 
+#if RAT
     return player_tag[REMY];
+#else
+    return player_tag[MR_INCREDIBLE_OLD_FAT_RED];
+#endif
 }
 #endif
+#line 288
 
 #if RAT
 const char* zConfig_getPlayerModelInfoString(U32 _tag, U32 idx)
@@ -259,8 +386,10 @@ const char* zConfig_getPlayerModelInfoString(U32 _tag)
 
 #if RAT
     return player_model_info[REMY][0];
-#else
+#elif ROTU
     return player_model_info[MR_INCREDIBLE_OLD_FIT];
+#else
+    return player_model_info[MR_INCREDIBLE_OLD_FAT_RED];
 #endif
 }
 
@@ -280,6 +409,14 @@ U32 zConfig_getPlayerLorezModelID(U32 _tag)
 
 S32 zConfig_getPlayerCount(U32 sceneID)
 {
+#if RAT && ALLGAMES_SUPPORT
+    S32 entry = zConfig_findScenePlayerEntry(sceneID); // ADDED (evilengine, --allgames)
+    if (entry >= 0) {
+        return scene_player_map[entry].playerCount;
+    }
+    return 1;
+#endif
+#line 329
     for (S32 i = 0; i < scene_player_map_max; i++) {
         if ((sceneID & scene_player_map[i].scene_mask) == (scene_player_map[i].scene_tag & scene_player_map[i].scene_mask)) {
             return scene_player_map[i].playerCount;
@@ -306,8 +443,10 @@ PLAYER_ENUM zConfig_getPlayerEnum(U32 sceneID, S32 playerIdx)
 
 #if RAT
     return REMY;
-#else
+#elif ROTU
     return MR_INCREDIBLE_OLD_FIT;
+#else
+    return MR_INCREDIBLE_YOUNG;
 #endif
 }
 
@@ -316,14 +455,12 @@ S32 zConfig_getPlayers(U32 sceneID, U32* players)
     S32 i, j;
     *players = 0;
     S32 playerCount = 0;
-
     for (i = 0; i < scene_player_map_max; i++) {
         if (sceneID == scene_player_map[i].scene_tag) {
             for (j = 0; j < scene_player_map[i].playerCount; j++) {
                 // BUG: = instead of |=
                 *players = 1 << scene_player_map[i].player_enum[j];
             }
-
             return scene_player_map[i].playerCount;
         }
     }

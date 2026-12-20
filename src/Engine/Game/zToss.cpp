@@ -8,15 +8,24 @@
 #include "zOtherAsset.h"
 
 namespace z {
+#if RAT || ROTU
 void toss::Setup()
+#else
+void toss::setup()
+#endif
 {
 }
 
 toss* toss::find(xEnt* ent)
 {
     for (U32 i = 0; i < MAX_TOSSES; i++) {
+#if RAT || ROTU
         toss* cur = GetIndex(i);
         if (cur->IsUsed() && cur->ent == ent) {
+#else
+        toss* cur = get_index(i);
+        if (cur->is_used() && cur->ent == ent) {
+#endif
             return cur;
         }
     }
@@ -24,18 +33,22 @@ toss* toss::find(xEnt* ent)
 }
 
 toss::toss(xEnt* ent, pointer_asset* dest_pointer, F32 arc_height, F32 speed, F32, xBase* toss_event_sender)
+#if RAT || ROTU
     : zLightweight<toss, MAX_TOSSES>(true), ent(ent), dest_pointer(dest_pointer), arc_height(arc_height),
       speed(speed), toss_event_sender(toss_event_sender)
+#else
+    : lightweight<toss, MAX_TOSSES>(true), ent(ent), dest_pointer(dest_pointer), arc_height(arc_height),
+      speed(speed), toss_event_sender(toss_event_sender)
+#endif
 {
-    toDest.Sub(dest_pointer->loc, *xEntGetPos(ent));
+    xVEC3SUB(toDest, dest_pointer->loc, *xEntGetPos(ent));
     xVec2 toDest2d = { toDest.x, toDest.z };
     dist = totalDist = toDest2d.length();
 
     F32 a = -toDest.y;
     F32 b = -2.0f * arc_height * dist;
     F32 c = arc_height * dist * dist;
-    F32 m0;
-    F32 m1;
+    F32 m0, m1;
     U32 num = xMathSolveQuadratic(a, b, c, &m0, &m1);
     xASSERT_L(69, num>0);
     peakDist = m0;
@@ -60,18 +73,30 @@ toss::toss(xEnt* ent, pointer_asset* dest_pointer, F32 arc_height, F32 speed, F3
     xQuatFromMat(&startQuat, curMat);
 }
 
+#if RAT || ROTU
 void toss::Update(F32 dt)
+#else
+void toss::update(F32 dt)
+#endif
 {
     dist -= speed * dt;
     if (dist <= 0.0f) {
         dist = 0.0f;
+#if RAT || ROTU
         SetUsed(false);
+#else
+        set_used(false);
+#endif
         zEntEvent(toss_event_sender, ent, eEventStopMoving);
     }
 
     F32 pct = dist / totalDist;
+#if RAT || ROTU
     xVec3 newLoc;
     newLoc.AddScale(dest_pointer->loc, toDest, -pct);
+#else
+    xVec3 newLoc = dest_pointer->loc - toDest * pct;
+#endif
     F32 ox = dist - peakDist;
     newLoc.y = dest_pointer->loc.y + arc_height - parabola_scale * ox * ox;
     *xEntGetPos(ent) = newLoc;

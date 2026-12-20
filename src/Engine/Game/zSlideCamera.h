@@ -28,4 +28,6 @@ struct zSlideCam : xCam
     xVec3 cam_pos;
 };
 
+extern bool SLIDE_CAM;
+
 #endif

@@ -46,11 +46,9 @@ public:
         if (dist < 0.0f) {
             refresh_dist();
         }
-
         F32 rdist = dist - subdist;
         return rdist >= 0.0f ? rdist : 0.0f;
     }
-
     S32 size() const
     {
         return used;
@@ -106,7 +104,11 @@ public:
         F32 compress_dist_min;
     };
 
+#if RAT || ROTU
     static config cfg;
+#else
+    config cfg;
+#endif
 
     xVec3 origin;
     xVec3 last_origin;

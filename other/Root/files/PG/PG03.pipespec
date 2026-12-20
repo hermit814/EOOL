@@ -1,0 +1,442 @@
+## Settings for optimized pipes for various models:
+##
+##   Pipeline  --> type of rendering pipeline to use for this object
+##
+##      =Cull  --> Culling fast pipelines only.  Generally objects with relatively small
+##                 polys that appear frequently.  Or objects that are far away and don't
+##                 need true clipping (objects way in the distance).  Example objects
+##                 to use this pipe:
+##                     skydome, characters, shiny objects, tikis, alpha set dressing objects,
+##                     small set dressing objects (flowers, plants)
+##
+##      =Both -->  Objects that may need true clipping when they are close by.  Example
+##                 objects to use this pipe:
+##                      large platforms, larger set dressing objects (boulders, trees)
+##
+##      =Clip -->  Objects with MatFX applied to them.  Objects that always need true clipping
+##                 performed (SpongeBob bungee pants model).
+##
+##   ZBufferMode --> special modes for writing to Z-buffer
+##
+##      =Disable --> Z writes are disabled for this model (may make sense to turn off for
+##                   objects with additive transparency like light beams).
+##
+##   SRCBLEND
+##   DESTBLEND --> For alpha objects, controls blending mode (not all modes will
+##                 be supported on all platforms).  Possible modes and meanings:
+##       =ZERO          (0, 0, 0, 0 )
+##       =ONE           (1, 1, 1, 1 )
+##       =SRCCOLOR      (Rs, Gs, Bs, As )
+##       =INVSRCCOLOR   (1-Rs, 1-Gs, 1-Bs, 1-As)
+##       =SRCALPHA      (As, As, As, As )
+##       =INVSRCALPHA   (1-As, 1-As, 1-As, 1-As)
+##       =DESTALPHA     (Ad, Ad, Ad, Ad )
+##       =INVDESTALPHA  (1-Ad, 1-Ad, 1-Ad, 1-Ad)
+##       =DESTCOLOR     (Rd, Gd, Bd, Ad )
+##       =INVDESTCOLOR  (1-Rd, 1-Gd, 1-Bd, 1-Ad)
+##       =SRCALPHASAT   (f, f, f, 1 ) f = min (As, 1-Ad)
+##
+##   CULLMODE --> Backface culling information
+##       =DOUBLESIDED     Object has double sided faces, force backfacing OFF
+##       =FRONTONLY       Force culling of backfaces for this object
+##       =BACKTHENFRONT   Draw backfaces first, then front faces as a second pass
+##                        This should be used for ALPHA MODELS ONLY [convex preferred]
+##
+##   LIGHTING
+##       =PRELIGHTONLY    Object is prelit only, no light kits --> forces slow pipe
+##       =KITPRELIGHT     Object is lit by lightkits AND prelighting --> forces slow pipe
+##
+##   FOG
+##       =Disable         Object is not affected by fog, regardless of fog setting
+##
+##   LAYER  --> Specifies when to draw a transparent object
+##       =FIRST                Draw first
+##       =PREPICKUP            Draw before pickups
+##       =POSTPICKUP           Draw just after pickups
+##       =PREOOB               Draw before the OOB object
+##       =POSTOOB              Draw just after the OOB object
+##       =PRECUTSCENE          Draw before cutscene objects
+##       =POSTCUTSCENE         Draw just after cutscene objects
+##       =PRENPC               Draw before NPC objects
+##       =POSTNPC              Draw just after NPC objects
+##       =PRESHADOW            Draw before shadows
+##       =POSTSHADOW           Draw just after shadows
+##       =PREFX                Draw before lightning, glares, etc.
+##       =POSTFX               Draw after glares, etc.
+##       =PREPARTICLES         Draw before particles
+##       =POSTPARTICLES        Draw after particles
+##       =PRENORMAL4           Draw before normal transparencies (4 stages)
+##       =PRENORMAL3           Draw before normal transparencies (3 stages)
+##       =PRENORMAL2           Draw before normal transparencies (2 stages)
+##       =PRENORMAL            Draw before normal transparencies
+##       =NORMAL               Draw in the normal position
+##       =POSTNORMAL           Draw directly after transparencies
+##       =POSTNORMAL2          Draw directly after transparencies (2 stages)
+##       =POSTNORMAL3          Draw directly after transparencies (3 stages)
+##       =POSTNORMAL4          Draw directly after transparencies (4 stages)
+##       =PREPTANK             Draw before ptank effects
+##       =POSTPTANK            Draw after ptank effects
+##       =PREDECAL             Draw before decals
+##       =POSTDECAL            Draw after decals
+##       =PRELASTFX            Draw before lasers, etc.
+##       =POSTLASTFX           Draw directly after lasers, etc.
+##       =PRELAST              Draw before last
+##       =LAST                 Draw last
+
+##
+##
+##
+## For each object, it is also possible to select sub-objects to have different settings.  To
+## do this, add a list of numbers after the model name (up to 32 different subobjects).  If no
+## numbers are entered, it is assumed that the setting affects all sub-objects.
+##
+## DEFAULTS:
+##    All animated models by default use "Fast" pipeline
+##    All static models by default use "Both" pipeline
+##    Backface culling mode is platform dependent normally (PS2 off, XBox on, GC ???)
+##    Other things default to off (no blending, no special Z buffer modes)
+##    Default lighting is light kits only is present, otherwise prelight only.
+##    Default fog is fog enabled.
+##
+## UNSUPPORTED MODES THAT MAY BE SUPPORTED IN THE FUTURE:
+##    ZBufferMode=ZFirst          Draw two passes of object, first writing to Z-buffer only.  Useful for
+##                                    certain kinds of alpha objects to get them to render correctly.
+##
+
+
+# Pipeline=Cull
+springboard_3x3_bind
+
+
+# Pipeline=Clone
+access_panel_bm
+arena_tunel_gate_bm
+barrel_blue_bm
+barrel_blue_shrap_A_bm
+barrel_blue_shrap_B_bm
+barrel_blue_shrap_C_bm
+barrel_flammable
+barrel_flammable_shrapA
+barrel_flammable_shrapB
+barrel_flammable_shrapC
+bot_tower_lob_pod_bm
+bot_tower_lob_pod_bm
+bot_tower_lob_plat_bm
+beam_corridor_steel_bm
+breakbox_a_bm
+ceiling_light_bm
+chair_office_bm
+chair_office_shrap_A_bm
+chair_office_shrap_B_bm
+column_damaged_bm
+computer_doublewide_bm
+computer_doublewide_damga_bm
+computer_radiator_bm
+computer_radiator_damga_bm
+computer_single_bm
+computer_single_damga_bm
+console_straight_a_bm
+console_straight_a_damga_bm
+cranes_base_nj
+crate_explode
+crate_explode
+crate_explode_shrap_A
+crate_explode_shrap_B
+crate_explode_shrap_C
+crate_explode_shrap_D
+crate_explode_shrap_E
+crate_metal_bm
+crane_rotate_nj
+crate_radioactive
+crate_radioactive_shrap_A
+crate_radioactive_shrap_B
+crate_radioactive_shrap_C
+crate_radioactive_shrap_D
+crate_radioactive_shrap_E
+crate_syn_inc
+crate_syn_inc
+crate_syn_inc_shrap_A
+crate_syn_inc_shrap_B
+crate_syn_inc_shrap_C
+crate_syn_inc_shrap_D
+crate_syn_inc_shrap_E
+door_sliding_bm
+dragonTeeth
+dragonteeth_damga
+dragonteeth_damgb
+dragonteeth_damgc
+elevator_bm
+exitdoor
+fog_pita_bm
+fog_pitb_bm
+force_field_pod
+grate_circular_bm
+grinder_pit_bm
+mining_saw_bm
+mining_saw_base_bm
+ND_cannon_cont_base
+ND_turret_top_dest
+pipe_ledgegrab_a_bm01
+pipe_ledgegrab_bm
+pipe_short_bm
+pipe_short_damg_bm
+pipe_short_shrap_a_bm
+pipe_short_shrap_b_bm
+pipe_short_shrap_c_bm
+pipe_tall_bm
+rock_breakable_c_bm
+rock_breakable_b_bm
+rock_breakable_a_bm
+rock_breakable_b_bm
+rock_breakable_c_bm
+rock_cluster_bm
+rock_cluster_small_bm
+rock_medium_blue_bm
+rock_shrapnel_med
+rock_shrapnel_small
+rock_tall_blue_bm
+rubble_concrete_bm
+sign_arrow_bm
+sign_caution_bm
+sign_danger_bm
+sign_fall_bm
+sign_flammable_bm
+sign_zap
+sludge_paddle_bm
+sludge_piston_bm
+sludge_turbine_bm
+spotlight_hanging_bm
+stalactite_long_bm
+swing_gantry_bm
+swing_gantry_railing_bm
+sludge_piston__base_bm
+spolight_moveable_can_bm
+spotlight_moveable_base_bm
+tape_console_bm
+tape_console_damga_bm
+terminal_hanging_bm
+terminal_hanging_damga_bm
+tree_banion_md_trunk_bm_LOD1
+tree_banion_md_rock_bm
+tree_banion_md_trunk_bm
+turning_mech_bm
+turning_mech_plunger_bm
+turning_mech_base_bm
+turning_mech_pipe_bm
+turning_mech_pipestub_bm
+vent_box_bm
+crate_metal_shrap_A_bm
+crate_metal_shrap_B_bm
+crate_metal_shrap_C_bm
+generator_laser_damgc_bm
+vent_box_bm_dest
+vent_box_bm_shrap_A
+vent_box_bm_shrap_B
+vent_box_bm_shrap_C
+vent_box_bm_shrap_D
+access_panel_bm_dest
+access_panel_bm_shrap_A
+access_panel_bm_shrap_B
+spotlight_hanging_damga
+bin_rock_bm
+sign_zap_bm
+grate_circular_bm
+spotlight_hanging_bm
+tree_banion_md_trunk_bm
+tree_banion_md_rock_bm
+crate_rf_shrpA
+crate_rf_shrpB
+crate_rf_shrpC
+platform_4x4xp4
+cylinder_32
+cube_2x2x2
+cube_4x4x4
+cylinder_20x20x20
+ramp_4x8xp4_30
+plat_20x80x_5
+cylinder_4x4x4
+cylinder_8x8x8
+platform_2x16xp5
+platform_5x5xp5
+platform_2x4xp5
+apple_kd
+platform_8x12xp5
+platform_4x16xp5
+cylinder_temp_1x4_
+cutlery_spoon_silver_rs
+wine_bottle_rs
+Remy_Stick_object
+goo_b2
+cube_5x5x5
+cube_6x6x6
+cube_8x8x8
+cube_1x1x1
+cube_3x3x3
+
+## Has Texture with Alpha
+# Pipeline=Clone SRCBLEND=SRCALPHA DESTBLEND=INVSRCALPHA ALPHASORT=DISABLE
+blast_mark_bm
+card_bullet_holes_bm
+leaves_groundcover_bm
+palmtree_a_bm
+plant_medium_bush_bm
+plant_medium_bush_model_burn
+plant_leafy_bm
+plant_round_leaf_bm
+plant_tropical_bm
+plant_tropical_burn_model_bm
+shadow_plant_bm
+shadow_blob_bm
+shadow_edged_bm
+shadow_square_bm
+tree_banion_small_top_bm
+tree_ti_bm
+tree_banion_small_top_bm_LOD1
+tree_jungle_tall_bm
+vines_long_bm
+vines_medium_bm
+vines_hanging_clump_bm
+platform_4x4xp5
+platform_2x2xp4
+cyl_10x10x10_fence
+cyl_20x20x20_fence
+plane_40x60_fence
+plane_60x60_fence
+plane_60x80_fence
+plane_80x80_fence
+plane_100x100_fence
+plane_16x32_fence
+plane_20x20_fence
+plane_20x30_fence
+leaves_groundcover_bm
+plant_leafy_bm
+plant_round_leaf_bm
+plant_tropical_bm
+plant_medium_bush_bm
+palmtree_a_bm
+shadow_blob_bm
+shadow_edged_bm
+tree_ti_bm
+tree_jungle_tall_bm
+vines_hanging_clump_bm
+vines_long_bm
+vines_medium_bm
+
+
+# Pipeline=Clone LIGHTING=PRELIGHTONLY 
+grass_triangle_clump_bm
+wall_dest_bm
+wall_dest_bm_damg
+wall_dest_shrapnel_bm_A
+wall_dest_shrapnel_bm_B
+wall_dest_shrapnel_bm_C
+tower_arena_bm
+
+## Additive
+# Pipeline=Clone LIGHTING=PRELIGHTONLY SRCBLEND=SRCALPHA DESTBLEND=ONE ZBufferMode=Disable FOG=DISABLE
+light_ray_bm
+
+## Additive and HDR Glow
+# Pipeline=Clip SRCBLEND=SRCALPHA DESTBLEND=ONE BRIGHT
+arena_grate_glow_bm
+arena_sunrays_bm
+ceiling_light_glow_bm 
+console_glow_bm
+computer_single_glow_bm
+computer_doublewide_glow_bm
+generator_cave_glow_bm
+monitor_glow_screen_a_bm
+monitor_glow_screen_b_bm
+monitor_glow_screen_c_bm
+monitor_shard_bm
+monitor_long_glow_bm
+spotlight_moveable_glow_bm
+tunel_grate_glow_a_bm
+tunel_grate_glow_b_bm
+tunel_grate_glow_c_bm
+tunel_grate_glow_d_bm
+terminal_glow_bm
+
+## Additive and HDR Glow
+# Pipeline=Clone ZBufferMode=Disable LAYER=PREFX SRCBLEND=SRCALPHA DESTBLEND=ONE BRIGHT ALPHASORT=DISABLE
+tower_windows_bm
+spotlight_hanging_glow_bm
+
+## Additive and HDR Glow
+# Pipeline=Clip ZBufferMode=Disable SRCBLEND=SRCALPHA DESTBLEND=ONE BRIGHT LIGHTING=PRELIGHTONLY 
+roller_ball_yellowglow
+
+## Additive and HDR Glow Prelit
+# Pipeline=Clip LIGHTING=PRELIGHTONLY SRCBLEND=SRCALPHA DESTBLEND=ONE BRIGHT
+laser_card_bm
+laser_card_small_bm
+
+## Additive and HDR Glow
+# Pipeline=Clip ZBufferMode=Disable SRCBLEND=SRCALPHA DESTBLEND=ONE FOG=DISABLE BRIGHT
+light_track_bulb_bm
+
+## Additive Additive and HDR Glow
+# Pipeline=Both SRCBLEND=ONE DESTBLEND=ONE BRIGHT
+cave_goo_a_bm
+cave_goo_b_bm
+cave_goo_c_bm
+cave_goo_d_bm
+
+## Objects for SetOpacity editor events
+# Pipeline=Clone SRCBLEND=SRCALPHA DESTBLEND=INVSRCALPHA ZBufferMode=ZFirst
+cube_2x2x2_green
+cube_2x2x2_red
+cube_4x4x4_blue
+cube_4x4x4_green
+cube_4x4x4_red
+cube_2x2x2_blue
+
+
+# Pipeline=Clone SRCBLEND=SRCALPHA DESTBLEND=ONE BRIGHT
+sun_glow_bm
+
+## Transparent with HDR Glow
+# Pipeline=Clone SRCBLEND=SRCALPHA DESTBLEND=INVSRCALPHA BRIGHT
+generator_laser_energy_bm
+
+# Pipeline=Clip
+antenna_cross_bind
+ND_cannon_cont_pod_bind
+ni01_bird_flying_bind
+ni01_death_plane
+velocipod_empty_bind
+
+## Has Texture with Alpha
+# Pipeline=Cull ALPHADISCARD = 128   FORCEOPAQUE = Always
+leafs_ground_nj_bind
+palmtree_a_in_bind
+plant_tropical_bind
+tree_jungle_tall_nj_bind
+tree_ti_nj_bind
+treepalm_bind
+plant_medium_bush_bind_bm
+plant_tropical_bind_bm
+
+# Pipeline=Clip ALPHADISCARD = 128   FORCEOPAQUE = Always
+plant_leafy_nj_bind
+plant_medium_bush_bind
+
+# Pipeline=Clip  LIGHTING=PRELIGHTONLY
+background_mountains_bm01
+tower_arena_bm_damgA
+tower_arena_bm_damgB
+tower_arena_bm_dest
+
+# Pipeline=Clip ZBufferMode=Disable LIGHTING=PRELIGHTONLY FOG=DISABLE SRCBLEND=SRCALPHA DESTBLEND=INVSRCALPHA
+clouds_big_puffy_bm
+# Pipeline=Cull ZBufferMode=Disable LIGHTING=PRELIGHTONLY FOG=DISABLE SRCBLEND=SRCALPHA DESTBLEND=INVSRCALPHA
+skydome_bm
+
+
+## UV Anim and Transparent
+# Pipeline=Clip ZBufferMode=Disable LIGHTING=PRELIGHTONLY FOG=DISABLE SRCBLEND=SRCALPHA DESTBLEND=INVSRCALPHA MATFX=UVANIM
+lava_bm01
+
+
+
+

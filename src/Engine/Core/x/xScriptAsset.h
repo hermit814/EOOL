@@ -18,7 +18,9 @@ struct xScriptEventAsset
     U32 paramEvent;
     F32 param[4];
     U32 paramWidget;
+#if RAT || ROTU
     U8 enabled;
+#endif
 };
 
 #endif

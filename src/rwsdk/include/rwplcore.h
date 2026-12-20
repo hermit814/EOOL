@@ -802,6 +802,7 @@ struct RwObject
     ( (linkvar)->next = (list)->link.next, (linkvar)->prev = (&(list)->link), ((list)->link.next)->prev = (linkvar), (list)->link.next = (linkvar) )
 
 #define rwLinkListGetFirstLLLink(list) ((list)->link.next)
+#define rwLinkListGetLastLLLink(list) ((list)->link.prev)
 #define rwLinkListGetTerminator(list) (&((list)->link))
 
 #define rwLinkListInitialize(list) \

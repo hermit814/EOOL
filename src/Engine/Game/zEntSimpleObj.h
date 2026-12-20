@@ -4,9 +4,16 @@
 #include "xSimpleObjAsset.h"
 #include "zEnt.h"
 
+#if !RAT && !ROTU
+struct xLightKit;
+#endif
 struct xModelBucket;
 struct zDestructible;
 struct zEntSimpleObj;
+#if !RAT && !ROTU
+struct zReactiveAnimationData;
+struct zReactiveGenre;
+#endif
 struct zScene;
 
 struct zSimpleMgr
@@ -21,12 +28,36 @@ struct zSimpleMgr
     RwMatrix* mat;
     xModelInstance* model;
     zEntSimpleObj* ent;
+#if !RAT && !ROTU
+    xLightKit* lkit;
+#endif
 };
 
+#if RAT || ROTU
 struct zEntSimpleObj : zEnt, zEntAnimData
+#else
+struct zEntSimpleObj : zEnt
+#endif
 {
     xSimpleObjAsset* sasset;
     U32 sflags;
+#if !RAT && !ROTU
+    union
+    {
+        struct
+        {
+            zReactiveAnimationData* reactiveAnimationData;
+            zReactiveGenre* reactGenre;
+            zSimpleMgr* smgrExtra;
+        };
+        struct
+        {
+            void* anim;
+            F32 animTime;
+            RwMatrix* fastMatList;
+        };
+    };
+#endif
     zDestructible* destructible;
     zSimpleMgr* smgr;
     xEntOpacity opacity;

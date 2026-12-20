@@ -18,13 +18,10 @@ namespace xhud {
 void text_widget::load(xBase& data, xDynAsset& asset, size_t asset_size)
 {
     xDynAssetValidate_L(15, asset, asset_size, text_asset, text_asset::type_name());
-
     init_base(data, asset, sizeof(widget_chunk));
-
     widget_chunk& wc = (widget_chunk&)data;
     new (&wc.w) text_widget((text_asset&)asset);
 }
-
 text_widget::text_widget(const text_asset& a)
     : widget(a)
 {
@@ -41,22 +38,18 @@ void text_widget::setup()
     ztextbox* ztb = (ztextbox*)zSceneFindObject(ta.text_box);
 
     xASSERT_FMT_L(35, ztb != 0, "HUD Text %s: Cannot find text-box %s", xSTAssetNameOrID((void*)a), xSTAssetNameOrID(ta.text_box));
-
     if (ztb == 0) {
         tb = xtextbox::create();
         return;
     }
-
     ztb->refresh();
     tb = ztb->tb;
     ztb->get_text(text, sizeof(text));
-
     if (ta.text != 0) {
         U32 len;
         const char* s = xTextFindString(ta.text, &len);
 
         xASSERT_FMT_L(50, s != 0, "HUD Text %s: Cannot find text %s", xSTAssetNameOrID((void*)a), xSTAssetNameOrID(ta.text));
-
         if (s) {
             memcpy(text, s, len);
             text[len] = '\0';
@@ -67,11 +60,28 @@ void text_widget::setup()
     rc.g = (U8)(tb.font.color.g / 255.0f);
     rc.b = (U8)(tb.font.color.b / 255.0f);
     rc.a = (U8)(tb.font.color.a / 255.0f);
-
     start_rc.r = rc.r;
     start_rc.g = rc.g;
     start_rc.b = rc.b;
     start_rc.a = rc.a;
+
+#if IN_SEP12
+    if (rc.size.x < 1.0f) {
+        rc.size.x *= SCREEN_WIDTH / (F32)FB_XRES;
+    }
+
+    if (rc.size.y < 1.0f) {
+        rc.size.y *= SCREEN_HEIGHT / (F32)FB_YRES;
+    }
+
+    if (start_rc.size.x < 1.0f) {
+        start_rc.size.x *= SCREEN_WIDTH / (F32)FB_XRES;
+    }
+
+    if (start_rc.size.y < 1.0f) {
+        start_rc.size.y *= SCREEN_HEIGHT / (F32)FB_YRES;
+    }
+#endif
 }
 
 void text_widget::destroy()
@@ -89,27 +99,24 @@ bool text_widget::is(U32 id) const
 {
     return id == text_widget::type() || widget::is(id);
 }
-
 DECOMP_FORCEFLOAT(0.0f)
-
 void text_widget::update(F32 dt)
 {
     updater(dt);
 
     tb.set_text(text);
-
     tb.bounds.x = rc.loc.x;
     tb.bounds.y = rc.loc.y;
     tb.bounds.w = rc.size.x;
     tb.bounds.h = rc.size.y;
 
+#if !IN_SEP12 && !IN_JUL19
     if (rc.size.x < 1.0f)
         tb.bounds.w = SCREEN_WIDTH * rc.size.x / FB_XRES;
-
     if (rc.size.y < 1.0f) {
         tb.bounds.h = SCREEN_HEIGHT * rc.size.y / FB_YRES;
     }
-
+#endif
     tb.font.clip = tb.bounds;
 }
 
@@ -130,7 +137,6 @@ void text_widget::render()
         return;
     }
 #endif
-
     xASSERT_L(125, tb.font.width);
     xASSERT_L(126, tb.font.height);
     tb.render();
@@ -139,18 +145,41 @@ void text_widget::render()
 void text_widget::set_text(const char* intext)
 {
     xASSERT_FMT_L(133, (intext), "String is not set !");
-
     size_t textchars = strlen(intext);
     size_t copychars = MIN(textchars, sizeof(text) - 1);
-
     memcpy(text, intext, copychars);
     text[copychars] = '\0';
 }
 
-#if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("m.value != 0")
-#endif
+bool fade_text_motive_update(widget& w, motive& m, F32 dt)
+{
+    if (!m.update_time(dt)) {
+        return false;
+    }
 
+    xASSERT(m.value != 0);
+
+    bool result;
+    F32 diff = dt * m.delta;
+    F32 remaining = m.max_offset - m.offset;
+
+    if ((diff >= 0.0f && diff >= remaining) || (diff < 0.0f && diff <= remaining)) {
+        *m.value += remaining;
+        m.offset = m.max_offset;
+        result = false;
+    } else {
+        *m.value += diff;
+        m.offset += diff;
+        result = true;
+    }
+
+    text_widget& textWid = (text_widget&)w;
+    textWid.tb.font.color.a = (U8)(0.5 + 255.0f * *m.value);
+    textWid.tb.font.shadowColor.a = (U8)(0.5 + 255.0f * *m.value);
+    return result;
+}
+
+#if !IN_JUL19
 bool scale_text_motive_reset(widget& w, motive& m)
 {
     text_widget& textWid = (text_widget&)w;
@@ -265,5 +294,6 @@ bool blink_text_motive_update(widget& w, motive& m, F32 dt)
     textWid.tb.font.shadowColor.a = curr_color.a;
     return true;
 }
+#endif
 
 }

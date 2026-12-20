@@ -1,0 +1,3563 @@
+
+Packer Library Information
+---------------------------
+Library Version        : 1
+
+General Package Information
+---------------------------
+Package File    : C:\RatsFPAutobuild\rt\BUILD_GC\TL\tl08_US.hip
+Created         : Tue Jan 17 01:48:55 2006
+Modified        : Tue Jan 17 01:48:55 2006
+Package Version : HIPA
+Sub-Version     : 2
+Compatible      : 1
+Client Version  : 10.15 (655375)
+# of Layers     : 29
+# of Assets     : 89
+Package Settings:
+                   GameTime               Disabled
+                   Statistics Tracking    Enabled
+                   Extra Info             Available
+                   Layered Sorting        Enabled
+
+Type Totals
+-----------
+Following types are defined using indicated byte totals
+
+processing
+..
++++++++++++++++++++++++++++++
+  Type:  Count #DataBytes  #Pad(Raw)    #Loaded    #Dumped   #Ignored
+  ----:  ----- ----------  ---------    -------    -------   --------
+  TRWT:      0          0          0          0          0          0
+  RANM:      0          0          0          0          0          0
+  TPIK:      0          0          0          0          0          0
+  CSN :      0          0          0          0          0          0
+  CSNM:      0          0          0          0          0          0
+  CTOC:      0          0          0          0          0          0
+  BSP :      0          0          0          0          0          0
+  JSP :      0          0          0          0          0          0
+  TXD :      0          0          0          0          0          0
+  ANIM:      0          0          0          0          0          0
+  ATBL:      0          0          0          0          0          0
+  MINF:      0          0          0          0          0          0
+  MODL:      0          0          0          0          0          0
+  RWTX:      0          0          0          0          0          0
+  TEX :      0          0          0          0          0          0
+  PNG :      0          0          0          0          0          0
+  BMP :      0          0          0          0          0          0
+  TXT :      0          0          0          0          0          0
+  ENV :      0          0          0          0          0          0
+  GRUP:      0          0          0          0          0          0
+  SDF :      0          0          0          0          0          0
+  PORT:      0          0          0          0          0          0
+  TRIG:      0          0          0          0          0          0
+  DPAT:      0          0          0          0          0          0
+  NPC :      0          0          0          0          0          0
+  VIL :      0          0          0          0          0          0
+  VILP:      0          0          0          0          0          0
+  PKUP:      0          0          0          0          0          0
+  PLYR:      0          0          0          0          0          0
+  CAM :      0          0          0          0          0          0
+  CCRV:      0          0          0          0          0          0
+  DOOR:      0          0          0          0          0          0
+  TIMR:      0          0          0          0          0          0
+  TEXT:     89       2088        776       2864          0          0
+  PICK:      0          0          0          0          0          0
+  PLAT:      0          0          0          0          0          0
+  PEND:      0          0          0          0          0          0
+  MVPT:      0          0          0          0          0          0
+  MRKR:      0          0          0          0          0          0
+  SFX :      0          0          0          0          0          0
+  SND :      0          0          0          0          0          0
+  SNDS:      0          0          0          0          0          0
+  CSSS:      0          0          0          0          0          0
+  MPHT:      0          0          0          0          0          0
+  SPLN:      0          0          0          0          0          0
+  SIMP:      0          0          0          0          0          0
+  TRCK:      0          0          0          0          0          0
+  SLID:      0          0          0          0          0          0
+  SNDI:      0          0          0          0          0          0
+  CNTR:      0          0          0          0          0          0
+  HANG:      0          0          0          0          0          0
+  BUTN:      0          0          0          0          0          0
+  SURF:      0          0          0          0          0          0
+  DSTR:      0          0          0          0          0          0
+  BOUL:      0          0          0          0          0          0
+  MAPR:      0          0          0          0          0          0
+  GUST:      0          0          0          0          0          0
+  VOLU:      0          0          0          0          0          0
+  COND:      0          0          0          0          0          0
+  UI  :      0          0          0          0          0          0
+  UIFT:      0          0          0          0          0          0
+  PRJT:      0          0          0          0          0          0
+  LOBM:      0          0          0          0          0          0
+  FOG :      0          0          0          0          0          0
+  PARS:      0          0          0          0          0          0
+  PARE:      0          0          0          0          0          0
+  EGEN:      0          0          0          0          0          0
+  ALST:      0          0          0          0          0          0
+  LODT:      0          0          0          0          0          0
+  SHDW:      0          0          0          0          0          0
+  DYNA:      0          0          0          0          0          0
+  COLL:      0          0          0          0          0          0
+  PARP:      0          0          0          0          0          0
+  LKIT:      0          0          0          0          0          0
+  PIPT:      0          0          0          0          0          0
+  DSCO:      0          0          0          0          0          0
+  JAW :      0          0          0          0          0          0
+  SHRP:      0          0          0          0          0          0
+  FLY :      0          0          0          0          0          0
+  RAW :      0          0          0          0          0          0
+  ZLIN:      0          0          0          0          0          0
+  ARNA:      0          0          0          0          0          0
+  DUPC:      0          0          0          0          0          0
+  NGMS:      0          0          0          0          0          0
+  DTRK:      0          0          0          0          0          0
+  GRSM:      0          0          0          0          0          0
+  CRDT:      0          0          0          0          0          0
+  ONEL:      0          0          0          0          0          0
+  SGRP:      0          0          0          0          0          0
+  NPCS:      0          0          0          0          0          0
+  SDFX:      0          0          0          0          0          0
+  UIM :      0          0          0          0          0          0
+  DEST:      0          0          0          0          0          0
+  SSET:      0          0          0          0          0          0
+  SCRP:      0          0          0          0          0          0
+  PGRS:      0          0          0          0          0          0
+  TEXS:      0          0          0          0          0          0
+  SPLP:      0          0          0          0          0          0
+  SUBT:      0          0          0          0          0          0
+  WIRE:      0          0          0          0          0          0
+  BINK:      0          0          0          0          0          0
+
+  Sums:     89       2088        776       2864          0          0
+
+
+Supported Package Types:
+------------------------
+	TRWT::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RANM::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TPIK::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CSN ::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSNM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CTOC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	JSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXD ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ANIM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ATBL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MINF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MODL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	RWTX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	TEX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PNG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BMP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXT ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ENV ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	GRUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDF ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PORT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRIG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DPAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPC ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VIL ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VILP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PKUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLYR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CAM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CCRV::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DOOR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TIMR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PICK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PEND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MVPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MRKR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SFX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SND ::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SNDS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSSS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MPHT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SPLN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SIMP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRCK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SLID::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SNDI::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CNTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	HANG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BUTN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SURF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BOUL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MAPR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GUST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VOLU::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UI  ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIFT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PRJT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LOBM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FOG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARE::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	EGEN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ALST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LODT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHDW::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DYNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COLL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LKIT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PIPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSCO::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	JAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FLY ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ZLIN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ARNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DUPC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NGMS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DTRK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GRSM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CRDT::Flags00000000
+	{
+		Default Align: 4
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ONEL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SGRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPCS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDFX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DEST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SSET::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SCRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PGRS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXS::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SPLP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SUBT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	WIRE::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BINK::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+
+Layer Information
+-----------------
+Following layers are defined (ordering is load order)
+
+
+Layer #1 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #2 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #3 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #4 is Type 2    (TEXTURE_STRM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #5 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #6 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #7 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #8 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #9 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #10 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #11 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #12 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #13 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #14 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #15 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #16 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #17 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #18 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #19 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #20 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #21 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #22 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #23 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #24 is Type 5    (ANIMATION)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #25 is Type 0    (DEFAULT)
+Referenced Assets:
+	0x8A550641  (TEXT)  String_intro_under_construction   (          48)
+	0xD36F1F5E  (TEXT)  String_test_poleswing_jump_dist   (          20)
+	0x5F8E5290  (TEXT)  String_test_poleswing_jump_heig   (          20)
+	0x9B9D7B97  (TEXT)  String_test_poleswing_jump_heig   (          20)
+	0x5F8E5313  (TEXT)  String_test_poleswing_jump_heig   (          20)
+	0x9BBFC932  (TEXT)  String_test_poleswing_jump_heig   (          20)
+	0x5F8E5396  (TEXT)  String_test_poleswing_jump_heig   (          20)
+	0x9BE216CD  (TEXT)  String_test_poleswing_jump_heig   (          20)
+	0x5F8E5419  (TEXT)  String_test_poleswing_jump_heig   (          20)
+	0x9C046468  (TEXT)  String_test_poleswing_jump_heig   (          20)
+	0x5F8E549C  (TEXT)  String_test_poleswing_jump_heig   (          20)
+	0x9C26B203  (TEXT)  String_test_poleswing_jump_heig   (          20)
+	0x5ADFD754  (TEXT)  String_test_poleswing_jump_heig   (          24)
+	0xAD5F2D1B  (TEXT)  String_test_poleswing_jump_heig   (          24)
+	0xD9357B7D  (TEXT)  String_test_poleswing_size        (          16)
+	0x003957E9  (TEXT)  String_test_poleswing_size_2m     (          20)
+	0x0039586C  (TEXT)  String_test_poleswing_size_3m     (          20)
+	0x003958EF  (TEXT)  String_test_poleswing_size_4m     (          20)
+	0x00395972  (TEXT)  String_test_poleswing_size_5m     (          20)
+	0x003959F5  (TEXT)  String_test_poleswing_size_6m     (          20)
+	0x00395A78  (TEXT)  String_test_poleswing_size_7m     (          20)
+	0x00395AFB  (TEXT)  String_test_poleswing_size_8m     (          20)
+	0x42CCE13C  (TEXT)  String_test_ratapult              (          24)
+	0xF1531E1D  (TEXT)  string_intro_context_moves_room   (          52)
+	0xB080A9E7  (TEXT)  string_intro_core_moves_room      (          36)
+	0x4857E0C7  (TEXT)  string_room_not_available         (          44)
+	0x8B261D37  (TEXT)  string_test_control_test          (          24)
+	0xE6433312  (TEXT)  string_test_doublejump            (          28)
+	0xFE7E99BD  (TEXT)  string_test_jump                  (          20)
+	0xC92E50B1  (TEXT)  string_test_jump_distance_doubl   (          28)
+	0x76E07912  (TEXT)  string_test_jump_distance_fat_c   (          24)
+	0x1BADA678  (TEXT)  string_test_jump_distance_singl   (          28)
+	0x52CDAC9F  (TEXT)  string_test_jump_height_double    (          24)
+	0xE5744C99  (TEXT)  string_test_jump_height_double_   (          20)
+	0xECAA5285  (TEXT)  string_test_jump_height_double_   (          20)
+	0xE5969A34  (TEXT)  string_test_jump_height_double_   (          20)
+	0xECAA5308  (TEXT)  string_test_jump_height_double_   (          20)
+	0xE5B8E7CF  (TEXT)  string_test_jump_height_double_   (          20)
+	0xBDBDC360  (TEXT)  string_test_jump_height_fat_cha   (          20)
+	0xE8822766  (TEXT)  string_test_jump_height_fat_cha   (          20)
+	0x3CE3F91D  (TEXT)  string_test_jump_height_fat_cha   (          20)
+	0xE88227E9  (TEXT)  string_test_jump_height_fat_cha   (          20)
+	0x3D0646B8  (TEXT)  string_test_jump_height_fat_cha   (          20)
+	0xE882286C  (TEXT)  string_test_jump_height_fat_cha   (          20)
+	0xA54D0266  (TEXT)  string_test_jump_height_single    (          24)
+	0x90FE1B79  (TEXT)  string_test_jump_height_single_   (          20)
+	0x9A2086C8  (TEXT)  string_test_jump_height_single_   (          20)
+	0x90FE1BFC  (TEXT)  string_test_jump_height_single_   (          20)
+	0x9A42D463  (TEXT)  string_test_jump_height_single_   (          20)
+	0x90FE1C7F  (TEXT)  string_test_jump_height_single_   (          20)
+	0x4D011C06  (TEXT)  string_test_ledgegrab             (          24)
+	0x8C67BE33  (TEXT)  string_test_ledgegrab_jump_to     (          28)
+	0x660771A5  (TEXT)  string_test_ledgegrab_standing    (          24)
+	0x1BB36B27  (TEXT)  string_test_ledgegrab_standing_   (          20)
+	0xEE5ADDE6  (TEXT)  string_test_ledgegrab_standing_   (          20)
+	0x1BB36BAA  (TEXT)  string_test_ledgegrab_standing_   (          20)
+	0xEE7D2B81  (TEXT)  string_test_ledgegrab_standing_   (          20)
+	0x1BB36C2D  (TEXT)  string_test_ledgegrab_standing_   (          20)
+	0x01AE7853  (TEXT)  string_test_poleswing             (          24)
+	0xEE34529D  (TEXT)  string_test_speed_50_meter_dash   (          20)
+	0xD5899BA2  (TEXT)  string_test_speed_and_control     (          32)
+	0x163E4B38  (TEXT)  string_test_speed_colon_01        (           8)
+	0x163E4B39  (TEXT)  string_test_speed_colon_02        (           8)
+	0xFE39CC94  (TEXT)  string_test_speed_time            (          12)
+	0x771F9AAE  (TEXT)  string_test_speed_timer_minutes   (          52)
+	0x3C810EE5  (TEXT)  string_test_speed_timer_msecond   (          48)
+	0x3C810EE6  (TEXT)  string_test_speed_timer_msecond   (          48)
+	0x6B6A45AE  (TEXT)  string_test_speed_timer_seconds   (          48)
+	0x6B6A45AF  (TEXT)  string_test_speed_timer_seconds   (          48)
+	0x7A721F36  (TEXT)  string_test_springboard           (          28)
+	0x77B80BCE  (TEXT)  string_test_springboard_size_1x   (          16)
+	0x77B84ED7  (TEXT)  string_test_springboard_size_2x   (          16)
+	0x77B84ED8  (TEXT)  string_test_springboard_size_2x   (          16)
+	0x77B891E1  (TEXT)  string_test_springboard_size_3x   (          16)
+	0x77B891E2  (TEXT)  string_test_springboard_size_3x   (          16)
+	0x77B8D4EB  (TEXT)  string_test_springboard_size_4x   (          16)
+	0x17199828  (TEXT)  string_test_springboard_size_an   (          36)
+	0x2D7CD490  (TEXT)  string_test_springboard_type_bo   (          24)
+	0xAB7421E0  (TEXT)  string_test_springboard_type_ch   (          24)
+	0x6E167279  (TEXT)  string_test_springboard_type_tr   (          24)
+	0x1584AB35  (TEXT)  string_test_tightrope             (          24)
+	0xFEAAD6E9  (TEXT)  string_test_tightrope_20m         (          20)
+	0xFEAB1C81  (TEXT)  string_test_tightrope_35m         (          20)
+	0xFEABA004  (TEXT)  string_test_tightrope_50m         (          20)
+	0x71D5618F  (TEXT)  string_test_tightrope_distance    (          20)
+	0x53FC32C0  (TEXT)  string_test_tightrope_easy        (          20)
+	0x54631AF9  (TEXT)  string_test_tightrope_hard        (          20)
+	0x1578ACC3  (TEXT)  string_test_tightrope_medium      (          24)
+	0x5603FAFB  (TEXT)  string_test_tightrope_turn        (          16)
+	------------------------------------
+	Size (base/forLoad)...:         2864 / 2880
+	Size Expected (TOC)...:         4096
+	Amt Asset Data........:         2088
+	Amt Pad (total).......:          776
+	Amt Pad (used)........:          776
+	Amt Read Filler.......:           16
+	====================================
+
+Layer #26 is Type 9    (CUTSCENE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #27 is Type 7    (SRAM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #28 is Type 8    (SNDTOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #29 is Type 10   (CUTSCENETOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Asset Details
+-------------
+AID: 0x003957E9  (String_test_poleswing_size_2m)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9056
+	    Plus:          12
+	   Check:  0x55B71740
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0039586C  (String_test_poleswing_size_3m)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9088
+	    Plus:          12
+	   Check:  0x7A00A87A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x003958EF  (String_test_poleswing_size_4m)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9120
+	    Plus:          12
+	   Check:  0xB40695DC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x00395972  (String_test_poleswing_size_5m)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9152
+	    Plus:          12
+	   Check:  0x9BB12AE6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x003959F5  (String_test_poleswing_size_6m)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9184
+	    Plus:          12
+	   Check:  0xEB69EBA8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x00395A78  (String_test_poleswing_size_7m)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9216
+	    Plus:          12
+	   Check:  0xC4DE5492
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x00395AFB  (String_test_poleswing_size_8m)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9248
+	    Plus:          12
+	   Check:  0x73A48D53
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x01AE7853  (string_test_poleswing)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:       10496
+	    Plus:           8
+	   Check:  0x09F66F44
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1578ACC3  (string_test_tightrope_medium)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:       11392
+	    Plus:           8
+	   Check:  0x9882A4BA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1584AB35  (string_test_tightrope)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:       11168
+	    Plus:           8
+	   Check:  0xEA6C50A8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x163E4B38  (string_test_speed_colon_01)
+{
+	    Type:        TEXT
+	    Size:           8
+	  Offset:       10592
+	    Plus:           8
+	   Check:  0x78040755
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x163E4B39  (string_test_speed_colon_02)
+{
+	    Type:        TEXT
+	    Size:           8
+	  Offset:       10608
+	    Plus:           8
+	   Check:  0x78040755
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x17199828  (string_test_springboard_size_an)
+{
+	    Type:        TEXT
+	    Size:          36
+	  Offset:       11024
+	    Plus:          12
+	   Check:  0xC9F709FA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1BADA678  (string_test_jump_distance_singl)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:        9632
+	    Plus:           4
+	   Check:  0xD75F8841
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1BB36B27  (string_test_ledgegrab_standing_)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       10336
+	    Plus:          12
+	   Check:  0x3AE601D5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1BB36BAA  (string_test_ledgegrab_standing_)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       10400
+	    Plus:          12
+	   Check:  0x1551BEEF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1BB36C2D  (string_test_ledgegrab_standing_)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       10464
+	    Plus:          12
+	   Check:  0x65897FA1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2D7CD490  (string_test_springboard_type_bo)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:       11072
+	    Plus:           8
+	   Check:  0xAFC0164B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3C810EE5  (string_test_speed_timer_msecond)
+{
+	    Type:        TEXT
+	    Size:          48
+	  Offset:       10704
+	    Plus:           0
+	   Check:  0xE1D15C28
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3C810EE6  (string_test_speed_timer_msecond)
+{
+	    Type:        TEXT
+	    Size:          48
+	  Offset:       10752
+	    Plus:           0
+	   Check:  0xE3B8A9A1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3CE3F91D  (string_test_jump_height_fat_cha)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9920
+	    Plus:          12
+	   Check:  0x46D8C784
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3D0646B8  (string_test_jump_height_fat_cha)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9984
+	    Plus:          12
+	   Check:  0x696F78BE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x42CCE13C  (String_test_ratapult)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:        9280
+	    Plus:           8
+	   Check:  0xA2A2F698
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4857E0C7  (string_room_not_available)
+{
+	    Type:        TEXT
+	    Size:          44
+	  Offset:        9424
+	    Plus:           4
+	   Check:  0xCBE558B5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4D011C06  (string_test_ledgegrab)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:       10240
+	    Plus:           8
+	   Check:  0xF2A55418
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x52CDAC9F  (string_test_jump_height_double)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:        9664
+	    Plus:           8
+	   Check:  0x9A93105A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x53FC32C0  (string_test_tightrope_easy)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       11328
+	    Plus:          12
+	   Check:  0xE373A2FD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x54631AF9  (string_test_tightrope_hard)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       11360
+	    Plus:          12
+	   Check:  0xE649C336
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5603FAFB  (string_test_tightrope_turn)
+{
+	    Type:        TEXT
+	    Size:          16
+	  Offset:       11424
+	    Plus:           0
+	   Check:  0x3FC8B529
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5ADFD754  (String_test_poleswing_jump_heig)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:        8976
+	    Plus:           8
+	   Check:  0x9A93105A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5F8E5290  (String_test_poleswing_jump_heig)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        8656
+	    Plus:          12
+	   Check:  0x3AE601D5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5F8E5313  (String_test_poleswing_jump_heig)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        8720
+	    Plus:          12
+	   Check:  0x1551BEEF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5F8E5396  (String_test_poleswing_jump_heig)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        8784
+	    Plus:          12
+	   Check:  0x65897FA1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5F8E5419  (String_test_poleswing_jump_heig)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        8848
+	    Plus:          12
+	   Check:  0x4A3EC09B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5F8E549C  (String_test_poleswing_jump_heig)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        8912
+	    Plus:          12
+	   Check:  0xFD44195A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x660771A5  (string_test_ledgegrab_standing)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:       10304
+	    Plus:           8
+	   Check:  0x1A2A2155
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6B6A45AE  (string_test_speed_timer_seconds)
+{
+	    Type:        TEXT
+	    Size:          48
+	  Offset:       10800
+	    Plus:           0
+	   Check:  0x304D1A66
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6B6A45AF  (string_test_speed_timer_seconds)
+{
+	    Type:        TEXT
+	    Size:          48
+	  Offset:       10848
+	    Plus:           0
+	   Check:  0x503AA808
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6E167279  (string_test_springboard_type_tr)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:       11136
+	    Plus:           8
+	   Check:  0x5C439791
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x71D5618F  (string_test_tightrope_distance)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       11296
+	    Plus:          12
+	   Check:  0xD802D867
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x76E07912  (string_test_jump_distance_fat_c)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:        9600
+	    Plus:           8
+	   Check:  0x8016DAD9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x771F9AAE  (string_test_speed_timer_minutes)
+{
+	    Type:        TEXT
+	    Size:          52
+	  Offset:       10640
+	    Plus:          12
+	   Check:  0x55AB3B76
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x77B80BCE  (string_test_springboard_size_1x)
+{
+	    Type:        TEXT
+	    Size:          16
+	  Offset:       10928
+	    Plus:           0
+	   Check:  0xFF8B6A20
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x77B84ED7  (string_test_springboard_size_2x)
+{
+	    Type:        TEXT
+	    Size:          16
+	  Offset:       10944
+	    Plus:           0
+	   Check:  0xF7904F2A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x77B84ED8  (string_test_springboard_size_2x)
+{
+	    Type:        TEXT
+	    Size:          16
+	  Offset:       10960
+	    Plus:           0
+	   Check:  0x7700EF4D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x77B891E1  (string_test_springboard_size_3x)
+{
+	    Type:        TEXT
+	    Size:          16
+	  Offset:       10976
+	    Plus:           0
+	   Check:  0x70F60C4B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x77B891E2  (string_test_springboard_size_3x)
+{
+	    Type:        TEXT
+	    Size:          16
+	  Offset:       10992
+	    Plus:           0
+	   Check:  0xFE464BA7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x77B8D4EB  (string_test_springboard_size_4x)
+{
+	    Type:        TEXT
+	    Size:          16
+	  Offset:       11008
+	    Plus:           0
+	   Check:  0xE986E2B5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7A721F36  (string_test_springboard)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       10896
+	    Plus:           4
+	   Check:  0xE06869CB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8A550641  (String_intro_under_construction)
+{
+	    Type:        TEXT
+	    Size:          48
+	  Offset:        8576
+	    Plus:           0
+	   Check:  0xB08D38C6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8B261D37  (string_test_control_test)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:        9472
+	    Plus:           8
+	   Check:  0x048FCD18
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8C67BE33  (string_test_ledgegrab_jump_to)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       10272
+	    Plus:           4
+	   Check:  0xCA4D3B2D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x90FE1B79  (string_test_jump_height_single_)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       10080
+	    Plus:          12
+	   Check:  0x095CD3EF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x90FE1BFC  (string_test_jump_height_single_)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       10144
+	    Plus:          12
+	   Check:  0xDB578349
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x90FE1C7F  (string_test_jump_height_single_)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       10208
+	    Plus:          12
+	   Check:  0xF4E03C73
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A2086C8  (string_test_jump_height_single_)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       10112
+	    Plus:          12
+	   Check:  0x88DEFA22
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A42D463  (string_test_jump_height_single_)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       10176
+	    Plus:          12
+	   Check:  0xF8063B6C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9B9D7B97  (String_test_poleswing_jump_heig)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        8688
+	    Plus:          12
+	   Check:  0x19B7B9F0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9BBFC932  (String_test_poleswing_jump_heig)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        8752
+	    Plus:          12
+	   Check:  0x360006CA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9BE216CD  (String_test_poleswing_jump_heig)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        8816
+	    Plus:          12
+	   Check:  0x46D8C784
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9C046468  (String_test_poleswing_jump_heig)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        8880
+	    Plus:          12
+	   Check:  0x696F78BE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9C26B203  (String_test_poleswing_jump_heig)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        8944
+	    Plus:          12
+	   Check:  0xDE15A17F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA54D0266  (string_test_jump_height_single)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:       10048
+	    Plus:           8
+	   Check:  0x8015898A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xAB7421E0  (string_test_springboard_type_ch)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:       11104
+	    Plus:           8
+	   Check:  0x8BE8D23C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xAD5F2D1B  (String_test_poleswing_jump_heig)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:        9008
+	    Plus:           8
+	   Check:  0x8015898A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB080A9E7  (string_intro_core_moves_room)
+{
+	    Type:        TEXT
+	    Size:          36
+	  Offset:        9376
+	    Plus:          12
+	   Check:  0xC2FC3097
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBDBDC360  (string_test_jump_height_fat_cha)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9856
+	    Plus:          12
+	   Check:  0x77712615
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC92E50B1  (string_test_jump_distance_doubl)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:        9568
+	    Plus:           4
+	   Check:  0x5629374F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD36F1F5E  (String_test_poleswing_jump_dist)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        8624
+	    Plus:          12
+	   Check:  0xD802D867
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD5899BA2  (string_test_speed_and_control)
+{
+	    Type:        TEXT
+	    Size:          32
+	  Offset:       10560
+	    Plus:           0
+	   Check:  0x19E562AE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD9357B7D  (String_test_poleswing_size)
+{
+	    Type:        TEXT
+	    Size:          16
+	  Offset:        9040
+	    Plus:           0
+	   Check:  0x395E1CBE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE5744C99  (string_test_jump_height_double_)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9696
+	    Plus:          12
+	   Check:  0xD7B18456
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE5969A34  (string_test_jump_height_double_)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9760
+	    Plus:          12
+	   Check:  0x19B7B9F0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE5B8E7CF  (string_test_jump_height_double_)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9824
+	    Plus:          12
+	   Check:  0x360006CA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE6433312  (string_test_doublejump)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:        9504
+	    Plus:           4
+	   Check:  0x1283E8EA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE8822766  (string_test_jump_height_fat_cha)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9888
+	    Plus:          12
+	   Check:  0x65897FA1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE88227E9  (string_test_jump_height_fat_cha)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9952
+	    Plus:          12
+	   Check:  0x4A3EC09B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE882286C  (string_test_jump_height_fat_cha)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       10016
+	    Plus:          12
+	   Check:  0xFD44195A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xECAA5285  (string_test_jump_height_double_)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9728
+	    Plus:          12
+	   Check:  0x3AE601D5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xECAA5308  (string_test_jump_height_double_)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9792
+	    Plus:          12
+	   Check:  0x1551BEEF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEE34529D  (string_test_speed_50_meter_dash)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       10528
+	    Plus:          12
+	   Check:  0x3033AD6F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEE5ADDE6  (string_test_ledgegrab_standing_)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       10368
+	    Plus:          12
+	   Check:  0x19B7B9F0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEE7D2B81  (string_test_ledgegrab_standing_)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       10432
+	    Plus:          12
+	   Check:  0x360006CA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF1531E1D  (string_intro_context_moves_room)
+{
+	    Type:        TEXT
+	    Size:          52
+	  Offset:        9312
+	    Plus:          12
+	   Check:  0xF1BB57E0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFE39CC94  (string_test_speed_time)
+{
+	    Type:        TEXT
+	    Size:          12
+	  Offset:       10624
+	    Plus:           4
+	   Check:  0x5A45A24D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFE7E99BD  (string_test_jump)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:        9536
+	    Plus:          12
+	   Check:  0xA9249AC6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFEAAD6E9  (string_test_tightrope_20m)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       11200
+	    Plus:          12
+	   Check:  0xBED02966
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFEAB1C81  (string_test_tightrope_35m)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       11232
+	    Plus:          12
+	   Check:  0x3514D43F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFEABA004  (string_test_tightrope_50m)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       11264
+	    Plus:          12
+	   Check:  0x70D614C0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+
+Layer Alignment
+---------------
+Index   Type   SectorSize   Aligned?  HIPPosition
+-----   ----   ----------   --------  -----------
+0          1           32        N/A          N/A
+1          1           32        N/A          N/A
+2          1           32        N/A          N/A
+3          2           32        N/A          N/A
+4          3           32        N/A          N/A
+5          3           32        N/A          N/A
+6          3           32        N/A          N/A
+7         11           32        N/A          N/A
+8          3           32        N/A          N/A
+9          3           32        N/A          N/A
+10         3           32        N/A          N/A
+11        11           32        N/A          N/A
+12         3           32        N/A          N/A
+13         3           32        N/A          N/A
+14         3           32        N/A          N/A
+15        11           32        N/A          N/A
+16         3           32        N/A          N/A
+17         3           32        N/A          N/A
+18         3           32        N/A          N/A
+19        11           32        N/A          N/A
+20         4           32        N/A          N/A
+21         4           32        N/A          N/A
+22         4           32        N/A          N/A
+23         5           32        N/A          N/A
+24         0           32        Yes         8576
+25         9           32        N/A          N/A
+26         7           32        N/A          N/A
+27         8           32        N/A          N/A
+28        10           32        N/A          N/A
+
+Asset Alignment
+---------------
+AssetID    Name                                Requested   Aligned?
+-------    ----                                ---------   --------
+0x003957E9 String_test_poleswing_size_2m              16        Yes
+0x0039586C String_test_poleswing_size_3m              16        Yes
+0x003958EF String_test_poleswing_size_4m              16        Yes
+0x00395972 String_test_poleswing_size_5m              16        Yes
+0x003959F5 String_test_poleswing_size_6m              16        Yes
+0x00395A78 String_test_poleswing_size_7m              16        Yes
+0x00395AFB String_test_poleswing_size_8m              16        Yes
+0x01AE7853 string_test_poleswing                      16        Yes
+0x1578ACC3 string_test_tightrope_medium               16        Yes
+0x1584AB35 string_test_tightrope                      16        Yes
+0x163E4B38 string_test_speed_colon_01                 16        Yes
+0x163E4B39 string_test_speed_colon_02                 16        Yes
+0x17199828 string_test_springboard_size_an            16        Yes
+0x1BADA678 string_test_jump_distance_singl            16        Yes
+0x1BB36B27 string_test_ledgegrab_standing_            16        Yes
+0x1BB36BAA string_test_ledgegrab_standing_            16        Yes
+0x1BB36C2D string_test_ledgegrab_standing_            16        Yes
+0x2D7CD490 string_test_springboard_type_bo            16        Yes
+0x3C810EE5 string_test_speed_timer_msecond            16        Yes
+0x3C810EE6 string_test_speed_timer_msecond            16        Yes
+0x3CE3F91D string_test_jump_height_fat_cha            16        Yes
+0x3D0646B8 string_test_jump_height_fat_cha            16        Yes
+0x42CCE13C String_test_ratapult                       16        Yes
+0x4857E0C7 string_room_not_available                  16        Yes
+0x4D011C06 string_test_ledgegrab                      16        Yes
+0x52CDAC9F string_test_jump_height_double             16        Yes
+0x53FC32C0 string_test_tightrope_easy                 16        Yes
+0x54631AF9 string_test_tightrope_hard                 16        Yes
+0x5603FAFB string_test_tightrope_turn                 16        Yes
+0x5ADFD754 String_test_poleswing_jump_heig            16        Yes
+0x5F8E5290 String_test_poleswing_jump_heig            16        Yes
+0x5F8E5313 String_test_poleswing_jump_heig            16        Yes
+0x5F8E5396 String_test_poleswing_jump_heig            16        Yes
+0x5F8E5419 String_test_poleswing_jump_heig            16        Yes
+0x5F8E549C String_test_poleswing_jump_heig            16        Yes
+0x660771A5 string_test_ledgegrab_standing             16        Yes
+0x6B6A45AE string_test_speed_timer_seconds            16        Yes
+0x6B6A45AF string_test_speed_timer_seconds            16        Yes
+0x6E167279 string_test_springboard_type_tr            16        Yes
+0x71D5618F string_test_tightrope_distance             16        Yes
+0x76E07912 string_test_jump_distance_fat_c            16        Yes
+0x771F9AAE string_test_speed_timer_minutes            16        Yes
+0x77B80BCE string_test_springboard_size_1x            16        Yes
+0x77B84ED7 string_test_springboard_size_2x            16        Yes
+0x77B84ED8 string_test_springboard_size_2x            16        Yes
+0x77B891E1 string_test_springboard_size_3x            16        Yes
+0x77B891E2 string_test_springboard_size_3x            16        Yes
+0x77B8D4EB string_test_springboard_size_4x            16        Yes
+0x7A721F36 string_test_springboard                    16        Yes
+0x8A550641 String_intro_under_construction            16        Yes
+0x8B261D37 string_test_control_test                   16        Yes
+0x8C67BE33 string_test_ledgegrab_jump_to              16        Yes
+0x90FE1B79 string_test_jump_height_single_            16        Yes
+0x90FE1BFC string_test_jump_height_single_            16        Yes
+0x90FE1C7F string_test_jump_height_single_            16        Yes
+0x9A2086C8 string_test_jump_height_single_            16        Yes
+0x9A42D463 string_test_jump_height_single_            16        Yes
+0x9B9D7B97 String_test_poleswing_jump_heig            16        Yes
+0x9BBFC932 String_test_poleswing_jump_heig            16        Yes
+0x9BE216CD String_test_poleswing_jump_heig            16        Yes
+0x9C046468 String_test_poleswing_jump_heig            16        Yes
+0x9C26B203 String_test_poleswing_jump_heig            16        Yes
+0xA54D0266 string_test_jump_height_single             16        Yes
+0xAB7421E0 string_test_springboard_type_ch            16        Yes
+0xAD5F2D1B String_test_poleswing_jump_heig            16        Yes
+0xB080A9E7 string_intro_core_moves_room               16        Yes
+0xBDBDC360 string_test_jump_height_fat_cha            16        Yes
+0xC92E50B1 string_test_jump_distance_doubl            16        Yes
+0xD36F1F5E String_test_poleswing_jump_dist            16        Yes
+0xD5899BA2 string_test_speed_and_control              16        Yes
+0xD9357B7D String_test_poleswing_size                 16        Yes
+0xE5744C99 string_test_jump_height_double_            16        Yes
+0xE5969A34 string_test_jump_height_double_            16        Yes
+0xE5B8E7CF string_test_jump_height_double_            16        Yes
+0xE6433312 string_test_doublejump                     16        Yes
+0xE8822766 string_test_jump_height_fat_cha            16        Yes
+0xE88227E9 string_test_jump_height_fat_cha            16        Yes
+0xE882286C string_test_jump_height_fat_cha            16        Yes
+0xECAA5285 string_test_jump_height_double_            16        Yes
+0xECAA5308 string_test_jump_height_double_            16        Yes
+0xEE34529D string_test_speed_50_meter_dash            16        Yes
+0xEE5ADDE6 string_test_ledgegrab_standing_            16        Yes
+0xEE7D2B81 string_test_ledgegrab_standing_            16        Yes
+0xF1531E1D string_intro_context_moves_room            16        Yes
+0xFE39CC94 string_test_speed_time                     16        Yes
+0xFE7E99BD string_test_jump                           16        Yes
+0xFEAAD6E9 string_test_tightrope_20m                  16        Yes
+0xFEAB1C81 string_test_tightrope_35m                  16        Yes
+0xFEABA004 string_test_tightrope_50m                  16        Yes
+
+Checksum Validation
+-------------------
+AssetID     Name                             Packed      UnPacked    Status  
+-------     ----                             ------      --------    ------  
+0x003957E9  String_test_poleswing_size_2m    0x55B71740  0x55B71740  ok      
+0x0039586C  String_test_poleswing_size_3m    0x7A00A87A  0x7A00A87A  ok      
+0x003958EF  String_test_poleswing_size_4m    0xB40695DC  0xB40695DC  ok      
+0x00395972  String_test_poleswing_size_5m    0x9BB12AE6  0x9BB12AE6  ok      
+0x003959F5  String_test_poleswing_size_6m    0xEB69EBA8  0xEB69EBA8  ok      
+0x00395A78  String_test_poleswing_size_7m    0xC4DE5492  0xC4DE5492  ok      
+0x00395AFB  String_test_poleswing_size_8m    0x73A48D53  0x73A48D53  ok      
+0x01AE7853  string_test_poleswing            0x09F66F44  0x09F66F44  ok      
+0x1578ACC3  string_test_tightrope_medium     0x9882A4BA  0x9882A4BA  ok      
+0x1584AB35  string_test_tightrope            0xEA6C50A8  0xEA6C50A8  ok      
+0x163E4B38  string_test_speed_colon_01       0x78040755  0x78040755  ok      
+0x163E4B39  string_test_speed_colon_02       0x78040755  0x78040755  ok      
+0x17199828  string_test_springboard_size_an  0xC9F709FA  0xC9F709FA  ok      
+0x1BADA678  string_test_jump_distance_singl  0xD75F8841  0xD75F8841  ok      
+0x1BB36B27  string_test_ledgegrab_standing_  0x3AE601D5  0x3AE601D5  ok      
+0x1BB36BAA  string_test_ledgegrab_standing_  0x1551BEEF  0x1551BEEF  ok      
+0x1BB36C2D  string_test_ledgegrab_standing_  0x65897FA1  0x65897FA1  ok      
+0x2D7CD490  string_test_springboard_type_bo  0xAFC0164B  0xAFC0164B  ok      
+0x3C810EE5  string_test_speed_timer_msecond  0xE1D15C28  0xE1D15C28  ok      
+0x3C810EE6  string_test_speed_timer_msecond  0xE3B8A9A1  0xE3B8A9A1  ok      
+0x3CE3F91D  string_test_jump_height_fat_cha  0x46D8C784  0x46D8C784  ok      
+0x3D0646B8  string_test_jump_height_fat_cha  0x696F78BE  0x696F78BE  ok      
+0x42CCE13C  String_test_ratapult             0xA2A2F698  0xA2A2F698  ok      
+0x4857E0C7  string_room_not_available        0xCBE558B5  0xCBE558B5  ok      
+0x4D011C06  string_test_ledgegrab            0xF2A55418  0xF2A55418  ok      
+0x52CDAC9F  string_test_jump_height_double   0x9A93105A  0x9A93105A  ok      
+0x53FC32C0  string_test_tightrope_easy       0xE373A2FD  0xE373A2FD  ok      
+0x54631AF9  string_test_tightrope_hard       0xE649C336  0xE649C336  ok      
+0x5603FAFB  string_test_tightrope_turn       0x3FC8B529  0x3FC8B529  ok      
+0x5ADFD754  String_test_poleswing_jump_heig  0x9A93105A  0x9A93105A  ok      
+0x5F8E5290  String_test_poleswing_jump_heig  0x3AE601D5  0x3AE601D5  ok      
+0x5F8E5313  String_test_poleswing_jump_heig  0x1551BEEF  0x1551BEEF  ok      
+0x5F8E5396  String_test_poleswing_jump_heig  0x65897FA1  0x65897FA1  ok      
+0x5F8E5419  String_test_poleswing_jump_heig  0x4A3EC09B  0x4A3EC09B  ok      
+0x5F8E549C  String_test_poleswing_jump_heig  0xFD44195A  0xFD44195A  ok      
+0x660771A5  string_test_ledgegrab_standing   0x1A2A2155  0x1A2A2155  ok      
+0x6B6A45AE  string_test_speed_timer_seconds  0x304D1A66  0x304D1A66  ok      
+0x6B6A45AF  string_test_speed_timer_seconds  0x503AA808  0x503AA808  ok      
+0x6E167279  string_test_springboard_type_tr  0x5C439791  0x5C439791  ok      
+0x71D5618F  string_test_tightrope_distance   0xD802D867  0xD802D867  ok      
+0x76E07912  string_test_jump_distance_fat_c  0x8016DAD9  0x8016DAD9  ok      
+0x771F9AAE  string_test_speed_timer_minutes  0x55AB3B76  0x55AB3B76  ok      
+0x77B80BCE  string_test_springboard_size_1x  0xFF8B6A20  0xFF8B6A20  ok      
+0x77B84ED7  string_test_springboard_size_2x  0xF7904F2A  0xF7904F2A  ok      
+0x77B84ED8  string_test_springboard_size_2x  0x7700EF4D  0x7700EF4D  ok      
+0x77B891E1  string_test_springboard_size_3x  0x70F60C4B  0x70F60C4B  ok      
+0x77B891E2  string_test_springboard_size_3x  0xFE464BA7  0xFE464BA7  ok      
+0x77B8D4EB  string_test_springboard_size_4x  0xE986E2B5  0xE986E2B5  ok      
+0x7A721F36  string_test_springboard          0xE06869CB  0xE06869CB  ok      
+0x8A550641  String_intro_under_construction  0xB08D38C6  0xB08D38C6  ok      
+0x8B261D37  string_test_control_test         0x048FCD18  0x048FCD18  ok      
+0x8C67BE33  string_test_ledgegrab_jump_to    0xCA4D3B2D  0xCA4D3B2D  ok      
+0x90FE1B79  string_test_jump_height_single_  0x095CD3EF  0x095CD3EF  ok      
+0x90FE1BFC  string_test_jump_height_single_  0xDB578349  0xDB578349  ok      
+0x90FE1C7F  string_test_jump_height_single_  0xF4E03C73  0xF4E03C73  ok      
+0x9A2086C8  string_test_jump_height_single_  0x88DEFA22  0x88DEFA22  ok      
+0x9A42D463  string_test_jump_height_single_  0xF8063B6C  0xF8063B6C  ok      
+0x9B9D7B97  String_test_poleswing_jump_heig  0x19B7B9F0  0x19B7B9F0  ok      
+0x9BBFC932  String_test_poleswing_jump_heig  0x360006CA  0x360006CA  ok      
+0x9BE216CD  String_test_poleswing_jump_heig  0x46D8C784  0x46D8C784  ok      
+0x9C046468  String_test_poleswing_jump_heig  0x696F78BE  0x696F78BE  ok      
+0x9C26B203  String_test_poleswing_jump_heig  0xDE15A17F  0xDE15A17F  ok      
+0xA54D0266  string_test_jump_height_single   0x8015898A  0x8015898A  ok      
+0xAB7421E0  string_test_springboard_type_ch  0x8BE8D23C  0x8BE8D23C  ok      
+0xAD5F2D1B  String_test_poleswing_jump_heig  0x8015898A  0x8015898A  ok      
+0xB080A9E7  string_intro_core_moves_room     0xC2FC3097  0xC2FC3097  ok      
+0xBDBDC360  string_test_jump_height_fat_cha  0x77712615  0x77712615  ok      
+0xC92E50B1  string_test_jump_distance_doubl  0x5629374F  0x5629374F  ok      
+0xD36F1F5E  String_test_poleswing_jump_dist  0xD802D867  0xD802D867  ok      
+0xD5899BA2  string_test_speed_and_control    0x19E562AE  0x19E562AE  ok      
+0xD9357B7D  String_test_poleswing_size       0x395E1CBE  0x395E1CBE  ok      
+0xE5744C99  string_test_jump_height_double_  0xD7B18456  0xD7B18456  ok      
+0xE5969A34  string_test_jump_height_double_  0x19B7B9F0  0x19B7B9F0  ok      
+0xE5B8E7CF  string_test_jump_height_double_  0x360006CA  0x360006CA  ok      
+0xE6433312  string_test_doublejump           0x1283E8EA  0x1283E8EA  ok      
+0xE8822766  string_test_jump_height_fat_cha  0x65897FA1  0x65897FA1  ok      
+0xE88227E9  string_test_jump_height_fat_cha  0x4A3EC09B  0x4A3EC09B  ok      
+0xE882286C  string_test_jump_height_fat_cha  0xFD44195A  0xFD44195A  ok      
+0xECAA5285  string_test_jump_height_double_  0x3AE601D5  0x3AE601D5  ok      
+0xECAA5308  string_test_jump_height_double_  0x1551BEEF  0x1551BEEF  ok      
+0xEE34529D  string_test_speed_50_meter_dash  0x3033AD6F  0x3033AD6F  ok      
+0xEE5ADDE6  string_test_ledgegrab_standing_  0x19B7B9F0  0x19B7B9F0  ok      
+0xEE7D2B81  string_test_ledgegrab_standing_  0x360006CA  0x360006CA  ok      
+0xF1531E1D  string_intro_context_moves_room  0xF1BB57E0  0xF1BB57E0  ok      
+0xFE39CC94  string_test_speed_time           0x5A45A24D  0x5A45A24D  ok      
+0xFE7E99BD  string_test_jump                 0xA9249AC6  0xA9249AC6  ok      
+0xFEAAD6E9  string_test_tightrope_20m        0xBED02966  0xBED02966  ok      
+0xFEAB1C81  string_test_tightrope_35m        0x3514D43F  0x3514D43F  ok      
+0xFEABA004  string_test_tightrope_50m        0x70D614C0  0x70D614C0  ok      
+
+
+------MISSING FROM LODSPEC------
+
+
+------MISSING FROM PIPESPEC------
+steps_oneand_quarter_meter_high
+steps_oneand_quarter_meter_high_b
+steps_oneand_threequarter_meter_high
+steps_oneand_threequarter_meter_high_b
+steps_quarter_meter_high
+steps_quarter_meter_high_b
+steps_threequarter_meter_high
+steps_threequarter_meter_high_b
+steps_two_meter_high
+steps_two_meter_high_b
+steps_half_meter_high
+steps_half_meter_high_b
+steps_one_meter_high
+steps_one_meter_high_b
+steps_oneand_half_meter_high
+steps_oneand_half_meter_high_b
+ramp_2x16xp4_30
+ramp_2x16xp5_30
+ramp_4x4xp4_30
+ramp_4x4xp5_30
+ramp_4x8xp4_30
+ramp_4x8xp5_30
+ramp_4x16xp4_30
+ramp_4x16xp5_30
+ramp_2x4xp4_30
+ramp_2x4xp5_30
+ramp_2x8xp4_30
+ramp_2x8xp5_30
+platform_2x4xp5
+platform_2x8xp4
+platform_2x8xp5
+platform_2x16xp4
+platform_2x16xp5
+platform_4x4xp4
+platform_4x4xp5
+platform_4x8xp4
+platform_4x8xp5
+platform_4x16xp4
+platform_4x16xp5
+pipe_2x1x1
+pipe_4x4L
+pipe_4x4sramp
+pipe_4x4t
+Pipe_4x4x4
+pipe_4x4x10
+platform_2x2xp4
+platform_2x2xp5
+platform_2x4xp4
+cube_8x8x8
+cylinder_1x1x1
+cylinder_1x1x2
+cylinder_2x2x2
+cylinder_2x2x4
+cylinder_3x3x3
+cylinder_4x4x4
+cylinder_8x8x8
+cylinder_20x20x20
+cube_1x1x1
+cube_2x2x2
+cube_3x3x3
+cube_4x4x4
+balance_beam_two_meters_high
+swing_pole
+chef_2
+chef_3
+chef_1
+gasflame_small_ld
+knife
+olive_oil
+olive_oil_bottle
+flat_spring_2x2x1
+flat_spring_2x4x4
+gasflame_large_ld
+door_size
+cube_5x5x5
+cube_6x6x6
+springboard_3x3_bind
+springboard_3x4_bind
+springboard_4x4_bind
+springboard_1x2_bind
+springboard_2x2_bind
+springboard_2x3_bind
+springboard_bind
+swing_pole_90
+treepalm_bind
+pole_bind
+springboard_red_1x2_bind
+springboard_red_2x2_bind
+springboard_red_2x3_bind
+springboard_red_3x3_bind
+springboard_red_3x4_bind
+springboard_red_4x4_bind
+springboard_yellow_3x3_bind
+springboard_yellow_3x4_bind
+springboard_yellow_4x4_bind
+springboard_yellow_1x2_bind
+springboard_yellow_2x2_bind
+springboard_yellow_2x3_bind
+
+
+------UNUSED MODELS------
+steps_oneand_quarter_meter_high
+steps_oneand_quarter_meter_high_b
+steps_oneand_threequarter_meter_high
+steps_oneand_threequarter_meter_high_b
+steps_quarter_meter_high
+steps_quarter_meter_high_b
+steps_threequarter_meter_high
+steps_two_meter_high
+steps_half_meter_high
+steps_half_meter_high_b
+steps_one_meter_high
+steps_one_meter_high_b
+steps_oneand_half_meter_high
+steps_oneand_half_meter_high_b
+ramp_2x16xp4_30
+ramp_2x16xp5_30
+ramp_4x4xp5_30
+ramp_4x16xp4_30
+ramp_4x16xp5_30
+ramp_2x4xp4_30
+ramp_2x4xp5_30
+ramp_2x8xp4_30
+ramp_2x8xp5_30
+platform_2x4xp5
+platform_2x8xp4
+platform_2x8xp5
+platform_2x16xp4
+platform_2x16xp5
+platform_4x4xp4
+platform_4x4xp5
+platform_4x8xp4
+platform_4x16xp4
+pipe_4x4L
+pipe_4x4sramp
+pipe_4x4t
+Pipe_4x4x4
+pipe_4x4x10
+platform_2x2xp4
+platform_2x2xp5
+platform_2x4xp4
+cylinder_1x1x1
+cylinder_1x1x2
+cylinder_8x8x8
+cylinder_20x20x20
+cube_1x1x1
+cube_3x3x3
+balance_beam_two_meters_high
+swing_pole
+chef_2
+chef_3
+chef_1
+gasflame_small_ld
+knife
+olive_oil
+flat_spring_2x2x1
+flat_spring_2x4x4
+gasflame_large_ld
+cube_6x6x6
+springboard_3x3_bind
+springboard_3x4_bind
+springboard_4x4_bind
+springboard_1x2_bind
+springboard_2x2_bind
+springboard_2x3_bind
+springboard_bind
+swing_pole_90
+treepalm_bind
+springboard_red_1x2_bind
+springboard_red_2x2_bind
+springboard_red_2x3_bind
+springboard_red_3x3_bind
+springboard_red_3x4_bind
+springboard_red_4x4_bind
+springboard_yellow_3x3_bind
+springboard_yellow_3x4_bind
+springboard_yellow_4x4_bind
+springboard_yellow_1x2_bind
+springboard_yellow_2x2_bind
+springboard_yellow_2x3_bind
+
+
+------PERSISTENT DATA------
+
+
+#### End of HIP Log Report ####

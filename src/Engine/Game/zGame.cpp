@@ -11,6 +11,7 @@
 #include "iPad.h"
 #include "iTime.h"
 #include "iTRC.h"
+#include "iWater.h"
 #include "screenshot.h"
 #include "xCM.h"
 #include "xColor.h"
@@ -78,6 +79,10 @@
 #include "zPlayerBase.h"
 #include "zPlayerContainer.h"
 #include "zPortal.h"
+#if ALLGAMES_SUPPORT
+#include "allgames/zAllGames.h" // ADDED (evilengine, --allgames)
+#endif
+#line 82
 #include "zRenderState.h"
 #include "zReticle.h"
 #include "zSaveLoad.h"
@@ -85,6 +90,7 @@
 #include "zScene.h"
 #include "zThrowableSystem.h"
 #include "zUI.h"
+#include "zUICustom.h"
 #include "zUICustomJoinScreenManager.h"
 #include "zUICustomLevelManager.h"
 #include "zUICustomMissionCompleteManager.h"
@@ -94,10 +100,11 @@
 #include "zVolume.h"
 #if RAT
 #include "zPlayerLocationPlatform.h"
+#else
+#include "zBulletTime.h"
 #endif
 #if ROTU
 #include "xTriggerAsset.h"
-#include "zBulletTime.h"
 #include "zInteraction.h"
 #include "zNPC.h"
 #include "zNPCMgr.h"
@@ -133,6 +140,9 @@ U32 gzAsyncSceneID;
 static S32 g_inited;
 #endif
 U32 gSoak;
+#if !RAT && !ROTU
+U32 startPressed = (U32)-1;
+#endif
 F32 s_dbloop_elapsec;
 static U32 s_dbloop_elaptick;
 static F32 s_dbloop_fps;
@@ -170,7 +180,11 @@ static void zGame_Loop_DBLogInit()
 char** soaklevels;
 static F32 SOAK_DELAY = 2.0f;
 static F32 SOAK_DELAYRAND = 4.0f;
+#if IN_JUL19
+F32 soaktime = 4.0f;
+#else
 static F32 soaktime = 4.0f;
+#endif
 S32 enableMenuMasher;
 S32 enableAudioAnnihilator;
 S32 enableSuperSoaker;
@@ -204,15 +218,19 @@ static void zGameInit_Guts(U32 theSceneID);
 #if DEBUG
 static void zGame_DM_reloadCB();
 #endif
+#if RAT || ROTU
 static void zGameSndInitListener();
+#endif
 static void MoveThePlayerAround();
 static void zGameResetPlayerToSceneStart();
 static S32 zGameLoopContinue();
 static void zGameUpdateMode();
 static void SpamTheFaceButtons();
 static void DoTheMenuMasher();
+#if RAT || ROTU
 static void DoTheAudioAnnihilator(F32 dt);
 static void zGameSndListenerUpdate(F32 dt);
+#endif
 
 static U32 PickNextSoak()
 {
@@ -228,7 +246,6 @@ static U32 PickNextSoak()
         while (soaklevels[soakcnt])
             soakcnt++;
     }
-
     if (soakcnt == 0) {
         return nextsoak;
     }
@@ -282,7 +299,8 @@ static U32 PickNextSoak()
 
     static U32 sumtotal = 0;
     sumtotal++;
-    iprintf("SOAKTEST: Portal -> Next scene: %s  Total switches: %d (%s)\n", name, sumtotal, spiral);
+    iprintf("SOAKTEST: Portal -> Next scene: %s  Total switches: %d (%s)\n", name, sumtotal,
+            spiral);
     printf("SOAKTEST: Portal -> Next scene: %s  Total switches: %d (%s)\n", name, sumtotal, spiral);
 
     return nextsoak;
@@ -308,7 +326,11 @@ static void zGameInit_Guts(U32 theSceneID)
 
     g_hiphopReloadHIP = FALSE;
     g_hiphopForcePortal = FALSE;
+#if RAT || ROTU
     zCamSceneEnter(*globals.sceneCur);
+#else
+    zCamSceneEnter(*globals.sceneCur, g_I3);
+#endif
 
     zMusicInit();
 
@@ -319,17 +341,22 @@ static void zGameInit_Guts(U32 theSceneID)
 #else
     zGameInitPlayer();
 #endif
-    zCamReset(true);
+#if RAT || ROTU
+    zCamReset();
 
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         CURPLAYERS[i]->SceneEnter(globals.sceneCur);
     }
+#elif !IN_JUL19
+    zCamReset(*xEntGetFrame(ZPLAYER));
+#endif
 }
 
 void zGameInit(U32 theSceneID)
 {
     xTRACE_FUNCTION_TIME_L(526, __FILE__);
 
+#if RAT || ROTU
 #if RAT
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
 #else
@@ -338,6 +365,9 @@ void zGameInit(U32 theSceneID)
         if (CURPLAYERS[i])
             CURPLAYERS[i]->ResetStats();
     }
+#elif !IN_JUL19
+    stats::reset();
+#endif
 
 #if DEBUG
     if (!g_inited) {
@@ -374,11 +404,18 @@ void zGameExit()
 
     zGameExtras_SceneExit();
 
+#if !IN_JUL19
     xRumble::Manager::Get().Reset();
+#endif
     zHud::hud_system::instance().destroy();
     zMusicKill();
+#if RAT || ROTU
     xSndMgrStopSounds(xSndCat_ALL, false);
     xSndMgrUpdate(0.0f);
+#else
+    xSndMgrStopSounds(xSndCat_ALL);
+    xSndMgrUpdate();
+#endif
 
     zCamSceneExit();
 
@@ -393,6 +430,7 @@ namespace
 void on_change(const tweak_info& info); // UNUSED
 } // namespace
 
+// GUESSED NAMES
 #define FORCE_UPDATE_COUNT 13
 #define FPS_MONITOR_COUNT 6
 
@@ -406,11 +444,19 @@ void zGameSetup()
 #endif
     xTRACE_FUNCTION_TIME_L(671, __FILE__);
 
+#if !IN_JUL19
     globals.beforeFirstFrame = true;
+#endif
+
+#if !RAT && !ROTU && !IN_JUL19
+    zUICustomStatBox::collect_data();
+#endif
 
     zSceneSetup();
 
+#if RAT || ROTU
     zJSPExtraData::ShowAllAssociatedGroups(false);
+#endif
 
     RpWorld* world = globals.sceneCur->env->geom->world;
     xModel_SceneEnter(world);
@@ -423,6 +469,10 @@ void zGameSetup()
 
     zSceneLoad(globals.sceneCur);
 
+#if !RAT && !ROTU
+    zMusicUpdate(0.0001f);
+#endif
+
 #if DEBUG || RELEASE
     if (globals.PlaybackMode || xglobals->dumpCutscene) {
         globals.minVSyncCnt = 2;
@@ -430,13 +480,15 @@ void zGameSetup()
     } else {
         xTWEAK("Debugging Options|Min VSync Count", &globals.minVSyncCnt, 0, 60, NULL, NULL, 0);
 
-        xTWEAK_SELECT("Debugging Options|Force Update Time", &sForceUpdateRate, FORCE_UPDATE_LABELS, FORCE_UPDATE_VALUES, FORCE_UPDATE_COUNT, NULL, NULL, 0);
+        xTWEAK_SELECT("Debugging Options|Force Update Time", &sForceUpdateRate, FORCE_UPDATE_LABELS,
+                      FORCE_UPDATE_VALUES, FORCE_UPDATE_COUNT, NULL, NULL, 0);
     }
     xTWEAK_BOOL("Debugging Options|Performance|Render Pre Effects", &g_renderPreEffects, NULL, NULL, 0);
 
     xTWEAK("Debugging Options|Enable Audio Masher", &enableAudioAnnihilator, 0, 1, NULL, NULL, 0);
 
-    xTWEAK_SELECT("Debugging Options|Frame Rate Monitor Desired FPS", &sFrameRateMonitorDesiredFPS, FPS_MONITOR_LABELS, FPS_MONITOR_VALUES, FPS_MONITOR_COUNT, NULL, NULL, 0);
+    xTWEAK_SELECT("Debugging Options|Frame Rate Monitor Desired FPS", &sFrameRateMonitorDesiredFPS,
+                  FPS_MONITOR_LABELS, FPS_MONITOR_VALUES, FPS_MONITOR_COUNT, NULL, NULL, 0);
 #endif
 
     if (globals.ForceCutscene > 0) {
@@ -444,9 +496,11 @@ void zGameSetup()
         if (globals.ForceCutscene <= csncount) {
             for (S32 cnum = 0; cnum < csncount; cnum++) {
                 if (cnum == globals.ForceCutscene - 1) {
-                    zEntEvent(zSceneFindObject(((xCutsceneMgrAsset*)xSTFindAssetByType('CSNM', cnum, NULL))->id), eEventPreload);
+                    zEntEvent(
+                        zSceneFindObject(((xCutsceneMgrAsset*)xSTFindAssetByType('CSNM', cnum, NULL))->id), eEventPreload);
                 } else {
-                    zEntEvent(zSceneFindObject(((xCutsceneMgrAsset*)xSTFindAssetByType('CSNM', cnum, NULL))->id), eEventDisable);
+                    zEntEvent(
+                        zSceneFindObject(((xCutsceneMgrAsset*)xSTFindAssetByType('CSNM', cnum, NULL))->id), eEventDisable);
                 }
             }
         } else {
@@ -459,6 +513,7 @@ void zGameSetup()
 
     xSkyDome_Setup();
 
+#if RAT || ROTU
     zGameSetupPlayer();
 
     zSceneStoreCheckPoint(0);
@@ -466,6 +521,7 @@ void zGameSetup()
     zGameSndInitListener();
 
     xSndMgrUpdatePreScene();
+#endif
 
     zEntEventAll(NULL, 0, eEventSceneBegin);
 
@@ -477,6 +533,10 @@ void zGameSetup()
         zEntEventAll(NULL, 0, eEventLevelBegin);
     }
 
+#if !RAT && !ROTU && !IN_RETAIL
+    iWaterSceneEnter(globals.currWorld);
+#endif
+
     if (globals.updateMgr) {
         xUpdateCull_Update(globals.updateMgr);
     }
@@ -487,13 +547,17 @@ void zGameSetup()
 
     zGameSetupPlayer();
 
+#if RAT || ROTU
     zCamSceneSetup();
+#endif
 
     zSceneStoreCheckPoint(0);
 
     zCamPreset::apply_on_scene_prepare();
 
+#if !IN_JUL19
     globals.beforeFirstFrame = false;
+#endif
 }
 
 void zGamePreRender()
@@ -513,7 +577,6 @@ static S64 t0, t1, w0, w1, gloop_time, gwait_time;
 static S32 gloop_ct;
 static F32 gloop_time_secs, gwait_time_secs, gloop_net_time_secs;
 U32 gLastProfileDump;
-
 void zGameLoop()
 {
     xTRACE_FUNCTION_TIME_L(893, __FILE__);
@@ -523,6 +586,9 @@ void zGameLoop()
     xASSERT_L(897, zGameModeGet() == eGameMode_Game);
     zGameStateSwitch(eGameState_Play);
 
+#if IN_JUL19
+    sTimeLast = iTimeGet() - (U64)(OS_TIMER_CLOCK / VBLANKS_PER_SEC);
+#endif
     if (globals.cmgr) {
         zCutsceneMgrFinishLoad(globals.cmgr);
     } else {
@@ -533,21 +599,36 @@ void zGameLoop()
     xDebugTextureReport();
 #endif
 
+#if !IN_JUL19
     sTimeLast = iTimeGet() - (U64)(OS_TIMER_CLOCK / VBLANKS_PER_SEC);
+#endif
 
     iprintf("========= BEGIN GAME LOOP (zGameLoop) ==========\n");
 
+#if RAT || ROTU
     xModelPoolStressTestEnable(eModelPoolStressor_MainLoop);
-
+#endif
     gSceneFrameCount = 0;
+#if RAT || ROTU
     globals.fmvJustFinished = false;
+#endif
 
     do {
+#if RAT || ROTU
         zPad::CheckPadTriggers();
+#elif !IN_JUL19
+        if (gSoak && enableMenuMasher) {
+            DoTheMenuMasher();
+        }
+#endif
 
+#if !IN_JUL19
         OSCheckActiveThreads();
+#endif
 
+#if !IN_RETAIL
         switchScene = false;
+#endif
 
 #if DEBUG || RELEASE
         gStats = gPendingStats;
@@ -557,6 +638,7 @@ void zGameLoop()
         sTimeCurrent = iTimeGet();
         sTimeElapsed = iTimeDiffSec(sTimeLast, sTimeCurrent);
 
+#if !IN_JUL19
         if (gWasDiskError) {
             sTimeElapsed = 1.0f / 30.0f;
             gWasDiskError = FALSE;
@@ -566,6 +648,7 @@ void zGameLoop()
         if (sTimeElapsed > gc_max_dt) {
             sTimeElapsed = gc_max_dt;
         }
+#endif
 
         gRealTimeElapsed = sTimeElapsed;
 
@@ -592,14 +675,16 @@ void zGameLoop()
 
 #if RAT
         sTimeElapsed = CLAMP(sTimeElapsed, EPSILON, 0.1f);
-#else
+#elif ROTU
         sTimeElapsed = CLAMP(sTimeElapsed, 0.0f, 0.1f);
 #endif
 
+#if RAT || ROTU
         if (globals.fmvJustFinished) {
             globals.fmvJustFinished = false;
             sTimeElapsed = 1.0f / 60.0f;
         }
+#endif
 
 #if DEBUG || RELEASE
         if (sForceUpdateRate) {
@@ -615,7 +700,9 @@ void zGameLoop()
         }
 #endif
 
+#if !IN_JUL19
         if (!globals.cmgr || !globals.cmgr->csn->Ready) {
+#if RAT || ROTU
             if (globals.timeMultiplier < globals.timeMultiplierTarget) {
                 globals.timeMultiplier += 0.5f * sTimeElapsed;
                 if (globals.timeMultiplier > globals.timeMultiplierTarget)
@@ -626,18 +713,23 @@ void zGameLoop()
                 if (globals.timeMultiplier < globals.timeMultiplierTarget)
                     globals.timeMultiplier = globals.timeMultiplierTarget;
             }
+#endif
 
             sTimeElapsed *= globals.timeMultiplier;
         }
+#endif
 
-#if ROTU
+#if !RAT
         sTimeElapsed = zBulletTime_Update(sTimeElapsed);
 #endif
 
+#if !IN_RETAIL
         s_dbloop_elaptick = t1 - t0;
         s_dbloop_elapsec = gRealTimeElapsed;
         s_dbloop_fps = gRealTimeElapsed != 0.0f ? 1.0f / gRealTimeElapsed : 0.0f;
+#endif
 
+#if RAT || ROTU
         s_curFPSCounterTime += gRealTimeElapsed;
         s_curFPSFrames += 1.0f;
         if (s_curFPSCounterTime > 0.5f) {
@@ -649,14 +741,14 @@ void zGameLoop()
             s_curFPSCounterTime = 0.0f;
             s_curFPSFrames = 0.0f;
         }
+#endif
 
 #if DEBUG || RELEASE
         S64 diff = (U64)(OS_TIMER_CLOCK / VBLANKS_PER_SEC) - gStats.cpu;
         if (!globals.PlaybackMode && xDebugModeGet() == 11) {
             F32 ratio = 100.0f * (diff / (OS_TIMER_CLOCK / VBLANKS_PER_SEC));
             DECOMP_FORCEVREGS(ratio);
-            DBprintf(DBML_DISP, "CPUMax %d Used %d free %d PctFree %.2f\n",
-                     (U64)(OS_TIMER_CLOCK / VBLANKS_PER_SEC), gStats.cpu, diff, ratio);
+            DBprintf(DBML_DISP, "CPUMax %d Used %d free %d PctFree %.2f\n", (U64)(OS_TIMER_CLOCK / VBLANKS_PER_SEC), gStats.cpu, diff, ratio);
         }
         else if (!globals.PlaybackMode) {
             xDebugGraphAdd("Frame Rate", s_dbloop_fps - 30.0f);
@@ -669,18 +761,22 @@ void zGameLoop()
                 DBprintf(DBML_DISP, "FPS=%2.2f  RS: %6d  MEM: UNAVAIL\n", s_dbloop_fps, (S32)diff);
 
                 if (globals.enableRealTimeUpdate) {
-                    DBprintf(DBML_DISP, "Devkit: %s Connected: %s\n", globals.debugLink->GetDevkitName(),
-                             globals.debugLink->GetConnectedComputerName());
+                    DBprintf(DBML_DISP, "Devkit: %s Connected: %s\n",
+                             globals.debugLink->GetDevkitName(), globals.debugLink->GetConnectedComputerName());
                 }
             }
         }
 #endif
 
+#if IN_JUL19
+        if (globals.slowdown) {
+#else
         if (globals.slowdown && !zGameIsPaused()) {
+#endif
             sTimeElapsed /= 1 << globals.slowdown;
         }
-
 #if DEBUG || RELEASE
+#if RAT || ROTU
         if (globals.ForceCutscene && !globals.cmgr) {
             S16 csncount = xSTAssetCountByType('CSNM');
             S32 i = -1; xTRCPadGetPadPort(i, TRC_PadActive);
@@ -703,14 +799,18 @@ void zGameLoop()
             if ((mPad[i].pressed & k_XPAD_UP) && globals.ForceCutscene) {
                 for (S32 cnum = 0; cnum < csncount; cnum++) {
                     if (cnum == globals.ForceCutscene - 1) {
-                        zEntEvent(zSceneFindObject(((xCutsceneMgrAsset*)xSTFindAssetByType('CSNM', cnum, NULL))->id), eEventEnable);
-                        zEntEvent(zSceneFindObject(((xCutsceneMgrAsset*)xSTFindAssetByType('CSNM', cnum, NULL))->id), eEventPreload);
+                        zEntEvent(
+                            zSceneFindObject(((xCutsceneMgrAsset*)xSTFindAssetByType('CSNM', cnum, NULL))->id), eEventEnable);
+                        zEntEvent(
+                            zSceneFindObject(((xCutsceneMgrAsset*)xSTFindAssetByType('CSNM', cnum, NULL))->id), eEventPreload);
                     } else {
-                        zEntEvent(zSceneFindObject(((xCutsceneMgrAsset*)xSTFindAssetByType('CSNM', cnum, NULL))->id), eEventDisable);
+                        zEntEvent(
+                            zSceneFindObject(((xCutsceneMgrAsset*)xSTFindAssetByType('CSNM', cnum, NULL))->id), eEventDisable);
                     }
                 }
             }
         }
+#endif
 #endif
 
         sTimeLast = sTimeCurrent;
@@ -726,11 +826,16 @@ void zGameLoop()
 #if DEBUG || RELEASE
         S64 cpustat_sum = iTimeGet();
 #endif
-
+#if RAT || ROTU
         xPadUpdateAllPads(sTimeElapsed);
         xTRCUpdate(0);
+#else
+        xPadUpdate(globals.currentActivePad, sTimeElapsed);
+#endif
 
+#if !IN_JUL19
         if (gSoak && (enableMenuMasher || enableSuperSoaker)) {
+#if RAT || ROTU
             static bool initSavedInput = true;
             if (initSavedInput) {
                 savedAnalog1.x = 0;
@@ -751,8 +856,14 @@ void zGameLoop()
 
                 startidx++;
             }
+#else
+            mPad[globals.currentActivePad].on |= superSoakExtraPadOnInput;
+            mPad[globals.currentActivePad].pressed |= superSoakExtraPadPressInput;
+#endif
         }
+#endif
 
+#if RAT || ROTU
         if (globals.settings.AttractModeDuringGameplay && !IsPS2Demo()) {
             static F32 sAttractMode_timer = globals.settings.AttractModeDuringGameplay;
 
@@ -797,8 +908,26 @@ void zGameLoop()
                 zUIIncrediblesSetSceneCurrent(1);
             }
         }
+#else
+        if (globals.player.g.AttractModeDuringGameplay) {
+            static F32 sAttractMode_timer = 45.0f;
+
+            if (!globals.cmgr)
+                sAttractMode_timer -= sTimeElapsed;
+
+            if (mPad[globals.currentActivePad].pressed || mPad[globals.currentActivePad].analog[0].mag ||
+                mPad[globals.currentActivePad].analog[1].mag)
+                sAttractMode_timer = 45.0f;
+
+            if (sAttractMode_timer < 0.0f) {
+                zGameStateSwitchEvent(eEventDispatcher_SetGameState_Exit);
+                sAttractMode_timer = 45.0f;
+            }
+        }
+#endif
 
         if (IsPS2Demo()) {
+#if RAT || ROTU
             bool initBailTimer = false;
             for (S32 i = 0; i < 4; i++) {
                 if (xTRCPadIsPort(i, TRC_PadActive)) {
@@ -817,6 +946,17 @@ void zGameLoop()
             if (!initBailTimer) {
                 xglobals->PS2demo->bail_timer = 0.0f;
             }
+#else
+            if ((xglobals->pad0->on & (k_XPAD_START | k_XPAD_SELECT)) == (k_XPAD_START | k_XPAD_SELECT)) {
+                xglobals->PS2demo->bail_timer += sTimeElapsed;
+                if (xglobals->PS2demo->bail_timer >= 1.0f) {
+                    xglobals->PS2demo->exit_code = SCE_DEMO_ENDREASON_PLAYABLE_QUIT;
+                    xglobals->PS2demo->quit = 1;
+                }
+            } else {
+                xglobals->PS2demo->bail_timer = 0.0f;
+            }
+#endif
 
             if (!zGameIsPaused() && !zMenuRunning() && !globals.cmgr) {
                 xglobals->PS2demo->gameplay_timer -= sTimeElapsed;
@@ -831,10 +971,10 @@ void zGameLoop()
         iTRC_CHECK_L(1513);
 
 #if DEBUG || RELEASE
+#if RAT || ROTU
         if (globals.PlaybackMode == 3) {
             xprintf_display = 0;
         }
-
         if (globals.PlaybackMode == 1) {
             for (S32 i = 0; i < CURPLAYERS.size(); i++) {
                 PlaybackStruct* cur = globals.PlaybackFrames[i].PlaybackCur;
@@ -870,17 +1010,23 @@ void zGameLoop()
             }
         }
 #endif
+#endif
 
+#if RAT || ROTU
         {
             S32 i = -1; xTRCPadGetPadPort(i, TRC_PadActive);
             xPadNormalizeAnalog(mPad[i], 40, 127);
         }
+#else
+        xPadNormalizeAnalog(*globals.pad[globals.currentActivePad], 40, 127);
+#endif
 
-        *(volatile F32*)&globals.update_dt = sTimeElapsed;
+        *(volatile F32*)&globals.update_dt = sTimeElapsed; // FAKEMATCH: volatile
 
         zGameExtras_SceneUpdate(sTimeElapsed);
 
 #if DEBUG || RELEASE
+#if RAT || ROTU
         static F32 paccum;
         static F32 pcount;
         S64 tprof0, tprof1;
@@ -909,7 +1055,6 @@ void zGameLoop()
                 pcount = 0.0f;
                 iProfileClear(0);
             }
-
             if (mPad[i].pressed & k_XPAD_C) iInstrProfileDump(globals.profFunc[0]);
             if (mPad[i].pressed & k_XPAD_D) iInstrProfileDump(globals.profFunc[1]);
             if (mPad[i].pressed & k_XPAD_LEFT) iInstrProfileDump(globals.profFunc[2]);
@@ -944,6 +1089,7 @@ void zGameLoop()
 
         tprof0 = iTimeGet();
 #endif
+#endif
 
         iFileAsyncService();
 
@@ -961,6 +1107,7 @@ void zGameLoop()
         S32 isPaused = zGameIsPaused();
 
 #if DEBUG || RELEASE
+#if RAT || ROTU
         if (globals.PlaybackMode == 1) {
             for (S32 i = 0; i < CURPLAYERS.size(); i++) {
                 globals.PlaybackFrames[i].PlaybackCur->randseed1 = xrand_RandomInt32();
@@ -970,12 +1117,24 @@ void zGameLoop()
             xrand_RandomInit();
         }
 #endif
+#endif
 
+#if !IN_JUL19
         GXDrawDone();
+#endif
 
+#if ALLGAMES_SUPPORT
+        zAllGames_PartyUpdate(sTimeElapsed); // ADDED (evilengine, --allgames): D-pad up switches the party's leader
+#endif
+#line 1122
         zSceneUpdate(sTimeElapsed);
+#if ALLGAMES_SUPPORT
+        zAllGames_PartyFocus(); // ADDED (evilengine, --allgames)
+#endif
+#line 1123
 
 #if DEBUG || RELEASE
+#if RAT || ROTU
         if (globals.PlaybackMode == 1) {
             for (S32 i = 0; i < CURPLAYERS.size(); i++) {
                 globals.PlaybackFrames[i].PlaybackCur->randseed2 = xrand_RandomInt32();
@@ -985,16 +1144,22 @@ void zGameLoop()
             xrand_RandomInit();
         }
 #endif
+#endif
 
         if (!isPaused) {
+#if RAT || ROTU
             for (S32 i = 0; i < CURPLAYERS.size(); i++) {
                 CURPLAYERS[i]->update(CURPLAYERS[i], globals.sceneCur, sTimeElapsed);
             }
+#else
+            ZPLAYER->update(ZPLAYER, globals.sceneCur, sTimeElapsed);
+#endif
 #if RAT
             zPlayerLocationPlatformConnector::UpdateAll(sTimeElapsed);
 #endif
         }
 
+#if RAT || ROTU
         if (!isPaused) {
             zCombatSystemUpdate(sTimeElapsed);
 
@@ -1014,7 +1179,7 @@ void zGameLoop()
         xSndMgrUpdate(sTimeElapsed);
 
         for (S32 i = 0; i < 4; i++) {
-#if ROTU && PAL
+#if IN2_SEP15
             if (xTRCPadIsPort(i, TRC_PadActive)) {
                 S32 charIndex = 0;
                 if (!CURPLAYERS[0]->Get_humanPlayer() && CURPLAYERS[1]->Get_humanPlayer() && !CURPLAYERS[1]->IsDead())
@@ -1025,10 +1190,48 @@ void zGameLoop()
             }
 #else
             if (xTRCPadIsPort(i, TRC_PadActive))
-                xRumble::Manager::Get().Update(&mPad[i], CURPLAYERS[0]->frame->mat.pos, sTimeElapsed,
-                                               gGameMode == eGameMode_Pause || gGameMode == eGameMode_Save);
+                xRumble::Manager::Get().Update(&mPad[i], CURPLAYERS[0]->frame->mat.pos, sTimeElapsed, gGameMode == eGameMode_Pause || gGameMode == eGameMode_Save);
 #endif
         }
+#else
+        zCombatSystemUpdate(sTimeElapsed);
+
+        zThrowableSystemUpdate(sTimeElapsed);
+
+        zReticle_Update(sTimeElapsed);
+
+        if (!isPaused) {
+            xMat4x3 playerMat = *xEntGetFrame(ZPLAYER);
+            playerMat.pos.y += 1.6f;
+
+            xVec3 playerVel;
+            if (!xfeq0(sTimeElapsed)) {
+                playerVel = (ZPLAYER->frame->mat.pos - ZPLAYER->frame->oldmat.pos) / sTimeElapsed;
+            } else {
+                playerVel.assign(0.0f);
+            }
+
+            xSndSetListenerData(xSndListener_PLAYER, &playerMat, playerVel);
+
+            xSndSetListenerData(xSndListener_CAMERA, &globals.cam->mat, globals.cam->vel);
+        }
+
+        xSndMgrUpdate();
+
+        for (U32 i = 0; i < 4; i++) {
+#if IN_JUL19
+            xRumble::Manager::Get().Update(globals.pad[i], ZPLAYER->frame->mat.pos, sTimeElapsed,
+                                           gGameMode == eGameMode_Pause);
+#else
+            xRumble::Manager::Get().Update(globals.pad[i], ZPLAYER->frame->mat.pos, sTimeElapsed,
+                                           gGameMode == eGameMode_Pause || gGameMode == eGameMode_Save);
+#endif
+        }
+
+#if IN_JUL19
+        zSceneUpdateSFXWidgets();
+#endif
+#endif
         xModelBlur::update_all(sTimeElapsed);
 
 #if DEBUG || RELEASE
@@ -1050,7 +1253,7 @@ void zGameLoop()
         zCamPreset::update_all(sTimeElapsed);
 
         if (!isPaused) {
-#if ROTU
+#if !RAT
             if (zBulletTime_IsActive()) {
                 zCamUpdate(sTimeElapsed * zBulletTime_GetScale());
             } else {
@@ -1064,8 +1267,12 @@ void zGameLoop()
         xCameraFXBegin(globals.cam->mat);
         xCameraFXUpdate(globals.cam->mat, globals.screen->icam, sTimeElapsed);
 
+#if RAT || ROTU
         if (!isPaused)
             zScene_UpdateFlyToInterface(sTimeElapsed);
+#else
+        zScene_UpdateFlyToInterface(sTimeElapsed);
+#endif
 
 #if DEBUG || RELEASE
         gPendingStats.cpu += iTimeGet() - cpustat_sum;
@@ -1079,9 +1286,13 @@ void zGameLoop()
 
         zCamPrepareRender();
 
+#if RAT || ROTU
         if (!isPaused) {
             zGamePreRender();
         }
+#else
+        zGamePreRender();
+#endif
 
         zCamBeginRender();
 
@@ -1107,10 +1318,16 @@ void zGameLoop()
 
 #if DEBUG || RELEASE
         zRenderStateSetDirty(k_ZRENDERSTATE_SRCBLEND | k_ZRENDERSTATE_DESTBLEND);
+#if RAT || ROTU
         zRenderState(eRenderStateFont);
+#else
+        zRenderState(SDRS_Font);
+#endif
 
+#if !IN_JUL19
         if (globals.PlaybackMode && !globals.ForceCutscene && globals.PlaybackFlashDemo)
             zGameDemoText(iTimeGetGame());
+#endif
 #endif
 
         xFontPrintTopText();
@@ -1118,15 +1335,19 @@ void zGameLoop()
         xDebugUpdate();
 
 #if DEBUG || RELEASE
+#if RAT || ROTU
         if (zPad::GetDebugPad()->Active() && xDebugModeGet() == 2)
             xDebugTweakRender();
+#endif
 #endif
 
         xDebugGraphRender();
 
+#if !IN_RETAIL
         {
             char tmpStr[384];
             tmpStr[0] = '\0';
+#if RAT || ROTU
             xPad* pad = NULL;
             static S32 displayToggle = 0;
             S32 port = -1;
@@ -1135,13 +1356,37 @@ void zGameLoop()
 
             if (pad && (pad->on & (k_XPAD_L1 | k_XPAD_R1)) && (pad->pressed & k_XPAD_B))
                 displayToggle = ++displayToggle % 2;
+#else
+#if IN_JUL19
+            static S32 displayToggle = globals.demoType == zDT_NONE ? 1 : 0;
+#else
+            static S32 displayToggle = globals.bAllowMasterCheats ? 1 : 0;
+#endif
+            xPad* pad = globals.pad0;
+
+            if ((pad->on & (k_XPAD_L2 | k_XPAD_R2)) == (k_XPAD_L2 | k_XPAD_R2) && (pad->pressed & k_XPAD_B))
+                displayToggle = ++displayToggle % 2;
+#endif
 
             if (displayToggle && globals.bAllowMasterCheats) {
+#if RAT || ROTU
                 zPlayer* human = CURPLAYERS[0]->Get_humanPlayer() ? CURPLAYERS[0] : CURPLAYERS[1];
 
                 sprintf(tmpStr, "NNNN   %.1f %.1f %.1f\n          FPS=%5.2f MEM FREE = %d K\n",
-                        human->model->Mat->pos.x, human->model->Mat->pos.y, human->model->Mat->pos.z,
-                        s_dbloop_fps, iMemMgrGetMinFreeSpace() / 1024);
+                        human->model->Mat->pos.x, human->model->Mat->pos.y, human->model->Mat->pos.z, s_dbloop_fps, iMemMgrGetMinFreeSpace() / 1024);
+#elif IN_JUL19
+                sprintf(tmpStr, "NNNN   %.1f %.1f %.1f\nFPS=%5.2f\n",
+                        ZPLAYER->model->Mat->pos.x, ZPLAYER->model->Mat->pos.y, ZPLAYER->model->Mat->pos.z,
+                        s_dbloop_fps);
+#elif IN_SEP12
+                sprintf(tmpStr, "NNNN   %.1f %.1f %.1f Build 300\nFPS=%5.2f",
+                        ZPLAYER->model->Mat->pos.x, ZPLAYER->model->Mat->pos.y, ZPLAYER->model->Mat->pos.z,
+                        s_dbloop_fps);
+#else
+                sprintf(tmpStr, "NNNN   %.1f %.1f %.1f Build 302\nFPS=%5.2f",
+                        ZPLAYER->model->Mat->pos.x, ZPLAYER->model->Mat->pos.y, ZPLAYER->model->Mat->pos.z,
+                        s_dbloop_fps);
+#endif
 
                 tmpStr[0] = (globals.sceneCur->sceneID >> 24) & 0xFF;
                 tmpStr[1] = (globals.sceneCur->sceneID >> 16) & 0xFF;
@@ -1167,42 +1412,56 @@ void zGameLoop()
             }
         }
 
+#if !IN_JUL19
         {
             char str[8];
             SCENEIDSTR(xglobals->sceneCur->sceneID, str);
-
             char tmpstr[256];
             S32 memfree = (iMemMgrGetMinFreeSpace() + 511) >> 10;
 
+#if RAT || ROTU
             sprintf(tmpstr, " \n");
 
-            if (memfree % 3) {
+            if (memfree % 3) { // FAKEMATCH: invented condition
+            }
+#else
+            if (globals.cmgr) {
+                sprintf(tmpstr, "%s memfree:  %5d KB (CUTSCENE)\n", str, memfree);
+            } else {
+                sprintf(tmpstr, "%s memfree:  %5d KB\n", str, memfree);
             }
 
-            static xtextbox tb =
-                xtextbox::create(xfont::create(0, NSCREENX(18.0f), NSCREENY(24.0f), 0.0f), screen_bounds, 0);
+            if (gFrameCount % 60 == 0) {
+                OSReport(tmpstr);
+            }
+#endif
+
+            static xtextbox tb = xtextbox::create(xfont::create(0, NSCREENX(18.0f), NSCREENY(24.0f), 0.0f), screen_bounds, 0);
             tb.bounds = screen_bounds;
             tb.bounds.contract(NSCREENX(8.0f), NSCREENY(84.0f), NSCREENX(8.0f), NSCREENY(24.0f));
             tb.set_text(tmpstr);
             tb.render(false);
         }
+#endif
+#endif
 
 #if DEBUG || RELEASE
         gPendingStats.cpu += iTimeGet() - cpustat_sumtoo;
 #endif
-
         xDrawEnd();
-
 #if DEBUG || RELEASE
         S64 cpustat_sumthrice = iTimeGet();
 
+#if RAT || ROTU
         tprof1 = iTimeGet();
         paccum += iTimeDiffSec(tprof0, tprof1);
         pcount += 1.0f;
 #endif
+#endif
 
         if (IsPS2Demo() && xglobals->PS2demo->quit) {
             zMusicKill();
+#if RAT || ROTU
             xSndMgrStopSounds(xSndCat_ALL, false);
             xSndMgrUpdate(0.0f);
 
@@ -1210,6 +1469,12 @@ void zGameLoop()
                 if (xTRCPadIsPort(j, TRC_PadActive))
                     iPadStopRumble(&mPad[j]);
             }
+#else
+            xSndMgrStopSounds(xSndCat_ALL);
+            xSndMgrUpdate();
+
+            iPadStopRumble(globals.pad0);
+#endif
         }
 
         zCamEndRender();
@@ -1244,6 +1509,7 @@ void zGameLoop()
             ostrich_delay--;
         } else {
             zGameSetOstrich(eGameOstrich_InScene);
+#if RAT || ROTU
             bool okToPause = true;
 
             S32 startidx = 0;
@@ -1278,14 +1544,38 @@ void zGameLoop()
 #endif
                 xTRCPadDisplayMessage(startidx, TRC_PadMissing);
             }
+#else
+#if IN_JUL19
+            if (gTrcPad[0].state != TRC_PadInserted && !globals.NoPadCheck &&
+                !globals.dontShowPadMessageDuringLoadingOrCutScene) {
+#else
+            bool controlOn = !globals.player.ControlOff;
+            bool moviePadInsertion = !globals.dontShowPadMessageDuringLoadingOrCutScene && controlOn &&
+                                     gTrcPad[0].state != TRC_PadInserted && !globals.NoPadCheck;
+
+            if (moviePadInsertion) {
+#endif
+                globals.dontShowPadMessageDuringLoadingOrCutScene = true;
+                xTRCPad(gTrcPad[0].id, TRC_PadMissing);
+#if IN_JUL19
+                zGamePause();
+#endif
+            }
+
+#if !IN_JUL19
+            zSaveLoadAutoSaveUpdate();
+#endif
+#endif
         }
 
+#if RAT || ROTU
         zSaveLoadAutoSaveUpdate();
-
+#endif
 #if DEBUG || RELEASE
         gPendingStats.cpu += iTimeGet() - cpustat_sumthrice;
 #endif
 
+#if !IN_RETAIL
         if (switchScene) {
             static zPortal portal;
             static xPortalAsset portalAsset;
@@ -1300,24 +1590,35 @@ void zGameLoop()
 
             zMusicKill();
             zPortalInit(&portal, &portalAsset);
+#if RAT || ROTU
             zSceneSwitch(&portal, 1, false, 0);
+#else
+            zSceneSwitch(&portal, 1);
+#endif
             zGameStateSwitchEvent(eEventDispatcher_SetGameState_Play);
         }
+#endif
 
+#if !IN_JUL19
         if (!zGameIsPaused() && gExitAfterPause) {
             zGameStateSwitchEvent(eEventDispatcher_SetGameState_Exit);
             zUIIncrediblesResetGame();
             gExitAfterPause = false;
         }
+#endif
 
+#if RAT || ROTU
         DoTheMenuMasher();
         DoTheAudioAnnihilator(sTimeElapsed);
         if (!enableMenuMasher && zGameIsPaused()) {
             SpamTheFaceButtons();
         }
+#endif
     } while (zGameLoopContinue());
 
+#if RAT || ROTU
     xModelPoolStressTestDisable(eModelPoolStressor_MainLoop);
+#endif
     iprintf("========= END GAME LOOP (zGameLoop) ==========\n");
 }
 
@@ -1326,31 +1627,31 @@ S32 zGameIsPaused()
     if (gGameMode == eGameMode_Pause) {
         return TRUE;
     }
-
     if (gGameMode == eGameMode_Save) {
         return TRUE;
     }
-
     if (gGameMode == eGameMode_Title) {
         return TRUE;
     }
-
+#if !IN_JUL19
     if (gGameMode == eGameMode_Load) {
         return TRUE;
     }
-
     if (gGameMode == eGameMode_Save) {
         return TRUE;
     }
+#endif
 
     if (gGameMode == eGameMode_Intro) {
+#if IN_JUL19
+        return TRUE;
+#else
         return FALSE;
+#endif
     }
-
     if (gGameMode == eGameMode_Boot) {
         return TRUE;
     }
-
     return FALSE;
 }
 
@@ -1380,10 +1681,21 @@ pause_ability zGameOkToPause()
         return PA_NONE;
     }
 #endif
-
+#if RAT || ROTU
     if (globals.cmgr || xCMisRunning() || zGameIsPaused() || zPlayer::AllControlOff()) {
+#elif IN_JUL19
+    if (globals.cmgr) {
+#else
+    if (globals.cmgr || xCMisRunning() || zGameIsPaused() || globals.player.ControlOff) {
+#endif
         return PA_NONE;
     }
+
+#if !RAT && !ROTU && !IN_JUL19
+    if (gTrcPad[0].state == TRC_PadMissing) {
+        return PA_STALL;
+    }
+#endif
 
     S32 startidx = 0;
 
@@ -1395,10 +1707,12 @@ void zGamePause()
     xTRACE_FUNCTION_TIME_L(2499, __FILE__);
 
     if (gGameMode != eGameMode_Pause) {
-#if ROTU
+#if !RAT
         zBulletTime_Stop();
 #endif
+#if RAT || ROTU
         zUIMgrSetScreenLetterBox(false);
+#endif
 
         zGameModeSwitch(eGameMode_Pause);
         zGameStateSwitch(eGameState_FirstTime);
@@ -1438,7 +1752,7 @@ void zGameStall()
 static void zGame_HackDrawCard(F32 x, F32 y, F32 w, F32 h, RwRaster* rast); // UNUSED
 
 #if DEBUG || RELEASE
-#define MAX_HEAP_BLOCKS 1024
+#define MAX_HEAP_BLOCKS 1024 // GUESSED NAME
 
 void* barray[MAX_HEAP_BLOCKS];
 size_t sarray[MAX_HEAP_BLOCKS];
@@ -1459,7 +1773,6 @@ s32 omem_free_size = -1;
 void scene_switch_mem_check()
 {
     extern S32 the_heap;
-
     omem_free_size = mem_free_size;
     mem_free_size = OSCheckHeap(the_heap);
 
@@ -1479,7 +1792,11 @@ static void zGameUpdateMode()
             if (gGameState == eGameState_Play && !globals.cmgr) {
                 soaktime -= 2.0f * SECS_PER_VBLANK;
                 if (soaktime < 0.0f) {
+#if RAT || ROTU
                     xMemDebug_SoakLog(globals.sceneCur->sceneID);
+#else
+                    xMemDebug_SoakLog(xUtil_idtag2string(globals.sceneCur->sceneID));
+#endif
 
                     gGameState = eGameState_SceneSwitch;
                     dummyPortalAsset.assetCameraID = 0;
@@ -1491,18 +1808,24 @@ static void zGameUpdateMode()
                     dummyPortal.passet = &dummyPortalAsset;
                     globals.sceneCur->pendingPortal = &dummyPortal;
 
+#if IN_JUL19
+                    soaktime = 4.0f * xurand() + 0.2f;
+#else
                     soaktime = SOAK_DELAYRAND * xurand() + SOAK_DELAY;
+#endif
                 }
 
+#if !IN_JUL19
                 if (enableSuperSoaker) {
                     MoveThePlayerAround();
                 }
+#endif
             }
         }
-
         if (gGameState == eGameState_Play) {
             iTimeGameAdvance(sTimeElapsed);
 
+#if RAT || ROTU
             S32 startidx = 0;
             while (xTRCPadFindFirstPadState(startidx, TRC_PadStatePresent)) {
                 xPad* pad;
@@ -1607,8 +1930,47 @@ static void zGameUpdateMode()
 
                 startidx++;
             }
+#else
+            if (globals.pad0->pressed & k_XPAD_START) {
+#if IN_JUL19
+                if (zGameOkToPause()) {
+                    if (!startPressed) {
+                        zUIIncrediblesSetPauseType(PAUSE_NORMAL);
+                        zGamePause();
+                    } else {
+                        xTRCReset();
+                        startPressed = TRUE;
+                    }
+                }
+#else
+                switch (zGameOkToPause()) {
+                case PA_NONE:
+                    xTRCReset();
+                    startPressed = TRUE;
+                    break;
+                case PA_MENU:
+                    zUIIncrediblesSetPauseType(PAUSE_NORMAL);
+                    if (!startPressed) {
+                        zGamePause();
+                    }
+                    break;
+                case PA_STALL:
+                    zGameStall();
+                    break;
+                }
+#endif
+            } else {
+                startPressed = FALSE;
+            }
+
+            if (globals.demoType == zDT_E3 && (globals.pad0->pressed & (k_XPAD_B | k_XPAD_D | k_XPAD_L1 | k_XPAD_R1)) &&
+                (globals.pad0->on & (k_XPAD_B | k_XPAD_D | k_XPAD_L1 | k_XPAD_R1)) == (k_XPAD_B | k_XPAD_D | k_XPAD_L1 | k_XPAD_R1)) {
+                zSceneReset();
+            }
+#endif
 
 #if DEBUG || RELEASE
+#if RAT || ROTU
             if (zPad::GetDebugPad()->Active() && (g_hiphopResetOnly || (zPad::GetDebugPad()->On(k_XPAD_E) && zPad::GetDebugPad()->Pressed(k_XPAD_A)))) {
                 iprintf("resetting scene\n");
                 g_hiphopResetOnly = FALSE;
@@ -1616,29 +1978,39 @@ static void zGameUpdateMode()
                 zSceneBlastDoorReset();
             }
 #endif
+#endif
         }
         else if (gGameState == eGameState_GameStats) {
         } else if (gGameState == eGameState_SceneSwitch) {
             xASSERT_L(3026, globals.sceneCur->pendingPortal);
             xASSERT_L(3027, globals.sceneCur->pendingPortal->passet);
 
+#if RAT || ROTU
             xModelPoolStressTestDisable(eModelPoolStressor_SwitchScenes);
+#endif
 
             xPortalAsset* passet = globals.sceneCur->pendingPortal->passet;
             U32 nextSceneID = passet->sceneID;
 
+#if RAT || ROTU
             sPlayerMarkerStartID = 0;
             U32 sPlayerMarkerStartCamID = 0;
-
+#else
+            sPlayerMarkerStartID = passet->assetMarkerID;
+            U32 sPlayerMarkerStartCamID = passet->assetCameraID;
+#endif
 #if DEBUG || RELEASE
             if (passet->assetMarkerID) {
-                iprintf("WARNING: The portal (%x) will ignore the marker/pointer (%x) because we are portalling to a different scene.\n", passet->id, passet->assetMarkerID);
+                iprintf(
+                    "WARNING: The portal (%x) will ignore the marker/pointer (%x) because we are portalling to a different scene.\n", passet->id, passet->assetMarkerID);
             }
 #endif
 
             zGameExit();
 
+#if !IN_JUL19
             xTextureManager::Get().FreeMemory();
+#endif
 
 #if DEBUG || RELEASE
             scene_switch_mem_check();
@@ -1646,6 +2018,10 @@ static void zGameUpdateMode()
 
             zGameInit(nextSceneID);
             zGameSetup();
+
+#if !RAT && !ROTU && !IN_JUL19
+            globals.sceneCur->enableDrawing = true;
+#endif
 
             if (globals.cmgr) {
                 zCutsceneMgrFinishLoad(globals.cmgr);
@@ -1664,6 +2040,7 @@ static void zGameUpdateMode()
 
             zGameStateSwitch(eGameState_Play);
 
+#if RAT || ROTU
 #if RAT
             for (S32 i = 0; i < CURPLAYERS.size(); i++) {
 #else
@@ -1674,6 +2051,12 @@ static void zGameUpdateMode()
             }
 
             xModelPoolStressTestEnable(eModelPoolStressor_SwitchScenes);
+#else
+#if !IN_JUL19
+            stats::reset();
+#endif
+            zUICustomStatBox::collect_data();
+#endif
 
 #if DEBUG || RELEASE
             xDebugTextureReport();
@@ -1717,12 +2100,15 @@ void zGameScreenTransitionBegin()
     if (globals.asyncLoadingScreen) {
         return;
     }
-
     xTRACE_FUNCTION_TIME_L(3254, __FILE__);
 
     RwFrame* frame;
 
     zGameSetOstrich(eGameOstrich_Loading);
+
+#if !RAT && !ROTU
+    globals.dontShowPadMessageDuringLoadingOrCutScene = false;
+#endif
 
     sGameScreenTransCam = iCameraCreate(FB_XRES, FB_YRES);
     if (!sGameScreenTransCam) {
@@ -1764,11 +2150,9 @@ void zGameScreenTransitionUpdate(F32 percentComplete, char* msg)
     if (globals.asyncLoadingScreen) {
         return;
     }
-
     if (zMenuIsFirstBoot()) {
         return;
     }
-
     zGameScreenTransitionUpdate(percentComplete, msg, NULL);
 }
 
@@ -1801,8 +2185,12 @@ void zGameScreenTransitionUpdate(F32 percentComplete, char* msg, U8* rgba)
         back_col.alpha = rgba[3];
     }
 
+#if RAT || ROTU
     xPadUpdateAllPads(sTimeElapsed);
     xTRCUpdate(0);
+#else
+    xPadUpdate(globals.currentActivePad, sTimeElapsed);
+#endif
 
     xDrawBegin();
 
@@ -1819,7 +2207,13 @@ void zGameScreenTransitionUpdate(F32 percentComplete, char* msg, U8* rgba)
             if (ras) {
                 F32 recipCamZ = 1.0f / RwCameraGetFarClipPlane(sGameScreenTransCam);
 
+#if RAT || ROTU
                 xRenderStateBlendAndZModesSet(rwBLENDONE, rwBLENDZERO, TRUE, FALSE);
+#else
+                RwRenderStateSet(rwRENDERSTATESRCBLEND, (void*)rwBLENDONE);
+                RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void*)rwBLENDZERO);
+                RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void*)FALSE);
+#endif
                 RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void*)rwFILTERLINEAR);
                 RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void*)ras);
 
@@ -1860,7 +2254,13 @@ void zGameScreenTransitionUpdate(F32 percentComplete, char* msg, U8* rgba)
 
                 RwIm2DRenderPrimitive(rwPRIMTYPETRISTRIP, vx, 4);
 
+#if RAT || ROTU
                 xRenderStateBlendAndZModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, TRUE, TRUE);
+#else
+                RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void*)TRUE);
+                RwRenderStateSet(rwRENDERSTATESRCBLEND, (void*)rwBLENDSRCALPHA);
+                RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void*)rwBLENDINVSRCALPHA);
+#endif
             }
         }
     }
@@ -1912,7 +2312,6 @@ void zGameScreenTransitionEnd()
     if (globals.asyncLoadingScreen) {
         return;
     }
-
     xTRACE_FUNCTION_TIME_L(3663, __FILE__);
 
     _rwFrameSyncDirty();
@@ -1921,7 +2320,6 @@ void zGameScreenTransitionEnd()
         RpLightDestroy(DirectionalLight);
         DirectionalLight = NULL;
     }
-
     if (gWorld) {
         if (sGameScreenTransCam) {
             RpWorldRemoveCamera(gWorld, sGameScreenTransCam);
@@ -1947,8 +2345,33 @@ void zGameInitPlayer()
 #if RAT
     playerCount = CURPLAYERS.size();
 #endif
+#if ALLGAMES_SUPPORT
+    // ADDED (evilengine, --allgames): the players back in loading order (each matches the PLYR asset of its index),
+    // and in a party, Rise of the Underminer's helper AI for its followers
+    zAllGames_PartyEnd();
+    if (zAllGames_PartyWanted()) {
+        globals.enableHelperAI = true;
+    }
+#endif
+#line 2336
+#if RAT || ROTU
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         asset = (xEntAsset*)xSTFindAssetByType(kAssetTypePlayer, i, NULL);
+#if ALLGAMES_SUPPORT
+        // ADDED (evilengine, --allgames): each player needs a PLYR asset of its own in the scene
+#if CRASH_SUPPORT
+        if (!asset && zAllGames_IsCrashPlayer(CURPLAYERS[i])) { // Crash without his own starts at the first one's
+            asset = (xEntAsset*)xSTFindAssetByType(kAssetTypePlayer, 0, NULL);
+            zAllGames_Trace("allgames: Crash has no PLYR asset of his own (player %d): he starts at the first\n", i);
+        }
+#endif
+        if (!asset) {
+            zAllGames_Trace("allgames: player %d (%s) has no PLYR asset in this scene: it needs %d\n", i,
+                            zAllGames_BrainName((eBrainType)CURPLAYERS[i]->brain_id), CURPLAYERS.size());
+            continue;
+        }
+#endif
+#line 2339
         asset->baseType = eBaseTypePlayer;
 
 #if RAT
@@ -1956,14 +2379,40 @@ void zGameInitPlayer()
 
         asset->modelInfoID = xStrHash(zConfig_getPlayerModelInfoString(playerTag, i));
         CURPLAYERS[i]->SetLorezModelID(zConfig_getPlayerLorezModelID(playerTag));
+#if ALLGAMES_SUPPORT
+        // ADDED (evilengine, --allgames): another game's player gets its own model, whatever the scene's player tag
+        zAllGames_SetPlayerModel(CURPLAYERS[i], asset);
+        zAllGames_Trace("allgames: player %d (%s) init\n", i, zAllGames_BrainName((eBrainType)CURPLAYERS[i]->brain_id));
+#endif
 #else
+#line 2347
         asset->modelInfoID = xStrHash(zConfig_getPlayerModelInfoString(globals.playerTag[i]));
         CURPLAYERS[i]->SetLorezModelID(zConfig_getPlayerLorezModelID(globals.playerTag[i]));
 #endif
+#line 2350
         CURPLAYERS[i]->Init(asset);
 
         zPlayerReset(CURPLAYERS[i]);
+#if ALLGAMES_SUPPORT
+        zAllGames_Trace("allgames: player %d ready\n", i); // ADDED (evilengine, --allgames)
+#endif
+#line 2353
     }
+#if ALLGAMES_SUPPORT
+    zAllGames_PartyStart(); // ADDED (evilengine, --allgames)
+#endif
+#else
+#line 2355
+    asset = (xEntAsset*)xSTFindAssetByType(kAssetTypePlayer, playerCount - 1, NULL);
+    asset->baseType = eBaseTypePlayer;
+
+    asset->modelInfoID = xStrHash(zConfig_getPlayerModelInfoString(globals.playerTag));
+    ZPLAYER->SetLorezModelID(zConfig_getPlayerLorezModelID(globals.playerTag));
+    ZPLAYER->Init(asset);
+
+    zPlayerReset(ZPLAYER);
+#endif
+#line 2364
 }
 
 void zGameSetupPlayer()
@@ -1981,18 +2430,32 @@ static void zGameResetPlayerToSceneStart()
     pointer_asset* pointer = (pointer_asset*)xSTFindAsset(sPlayerMarkerStartID);
 
     if (pointer && pointer->valid()) {
+#if RAT || ROTU
         xEntFrame* frame = CURPLAYERS[0]->frame;
+#else
+        xEntFrame* frame = ZPLAYER->frame;
+#endif
         frame->mat.pos = pointer->loc;
         frame->rot.angle = DEG2RAD(pointer->yaw);
         frame->rot.axis = xVec3::m_UnitAxisY;
+#if RAT || ROTU
         xMat3x3Euler(&CURPLAYERS[0]->frame->mat, frame->rot.angle, 0.0f, 0.0f);
         xMat4x3Copy((xMat4x3*)CURPLAYERS[0]->model->Mat, &frame->mat);
-        zCamReset(true);
+        zCamReset();
+#else
+        xMat3x3Euler(&ZPLAYER->frame->mat, frame->rot.angle, 0.0f, 0.0f);
+        xMat4x3Copy((xMat4x3*)ZPLAYER->model->Mat, &frame->mat);
+        zCamReset(frame->mat);
+#endif
     } else {
         xMarkerAsset* marker = (xMarkerAsset*)xSTFindAsset(sPlayerMarkerStartID);
 
         if (marker) {
+#if RAT || ROTU
             xVec3Copy(&CURPLAYERS[0]->frame->mat.pos, &marker->pos);
+#else
+            xVec3Copy(&ZPLAYER->frame->mat.pos, &marker->pos);
+#endif
         }
     }
 
@@ -2014,7 +2477,11 @@ static void zGame_hiphop_setupPending(zScene* zscn, zPortal* port, xPortalAsset*
     memset(pass, 0, sizeof(xPortalAsset));
 
     gGameState = eGameState_SceneSwitch;
+#if RAT || ROTU
     camid = globals.checkPoint.initCamID;
+#else
+    camid = globals.player.checkpoint.initCamID;
+#endif
 
     xVALIDATE_L(3882, camid);
 
@@ -2053,6 +2520,7 @@ static void zGame_DM_reloadCB()
         return;
     }
 
+#if RAT || ROTU
     if (zPad::GetDebugPad()->Pressed(k_XPAD_A)) {
         g_hiphopReloadHIP = TRUE;
         zGame_hiphop_setupPending(zscn, &fakePortal, &fakePortalAsset);
@@ -2068,24 +2536,22 @@ static void zGame_DM_reloadCB()
         zGame_hiphop_setupPending(zscn, &fakePortal, &fakePortalAsset);
         DBprintf(DBML_DBG, "zGame: HIP-HOP full reload triggered\n");
     }
+#endif
 }
 #endif
 
+#if !IN_JUL19
 void zGameDemoText(F32 fTime)
 {
     static F32 lastTime = 0.0f;
     static F32 presentTime = 0.0f;
     static const char* TXT_DEMO = NULL;
-
     if (!TXT_DEMO)
         TXT_DEMO = xTextFindString("TXT_DEMO");
-
     if (lastTime > fTime)
         lastTime = fTime;
-
     F32 elapsedTime = fTime - lastTime;
     xASSERT_L(3979, elapsedTime >= 0.0f);
-
     lastTime = fTime;
     presentTime += elapsedTime;
     if (presentTime > 1.0f) {
@@ -2102,7 +2568,6 @@ void zGameDemoText(F32 fTime)
         fAlpha = -0.2f * fPot + 0.8f * (1.0f - fPot);
         fAlpha = CLAMP(fAlpha, 0.0f, 1.0f);
     }
-
     U8 alpha = 255.0f * fAlpha + 0.5f;
     xColor color = { 0xFF, 0xFF, 0x00, alpha };
     xColor dropcolor = { 0x52, 0x00, 0x8B, alpha };
@@ -2115,9 +2580,11 @@ void zGameDemoText(F32 fTime)
     tb.set_text(TXT_DEMO);
     tb.render();
 }
+#endif
 
 static void MoveThePlayerAround()
 {
+#if RAT || ROTU
     static xTWEAKABLE S32 max_nextPickupMove = 200;
     static xTWEAKABLE S32 max_nextMove = 200;
     static xTWEAKABLE S32 max_nextKillNPC = 50;
@@ -2354,7 +2821,8 @@ static void MoveThePlayerAround()
         else
             globals.timeMultiplierTarget = 1.0f;
 
-        iprintf("Soak-n-Move: In A Hurry - %s\n", globals.timeMultiplierTarget < 1.5f ? "Off" : "On");
+        iprintf("Soak-n-Move: In A Hurry - %s\n",
+                globals.timeMultiplierTarget < 1.5f ? "Off" : "On");
     }
 
     if (superSoak_simulatePlayerAction && !enableMenuMasher && cnt_nextPlayerAction < 0) {
@@ -2417,6 +2885,7 @@ static void MoveThePlayerAround()
             savedAnalog2.y = 0;
         }
     }
+#endif
 }
 
 static void SpamTheFaceButtons()
@@ -2450,15 +2919,13 @@ static void SpamTheFaceButtons()
         }
     }
 }
-
-#define MASHER_ACTION_COUNT 18
-
+#define MASHER_ACTION_COUNT 18 // GUESSED NAME
 static void DoTheMenuMasher()
 {
+#if RAT || ROTU
     if (!enableMenuMasher) {
         return;
     }
-
     if (SOAK_DELAY < 10.0f)
         SOAK_DELAY = 120.0f;
     if (SOAK_DELAYRAND > 1.0f)
@@ -2491,7 +2958,6 @@ static void DoTheMenuMasher()
     if (cnt_nextKeyPress > 0) {
         return;
     }
-
     cnt_nextKeyPress = num_nextKeyPress;
 
     S32 actionTable[MASHER_ACTION_COUNT] = {
@@ -2595,13 +3061,16 @@ static void DoTheMenuMasher()
             elap = tym - tym_last;
         tym_last = tym;
 
-        iprintf("MenuMash: {Game: %fs xTime: %.5f Elap: %.5f} KeyPress 0x%08X ('%s')\n", iTimeGetGame(), iTimeDiffSec(tym), iTimeDiffSec(elap), action, idx_name < 0 ? "??" : strz_action[idx_name]);
+        iprintf("MenuMash: {Game: %fs xTime: %.5f Elap: %.5f} KeyPress 0x%08X ('%s')\n",
+                iTimeGetGame(), iTimeDiffSec(tym), iTimeDiffSec(elap), action, idx_name < 0 ? "??" : strz_action[idx_name]);
     }
 
     superSoakExtraPadPressInput = action;
+#endif
 }
 
-#define MAX_LOOPED_SOUNDS 256
+#if RAT || ROTU
+#define MAX_LOOPED_SOUNDS 256 // GUESSED NAME
 
 static void DoTheAudioAnnihilator(F32 dt)
 {
@@ -2609,7 +3078,6 @@ static void DoTheAudioAnnihilator(F32 dt)
     if (!enableAudioAnnihilator && !numLooped) {
         return;
     }
-
     struct loopedSound
     {
         xSndHandle sndHandle;
@@ -2617,7 +3085,6 @@ static void DoTheAudioAnnihilator(F32 dt)
         bool streamed;
     };
     static loopedSound looped[MAX_LOOPED_SOUNDS];
-
     if (!gSceneFrameCount) {
         numLooped = 0;
     }
@@ -2627,7 +3094,6 @@ static void DoTheAudioAnnihilator(F32 dt)
             if (looped[i].streamed) {
                 iprintf("Stopping streamed sound\n");
             }
-
             xSndMgrStop(looped[i].sndHandle);
             looped[i] = looped[--numLooped];
             i--;
@@ -2668,7 +3134,6 @@ static void DoTheAudioAnnihilator(F32 dt)
         F32 nextSoundTime = num_nextPlayRand * xurand() + num_nextPlayFixed;
         remainingTime -= nextSoundTime;
         DECOMP_FORCEVREGS(nextSoundTime);
-
         S32 cnt_soundGroups = xSTAssetCountByType('SGRP');
         S32 idx_toPlay = rand() % cnt_soundGroups;
 
@@ -2679,7 +3144,6 @@ static void DoTheAudioAnnihilator(F32 dt)
         }
 
         xSndGroupHandle groupHandle = (xSndGroupHandle)asset;
-
         static xVec3 pos_sound = g_O3;
         static xVec3 vel_sound = g_O3;
 
@@ -2872,3 +3336,4 @@ static void zGameSndListenerUpdate(F32 dt)
         xSndMgrSetListenerSpringType(eListenerSpringType_None);
     }
 }
+#endif

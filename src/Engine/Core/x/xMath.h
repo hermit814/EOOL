@@ -8,12 +8,12 @@
 
 #define EPSILON 1e-5f
 #define M_PI 3.14159265358979323846f
-#define M_PI_2 1.57079632679489661923f
+#define M_PI_2 1.57079632679489661923f // GUESSED NAME
 #define M_PI_4 0.78539816339744830962f
-#define M_1_PI 0.31830988618379067154f
-#define M_SQRT1_2 0.70710678118654752440f
-#define DEG2RAD(x) ((x) * (M_PI / 180.0f))
-#define RAD2DEG(x) ((x) * (180.0f / M_PI))
+#define M_1_PI 0.31830988618379067154f // GUESSED NAME
+#define M_SQRT1_2 0.70710678118654752440f // GUESSED NAME
+#define DEG2RAD(x) ((x) * (M_PI / 180.0f)) // GUESSED NAME
+#define RAD2DEG(x) ((x) * (180.0f / M_PI)) // GUESSED NAME
 #define HUGE 1e38f
 
 #define xabs(x) iabs(x)
@@ -21,6 +21,7 @@
 #define xfeq0(x) (((x) >= -EPSILON) && ((x) <= EPSILON))
 #define MIN(a,b) ((a) < (b) ? (a) : (b))
 #define MAX(a,b) ((a) > (b) ? (a) : (b))
+// GUESSED NAMES
 #define MIN3(a,b,c) (MIN(MIN((a), (b)), (c)))
 #define MAX3(a,b,c) (MAX(MAX((a), (b)), (c)))
 #define CLAMP(x,a,b) MAX((a), MIN((x), (b)))
@@ -49,13 +50,10 @@ inline F32 xrmod(F32 ang)
 inline S32 log2ceil(S32 value)
 {
     S32 power = 0;
-
     for (S32 v = value; v > 1; v >>= 1)
         power++;
-
     if ((1 << power) < value)
         power++;
-
     return power;
 }
 
@@ -133,8 +131,9 @@ F32 xexp(F32 x);
 F32 xpow(F32 x, F32 y);
 F32 xacos(F32 x);
 F32 xasin(F32 x);
-F32 xatan(F32 x); // UNUSED
+F32 xatan(F32 x);
 F32 xatan2(F32 y, F32 x);
+F32 xmin(F32 a, F32 b);
 F32 xfmod(F32 x, F32 y);
 void xsqrtfast(F32& o, F32 fVal);
 void xsinfast(F32& fResult, F32 fAngle);
@@ -152,7 +151,6 @@ inline F32 xDampSpringCoeff(F32 dt, F32 k)
 {
     return xexp(-k * dt);
 }
-
 inline void xDampSpring(F32& s, F32& v, F32 dt, F32 k, F32 e)
 {
     F32 c1 = s;
@@ -199,11 +197,13 @@ struct xResponseCurve
     }
 
     bool valid() const { return curve && _nodes >= 2 && _values; }
-
     U32 values() const
     {
         return _values;
     }
+
+    U32 nodes() const { return _nodes; }
+    const void* get_curve() const { return curve; }
 
     F32 start_t() const { xASSERT_L(1007, valid()); return curve->t; }
 
@@ -250,12 +250,16 @@ private:
             inode& n = *(inode*)it;
             inode& next = *(inode*)(it + stride);
             if (t < n.t) {
+#if !IN_JUL19
                 if (active_node == 0) break;
+#endif
                 it -= stride;
                 active_node--;
             }
             else if (t > next.t) {
+#if !IN_JUL19
                 if (active_node >= max_active_node) break;
+#endif
                 it += stride;
                 active_node++;
             } else {

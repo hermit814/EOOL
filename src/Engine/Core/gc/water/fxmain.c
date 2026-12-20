@@ -3,13 +3,16 @@
 #include "iWater.h"
 #include "water/fxembm.h"
 #include "water/textures.h"
+#if IN_SEP12 || IN_SEP13 || IN_JUL19
+#include "water/texcache.h"
+#endif
 
 #include <rwcore.h>
 #include <rpworld.h>
 #include <rpmatfx.h>
 #include <rpskin.h>
 
-#define NUM_EFFECTS (sizeof(EffectOpenFunctions) / sizeof(EffectOpenFunctions[0]))
+#define NUM_EFFECTS (sizeof(EffectOpenFunctions) / sizeof(EffectOpenFunctions[0])) // GUESSED NAME
 
 RwFrame* FxFrameArray[NUM_FX_FRAMES] = { NULL, NULL };
 
@@ -38,7 +41,6 @@ static RpMaterial* MaterialSetupEffect(RpMaterial* material, void* data)
     }
 
     RpMultiTextureSetEffect(dstMT, RpMultiTextureGetEffect(srcMT));
-
     RpGameCubeMTCallBack preRender, postRender;
     void* cbData;
     RpMultiTextureGetGameCubeMTCallBacks(srcMT, &preRender, &postRender, &cbData);
@@ -71,6 +73,10 @@ S32 FxOpen()
     if (!TexturesOpen()) {
         return 0;
     }
+
+#if IN_SEP12 || IN_SEP13 || IN_JUL19
+    TexCacheInit();
+#endif
 
     for (U32 i = 0; i < NUM_EFFECTS; i++) {
         Effects[i] =EffectOpenFunctions[i]();

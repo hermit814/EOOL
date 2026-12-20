@@ -1,0 +1,6681 @@
+
+Packer Library Information
+---------------------------
+Library Version        : 1
+
+General Package Information
+---------------------------
+Package File    : C:\RatsFPAutobuild\rt\BUILD_GC\PG\pg02.HIP
+Created         : Tue Jan 17 01:53:52 2006
+Modified        : Tue Jan 17 01:53:52 2006
+Package Version : HIPA
+Sub-Version     : 2
+Compatible      : 1
+Client Version  : 10.15 (655375)
+# of Layers     : 45
+# of Assets     : 307
+Package Settings:
+                   GameTime               Disabled
+                   Statistics Tracking    Enabled
+                   Extra Info             Available
+                   Layered Sorting        Enabled
+
+Type Totals
+-----------
+Following types are defined using indicated byte totals
+
+processing
+.........
++++++++++++++++++++++++++++++++++++++++++++++
+  Type:  Count #DataBytes  #Pad(Raw)    #Loaded    #Dumped   #Ignored
+  ----:  ----- ----------  ---------    -------    -------   --------
+  TRWT:      0          0          0          0          0          0
+  RANM:      0          0          0          0          0          0
+  TPIK:      0          0          0          0          0          0
+  CSN :      0          0          0          0          0          0
+  CSNM:      0          0          0          0          0          0
+  CTOC:      0          0          0          0          0          0
+  BSP :      0          0          0          0          0          0
+  JSP :      0          0          0          0          0          0
+  TXD :      0          0          0          0          0          0
+  ANIM:      0          0          0          0          0          0
+  ATBL:      3        876         16        892          0          0
+  MINF:      7        916         28        944          0          0
+  MODL:      0          0          0          0          0          0
+  RWTX:      0          0          0          0          0          0
+  TEX :      0          0          0          0          0          0
+  PNG :      0          0          0          0          0          0
+  BMP :      0          0          0          0          0          0
+  TXT :      0          0          0          0          0          0
+  ENV :      1         92          4         96          0          0
+  GRUP:      6        640         48        688          0          0
+  SDF :      0          0          0          0          0          0
+  PORT:      1         24          8         32          0          0
+  TRIG:     20       3712          0       3712          0          0
+  DPAT:      2        272         16        288          0          0
+  NPC :      0          0          0          0          0          0
+  VIL :      0          0          0          0          0          0
+  VILP:      0          0          0          0          0          0
+  PKUP:      0          0          0          0          0          0
+  PLYR:      1         84         12         96          0          0
+  CAM :      1        136          8        144          0          0
+  CCRV:      2        320          0        320          0          0
+  DOOR:      0          0          0          0          0          0
+  TIMR:      0          0          0          0          0          0
+  TEXT:      0          0          0          0          0          0
+  PICK:      0          0          0          0          0          0
+  PLAT:     21       4680        168       4848          0          0
+  PEND:      0          0          0          0          0          0
+  MVPT:     33       1400        184       1584          0          0
+  MRKR:      1         12          4         16          0          0
+  SFX :      0          0          0          0          0          0
+  SND :      0          0          0          0          0          0
+  SNDS:      0          0          0          0          0          0
+  CSSS:      0          0          0          0          0          0
+  MPHT:      0          0          0          0          0          0
+  SPLN:      5        812         20        832          0          0
+  SIMP:     96       9024        384       9408          0          0
+  TRCK:      0          0          0          0          0          0
+  SLID:      0          0          0          0          0          0
+  SNDI:      0          0          0          0          0          0
+  CNTR:      6        456         24        480          0          0
+  HANG:      0          0          0          0          0          0
+  BUTN:      0          0          0          0          0          0
+  SURF:      0          0          0          0          0          0
+  DSTR:      0          0          0          0          0          0
+  BOUL:      0          0          0          0          0          0
+  MAPR:      0          0          0          0          0          0
+  GUST:      0          0          0          0          0          0
+  VOLU:      0          0          0          0          0          0
+  COND:     12       1056         96       1152          0          0
+  UI  :      0          0          0          0          0          0
+  UIFT:      0          0          0          0          0          0
+  PRJT:      0          0          0          0          0          0
+  LOBM:      0          0          0          0          0          0
+  FOG :      0          0          0          0          0          0
+  PARS:      0          0          0          0          0          0
+  PARE:      0          0          0          0          0          0
+  EGEN:      0          0          0          0          0          0
+  ALST:      1         92          4         96          0          0
+  LODT:      0          0          0          0          0          0
+  SHDW:      0          0          0          0          0          0
+  DYNA:     74       6776        200       6976          0          0
+  COLL:      0          0          0          0          0          0
+  PARP:      0          0          0          0          0          0
+  LKIT:      2        904         24        928          0          0
+  PIPT:      0          0          0          0          0          0
+  DSCO:      0          0          0          0          0          0
+  JAW :      0          0          0          0          0          0
+  SHRP:      0          0          0          0          0          0
+  FLY :      0          0          0          0          0          0
+  RAW :      0          0          0          0          0          0
+  ZLIN:      0          0          0          0          0          0
+  ARNA:      0          0          0          0          0          0
+  DUPC:      0          0          0          0          0          0
+  NGMS:      0          0          0          0          0          0
+  DTRK:      0          0          0          0          0          0
+  GRSM:      0          0          0          0          0          0
+  CRDT:      0          0          0          0          0          0
+  ONEL:      0          0          0          0          0          0
+  SGRP:      7        544          0        544          0          0
+  NPCS:      0          0          0          0          0          0
+  SDFX:      0          0          0          0          0          0
+  UIM :      0          0          0          0          0          0
+  DEST:      0          0          0          0          0          0
+  SSET:      0          0          0          0          0          0
+  SCRP:      5        528         16        544          0          0
+  PGRS:      0          0          0          0          0          0
+  TEXS:      0          0          0          0          0          0
+  SPLP:      0          0          0          0          0          0
+  SUBT:      0          0          0          0          0          0
+  WIRE:      0          0          0          0          0          0
+  BINK:      0          0          0          0          0          0
+
+  Sums:    307      33356       1264      34620          0          0
+
+
+Supported Package Types:
+------------------------
+	TRWT::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RANM::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TPIK::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CSN ::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSNM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CTOC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	JSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXD ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ANIM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ATBL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MINF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MODL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	RWTX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	TEX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PNG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BMP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXT ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ENV ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	GRUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDF ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PORT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRIG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DPAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPC ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VIL ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VILP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PKUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLYR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CAM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CCRV::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DOOR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TIMR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PICK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PEND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MVPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MRKR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SFX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SND ::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SNDS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSSS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MPHT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SPLN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SIMP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRCK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SLID::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SNDI::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CNTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	HANG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BUTN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SURF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BOUL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MAPR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GUST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VOLU::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UI  ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIFT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PRJT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LOBM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FOG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARE::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	EGEN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ALST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LODT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHDW::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DYNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COLL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LKIT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PIPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSCO::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	JAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FLY ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ZLIN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ARNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DUPC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NGMS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DTRK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GRSM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CRDT::Flags00000000
+	{
+		Default Align: 4
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ONEL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SGRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPCS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDFX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DEST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SSET::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SCRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PGRS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXS::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SPLP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SUBT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	WIRE::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BINK::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+
+Layer Information
+-----------------
+Following layers are defined (ordering is load order)
+
+
+Layer #1 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #2 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #3 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #4 is Type 2    (TEXTURE_STRM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #5 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #6 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #7 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #8 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #9 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #10 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #11 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #12 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #13 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #14 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #15 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #16 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #17 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #18 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #19 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #20 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #21 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #22 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #23 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #24 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #25 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #26 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #27 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #28 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #29 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #30 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #31 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #32 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #33 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #34 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #35 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #36 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #37 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #38 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #39 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #40 is Type 5    (ANIMATION)
+Referenced Assets:
+	0x590B281D  (ATBL)  thief_bind.ATBL                   (         156)
+	0xF34EED41  (ATBL)  temp_en_03_bind.ATBL              (         564)
+	0x43D1843A  (ATBL)  linguini_npc_bind.ATBL            (         156)
+	------------------------------------
+	Size (base/forLoad)...:          892 / 896
+	Size Expected (TOC)...:         2048
+	Amt Asset Data........:          876
+	Amt Pad (total).......:           16
+	Amt Pad (used)........:           16
+	Amt Read Filler.......:            4
+	====================================
+
+Layer #41 is Type 0    (DEFAULT)
+Referenced Assets:
+	0xC84AC490  (PLYR)  PLAYER_START                      (          84)
+	0x6507CCEA  (TRIG)  TL60_PORTAL_TRIG_01               (         176)
+	0x6507CCEB  (TRIG)  TL60_PORTAL_TRIG_02               (         240)
+	0x6507CCED  (TRIG)  TL60_PORTAL_TRIG_04               (         240)
+	0x6507CCEC  (TRIG)  TL60_PORTAL_TRIG_03               (         176)
+	0x629B67AA  (TRIG)  ENABLE CAM TWEAK                  (         176)
+	0x95FFEBCD  (TRIG)  CAMTWEAK                          (         208)
+	0x84176EF7  (TRIG)  DISABLE CAM TWEAK                 (         176)
+	0x72172518  (TRIG)  CAM_TRIG_01                       (         208)
+	0xDB0DF36A  (TRIG)  FLASHLIGHT_CAMT_01                (         176)
+	0x1328F0F9  (TRIG)  FLASHLIGHT_FWRD_TRIG_01           (         176)
+	0x1328F0FA  (TRIG)  FLASHLIGHT_FWRD_TRIG_02           (         176)
+	0x1328F0FB  (TRIG)  FLASHLIGHT_FWRD_TRIG_03           (         176)
+	0x1328F0FC  (TRIG)  FLASHLIGHT_FWRD_TRIG_04           (         176)
+	0x1328F0FD  (TRIG)  FLASHLIGHT_FWRD_TRIG_05           (         176)
+	0x1328F0FE  (TRIG)  FLASHLIGHT_FWRD_TRIG_06           (         176)
+	0x1328F0FF  (TRIG)  FLASHLIGHT_FWRD_TRIG_07           (         176)
+	0x1328F100  (TRIG)  FLASHLIGHT_FWRD_TRIG_08           (         176)
+	0x1328F101  (TRIG)  FLASHLIGHT_FWRD_TRIG_09           (         176)
+	0x1328F17B  (TRIG)  FLASHLIGHT_FWRD_TRIG_10           (         176)
+	0x1328F17C  (TRIG)  FLASHLIGHT_FWRD_TRIG_11           (         176)
+	0x87E718B1  (CAM )  STARTCAM                          (         136)
+	0x6DB2D078  (CCRV)  CAM_CURVE_00                      (         160)
+	0x6DB2D079  (CCRV)  CAM_CURVE_01                      (         160)
+	0x583AAD6C  (SPLN)  CURVEC_01                         (         108)
+	0x59F89E4B  (SPLN)  CURVEP_01                         (         108)
+	0x001126CD  (SPLN)  AAA                               (         188)
+	0x7F64D4C2  (SPLN)  MEASURE_CURVE_01                  (         204)
+	0x7F64D4C3  (SPLN)  MEASURE_CURVE_02                  (         204)
+	0xD324E1F0  (ENV )  ENVIRONMENT_WIDGET                (          92)
+	0xC7EA62C7  (PORT)  TL60_PORTAL_01                    (          24)
+	0x1491D381  (PLAT)  LINGUINI_ATTACK_PLAT_02           (         232)
+	0x8C8278A6  (PLAT)  ELEVATOR                          (         200)
+	0xE357F901  (PLAT)  FLASHLIGHT_DRIVE_PLAT             (         200)
+	0x08DCAFA2  (PLAT)  SET_UPDATE_DIST_DUMMY_PLAT        (         232)
+	0xECCFEF8A  (PLAT)  HORIZONTAL_PLAT                   (         232)
+	0xF89A00A8  (PLAT)  FLAHSLIGHT_MOVE_TO_PLAT_01        (         200)
+	0x72999E7D  (MVPT)  _MEASURE_MP_01                    (          40)
+	0x72999E7E  (MVPT)  _MEASURE_MP_02                    (          40)
+	0x72999E7F  (MVPT)  _MEASURE_MP_03                    (          40)
+	0x72999E80  (MVPT)  _MEASURE_MP_04                    (          40)
+	0x72999E81  (MVPT)  _MEASURE_MP_05                    (          40)
+	0x72999E82  (MVPT)  _MEASURE_MP_06                    (          40)
+	0x72999E83  (MVPT)  _MEASURE_MP_07                    (          40)
+	0x72999E84  (MVPT)  _MEASURE_MP_08                    (          40)
+	0x5ED55C4B  (MVPT)  LINGUINI_MP_01                    (          44)
+	0x5ED55C4C  (MVPT)  LINGUINI_MP_02                    (          44)
+	0x6442190E  (MVPT)  R0X_NPC_MOVE_MP_01                (          44)
+	0x6442190F  (MVPT)  R0X_NPC_MOVE_MP_02                (          44)
+	0x64421910  (MVPT)  R0X_NPC_MOVE_MP_03                (          44)
+	0x64421911  (MVPT)  R0X_NPC_MOVE_MP_04                (          44)
+	0x64421912  (MVPT)  R0X_NPC_MOVE_MP_05                (          44)
+	0x64421913  (MVPT)  R0X_NPC_MOVE_MP_06                (          44)
+	0x64421914  (MVPT)  R0X_NPC_MOVE_MP_07                (          44)
+	0x64421915  (MVPT)  R0X_NPC_MOVE_MP_08                (          44)
+	0x64421916  (MVPT)  R0X_NPC_MOVE_MP_09                (          44)
+	0x64421990  (MVPT)  R0X_NPC_MOVE_MP_10                (          44)
+	0x64421991  (MVPT)  R0X_NPC_MOVE_MP_11                (          44)
+	0x64421992  (MVPT)  R0X_NPC_MOVE_MP_12                (          44)
+	0xA303DCFE  (MVPT)  TEST_MOVE_TO_MP_01                (          40)
+	0xA303DCFF  (MVPT)  TEST_MOVE_TO_MP_02                (          40)
+	0xA303DD00  (MVPT)  TEST_MOVE_TO_MP_03                (          40)
+	0xD19301DE  (MVPT)  MEASURE_RAZ_01                    (          44)
+	0xD19301DF  (MVPT)  MEASURE_RAZ_02                    (          40)
+	0xD19301E0  (MVPT)  MEASURE_RAZ_03                    (          44)
+	0xD19301E1  (MVPT)  MEASURE_RAZ_04                    (          44)
+	0xD19301E2  (MVPT)  MEASURE_RAZ_05                    (          44)
+	0xD19301E3  (MVPT)  MEASURE_RAZ_06                    (          44)
+	0xD19301E4  (MVPT)  MEASURE_RAZ_07                    (          44)
+	0xD19301E5  (MVPT)  MEASURE_RAZ_08                    (          40)
+	0x788795E5  (MRKR)  LASER SRC0                        (          12)
+	0x79F7FEF2  (GRUP)  JSPDATAGROUP                      (          16)
+	0x0D067B6C  (GRUP)  R0X_NPC_NAV_GROUP_01              (          60)
+	0xFE8611E3  (GRUP)  SET_UPDATE_DIST_GROUP             (         436)
+	0xFA51E3A6  (GRUP)  VERTICAL_GROUP                    (          52)
+	0x913DA7B8  (GRUP)  HORIZONTAL_GROUP                  (          20)
+	0x59B79645  (GRUP)  FLASHLIGHT_LIGHT_GROUP            (          56)
+	0x968B4A38  (CNTR)  FLASHLIGHT_UP_COUNT               (          76)
+	0xFDD6944E  (CNTR)  FLASHLIGHT_FRWD_COUNT             (          76)
+	0xAD626506  (CNTR)  FLASHLIGHT_FRWD_STOP_DOWN_COUNT   (          76)
+	0x7D315FA7  (CNTR)  FLASHLIGHT_FRWD_STOP_UP_COUNT     (          76)
+	0x9FD89E2F  (CNTR)  FLASHLIGHT_FRWD_STOP_LEFT_COUNT   (          76)
+	0xEFD64200  (CNTR)  FLASHLIGHT_FRWD_STOP_RIGHT_COUN   (          76)
+	0x649EFD2E  (PLAT)  DOOR_MECH_01                      (         200)
+	0x649EFD30  (PLAT)  DOOR_MECH_03                      (         200)
+	0x649EFD31  (PLAT)  DOOR_MECH_04                      (         200)
+	0xA622430D  (PLAT)  VERTICAL_TRIG_MECH_01             (         232)
+	0xA622430E  (PLAT)  VERTICAL_TRIG_MECH_02             (         232)
+	0xA622430F  (PLAT)  VERTICAL_TRIG_MECH_03             (         232)
+	0xA6224310  (PLAT)  VERTICAL_TRIG_MECH_04             (         232)
+	0xA6224311  (PLAT)  VERTICAL_TRIG_MECH_05             (         232)
+	0xA6224312  (PLAT)  VERTICAL_TRIG_MECH_06             (         232)
+	0xA6224313  (PLAT)  VERTICAL_TRIG_MECH_07             (         232)
+	0xA6224314  (PLAT)  VERTICAL_TRIG_MECH_08             (         232)
+	0xA6224315  (PLAT)  VERTICAL_TRIG_MECH_09             (         232)
+	0xE0296954  (PLAT)  HORIZONTAL_MECH_01                (         232)
+	0xA622438F  (PLAT)  VERTICAL_TRIG_MECH_10             (         232)
+	0xA6224390  (PLAT)  VERTICAL_TRIG_MECH_11             (         232)
+	0xF24DB329  (SIMP)  CYLINDER_4X4_01                   (          92)
+	0x2AC3D1F0  (SIMP)  THIEF_AVOID_CUBE_SIMP_01          (          92)
+	0x2AC3D1F1  (SIMP)  THIEF_AVOID_CUBE_SIMP_02          (          92)
+	0x2AC3D1F2  (SIMP)  THIEF_AVOID_CUBE_SIMP_03          (          92)
+	0x2AC3D1F3  (SIMP)  THIEF_AVOID_CUBE_SIMP_04          (          92)
+	0x2AC3D1F4  (SIMP)  THIEF_AVOID_CUBE_SIMP_05          (          92)
+	0x75038D86  (SIMP)  RAMP_SIMP_01                      (          92)
+	0x75038D87  (SIMP)  RAMP_SIMP_02                      (          92)
+	0x75038D88  (SIMP)  RAMP_SIMP_03                      (          92)
+	0x75038D89  (SIMP)  RAMP_SIMP_04                      (          92)
+	0x75038D8A  (SIMP)  RAMP_SIMP_05                      (          92)
+	0x169C1B40  (SIMP)  TL60_TELEPORT_SIMP_01             (          92)
+	0x169C1B41  (SIMP)  TL60_TELEPORT_SIMP_02             (          92)
+	0xFC686033  (SIMP)  BLOCKER_BOTTLE_SIMP_01            (          92)
+	0xFC686034  (SIMP)  BLOCKER_BOTTLE_SIMP_02            (          92)
+	0xFC686035  (SIMP)  BLOCKER_BOTTLE_SIMP_03            (          92)
+	0xFC686036  (SIMP)  BLOCKER_BOTTLE_SIMP_04            (          92)
+	0xFC686037  (SIMP)  BLOCKER_BOTTLE_SIMP_05            (          92)
+	0xFC686038  (SIMP)  BLOCKER_BOTTLE_SIMP_06            (          92)
+	0xFC686039  (SIMP)  BLOCKER_BOTTLE_SIMP_07            (          92)
+	0x7C30518F  (SIMP)  MID PLAT                          (          92)
+	0xB7A3FB16  (SIMP)  SIMP LASER DEST0                  (          92)
+	0xB7A3FB17  (SIMP)  SIMP LASER DEST1                  (          92)
+	0xF8E97CF5  (SIMP)  SIMP LASER DEST10                 (          92)
+	0xF8E97CF6  (SIMP)  SIMP LASER DEST11                 (          92)
+	0xF8E97CF7  (SIMP)  SIMP LASER DEST12                 (          92)
+	0xF8E97CF8  (SIMP)  SIMP LASER DEST13                 (          92)
+	0xF8E97CF9  (SIMP)  SIMP LASER DEST14                 (          92)
+	0xF8E97CFA  (SIMP)  SIMP LASER DEST15                 (          92)
+	0xF8E97CFB  (SIMP)  SIMP LASER DEST16                 (          92)
+	0xF8E97CFC  (SIMP)  SIMP LASER DEST17                 (          92)
+	0xF8E97CFD  (SIMP)  SIMP LASER DEST18                 (          92)
+	0xF8E97CFE  (SIMP)  SIMP LASER DEST19                 (          92)
+	0xB7A3FB18  (SIMP)  SIMP LASER DEST2                  (          92)
+	0xB7A3FB19  (SIMP)  SIMP LASER DEST3                  (          92)
+	0xB7A3FB1A  (SIMP)  SIMP LASER DEST4                  (          92)
+	0xB7A3FB1B  (SIMP)  SIMP LASER DEST5                  (          92)
+	0xB7A3FB1C  (SIMP)  SIMP LASER DEST6                  (          92)
+	0xB7A3FB1D  (SIMP)  SIMP LASER DEST7                  (          92)
+	0xB7A3FB1E  (SIMP)  SIMP LASER DEST8                  (          92)
+	0xB7A3FB1F  (SIMP)  SIMP LASER DEST9                  (          92)
+	0xF7B323D8  (SIMP)  SIMP LASER SRC0                   (          92)
+	0xF7B323D9  (SIMP)  SIMP LASER SRC1                   (          92)
+	0xC0AB583B  (SIMP)  SIMP LASER SRC10                  (          92)
+	0xC0AB583C  (SIMP)  SIMP LASER SRC11                  (          92)
+	0xC0AB583D  (SIMP)  SIMP LASER SRC12                  (          92)
+	0xC0AB583E  (SIMP)  SIMP LASER SRC13                  (          92)
+	0xC0AB583F  (SIMP)  SIMP LASER SRC14                  (          92)
+	0xF7B323DA  (SIMP)  SIMP LASER SRC2                   (          92)
+	0xF7B323DB  (SIMP)  SIMP LASER SRC3                   (          92)
+	0xF7B323DC  (SIMP)  SIMP LASER SRC4                   (          92)
+	0xF7B323DD  (SIMP)  SIMP LASER SRC5                   (          92)
+	0xF7B323DE  (SIMP)  SIMP LASER SRC6                   (          92)
+	0xF7B323DF  (SIMP)  SIMP LASER SRC7                   (          92)
+	0xF7B323E0  (SIMP)  SIMP LASER SRC8                   (          92)
+	0xF7B323E1  (SIMP)  SIMP LASER SRC9                   (          92)
+	0xF39A89BF  (SIMP)  SIMP LASER VERT0                  (          92)
+	0xF39A89C0  (SIMP)  SIMP LASER VERT1                  (          92)
+	0xF39A89C1  (SIMP)  SIMP LASER VERT2                  (          92)
+	0xF39A89C2  (SIMP)  SIMP LASER VERT3                  (          92)
+	0xF39A89C3  (SIMP)  SIMP LASER VERT4                  (          92)
+	0xF39A89C4  (SIMP)  SIMP LASER VERT5                  (          92)
+	0x4A43861C  (SIMP)  SIMP LASER VERTTGT0               (          92)
+	0x4A43861D  (SIMP)  SIMP LASER VERTTGT1               (          92)
+	0x4A43861E  (SIMP)  SIMP LASER VERTTGT2               (          92)
+	0x4A43861F  (SIMP)  SIMP LASER VERTTGT3               (          92)
+	0x4A438620  (SIMP)  SIMP LASER VERTTGT4               (          92)
+	0x4A438621  (SIMP)  SIMP LASER VERTTGT5               (          92)
+	0x40492A91  (SIMP)  VERT WALL                         (          92)
+	0xFFF2B7A3  (SIMP)  WALL1                             (          92)
+	0xFFF2B7A4  (SIMP)  WALL2                             (          92)
+	0xDFC312F8  (SIMP)  LINGUINI_SHELF_SIMP_01            (          92)
+	0xDFC312F9  (SIMP)  LINGUINI_SHELF_SIMP_02            (          92)
+	0xDFC312FA  (SIMP)  LINGUINI_SHELF_SIMP_03            (          92)
+	0xDFC312FB  (SIMP)  LINGUINI_SHELF_SIMP_04            (          92)
+	0xDFC312FC  (SIMP)  LINGUINI_SHELF_SIMP_05            (          92)
+	0xDFC312FD  (SIMP)  LINGUINI_SHELF_SIMP_06            (          92)
+	0xDFC312FE  (SIMP)  LINGUINI_SHELF_SIMP_07            (          92)
+	0x103E239A  (SIMP)  RAMP_01                           (          92)
+	0x103E239B  (SIMP)  RAMP_02                           (          92)
+	0x103E239C  (SIMP)  RAMP_03                           (          92)
+	0x103E239D  (SIMP)  RAMP_04                           (          92)
+	0x103E239E  (SIMP)  RAMP_05                           (          92)
+	0x103E239F  (SIMP)  RAMP_06                           (          92)
+	0xDFC312FF  (SIMP)  LINGUINI_SHELF_SIMP_08            (          92)
+	0x655FBC6C  (SIMP)  FLASHLIGHT_UP_ATTACH_SIMP         (         124)
+	0x1C1193B4  (SIMP)  FLASHLIGHT_UP_TARGET_SIMP         (         124)
+	0x8558DB12  (SIMP)  FLASHLIGHT_FRWD_ATTACH_SIMP       (         124)
+	0x3C0AB25A  (SIMP)  FLASHLIGHT_FRWD_TARGET_SIMP       (         124)
+	0xB326D65A  (SIMP)  FLASHLIGHT_FRWD_CAMERA_TARGET_S   (         124)
+	0x0B57A120  (SIMP)  TTTT                              (          92)
+	0x025CD21C  (SIMP)  FLASHLIGHT_MOVE_TO_SIMP_01        (          92)
+	0x025CD21D  (SIMP)  FLASHLIGHT_MOVE_TO_SIMP_02        (          92)
+	0x025CD21E  (SIMP)  FLASHLIGHT_MOVE_TO_SIMP_03        (          92)
+	0x025CD21F  (SIMP)  FLASHLIGHT_MOVE_TO_SIMP_04        (          92)
+	0xA621D0B2  (SIMP)  FLASHLIGHT_FRWD_BACKLIGHT_ATTAC   (         124)
+	0x06AE71C3  (DPAT)  SCENE_PREPARE_DISP_01             (         136)
+	0x06AE71C4  (DPAT)  SCENE_PREPARE_DISP_02             (         136)
+	0x930F7747  (COND)  FLASHLIGHT_UP_TOGGLE_CONDITION    (          88)
+	0x9D94411D  (COND)  FLASHLIGHT_UP_SWITCH_VALUE_CONT   (          88)
+	0x7B8ADDD9  (COND)  FLASHLIGHT_FRWD_TOGGLE_CONDITIO   (          88)
+	0x7D692963  (COND)  FLASHLIGHT_FRWD_SWITCH_VALUE_CO   (          88)
+	0x0CAE4952  (COND)  FLASHLIGHT_FRWD_STOP_UP_COND      (          88)
+	0x2E452247  (COND)  FLASHLIGHT_FRWD_STOP_DOWN_COND    (          88)
+	0x155F6C45  (COND)  FLASHLIGHT_FRWD_STOP_RIGHT_COND   (          88)
+	0x32133A2A  (COND)  FLASHLIGHT_FRWD_STOP_LEFT_COND    (          88)
+	0x5CB21514  (COND)  FLASHLIGHT_FRWD_STOP_DOWN_COND_   (          88)
+	0xD3CFD285  (COND)  FLASHLIGHT_FRWD_STOP_LEFT_COND_   (          88)
+	0x059A47DE  (COND)  FLASHLIGHT_FRWD_STOP_RIGHT_COND   (          88)
+	0xD69107BD  (COND)  FLASHLIGHT_FRWD_STOP_UP_COND_00   (          88)
+	0xDD40CDBE  (ALST)  LING_LOOP_ANIM_LIST_01            (          92)
+	0x09946CF3  (LKIT)  pl_lightkit                       (         500)
+	0x92256C35  (LKIT)  light_kit_raz                     (         404)
+	0x39A6D758  (SCRP)  TEXT_SWARM_SCRIPT_01              (          92)
+	0xFDD5598E  (SCRP)  TEST_MOVE_TO_SCRIPT_01            (          92)
+	0xFDD5598F  (SCRP)  TEST_MOVE_TO_SCRIPT_02            (          92)
+	0xFDD55990  (SCRP)  TEST_MOVE_TO_SCRIPT_03            (          92)
+	0x61EA5770  (SCRP)  TEST_SCRIPT                       (         160)
+	0xEDFFE002  (DYNA)  FLASHLIGHT_FRWD_CAM_01            (          52)
+	0x48930017  (DYNA)  CURVE_CAMT_01                     (          44)
+	0xCEBFE269  (DYNA)  FOLLOW_CAMT_01                    (          44)
+	0xC88299B2  (DYNA)  FLASHLIGHT_FRWD_CAMT_01           (          44)
+	0x175F7F3B  (DYNA)  ATTRACT_CARRY_01                  (         112)
+	0xC673B768  (DYNA)  REPEL_CARRY_01                    (         112)
+	0xAEF8F2DE  (DYNA)  SWIPE_CARRY_01                    (         112)
+	0x88F57CEA  (DYNA)  HIDE_CARRY_01                     (         112)
+	0x23DB29B3  (DYNA)  GLIDE_CARRY_01                    (         112)
+	0x5D7C34F8  (DYNA)  JETPACK_GLIDE_CARRY_01            (         112)
+	0x88F57CEB  (DYNA)  HIDE_CARRY_02                     (         112)
+	0x88F57CEC  (DYNA)  HIDE_CARRY_03                     (         112)
+	0x88F57CED  (DYNA)  HIDE_CARRY_04                     (         112)
+	0xBC98D663  (DYNA)  RAT_ON_BALL_CARRY_01              (         112)
+	0x94AA44B4  (DYNA)  FLASHLIGHT_UP_CARRY               (         176)
+	0xFBF58ECA  (DYNA)  FLASHLIGHT_FRWD_CARRY             (         176)
+	0xD04B17E2  (DYNA)  BOMB_CARRY                        (         112)
+	0x5F720187  (DYNA)  OBJECT_CARRY_PROPERTY_01          (          32)
+	0xFF615C18  (DYNA)  FLASHLIGHT_UP_CARRY_PROPERTY      (          32)
+	0x5B7AD89A  (DYNA)  FLASHLIGHT_FRWD_CARRY_PROPERTY    (          32)
+	0x6FB082D1  (DYNA)  ATTRACT_PROPERTY_01               (          28)
+	0x1B888FB3  (DYNA)  GLIDE_PROPERTY                    (          36)
+	0x396EFFB5  (DYNA)  FLY_PROPERTY                      (          36)
+	0x040CBEC6  (DYNA)  HIDE_PROPERTY_01                  (          28)
+	0xFBCE0F10  (DYNA)  REPEL_PROPERTY_01                 (          28)
+	0x4BEF5009  (DYNA)  RAT_ON_BALL_PROPERTY_01           (          28)
+	0x8C677520  (DYNA)  PROPERTY_SWIPE_01                 (          32)
+	0xB9D1ED6F  (DYNA)  FLASHLIGHT_FRWD_LIGHT_01          (          76)
+	0xB9D1ED70  (DYNA)  FLASHLIGHT_FRWD_LIGHT_02          (          76)
+	0xB9D1ED71  (DYNA)  FLASHLIGHT_FRWD_LIGHT_03          (          76)
+	0xB9D1ED72  (DYNA)  FLASHLIGHT_FRWD_LIGHT_04          (          76)
+	0xB9D1ED73  (DYNA)  FLASHLIGHT_FRWD_LIGHT_05          (          76)
+	0xB9D1ED74  (DYNA)  FLASHLIGHT_FRWD_LIGHT_06          (          76)
+	0xB9D1ED75  (DYNA)  FLASHLIGHT_FRWD_LIGHT_07          (          76)
+	0xB9D1ED76  (DYNA)  FLASHLIGHT_FRWD_LIGHT_08          (          76)
+	0xB9D1ED77  (DYNA)  FLASHLIGHT_FRWD_LIGHT_09          (          76)
+	0xB9D1EDF1  (DYNA)  FLASHLIGHT_FRWD_LIGHT_10          (          76)
+	0xB9D1EDF2  (DYNA)  FLASHLIGHT_FRWD_LIGHT_11          (          76)
+	0xB62C04F2  (DYNA)  FLASHLIGHT_FRWD_BACKLIGHT_01      (          76)
+	0x707FAEC5  (DYNA)  FLASHLIGHT_UP_SPOTLIGHT           (          72)
+	0xEA1BC3BB  (DYNA)  FLASHLIGHT_FRWD_SPOTLIGHT         (         136)
+	0x86C15FEB  (DYNA)  R0X_NPC_NAV_WALL_01               (          24)
+	0x5770CACF  (DYNA)  TEST_SWARM                        (         152)
+	0xF74F65BF  (DYNA)  LOOK DOWN                         (          40)
+	0x2B73158A  (DYNA)  LASER1                            (         160)
+	0x3BE405CE  (DYNA)  LASER10                           (         160)
+	0x3BE405CF  (DYNA)  LASER11                           (         160)
+	0x3BE405D0  (DYNA)  LASER12                           (         160)
+	0x3BE405D1  (DYNA)  LASER13                           (         160)
+	0x3BE405D2  (DYNA)  LASER14                           (         160)
+	0x3BE405D3  (DYNA)  LASER15                           (         160)
+	0x2B73158B  (DYNA)  LASER2                            (         160)
+	0x2B73158C  (DYNA)  LASER3                            (         160)
+	0x2B73158D  (DYNA)  LASER4                            (         160)
+	0x2B73158E  (DYNA)  LASER5                            (         160)
+	0x2B73158F  (DYNA)  LASER6                            (         160)
+	0x2B731590  (DYNA)  LASER7                            (         160)
+	0x2B731591  (DYNA)  LASER8                            (         160)
+	0x2B731592  (DYNA)  LASER9                            (         160)
+	0x4A5B18E4  (DYNA)  ENEMY_AREA_TEXT_01                (         136)
+	0x4CFC4A05  (DYNA)  JSPDATA                           (          24)
+	0x72879DD3  (DYNA)  FLASHLIGHT_DRIVE_CONNECTOR        (          24)
+	0x2B940418  (DYNA)  LINGUINI_DETECTOR_01              (         120)
+	0x0F9F44F9  (DYNA)  BLOCKER_BOTTLE_01                 (          32)
+	0x0F9F44FA  (DYNA)  BLOCKER_BOTTLE_02                 (          32)
+	0x0F9F44FB  (DYNA)  BLOCKER_BOTTLE_03                 (          32)
+	0x0F9F44FC  (DYNA)  BLOCKER_BOTTLE_04                 (          32)
+	0x0F9F44FD  (DYNA)  BLOCKER_BOTTLE_05                 (          32)
+	0x0F9F44FE  (DYNA)  BLOCKER_BOTTLE_06                 (          32)
+	0x0F9F44FF  (DYNA)  BLOCKER_BOTTLE_07                 (          32)
+	0xF9463BB0  (DYNA)  TOTL60_PTR_01                     (          40)
+	0xF8A18F70  (DYNA)  LASER SOURCE0                     (          40)
+	0x128DE65B  (DYNA)  FLASHLIGHT_UP_CONTROLLER          (          80)
+	0x4D6CA03D  (DYNA)  FLASHLIGHT_FRWD_CONTROLLER        (         272)
+	0x720BDA29  (MINF)  cube_1x1x1.MINF                   (          76)
+	0x5AA3F01C  (MINF)  thief_bind.MINF                   (         204)
+	0x6CB28476  (MINF)  wine_bottle_kd.MINF               (          76)
+	0x3A1FF0AA  (MINF)  dishpile_md_a_kd.MINF             (          76)
+	0x8875B2E1  (MINF)  jar_olive_kd.MINF                 (          76)
+	0xF4E7B540  (MINF)  temp_en_03_bind.MINF              (         204)
+	0x456A4C39  (MINF)  linguini_npc_bind.MINF            (         204)
+	0x916530C0  (SGRP)  Glass_break_22_0__                (          48)
+	0x4B2DFB19  (SGRP)  Destroy_obj_metal_10_0__          (          48)
+	0x4B2E3E22  (SGRP)  Destroy_obj_metal_10_1__          (          48)
+	0x7D38C271  (SGRP)  FOOT_DIRT_SGRP                    (          96)
+	0x0E801108  (SGRP)  FOOT_METL_SGRP                    (          96)
+	0x3A6F48BF  (SGRP)  FOOT_ROCK_SGRP                    (         112)
+	0xD4BB8D9F  (SGRP)  FOOT_WD_SGRP                      (          96)
+	------------------------------------
+	Size (base/forLoad)...:        33728 / 33728
+	Size Expected (TOC)...:        34816
+	Amt Asset Data........:        32480
+	Amt Pad (total).......:         1248
+	Amt Pad (used)........:         1248
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #42 is Type 9    (CUTSCENE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #43 is Type 7    (SRAM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #44 is Type 8    (SNDTOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #45 is Type 10   (CUTSCENETOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Asset Details
+-------------
+AID: 0x001126CD  (AAA)
+{
+	    Type:        SPLN
+	    Size:         188
+	  Offset:       29584
+	    Plus:           4
+	   Check:  0x2298553B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x025CD21C  (FLASHLIGHT_MOVE_TO_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46832
+	    Plus:           4
+	   Check:  0x23AF5C46
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x025CD21D  (FLASHLIGHT_MOVE_TO_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46928
+	    Plus:           4
+	   Check:  0x31B6ADAA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x025CD21E  (FLASHLIGHT_MOVE_TO_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47024
+	    Plus:           4
+	   Check:  0xB4236660
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x025CD21F  (FLASHLIGHT_MOVE_TO_SIMP_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47120
+	    Plus:           4
+	   Check:  0xA63A978C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x040CBEC6  (HIDE_PROPERTY_01)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       52368
+	    Plus:           4
+	   Check:  0x97B4C41D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x059A47DE  (FLASHLIGHT_FRWD_STOP_RIGHT_COND)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       48592
+	    Plus:           8
+	   Check:  0x1F0600D2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x06AE71C3  (SCENE_PREPARE_DISP_01)
+{
+	    Type:        DPAT
+	    Size:         136
+	  Offset:       47344
+	    Plus:           8
+	   Check:  0xF8B81A5F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x06AE71C4  (SCENE_PREPARE_DISP_02)
+{
+	    Type:        DPAT
+	    Size:         136
+	  Offset:       47488
+	    Plus:           8
+	   Check:  0xBFDE2641
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x08DCAFA2  (SET_UPDATE_DIST_DUMMY_PLAT)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       30976
+	    Plus:           8
+	   Check:  0xDA3BE5B8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x09946CF3  (pl_lightkit)
+{
+	    Type:        LKIT
+	    Size:         500
+	  Offset:       48880
+	    Plus:          12
+	   Check:  0xC9AAA01A
+	Filename:  \\Job\rats\CG\Levels\Test_Levels\plain_room\lights\pl_lightkit.lkt
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; READ_TRANSFORM; 
+}
+
+AID: 0x0B57A120  (TTTT)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46736
+	    Plus:           4
+	   Check:  0x3FC7CB28
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0CAE4952  (FLASHLIGHT_FRWD_STOP_UP_COND)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       48016
+	    Plus:           8
+	   Check:  0x784EDD16
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0D067B6C  (R0X_NPC_NAV_GROUP_01)
+{
+	    Type:        GRUP
+	    Size:          60
+	  Offset:       33280
+	    Plus:           4
+	   Check:  0xD1B1CAF5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E801108  (FOOT_METL_SGRP)
+{
+	    Type:        SGRP
+	    Size:          96
+	  Offset:       58512
+	    Plus:           0
+	   Check:  0x442408EF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0F9F44F9  (BLOCKER_BOTTLE_01)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       56656
+	    Plus:           0
+	   Check:  0x7701C887
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0F9F44FA  (BLOCKER_BOTTLE_02)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       56688
+	    Plus:           0
+	   Check:  0x7B3C9A2B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0F9F44FB  (BLOCKER_BOTTLE_03)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       56720
+	    Plus:           0
+	   Check:  0xE6268A99
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0F9F44FC  (BLOCKER_BOTTLE_04)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       56752
+	    Plus:           0
+	   Check:  0x97F1A193
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0F9F44FD  (BLOCKER_BOTTLE_05)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       56784
+	    Plus:           0
+	   Check:  0x0AEBB121
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0F9F44FE  (BLOCKER_BOTTLE_06)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       56816
+	    Plus:           0
+	   Check:  0x5DB303A0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0F9F44FF  (BLOCKER_BOTTLE_07)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       56848
+	    Plus:           0
+	   Check:  0xC0A91312
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x103E239A  (RAMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45424
+	    Plus:           4
+	   Check:  0xA7E54694
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x103E239B  (RAMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45520
+	    Plus:           4
+	   Check:  0xFEC26C5B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x103E239C  (RAMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45616
+	    Plus:           4
+	   Check:  0x0DC26BBA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x103E239D  (RAMP_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45712
+	    Plus:           4
+	   Check:  0x3B6287FC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x103E239E  (RAMP_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45808
+	    Plus:           4
+	   Check:  0x8FBD041D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x103E239F  (RAMP_06)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45904
+	    Plus:           4
+	   Check:  0x232807E1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x128DE65B  (FLASHLIGHT_UP_CONTROLLER)
+{
+	    Type:        DYNA
+	    Size:          80
+	  Offset:       56976
+	    Plus:           0
+	   Check:  0x7E56A3CC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1328F0F9  (FLASHLIGHT_FWRD_TRIG_01)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       26960
+	    Plus:           0
+	   Check:  0x819BCE18
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1328F0FA  (FLASHLIGHT_FWRD_TRIG_02)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       27136
+	    Plus:           0
+	   Check:  0x19D79BB0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1328F0FB  (FLASHLIGHT_FWRD_TRIG_03)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       27312
+	    Plus:           0
+	   Check:  0x3BC2A4BA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1328F0FC  (FLASHLIGHT_FWRD_TRIG_04)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       27488
+	    Plus:           0
+	   Check:  0x8F02B724
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1328F0FD  (FLASHLIGHT_FWRD_TRIG_05)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       27664
+	    Plus:           0
+	   Check:  0x667EBB17
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1328F0FE  (FLASHLIGHT_FWRD_TRIG_06)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       27840
+	    Plus:           0
+	   Check:  0x7396BC71
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1328F0FF  (FLASHLIGHT_FWRD_TRIG_07)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       28016
+	    Plus:           0
+	   Check:  0xD6F74D39
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1328F100  (FLASHLIGHT_FWRD_TRIG_08)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       28192
+	    Plus:           0
+	   Check:  0x44CC37A0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1328F101  (FLASHLIGHT_FWRD_TRIG_09)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       28368
+	    Plus:           0
+	   Check:  0xA012467D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1328F17B  (FLASHLIGHT_FWRD_TRIG_10)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       28544
+	    Plus:           0
+	   Check:  0x60F903EC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1328F17C  (FLASHLIGHT_FWRD_TRIG_11)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       28720
+	    Plus:           0
+	   Check:  0xCCB4B7FE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1491D381  (LINGUINI_ATTACK_PLAT_02)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       30320
+	    Plus:           8
+	   Check:  0xE097DA7A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x155F6C45  (FLASHLIGHT_FRWD_STOP_RIGHT_COND)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       48208
+	    Plus:           8
+	   Check:  0xBF559B48
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x169C1B40  (TL60_TELEPORT_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38992
+	    Plus:           4
+	   Check:  0xD3FA3E93
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x169C1B41  (TL60_TELEPORT_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39088
+	    Plus:           4
+	   Check:  0x274D6630
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x175F7F3B  (ATTRACT_CARRY_01)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       50560
+	    Plus:           0
+	   Check:  0x498F16AB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1B888FB3  (GLIDE_PROPERTY)
+{
+	    Type:        DYNA
+	    Size:          36
+	  Offset:       52272
+	    Plus:          12
+	   Check:  0x6B3F7A80
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1C1193B4  (FLASHLIGHT_UP_TARGET_SIMP)
+{
+	    Type:        SIMP
+	    Size:         124
+	  Offset:       46224
+	    Plus:           4
+	   Check:  0x2842AFB2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x23DB29B3  (GLIDE_CARRY_01)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       51008
+	    Plus:           0
+	   Check:  0xF4E6C5CC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2AC3D1F0  (THIEF_AVOID_CUBE_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38032
+	    Plus:           4
+	   Check:  0x0F20D419
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2AC3D1F1  (THIEF_AVOID_CUBE_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38128
+	    Plus:           4
+	   Check:  0xF24B2889
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2AC3D1F2  (THIEF_AVOID_CUBE_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38224
+	    Plus:           4
+	   Check:  0x83CEEB25
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2AC3D1F3  (THIEF_AVOID_CUBE_SIMP_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38320
+	    Plus:           4
+	   Check:  0xE168EE59
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2AC3D1F4  (THIEF_AVOID_CUBE_SIMP_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38416
+	    Plus:           4
+	   Check:  0x1AF5EFDD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2B73158A  (LASER1)
+{
+	    Type:        DYNA
+	    Size:         160
+	  Offset:       53920
+	    Plus:           0
+	   Check:  0x4B55E428
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2B73158B  (LASER2)
+{
+	    Type:        DYNA
+	    Size:         160
+	  Offset:       55040
+	    Plus:           0
+	   Check:  0x825C4324
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2B73158C  (LASER3)
+{
+	    Type:        DYNA
+	    Size:         160
+	  Offset:       55200
+	    Plus:           0
+	   Check:  0x882E4A00
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2B73158D  (LASER4)
+{
+	    Type:        DYNA
+	    Size:         160
+	  Offset:       55360
+	    Plus:           0
+	   Check:  0x8638B31C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2B73158E  (LASER5)
+{
+	    Type:        DYNA
+	    Size:         160
+	  Offset:       55520
+	    Plus:           0
+	   Check:  0x62305EC1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2B73158F  (LASER6)
+{
+	    Type:        DYNA
+	    Size:         160
+	  Offset:       55680
+	    Plus:           0
+	   Check:  0xC41D71D7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2B731590  (LASER7)
+{
+	    Type:        DYNA
+	    Size:         160
+	  Offset:       55840
+	    Plus:           0
+	   Check:  0xDE2A66C9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2B731591  (LASER8)
+{
+	    Type:        DYNA
+	    Size:         160
+	  Offset:       56000
+	    Plus:           0
+	   Check:  0x36595B3D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2B731592  (LASER9)
+{
+	    Type:        DYNA
+	    Size:         160
+	  Offset:       56160
+	    Plus:           0
+	   Check:  0x3B0BC827
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2B940418  (LINGUINI_DETECTOR_01)
+{
+	    Type:        DYNA
+	    Size:         120
+	  Offset:       56528
+	    Plus:           8
+	   Check:  0x23120818
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2E452247  (FLASHLIGHT_FRWD_STOP_DOWN_COND)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       48112
+	    Plus:           8
+	   Check:  0x19D5B343
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x32133A2A  (FLASHLIGHT_FRWD_STOP_LEFT_COND)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       48304
+	    Plus:           8
+	   Check:  0x44966687
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x396EFFB5  (FLY_PROPERTY)
+{
+	    Type:        DYNA
+	    Size:          36
+	  Offset:       52320
+	    Plus:          12
+	   Check:  0x2DC11E0F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x39A6D758  (TEXT_SWARM_SCRIPT_01)
+{
+	    Type:        SCRP
+	    Size:          92
+	  Offset:       49808
+	    Plus:           4
+	   Check:  0x03C3AED3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3A1FF0AA  (dishpile_md_a_kd.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       57696
+	    Plus:           4
+	   Check:  0xBFD634FE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3A6F48BF  (FOOT_ROCK_SGRP)
+{
+	    Type:        SGRP
+	    Size:         112
+	  Offset:       58608
+	    Plus:           0
+	   Check:  0x04572EFB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3BE405CE  (LASER10)
+{
+	    Type:        DYNA
+	    Size:         160
+	  Offset:       54080
+	    Plus:           0
+	   Check:  0x50ADD3A7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3BE405CF  (LASER11)
+{
+	    Type:        DYNA
+	    Size:         160
+	  Offset:       54240
+	    Plus:           0
+	   Check:  0x177E99A7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3BE405D0  (LASER12)
+{
+	    Type:        DYNA
+	    Size:         160
+	  Offset:       54400
+	    Plus:           0
+	   Check:  0x97E00D3F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3BE405D1  (LASER13)
+{
+	    Type:        DYNA
+	    Size:         160
+	  Offset:       54560
+	    Plus:           0
+	   Check:  0x99F6F423
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3BE405D2  (LASER14)
+{
+	    Type:        DYNA
+	    Size:         160
+	  Offset:       54720
+	    Plus:           0
+	   Check:  0x84D83570
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3BE405D3  (LASER15)
+{
+	    Type:        DYNA
+	    Size:         160
+	  Offset:       54880
+	    Plus:           0
+	   Check:  0x4DD1927C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3C0AB25A  (FLASHLIGHT_FRWD_TARGET_SIMP)
+{
+	    Type:        SIMP
+	    Size:         124
+	  Offset:       46480
+	    Plus:           4
+	   Check:  0xF0EF9C39
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x40492A91  (VERT WALL)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44464
+	    Plus:           4
+	   Check:  0x5B2944C7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x43D1843A  (linguini_npc_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         156
+	  Offset:       24928
+	    Plus:           0
+	   Check:  0x8B04FEC4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x456A4C39  (linguini_npc_bind.MINF)
+{
+	    Type:        MINF
+	    Size:         204
+	  Offset:       58064
+	    Plus:           4
+	   Check:  0xEC22C239
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x48930017  (CURVE_CAMT_01)
+{
+	    Type:        DYNA
+	    Size:          44
+	  Offset:       50416
+	    Plus:           4
+	   Check:  0x11FB5802
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4A43861C  (SIMP LASER VERTTGT0)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43888
+	    Plus:           4
+	   Check:  0x66D48AD4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4A43861D  (SIMP LASER VERTTGT1)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43984
+	    Plus:           4
+	   Check:  0x454661AE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4A43861E  (SIMP LASER VERTTGT2)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44080
+	    Plus:           4
+	   Check:  0x526D4CEE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4A43861F  (SIMP LASER VERTTGT3)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44176
+	    Plus:           4
+	   Check:  0x5E820970
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4A438620  (SIMP LASER VERTTGT4)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44272
+	    Plus:           4
+	   Check:  0xF1630895
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4A438621  (SIMP LASER VERTTGT5)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44368
+	    Plus:           4
+	   Check:  0x85227197
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4A5B18E4  (ENEMY_AREA_TEXT_01)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       56320
+	    Plus:           8
+	   Check:  0x2E1A5B41
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4B2DFB19  (Destroy_obj_metal_10_0__)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       58320
+	    Plus:           0
+	   Check:  0xBD194CA2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4B2E3E22  (Destroy_obj_metal_10_1__)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       58368
+	    Plus:           0
+	   Check:  0x952226F0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4BEF5009  (RAT_ON_BALL_PROPERTY_01)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       52432
+	    Plus:           4
+	   Check:  0xAE7DF2D5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4CFC4A05  (JSPDATA)
+{
+	    Type:        DYNA
+	    Size:          24
+	  Offset:       56464
+	    Plus:           8
+	   Check:  0xD2C0D400
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4D6CA03D  (FLASHLIGHT_FRWD_CONTROLLER)
+{
+	    Type:        DYNA
+	    Size:         272
+	  Offset:       57056
+	    Plus:           0
+	   Check:  0x859FE0F2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5770CACF  (TEST_SWARM)
+{
+	    Type:        DYNA
+	    Size:         152
+	  Offset:       53712
+	    Plus:           8
+	   Check:  0xF5B705C0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x583AAD6C  (CURVEC_01)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       29360
+	    Plus:           4
+	   Check:  0xB9770623
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x590B281D  (thief_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         156
+	  Offset:       24192
+	    Plus:           4
+	   Check:  0xEF109CF0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x59B79645  (FLASHLIGHT_LIGHT_GROUP)
+{
+	    Type:        GRUP
+	    Size:          56
+	  Offset:       33888
+	    Plus:           8
+	   Check:  0x563CD69E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x59F89E4B  (CURVEP_01)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       29472
+	    Plus:           4
+	   Check:  0xABD6EA2F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5AA3F01C  (thief_bind.MINF)
+{
+	    Type:        MINF
+	    Size:         204
+	  Offset:       57408
+	    Plus:           4
+	   Check:  0x98F3FFED
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5B7AD89A  (FLASHLIGHT_FRWD_CARRY_PROPERTY)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       52208
+	    Plus:           0
+	   Check:  0xDD0F99A8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5CB21514  (FLASHLIGHT_FRWD_STOP_DOWN_COND_)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       48400
+	    Plus:           8
+	   Check:  0x4C64A997
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5D7C34F8  (JETPACK_GLIDE_CARRY_01)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       51120
+	    Plus:           0
+	   Check:  0x3F5DC8BE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5ED55C4B  (LINGUINI_MP_01)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32048
+	    Plus:           4
+	   Check:  0x69E7311C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5ED55C4C  (LINGUINI_MP_02)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32096
+	    Plus:           4
+	   Check:  0xCD581D0B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5F720187  (OBJECT_CARRY_PROPERTY_01)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       52144
+	    Plus:           0
+	   Check:  0x4D46DEF7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x61EA5770  (TEST_SCRIPT)
+{
+	    Type:        SCRP
+	    Size:         160
+	  Offset:       50192
+	    Plus:           0
+	   Check:  0x2D4871D7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x629B67AA  (ENABLE CAM TWEAK)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       26016
+	    Plus:           0
+	   Check:  0xF13CBC48
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6442190E  (R0X_NPC_MOVE_MP_01)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32144
+	    Plus:           4
+	   Check:  0x99CD871E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6442190F  (R0X_NPC_MOVE_MP_02)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32192
+	    Plus:           4
+	   Check:  0x4F2204A6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64421910  (R0X_NPC_MOVE_MP_03)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32240
+	    Plus:           4
+	   Check:  0x12B95777
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64421911  (R0X_NPC_MOVE_MP_04)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32288
+	    Plus:           4
+	   Check:  0x1D6C7F65
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64421912  (R0X_NPC_MOVE_MP_05)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32336
+	    Plus:           4
+	   Check:  0x775BB56C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64421913  (R0X_NPC_MOVE_MP_06)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32384
+	    Plus:           4
+	   Check:  0xD3E01E0E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64421914  (R0X_NPC_MOVE_MP_07)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32432
+	    Plus:           4
+	   Check:  0x3630BFED
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64421915  (R0X_NPC_MOVE_MP_08)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32480
+	    Plus:           4
+	   Check:  0x818F6253
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64421916  (R0X_NPC_MOVE_MP_09)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32528
+	    Plus:           4
+	   Check:  0x385AFB92
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64421990  (R0X_NPC_MOVE_MP_10)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32576
+	    Plus:           4
+	   Check:  0xF33EB204
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64421991  (R0X_NPC_MOVE_MP_11)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32624
+	    Plus:           4
+	   Check:  0xB0450D4D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64421992  (R0X_NPC_MOVE_MP_12)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32672
+	    Plus:           4
+	   Check:  0x9505AA54
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x649EFD2E  (DOOR_MECH_01)
+{
+	    Type:        PLAT
+	    Size:         200
+	  Offset:       34432
+	    Plus:           8
+	   Check:  0x3C566274
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x649EFD30  (DOOR_MECH_03)
+{
+	    Type:        PLAT
+	    Size:         200
+	  Offset:       34640
+	    Plus:           8
+	   Check:  0x52E62114
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x649EFD31  (DOOR_MECH_04)
+{
+	    Type:        PLAT
+	    Size:         200
+	  Offset:       34848
+	    Plus:           8
+	   Check:  0xFB997C56
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6507CCEA  (TL60_PORTAL_TRIG_01)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       25184
+	    Plus:           0
+	   Check:  0x06662AA3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6507CCEB  (TL60_PORTAL_TRIG_02)
+{
+	    Type:        TRIG
+	    Size:         240
+	  Offset:       25360
+	    Plus:           0
+	   Check:  0xE0E78CD2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6507CCEC  (TL60_PORTAL_TRIG_03)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       25840
+	    Plus:           0
+	   Check:  0x71671873
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6507CCED  (TL60_PORTAL_TRIG_04)
+{
+	    Type:        TRIG
+	    Size:         240
+	  Offset:       25600
+	    Plus:           0
+	   Check:  0x4A7253B9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x655FBC6C  (FLASHLIGHT_UP_ATTACH_SIMP)
+{
+	    Type:        SIMP
+	    Size:         124
+	  Offset:       46096
+	    Plus:           4
+	   Check:  0x2FE69436
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6CB28476  (wine_bottle_kd.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       57616
+	    Plus:           4
+	   Check:  0xB4DFC91D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6DB2D078  (CAM_CURVE_00)
+{
+	    Type:        CCRV
+	    Size:         160
+	  Offset:       29040
+	    Plus:           0
+	   Check:  0xFC3E84A9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6DB2D079  (CAM_CURVE_01)
+{
+	    Type:        CCRV
+	    Size:         160
+	  Offset:       29200
+	    Plus:           0
+	   Check:  0xB8D9F1D9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6FB082D1  (ATTRACT_PROPERTY_01)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       52240
+	    Plus:           4
+	   Check:  0x0E759253
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x707FAEC5  (FLASHLIGHT_UP_SPOTLIGHT)
+{
+	    Type:        DYNA
+	    Size:          72
+	  Offset:       53456
+	    Plus:           8
+	   Check:  0xB05650DE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x720BDA29  (cube_1x1x1.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       57328
+	    Plus:           4
+	   Check:  0x0AA2D0F1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x72172518  (CAM_TRIG_01)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       26576
+	    Plus:           0
+	   Check:  0x27AA7B7D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x72879DD3  (FLASHLIGHT_DRIVE_CONNECTOR)
+{
+	    Type:        DYNA
+	    Size:          24
+	  Offset:       56496
+	    Plus:           8
+	   Check:  0x7703BA6B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x72999E7D  (_MEASURE_MP_01)
+{
+	    Type:        MVPT
+	    Size:          40
+	  Offset:       31664
+	    Plus:           8
+	   Check:  0x56E3416B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x72999E7E  (_MEASURE_MP_02)
+{
+	    Type:        MVPT
+	    Size:          40
+	  Offset:       31712
+	    Plus:           8
+	   Check:  0x026F870D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x72999E7F  (_MEASURE_MP_03)
+{
+	    Type:        MVPT
+	    Size:          40
+	  Offset:       31760
+	    Plus:           8
+	   Check:  0x7A7A9570
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x72999E80  (_MEASURE_MP_04)
+{
+	    Type:        MVPT
+	    Size:          40
+	  Offset:       31808
+	    Plus:           8
+	   Check:  0xA127A113
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x72999E81  (_MEASURE_MP_05)
+{
+	    Type:        MVPT
+	    Size:          40
+	  Offset:       31856
+	    Plus:           8
+	   Check:  0x2B31C8DC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x72999E82  (_MEASURE_MP_06)
+{
+	    Type:        MVPT
+	    Size:          40
+	  Offset:       31904
+	    Plus:           8
+	   Check:  0x8DFF2C77
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x72999E83  (_MEASURE_MP_07)
+{
+	    Type:        MVPT
+	    Size:          40
+	  Offset:       31952
+	    Plus:           8
+	   Check:  0x267E1E87
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x72999E84  (_MEASURE_MP_08)
+{
+	    Type:        MVPT
+	    Size:          40
+	  Offset:       32000
+	    Plus:           8
+	   Check:  0x66648CA1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x75038D86  (RAMP_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38512
+	    Plus:           4
+	   Check:  0xAED1FBA8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x75038D87  (RAMP_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38608
+	    Plus:           4
+	   Check:  0xB76B73C5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x75038D88  (RAMP_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38704
+	    Plus:           4
+	   Check:  0x2AD0C04B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x75038D89  (RAMP_SIMP_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38800
+	    Plus:           4
+	   Check:  0x17FCA710
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x75038D8A  (RAMP_SIMP_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38896
+	    Plus:           4
+	   Check:  0xE3F99D85
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x788795E5  (LASER SRC0)
+{
+	    Type:        MRKR
+	    Size:          12
+	  Offset:       33248
+	    Plus:           4
+	   Check:  0x965E0E6B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x79F7FEF2  (JSPDATAGROUP)
+{
+	    Type:        GRUP
+	    Size:          16
+	  Offset:       33264
+	    Plus:           0
+	   Check:  0x28AF7B59
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7B8ADDD9  (FLASHLIGHT_FRWD_TOGGLE_CONDITIO)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       47824
+	    Plus:           8
+	   Check:  0xBFBC1A40
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C30518F  (MID PLAT)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39856
+	    Plus:           4
+	   Check:  0x67118E61
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7D315FA7  (FLASHLIGHT_FRWD_STOP_UP_COUNT)
+{
+	    Type:        CNTR
+	    Size:          76
+	  Offset:       34192
+	    Plus:           4
+	   Check:  0xD7408FD4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7D38C271  (FOOT_DIRT_SGRP)
+{
+	    Type:        SGRP
+	    Size:          96
+	  Offset:       58416
+	    Plus:           0
+	   Check:  0x09219670
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7D692963  (FLASHLIGHT_FRWD_SWITCH_VALUE_CO)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       47920
+	    Plus:           8
+	   Check:  0xB4D09BCB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7F64D4C2  (MEASURE_CURVE_01)
+{
+	    Type:        SPLN
+	    Size:         204
+	  Offset:       29776
+	    Plus:           4
+	   Check:  0xC748470F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7F64D4C3  (MEASURE_CURVE_02)
+{
+	    Type:        SPLN
+	    Size:         204
+	  Offset:       29984
+	    Plus:           4
+	   Check:  0x1C388BD1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x84176EF7  (DISABLE CAM TWEAK)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       26400
+	    Plus:           0
+	   Check:  0xDF1D11E4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8558DB12  (FLASHLIGHT_FRWD_ATTACH_SIMP)
+{
+	    Type:        SIMP
+	    Size:         124
+	  Offset:       46352
+	    Plus:           4
+	   Check:  0xADDE3973
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x86C15FEB  (R0X_NPC_NAV_WALL_01)
+{
+	    Type:        DYNA
+	    Size:          24
+	  Offset:       53680
+	    Plus:           8
+	   Check:  0x4F32A440
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x87E718B1  (STARTCAM)
+{
+	    Type:        CAM 
+	    Size:         136
+	  Offset:       28896
+	    Plus:           8
+	   Check:  0xBDFD4F91
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8875B2E1  (jar_olive_kd.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       57776
+	    Plus:           4
+	   Check:  0x43FC7D81
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x88F57CEA  (HIDE_CARRY_01)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       50896
+	    Plus:           0
+	   Check:  0x4ACA2BD4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x88F57CEB  (HIDE_CARRY_02)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       51232
+	    Plus:           0
+	   Check:  0xEB35F690
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x88F57CEC  (HIDE_CARRY_03)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       51344
+	    Plus:           0
+	   Check:  0x751AE322
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x88F57CED  (HIDE_CARRY_04)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       51456
+	    Plus:           0
+	   Check:  0xDCB8404B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8C677520  (PROPERTY_SWIPE_01)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       52464
+	    Plus:           0
+	   Check:  0xB36B8A73
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8C8278A6  (ELEVATOR)
+{
+	    Type:        PLAT
+	    Size:         200
+	  Offset:       30560
+	    Plus:           8
+	   Check:  0xA1615056
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x913DA7B8  (HORIZONTAL_GROUP)
+{
+	    Type:        GRUP
+	    Size:          20
+	  Offset:       33856
+	    Plus:          12
+	   Check:  0xFCE8204F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x916530C0  (Glass_break_22_0__)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       58272
+	    Plus:           0
+	   Check:  0x9A61D5F7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x92256C35  (light_kit_raz)
+{
+	    Type:        LKIT
+	    Size:         404
+	  Offset:       49392
+	    Plus:          12
+	   Check:  0x0E995EFE
+	Filename:  \\Job\rats\CG\Levels\Demo_Levels\Demo_kitchen\lights\light_kit_raz.lkt
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; READ_TRANSFORM; 
+}
+
+AID: 0x930F7747  (FLASHLIGHT_UP_TOGGLE_CONDITION)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       47632
+	    Plus:           8
+	   Check:  0x34CD1831
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x94AA44B4  (FLASHLIGHT_UP_CARRY)
+{
+	    Type:        DYNA
+	    Size:         176
+	  Offset:       51680
+	    Plus:           0
+	   Check:  0xE4AF732D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x95FFEBCD  (CAMTWEAK)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       26192
+	    Plus:           0
+	   Check:  0x4B586EA4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x968B4A38  (FLASHLIGHT_UP_COUNT)
+{
+	    Type:        CNTR
+	    Size:          76
+	  Offset:       33952
+	    Plus:           4
+	   Check:  0x3617DDB7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9D94411D  (FLASHLIGHT_UP_SWITCH_VALUE_CONT)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       47728
+	    Plus:           8
+	   Check:  0x4B6C81B1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9FD89E2F  (FLASHLIGHT_FRWD_STOP_LEFT_COUNT)
+{
+	    Type:        CNTR
+	    Size:          76
+	  Offset:       34272
+	    Plus:           4
+	   Check:  0x4A88DD64
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA303DCFE  (TEST_MOVE_TO_MP_01)
+{
+	    Type:        MVPT
+	    Size:          40
+	  Offset:       32720
+	    Plus:           8
+	   Check:  0x4CF11946
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA303DCFF  (TEST_MOVE_TO_MP_02)
+{
+	    Type:        MVPT
+	    Size:          40
+	  Offset:       32768
+	    Plus:           8
+	   Check:  0xD2E7C5F7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA303DD00  (TEST_MOVE_TO_MP_03)
+{
+	    Type:        MVPT
+	    Size:          40
+	  Offset:       32816
+	    Plus:           8
+	   Check:  0xBF55DC25
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA621D0B2  (FLASHLIGHT_FRWD_BACKLIGHT_ATTAC)
+{
+	    Type:        SIMP
+	    Size:         124
+	  Offset:       47216
+	    Plus:           4
+	   Check:  0xEB44F1C5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA622430D  (VERTICAL_TRIG_MECH_01)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       35056
+	    Plus:           8
+	   Check:  0xC38C4426
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA622430E  (VERTICAL_TRIG_MECH_02)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       35296
+	    Plus:           8
+	   Check:  0x51294BC9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA622430F  (VERTICAL_TRIG_MECH_03)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       35536
+	    Plus:           8
+	   Check:  0xF5DBFEEF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA6224310  (VERTICAL_TRIG_MECH_04)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       35776
+	    Plus:           8
+	   Check:  0xA8AD0CB5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA6224311  (VERTICAL_TRIG_MECH_05)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       36016
+	    Plus:           8
+	   Check:  0x029DD01A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA6224312  (VERTICAL_TRIG_MECH_06)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       36256
+	    Plus:           8
+	   Check:  0xAB31BF2C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA6224313  (VERTICAL_TRIG_MECH_07)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       36496
+	    Plus:           8
+	   Check:  0x202AA928
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA6224314  (VERTICAL_TRIG_MECH_08)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       36736
+	    Plus:           8
+	   Check:  0x051EBB8B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA6224315  (VERTICAL_TRIG_MECH_09)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       36976
+	    Plus:           8
+	   Check:  0x014ED9B5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA622438F  (VERTICAL_TRIG_MECH_10)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       37456
+	    Plus:           8
+	   Check:  0x7D01F7BE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA6224390  (VERTICAL_TRIG_MECH_11)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       37696
+	    Plus:           8
+	   Check:  0x6D18DF6E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xAD626506  (FLASHLIGHT_FRWD_STOP_DOWN_COUNT)
+{
+	    Type:        CNTR
+	    Size:          76
+	  Offset:       34112
+	    Plus:           4
+	   Check:  0x1450236F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xAEF8F2DE  (SWIPE_CARRY_01)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       50784
+	    Plus:           0
+	   Check:  0x826FAADA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB326D65A  (FLASHLIGHT_FRWD_CAMERA_TARGET_S)
+{
+	    Type:        SIMP
+	    Size:         124
+	  Offset:       46608
+	    Plus:           4
+	   Check:  0xD7DCCDD1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB62C04F2  (FLASHLIGHT_FRWD_BACKLIGHT_01)
+{
+	    Type:        DYNA
+	    Size:          76
+	  Offset:       53376
+	    Plus:           4
+	   Check:  0x52097F5C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB7A3FB16  (SIMP LASER DEST0)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39952
+	    Plus:           4
+	   Check:  0x99E2D649
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB7A3FB17  (SIMP LASER DEST1)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40048
+	    Plus:           4
+	   Check:  0x185F41F1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB7A3FB18  (SIMP LASER DEST2)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       41104
+	    Plus:           4
+	   Check:  0xD57C8EA7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB7A3FB19  (SIMP LASER DEST3)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       41200
+	    Plus:           4
+	   Check:  0xC5DF4203
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB7A3FB1A  (SIMP LASER DEST4)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       41296
+	    Plus:           4
+	   Check:  0x788E2A76
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB7A3FB1B  (SIMP LASER DEST5)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       41392
+	    Plus:           4
+	   Check:  0x4336D4A4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB7A3FB1C  (SIMP LASER DEST6)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       41488
+	    Plus:           4
+	   Check:  0x2DF6D55D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB7A3FB1D  (SIMP LASER DEST7)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       41584
+	    Plus:           4
+	   Check:  0xB1E02460
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB7A3FB1E  (SIMP LASER DEST8)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       41680
+	    Plus:           4
+	   Check:  0x0CB14C15
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB7A3FB1F  (SIMP LASER DEST9)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       41776
+	    Plus:           4
+	   Check:  0x1C1280B1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB9D1ED6F  (FLASHLIGHT_FRWD_LIGHT_01)
+{
+	    Type:        DYNA
+	    Size:          76
+	  Offset:       52496
+	    Plus:           4
+	   Check:  0x10E4B5F2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB9D1ED70  (FLASHLIGHT_FRWD_LIGHT_02)
+{
+	    Type:        DYNA
+	    Size:          76
+	  Offset:       52576
+	    Plus:           4
+	   Check:  0x07BD703B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB9D1ED71  (FLASHLIGHT_FRWD_LIGHT_03)
+{
+	    Type:        DYNA
+	    Size:          76
+	  Offset:       52656
+	    Plus:           4
+	   Check:  0xD16F4554
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB9D1ED72  (FLASHLIGHT_FRWD_LIGHT_04)
+{
+	    Type:        DYNA
+	    Size:          76
+	  Offset:       52736
+	    Plus:           4
+	   Check:  0x6457D0DE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB9D1ED73  (FLASHLIGHT_FRWD_LIGHT_05)
+{
+	    Type:        DYNA
+	    Size:          76
+	  Offset:       52816
+	    Plus:           4
+	   Check:  0x0364E403
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB9D1ED74  (FLASHLIGHT_FRWD_LIGHT_06)
+{
+	    Type:        DYNA
+	    Size:          76
+	  Offset:       52896
+	    Plus:           4
+	   Check:  0xAF8D783F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB9D1ED75  (FLASHLIGHT_FRWD_LIGHT_07)
+{
+	    Type:        DYNA
+	    Size:          76
+	  Offset:       52976
+	    Plus:           4
+	   Check:  0x41332DF7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB9D1ED76  (FLASHLIGHT_FRWD_LIGHT_08)
+{
+	    Type:        DYNA
+	    Size:          76
+	  Offset:       53056
+	    Plus:           4
+	   Check:  0x620CA095
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB9D1ED77  (FLASHLIGHT_FRWD_LIGHT_09)
+{
+	    Type:        DYNA
+	    Size:          76
+	  Offset:       53136
+	    Plus:           4
+	   Check:  0xE40C05BB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB9D1EDF1  (FLASHLIGHT_FRWD_LIGHT_10)
+{
+	    Type:        DYNA
+	    Size:          76
+	  Offset:       53216
+	    Plus:           4
+	   Check:  0x2C56F717
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB9D1EDF2  (FLASHLIGHT_FRWD_LIGHT_11)
+{
+	    Type:        DYNA
+	    Size:          76
+	  Offset:       53296
+	    Plus:           4
+	   Check:  0x996E629D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBC98D663  (RAT_ON_BALL_CARRY_01)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       51568
+	    Plus:           0
+	   Check:  0xE9322C76
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC0AB583B  (SIMP LASER SRC10)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42064
+	    Plus:           4
+	   Check:  0x1A2A56BC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC0AB583C  (SIMP LASER SRC11)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42160
+	    Plus:           4
+	   Check:  0x21CE1C4E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC0AB583D  (SIMP LASER SRC12)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42256
+	    Plus:           4
+	   Check:  0xF557C0FD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC0AB583E  (SIMP LASER SRC13)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42352
+	    Plus:           4
+	   Check:  0x8C3CB89F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC0AB583F  (SIMP LASER SRC14)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42448
+	    Plus:           4
+	   Check:  0x58A5642C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC673B768  (REPEL_CARRY_01)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       50672
+	    Plus:           0
+	   Check:  0xA14EFA32
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC7EA62C7  (TL60_PORTAL_01)
+{
+	    Type:        PORT
+	    Size:          24
+	  Offset:       30288
+	    Plus:           8
+	   Check:  0xB38CC8C0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC84AC490  (PLAYER_START)
+{
+	    Type:        PLYR
+	    Size:          84
+	  Offset:       25088
+	    Plus:          12
+	   Check:  0xA96A4111
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC88299B2  (FLASHLIGHT_FRWD_CAMT_01)
+{
+	    Type:        DYNA
+	    Size:          44
+	  Offset:       50512
+	    Plus:           4
+	   Check:  0x704E9BB4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCEBFE269  (FOLLOW_CAMT_01)
+{
+	    Type:        DYNA
+	    Size:          44
+	  Offset:       50464
+	    Plus:           4
+	   Check:  0xEE41FC3B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD04B17E2  (BOMB_CARRY)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       52032
+	    Plus:           0
+	   Check:  0x5D6C94C9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD19301DE  (MEASURE_RAZ_01)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32864
+	    Plus:           4
+	   Check:  0x395B689F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD19301DF  (MEASURE_RAZ_02)
+{
+	    Type:        MVPT
+	    Size:          40
+	  Offset:       32912
+	    Plus:           8
+	   Check:  0xB7720B01
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD19301E0  (MEASURE_RAZ_03)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32960
+	    Plus:           4
+	   Check:  0x279CC3B1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD19301E1  (MEASURE_RAZ_04)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33008
+	    Plus:           4
+	   Check:  0xE9536767
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD19301E2  (MEASURE_RAZ_05)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33056
+	    Plus:           4
+	   Check:  0xB2B95DC1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD19301E3  (MEASURE_RAZ_06)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33104
+	    Plus:           4
+	   Check:  0xA0077A3E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD19301E4  (MEASURE_RAZ_07)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33152
+	    Plus:           4
+	   Check:  0x0ED3D252
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD19301E5  (MEASURE_RAZ_08)
+{
+	    Type:        MVPT
+	    Size:          40
+	  Offset:       33200
+	    Plus:           8
+	   Check:  0x9D52590A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD324E1F0  (ENVIRONMENT_WIDGET)
+{
+	    Type:        ENV 
+	    Size:          92
+	  Offset:       30192
+	    Plus:           4
+	   Check:  0xD0B0E96F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD3CFD285  (FLASHLIGHT_FRWD_STOP_LEFT_COND_)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       48496
+	    Plus:           8
+	   Check:  0xBC355B21
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD4BB8D9F  (FOOT_WD_SGRP)
+{
+	    Type:        SGRP
+	    Size:          96
+	  Offset:       58720
+	    Plus:           0
+	   Check:  0xEB0FE994
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD69107BD  (FLASHLIGHT_FRWD_STOP_UP_COND_00)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       48688
+	    Plus:           8
+	   Check:  0xD15E1210
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB0DF36A  (FLASHLIGHT_CAMT_01)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       26784
+	    Plus:           0
+	   Check:  0xA16EE055
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDD40CDBE  (LING_LOOP_ANIM_LIST_01)
+{
+	    Type:        ALST
+	    Size:          92
+	  Offset:       48784
+	    Plus:           4
+	   Check:  0x9B2DC8B8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDFC312F8  (LINGUINI_SHELF_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44752
+	    Plus:           4
+	   Check:  0x61FAE4BB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDFC312F9  (LINGUINI_SHELF_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44848
+	    Plus:           4
+	   Check:  0xE1B4E2F5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDFC312FA  (LINGUINI_SHELF_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44944
+	    Plus:           4
+	   Check:  0x65A7F590
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDFC312FB  (LINGUINI_SHELF_SIMP_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45040
+	    Plus:           4
+	   Check:  0xE5E9F3DE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDFC312FC  (LINGUINI_SHELF_SIMP_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45136
+	    Plus:           4
+	   Check:  0x073240EC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDFC312FD  (LINGUINI_SHELF_SIMP_06)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45232
+	    Plus:           4
+	   Check:  0x39016E2D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDFC312FE  (LINGUINI_SHELF_SIMP_07)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45328
+	    Plus:           4
+	   Check:  0x840741F1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDFC312FF  (LINGUINI_SHELF_SIMP_08)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46000
+	    Plus:           4
+	   Check:  0x7677A33F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE0296954  (HORIZONTAL_MECH_01)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       37216
+	    Plus:           8
+	   Check:  0x66485B32
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE357F901  (FLASHLIGHT_DRIVE_PLAT)
+{
+	    Type:        PLAT
+	    Size:         200
+	  Offset:       30768
+	    Plus:           8
+	   Check:  0x02793E1C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEA1BC3BB  (FLASHLIGHT_FRWD_SPOTLIGHT)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       53536
+	    Plus:           8
+	   Check:  0xA4A2704D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xECCFEF8A  (HORIZONTAL_PLAT)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       31216
+	    Plus:           8
+	   Check:  0xACEF592D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEDFFE002  (FLASHLIGHT_FRWD_CAM_01)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       50352
+	    Plus:          12
+	   Check:  0x69F97508
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEFD64200  (FLASHLIGHT_FRWD_STOP_RIGHT_COUN)
+{
+	    Type:        CNTR
+	    Size:          76
+	  Offset:       34352
+	    Plus:           4
+	   Check:  0x84F265A8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF24DB329  (CYLINDER_4X4_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37936
+	    Plus:           4
+	   Check:  0x6736B2A6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF34EED41  (temp_en_03_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         564
+	  Offset:       24352
+	    Plus:          12
+	   Check:  0xB4C73834
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xF39A89BF  (SIMP LASER VERT0)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43312
+	    Plus:           4
+	   Check:  0x54B9D122
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF39A89C0  (SIMP LASER VERT1)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43408
+	    Plus:           4
+	   Check:  0xBBBBD518
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF39A89C1  (SIMP LASER VERT2)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43504
+	    Plus:           4
+	   Check:  0xC5584C9E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF39A89C2  (SIMP LASER VERT3)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43600
+	    Plus:           4
+	   Check:  0x0A68AD4A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF39A89C3  (SIMP LASER VERT4)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43696
+	    Plus:           4
+	   Check:  0x342E17AD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF39A89C4  (SIMP LASER VERT5)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43792
+	    Plus:           4
+	   Check:  0xFA36B3E5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF4E7B540  (temp_en_03_bind.MINF)
+{
+	    Type:        MINF
+	    Size:         204
+	  Offset:       57856
+	    Plus:           4
+	   Check:  0x89C9B546
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF74F65BF  (LOOK DOWN)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       53872
+	    Plus:           8
+	   Check:  0x57B0B058
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF7B323D8  (SIMP LASER SRC0)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       41872
+	    Plus:           4
+	   Check:  0x7F00F153
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF7B323D9  (SIMP LASER SRC1)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       41968
+	    Plus:           4
+	   Check:  0xFEBD66EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF7B323DA  (SIMP LASER SRC2)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42544
+	    Plus:           4
+	   Check:  0x43EC0E9E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF7B323DB  (SIMP LASER SRC3)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42640
+	    Plus:           4
+	   Check:  0x534FC23A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF7B323DC  (SIMP LASER SRC4)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42736
+	    Plus:           4
+	   Check:  0x3D8FC3C3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF7B323DD  (SIMP LASER SRC5)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42832
+	    Plus:           4
+	   Check:  0x98E7C2DD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF7B323DE  (SIMP LASER SRC6)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42928
+	    Plus:           4
+	   Check:  0x25B6AAA8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF7B323DF  (SIMP LASER SRC7)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43024
+	    Plus:           4
+	   Check:  0xB9A05B95
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF7B323E0  (SIMP LASER SRC8)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43120
+	    Plus:           4
+	   Check:  0xB18815F8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF7B323E1  (SIMP LASER SRC9)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43216
+	    Plus:           4
+	   Check:  0xA12BD95C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF89A00A8  (FLAHSLIGHT_MOVE_TO_PLAT_01)
+{
+	    Type:        PLAT
+	    Size:         200
+	  Offset:       31456
+	    Plus:           8
+	   Check:  0xB36C62E6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF8A18F70  (LASER SOURCE0)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       56928
+	    Plus:           8
+	   Check:  0x2A4581B2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF8E97CF5  (SIMP LASER DEST10)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40144
+	    Plus:           4
+	   Check:  0xFF2EFD43
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF8E97CF6  (SIMP LASER DEST11)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40240
+	    Plus:           4
+	   Check:  0x175BDE3D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF8E97CF7  (SIMP LASER DEST12)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40336
+	    Plus:           4
+	   Check:  0xC3C2028E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF8E97CF8  (SIMP LASER DEST13)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40432
+	    Plus:           4
+	   Check:  0xCADBDDCF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF8E97CF9  (SIMP LASER DEST14)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40528
+	    Plus:           4
+	   Check:  0x1E42017C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF8E97CFA  (SIMP LASER DEST15)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40624
+	    Plus:           4
+	   Check:  0xAB6FBE45
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF8E97CFB  (SIMP LASER DEST16)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40720
+	    Plus:           4
+	   Check:  0x7FF662F6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF8E97CFC  (SIMP LASER DEST17)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40816
+	    Plus:           4
+	   Check:  0x59B94E81
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF8E97CFD  (SIMP LASER DEST18)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40912
+	    Plus:           4
+	   Check:  0x8D209232
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF8E97CFE  (SIMP LASER DEST19)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       41008
+	    Plus:           4
+	   Check:  0xF44BEA50
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF9463BB0  (TOTL60_PTR_01)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       56880
+	    Plus:           8
+	   Check:  0x42A6B2B4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA51E3A6  (VERTICAL_GROUP)
+{
+	    Type:        GRUP
+	    Size:          52
+	  Offset:       33792
+	    Plus:          12
+	   Check:  0x96C3DD02
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFBCE0F10  (REPEL_PROPERTY_01)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       52400
+	    Plus:           4
+	   Check:  0xDC9062CD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFBF58ECA  (FLASHLIGHT_FRWD_CARRY)
+{
+	    Type:        DYNA
+	    Size:         176
+	  Offset:       51856
+	    Plus:           0
+	   Check:  0xFDD670B2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFC686033  (BLOCKER_BOTTLE_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39184
+	    Plus:           4
+	   Check:  0x9FE5320F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFC686034  (BLOCKER_BOTTLE_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39280
+	    Plus:           4
+	   Check:  0xFE23341C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFC686035  (BLOCKER_BOTTLE_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39376
+	    Plus:           4
+	   Check:  0x7579DD24
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFC686036  (BLOCKER_BOTTLE_SIMP_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39472
+	    Plus:           4
+	   Check:  0x69B6F250
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFC686037  (BLOCKER_BOTTLE_SIMP_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39568
+	    Plus:           4
+	   Check:  0x396D032B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFC686038  (BLOCKER_BOTTLE_SIMP_06)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39664
+	    Plus:           4
+	   Check:  0xF6331441
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFC686039  (BLOCKER_BOTTLE_SIMP_07)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39760
+	    Plus:           4
+	   Check:  0x66C60559
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFDD5598E  (TEST_MOVE_TO_SCRIPT_01)
+{
+	    Type:        SCRP
+	    Size:          92
+	  Offset:       49904
+	    Plus:           4
+	   Check:  0x51E8F735
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFDD5598F  (TEST_MOVE_TO_SCRIPT_02)
+{
+	    Type:        SCRP
+	    Size:          92
+	  Offset:       50000
+	    Plus:           4
+	   Check:  0xE8768508
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFDD55990  (TEST_MOVE_TO_SCRIPT_03)
+{
+	    Type:        SCRP
+	    Size:          92
+	  Offset:       50096
+	    Plus:           4
+	   Check:  0x3F52B806
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFDD6944E  (FLASHLIGHT_FRWD_COUNT)
+{
+	    Type:        CNTR
+	    Size:          76
+	  Offset:       34032
+	    Plus:           4
+	   Check:  0xE78A633C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFE8611E3  (SET_UPDATE_DIST_GROUP)
+{
+	    Type:        GRUP
+	    Size:         436
+	  Offset:       33344
+	    Plus:          12
+	   Check:  0xC904B2B7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFF615C18  (FLASHLIGHT_UP_CARRY_PROPERTY)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       52176
+	    Plus:           0
+	   Check:  0x133338F7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFFF2B7A3  (WALL1)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44560
+	    Plus:           4
+	   Check:  0x86A38AB1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFFF2B7A4  (WALL2)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44656
+	    Plus:           4
+	   Check:  0x5CCA066D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+
+Layer Alignment
+---------------
+Index   Type   SectorSize   Aligned?  HIPPosition
+-----   ----   ----------   --------  -----------
+0          1           32        N/A          N/A
+1          1           32        N/A          N/A
+2          1           32        N/A          N/A
+3          2           32        N/A          N/A
+4          3           32        N/A          N/A
+5          3           32        N/A          N/A
+6          3           32        N/A          N/A
+7         11           32        N/A          N/A
+8          3           32        N/A          N/A
+9          3           32        N/A          N/A
+10         3           32        N/A          N/A
+11        11           32        N/A          N/A
+12         3           32        N/A          N/A
+13         3           32        N/A          N/A
+14         3           32        N/A          N/A
+15        11           32        N/A          N/A
+16         3           32        N/A          N/A
+17         3           32        N/A          N/A
+18         3           32        N/A          N/A
+19        11           32        N/A          N/A
+20         3           32        N/A          N/A
+21         3           32        N/A          N/A
+22         3           32        N/A          N/A
+23        11           32        N/A          N/A
+24         3           32        N/A          N/A
+25         3           32        N/A          N/A
+26         3           32        N/A          N/A
+27        11           32        N/A          N/A
+28         3           32        N/A          N/A
+29         3           32        N/A          N/A
+30         3           32        N/A          N/A
+31        11           32        N/A          N/A
+32         3           32        N/A          N/A
+33         3           32        N/A          N/A
+34         3           32        N/A          N/A
+35        11           32        N/A          N/A
+36         4           32        N/A          N/A
+37         4           32        N/A          N/A
+38         4           32        N/A          N/A
+39         5           32        Yes        24192
+40         0           32        Yes        25088
+41         9           32        N/A          N/A
+42         7           32        N/A          N/A
+43         8           32        N/A          N/A
+44        10           32        N/A          N/A
+
+Asset Alignment
+---------------
+AssetID    Name                                Requested   Aligned?
+-------    ----                                ---------   --------
+0x001126CD AAA                                        16        Yes
+0x025CD21C FLASHLIGHT_MOVE_TO_SIMP_01                 16        Yes
+0x025CD21D FLASHLIGHT_MOVE_TO_SIMP_02                 16        Yes
+0x025CD21E FLASHLIGHT_MOVE_TO_SIMP_03                 16        Yes
+0x025CD21F FLASHLIGHT_MOVE_TO_SIMP_04                 16        Yes
+0x040CBEC6 HIDE_PROPERTY_01                           16        Yes
+0x059A47DE FLASHLIGHT_FRWD_STOP_RIGHT_COND            16        Yes
+0x06AE71C3 SCENE_PREPARE_DISP_01                      16        Yes
+0x06AE71C4 SCENE_PREPARE_DISP_02                      16        Yes
+0x08DCAFA2 SET_UPDATE_DIST_DUMMY_PLAT                 16        Yes
+0x09946CF3 pl_lightkit                                16        Yes
+0x0B57A120 TTTT                                       16        Yes
+0x0CAE4952 FLASHLIGHT_FRWD_STOP_UP_COND               16        Yes
+0x0D067B6C R0X_NPC_NAV_GROUP_01                       16        Yes
+0x0E801108 FOOT_METL_SGRP                             16        Yes
+0x0F9F44F9 BLOCKER_BOTTLE_01                          16        Yes
+0x0F9F44FA BLOCKER_BOTTLE_02                          16        Yes
+0x0F9F44FB BLOCKER_BOTTLE_03                          16        Yes
+0x0F9F44FC BLOCKER_BOTTLE_04                          16        Yes
+0x0F9F44FD BLOCKER_BOTTLE_05                          16        Yes
+0x0F9F44FE BLOCKER_BOTTLE_06                          16        Yes
+0x0F9F44FF BLOCKER_BOTTLE_07                          16        Yes
+0x103E239A RAMP_01                                    16        Yes
+0x103E239B RAMP_02                                    16        Yes
+0x103E239C RAMP_03                                    16        Yes
+0x103E239D RAMP_04                                    16        Yes
+0x103E239E RAMP_05                                    16        Yes
+0x103E239F RAMP_06                                    16        Yes
+0x128DE65B FLASHLIGHT_UP_CONTROLLER                   16        Yes
+0x1328F0F9 FLASHLIGHT_FWRD_TRIG_01                    16        Yes
+0x1328F0FA FLASHLIGHT_FWRD_TRIG_02                    16        Yes
+0x1328F0FB FLASHLIGHT_FWRD_TRIG_03                    16        Yes
+0x1328F0FC FLASHLIGHT_FWRD_TRIG_04                    16        Yes
+0x1328F0FD FLASHLIGHT_FWRD_TRIG_05                    16        Yes
+0x1328F0FE FLASHLIGHT_FWRD_TRIG_06                    16        Yes
+0x1328F0FF FLASHLIGHT_FWRD_TRIG_07                    16        Yes
+0x1328F100 FLASHLIGHT_FWRD_TRIG_08                    16        Yes
+0x1328F101 FLASHLIGHT_FWRD_TRIG_09                    16        Yes
+0x1328F17B FLASHLIGHT_FWRD_TRIG_10                    16        Yes
+0x1328F17C FLASHLIGHT_FWRD_TRIG_11                    16        Yes
+0x1491D381 LINGUINI_ATTACK_PLAT_02                    16        Yes
+0x155F6C45 FLASHLIGHT_FRWD_STOP_RIGHT_COND            16        Yes
+0x169C1B40 TL60_TELEPORT_SIMP_01                      16        Yes
+0x169C1B41 TL60_TELEPORT_SIMP_02                      16        Yes
+0x175F7F3B ATTRACT_CARRY_01                           16        Yes
+0x1B888FB3 GLIDE_PROPERTY                             16        Yes
+0x1C1193B4 FLASHLIGHT_UP_TARGET_SIMP                  16        Yes
+0x23DB29B3 GLIDE_CARRY_01                             16        Yes
+0x2AC3D1F0 THIEF_AVOID_CUBE_SIMP_01                   16        Yes
+0x2AC3D1F1 THIEF_AVOID_CUBE_SIMP_02                   16        Yes
+0x2AC3D1F2 THIEF_AVOID_CUBE_SIMP_03                   16        Yes
+0x2AC3D1F3 THIEF_AVOID_CUBE_SIMP_04                   16        Yes
+0x2AC3D1F4 THIEF_AVOID_CUBE_SIMP_05                   16        Yes
+0x2B73158A LASER1                                     16        Yes
+0x2B73158B LASER2                                     16        Yes
+0x2B73158C LASER3                                     16        Yes
+0x2B73158D LASER4                                     16        Yes
+0x2B73158E LASER5                                     16        Yes
+0x2B73158F LASER6                                     16        Yes
+0x2B731590 LASER7                                     16        Yes
+0x2B731591 LASER8                                     16        Yes
+0x2B731592 LASER9                                     16        Yes
+0x2B940418 LINGUINI_DETECTOR_01                       16        Yes
+0x2E452247 FLASHLIGHT_FRWD_STOP_DOWN_COND             16        Yes
+0x32133A2A FLASHLIGHT_FRWD_STOP_LEFT_COND             16        Yes
+0x396EFFB5 FLY_PROPERTY                               16        Yes
+0x39A6D758 TEXT_SWARM_SCRIPT_01                       16        Yes
+0x3A1FF0AA dishpile_md_a_kd.MINF                      16        Yes
+0x3A6F48BF FOOT_ROCK_SGRP                             16        Yes
+0x3BE405CE LASER10                                    16        Yes
+0x3BE405CF LASER11                                    16        Yes
+0x3BE405D0 LASER12                                    16        Yes
+0x3BE405D1 LASER13                                    16        Yes
+0x3BE405D2 LASER14                                    16        Yes
+0x3BE405D3 LASER15                                    16        Yes
+0x3C0AB25A FLASHLIGHT_FRWD_TARGET_SIMP                16        Yes
+0x40492A91 VERT WALL                                  16        Yes
+0x43D1843A linguini_npc_bind.ATBL                     16        Yes
+0x456A4C39 linguini_npc_bind.MINF                     16        Yes
+0x48930017 CURVE_CAMT_01                              16        Yes
+0x4A43861C SIMP LASER VERTTGT0                        16        Yes
+0x4A43861D SIMP LASER VERTTGT1                        16        Yes
+0x4A43861E SIMP LASER VERTTGT2                        16        Yes
+0x4A43861F SIMP LASER VERTTGT3                        16        Yes
+0x4A438620 SIMP LASER VERTTGT4                        16        Yes
+0x4A438621 SIMP LASER VERTTGT5                        16        Yes
+0x4A5B18E4 ENEMY_AREA_TEXT_01                         16        Yes
+0x4B2DFB19 Destroy_obj_metal_10_0__                   16        Yes
+0x4B2E3E22 Destroy_obj_metal_10_1__                   16        Yes
+0x4BEF5009 RAT_ON_BALL_PROPERTY_01                    16        Yes
+0x4CFC4A05 JSPDATA                                    16        Yes
+0x4D6CA03D FLASHLIGHT_FRWD_CONTROLLER                 16        Yes
+0x5770CACF TEST_SWARM                                 16        Yes
+0x583AAD6C CURVEC_01                                  16        Yes
+0x590B281D thief_bind.ATBL                            16        Yes
+0x59B79645 FLASHLIGHT_LIGHT_GROUP                     16        Yes
+0x59F89E4B CURVEP_01                                  16        Yes
+0x5AA3F01C thief_bind.MINF                            16        Yes
+0x5B7AD89A FLASHLIGHT_FRWD_CARRY_PROPERTY             16        Yes
+0x5CB21514 FLASHLIGHT_FRWD_STOP_DOWN_COND_            16        Yes
+0x5D7C34F8 JETPACK_GLIDE_CARRY_01                     16        Yes
+0x5ED55C4B LINGUINI_MP_01                             16        Yes
+0x5ED55C4C LINGUINI_MP_02                             16        Yes
+0x5F720187 OBJECT_CARRY_PROPERTY_01                   16        Yes
+0x61EA5770 TEST_SCRIPT                                16        Yes
+0x629B67AA ENABLE CAM TWEAK                           16        Yes
+0x6442190E R0X_NPC_MOVE_MP_01                         16        Yes
+0x6442190F R0X_NPC_MOVE_MP_02                         16        Yes
+0x64421910 R0X_NPC_MOVE_MP_03                         16        Yes
+0x64421911 R0X_NPC_MOVE_MP_04                         16        Yes
+0x64421912 R0X_NPC_MOVE_MP_05                         16        Yes
+0x64421913 R0X_NPC_MOVE_MP_06                         16        Yes
+0x64421914 R0X_NPC_MOVE_MP_07                         16        Yes
+0x64421915 R0X_NPC_MOVE_MP_08                         16        Yes
+0x64421916 R0X_NPC_MOVE_MP_09                         16        Yes
+0x64421990 R0X_NPC_MOVE_MP_10                         16        Yes
+0x64421991 R0X_NPC_MOVE_MP_11                         16        Yes
+0x64421992 R0X_NPC_MOVE_MP_12                         16        Yes
+0x649EFD2E DOOR_MECH_01                               16        Yes
+0x649EFD30 DOOR_MECH_03                               16        Yes
+0x649EFD31 DOOR_MECH_04                               16        Yes
+0x6507CCEA TL60_PORTAL_TRIG_01                        16        Yes
+0x6507CCEB TL60_PORTAL_TRIG_02                        16        Yes
+0x6507CCEC TL60_PORTAL_TRIG_03                        16        Yes
+0x6507CCED TL60_PORTAL_TRIG_04                        16        Yes
+0x655FBC6C FLASHLIGHT_UP_ATTACH_SIMP                  16        Yes
+0x6CB28476 wine_bottle_kd.MINF                        16        Yes
+0x6DB2D078 CAM_CURVE_00                               16        Yes
+0x6DB2D079 CAM_CURVE_01                               16        Yes
+0x6FB082D1 ATTRACT_PROPERTY_01                        16        Yes
+0x707FAEC5 FLASHLIGHT_UP_SPOTLIGHT                    16        Yes
+0x720BDA29 cube_1x1x1.MINF                            16        Yes
+0x72172518 CAM_TRIG_01                                16        Yes
+0x72879DD3 FLASHLIGHT_DRIVE_CONNECTOR                 16        Yes
+0x72999E7D _MEASURE_MP_01                             16        Yes
+0x72999E7E _MEASURE_MP_02                             16        Yes
+0x72999E7F _MEASURE_MP_03                             16        Yes
+0x72999E80 _MEASURE_MP_04                             16        Yes
+0x72999E81 _MEASURE_MP_05                             16        Yes
+0x72999E82 _MEASURE_MP_06                             16        Yes
+0x72999E83 _MEASURE_MP_07                             16        Yes
+0x72999E84 _MEASURE_MP_08                             16        Yes
+0x75038D86 RAMP_SIMP_01                               16        Yes
+0x75038D87 RAMP_SIMP_02                               16        Yes
+0x75038D88 RAMP_SIMP_03                               16        Yes
+0x75038D89 RAMP_SIMP_04                               16        Yes
+0x75038D8A RAMP_SIMP_05                               16        Yes
+0x788795E5 LASER SRC0                                 16        Yes
+0x79F7FEF2 JSPDATAGROUP                               16        Yes
+0x7B8ADDD9 FLASHLIGHT_FRWD_TOGGLE_CONDITIO            16        Yes
+0x7C30518F MID PLAT                                   16        Yes
+0x7D315FA7 FLASHLIGHT_FRWD_STOP_UP_COUNT              16        Yes
+0x7D38C271 FOOT_DIRT_SGRP                             16        Yes
+0x7D692963 FLASHLIGHT_FRWD_SWITCH_VALUE_CO            16        Yes
+0x7F64D4C2 MEASURE_CURVE_01                           16        Yes
+0x7F64D4C3 MEASURE_CURVE_02                           16        Yes
+0x84176EF7 DISABLE CAM TWEAK                          16        Yes
+0x8558DB12 FLASHLIGHT_FRWD_ATTACH_SIMP                16        Yes
+0x86C15FEB R0X_NPC_NAV_WALL_01                        16        Yes
+0x87E718B1 STARTCAM                                   16        Yes
+0x8875B2E1 jar_olive_kd.MINF                          16        Yes
+0x88F57CEA HIDE_CARRY_01                              16        Yes
+0x88F57CEB HIDE_CARRY_02                              16        Yes
+0x88F57CEC HIDE_CARRY_03                              16        Yes
+0x88F57CED HIDE_CARRY_04                              16        Yes
+0x8C677520 PROPERTY_SWIPE_01                          16        Yes
+0x8C8278A6 ELEVATOR                                   16        Yes
+0x913DA7B8 HORIZONTAL_GROUP                           16        Yes
+0x916530C0 Glass_break_22_0__                         16        Yes
+0x92256C35 light_kit_raz                              16        Yes
+0x930F7747 FLASHLIGHT_UP_TOGGLE_CONDITION             16        Yes
+0x94AA44B4 FLASHLIGHT_UP_CARRY                        16        Yes
+0x95FFEBCD CAMTWEAK                                   16        Yes
+0x968B4A38 FLASHLIGHT_UP_COUNT                        16        Yes
+0x9D94411D FLASHLIGHT_UP_SWITCH_VALUE_CONT            16        Yes
+0x9FD89E2F FLASHLIGHT_FRWD_STOP_LEFT_COUNT            16        Yes
+0xA303DCFE TEST_MOVE_TO_MP_01                         16        Yes
+0xA303DCFF TEST_MOVE_TO_MP_02                         16        Yes
+0xA303DD00 TEST_MOVE_TO_MP_03                         16        Yes
+0xA621D0B2 FLASHLIGHT_FRWD_BACKLIGHT_ATTAC            16        Yes
+0xA622430D VERTICAL_TRIG_MECH_01                      16        Yes
+0xA622430E VERTICAL_TRIG_MECH_02                      16        Yes
+0xA622430F VERTICAL_TRIG_MECH_03                      16        Yes
+0xA6224310 VERTICAL_TRIG_MECH_04                      16        Yes
+0xA6224311 VERTICAL_TRIG_MECH_05                      16        Yes
+0xA6224312 VERTICAL_TRIG_MECH_06                      16        Yes
+0xA6224313 VERTICAL_TRIG_MECH_07                      16        Yes
+0xA6224314 VERTICAL_TRIG_MECH_08                      16        Yes
+0xA6224315 VERTICAL_TRIG_MECH_09                      16        Yes
+0xA622438F VERTICAL_TRIG_MECH_10                      16        Yes
+0xA6224390 VERTICAL_TRIG_MECH_11                      16        Yes
+0xAD626506 FLASHLIGHT_FRWD_STOP_DOWN_COUNT            16        Yes
+0xAEF8F2DE SWIPE_CARRY_01                             16        Yes
+0xB326D65A FLASHLIGHT_FRWD_CAMERA_TARGET_S            16        Yes
+0xB62C04F2 FLASHLIGHT_FRWD_BACKLIGHT_01               16        Yes
+0xB7A3FB16 SIMP LASER DEST0                           16        Yes
+0xB7A3FB17 SIMP LASER DEST1                           16        Yes
+0xB7A3FB18 SIMP LASER DEST2                           16        Yes
+0xB7A3FB19 SIMP LASER DEST3                           16        Yes
+0xB7A3FB1A SIMP LASER DEST4                           16        Yes
+0xB7A3FB1B SIMP LASER DEST5                           16        Yes
+0xB7A3FB1C SIMP LASER DEST6                           16        Yes
+0xB7A3FB1D SIMP LASER DEST7                           16        Yes
+0xB7A3FB1E SIMP LASER DEST8                           16        Yes
+0xB7A3FB1F SIMP LASER DEST9                           16        Yes
+0xB9D1ED6F FLASHLIGHT_FRWD_LIGHT_01                   16        Yes
+0xB9D1ED70 FLASHLIGHT_FRWD_LIGHT_02                   16        Yes
+0xB9D1ED71 FLASHLIGHT_FRWD_LIGHT_03                   16        Yes
+0xB9D1ED72 FLASHLIGHT_FRWD_LIGHT_04                   16        Yes
+0xB9D1ED73 FLASHLIGHT_FRWD_LIGHT_05                   16        Yes
+0xB9D1ED74 FLASHLIGHT_FRWD_LIGHT_06                   16        Yes
+0xB9D1ED75 FLASHLIGHT_FRWD_LIGHT_07                   16        Yes
+0xB9D1ED76 FLASHLIGHT_FRWD_LIGHT_08                   16        Yes
+0xB9D1ED77 FLASHLIGHT_FRWD_LIGHT_09                   16        Yes
+0xB9D1EDF1 FLASHLIGHT_FRWD_LIGHT_10                   16        Yes
+0xB9D1EDF2 FLASHLIGHT_FRWD_LIGHT_11                   16        Yes
+0xBC98D663 RAT_ON_BALL_CARRY_01                       16        Yes
+0xC0AB583B SIMP LASER SRC10                           16        Yes
+0xC0AB583C SIMP LASER SRC11                           16        Yes
+0xC0AB583D SIMP LASER SRC12                           16        Yes
+0xC0AB583E SIMP LASER SRC13                           16        Yes
+0xC0AB583F SIMP LASER SRC14                           16        Yes
+0xC673B768 REPEL_CARRY_01                             16        Yes
+0xC7EA62C7 TL60_PORTAL_01                             16        Yes
+0xC84AC490 PLAYER_START                               16        Yes
+0xC88299B2 FLASHLIGHT_FRWD_CAMT_01                    16        Yes
+0xCEBFE269 FOLLOW_CAMT_01                             16        Yes
+0xD04B17E2 BOMB_CARRY                                 16        Yes
+0xD19301DE MEASURE_RAZ_01                             16        Yes
+0xD19301DF MEASURE_RAZ_02                             16        Yes
+0xD19301E0 MEASURE_RAZ_03                             16        Yes
+0xD19301E1 MEASURE_RAZ_04                             16        Yes
+0xD19301E2 MEASURE_RAZ_05                             16        Yes
+0xD19301E3 MEASURE_RAZ_06                             16        Yes
+0xD19301E4 MEASURE_RAZ_07                             16        Yes
+0xD19301E5 MEASURE_RAZ_08                             16        Yes
+0xD324E1F0 ENVIRONMENT_WIDGET                         16        Yes
+0xD3CFD285 FLASHLIGHT_FRWD_STOP_LEFT_COND_            16        Yes
+0xD4BB8D9F FOOT_WD_SGRP                               16        Yes
+0xD69107BD FLASHLIGHT_FRWD_STOP_UP_COND_00            16        Yes
+0xDB0DF36A FLASHLIGHT_CAMT_01                         16        Yes
+0xDD40CDBE LING_LOOP_ANIM_LIST_01                     16        Yes
+0xDFC312F8 LINGUINI_SHELF_SIMP_01                     16        Yes
+0xDFC312F9 LINGUINI_SHELF_SIMP_02                     16        Yes
+0xDFC312FA LINGUINI_SHELF_SIMP_03                     16        Yes
+0xDFC312FB LINGUINI_SHELF_SIMP_04                     16        Yes
+0xDFC312FC LINGUINI_SHELF_SIMP_05                     16        Yes
+0xDFC312FD LINGUINI_SHELF_SIMP_06                     16        Yes
+0xDFC312FE LINGUINI_SHELF_SIMP_07                     16        Yes
+0xDFC312FF LINGUINI_SHELF_SIMP_08                     16        Yes
+0xE0296954 HORIZONTAL_MECH_01                         16        Yes
+0xE357F901 FLASHLIGHT_DRIVE_PLAT                      16        Yes
+0xEA1BC3BB FLASHLIGHT_FRWD_SPOTLIGHT                  16        Yes
+0xECCFEF8A HORIZONTAL_PLAT                            16        Yes
+0xEDFFE002 FLASHLIGHT_FRWD_CAM_01                     16        Yes
+0xEFD64200 FLASHLIGHT_FRWD_STOP_RIGHT_COUN            16        Yes
+0xF24DB329 CYLINDER_4X4_01                            16        Yes
+0xF34EED41 temp_en_03_bind.ATBL                       16        Yes
+0xF39A89BF SIMP LASER VERT0                           16        Yes
+0xF39A89C0 SIMP LASER VERT1                           16        Yes
+0xF39A89C1 SIMP LASER VERT2                           16        Yes
+0xF39A89C2 SIMP LASER VERT3                           16        Yes
+0xF39A89C3 SIMP LASER VERT4                           16        Yes
+0xF39A89C4 SIMP LASER VERT5                           16        Yes
+0xF4E7B540 temp_en_03_bind.MINF                       16        Yes
+0xF74F65BF LOOK DOWN                                  16        Yes
+0xF7B323D8 SIMP LASER SRC0                            16        Yes
+0xF7B323D9 SIMP LASER SRC1                            16        Yes
+0xF7B323DA SIMP LASER SRC2                            16        Yes
+0xF7B323DB SIMP LASER SRC3                            16        Yes
+0xF7B323DC SIMP LASER SRC4                            16        Yes
+0xF7B323DD SIMP LASER SRC5                            16        Yes
+0xF7B323DE SIMP LASER SRC6                            16        Yes
+0xF7B323DF SIMP LASER SRC7                            16        Yes
+0xF7B323E0 SIMP LASER SRC8                            16        Yes
+0xF7B323E1 SIMP LASER SRC9                            16        Yes
+0xF89A00A8 FLAHSLIGHT_MOVE_TO_PLAT_01                 16        Yes
+0xF8A18F70 LASER SOURCE0                              16        Yes
+0xF8E97CF5 SIMP LASER DEST10                          16        Yes
+0xF8E97CF6 SIMP LASER DEST11                          16        Yes
+0xF8E97CF7 SIMP LASER DEST12                          16        Yes
+0xF8E97CF8 SIMP LASER DEST13                          16        Yes
+0xF8E97CF9 SIMP LASER DEST14                          16        Yes
+0xF8E97CFA SIMP LASER DEST15                          16        Yes
+0xF8E97CFB SIMP LASER DEST16                          16        Yes
+0xF8E97CFC SIMP LASER DEST17                          16        Yes
+0xF8E97CFD SIMP LASER DEST18                          16        Yes
+0xF8E97CFE SIMP LASER DEST19                          16        Yes
+0xF9463BB0 TOTL60_PTR_01                              16        Yes
+0xFA51E3A6 VERTICAL_GROUP                             16        Yes
+0xFBCE0F10 REPEL_PROPERTY_01                          16        Yes
+0xFBF58ECA FLASHLIGHT_FRWD_CARRY                      16        Yes
+0xFC686033 BLOCKER_BOTTLE_SIMP_01                     16        Yes
+0xFC686034 BLOCKER_BOTTLE_SIMP_02                     16        Yes
+0xFC686035 BLOCKER_BOTTLE_SIMP_03                     16        Yes
+0xFC686036 BLOCKER_BOTTLE_SIMP_04                     16        Yes
+0xFC686037 BLOCKER_BOTTLE_SIMP_05                     16        Yes
+0xFC686038 BLOCKER_BOTTLE_SIMP_06                     16        Yes
+0xFC686039 BLOCKER_BOTTLE_SIMP_07                     16        Yes
+0xFDD5598E TEST_MOVE_TO_SCRIPT_01                     16        Yes
+0xFDD5598F TEST_MOVE_TO_SCRIPT_02                     16        Yes
+0xFDD55990 TEST_MOVE_TO_SCRIPT_03                     16        Yes
+0xFDD6944E FLASHLIGHT_FRWD_COUNT                      16        Yes
+0xFE8611E3 SET_UPDATE_DIST_GROUP                      16        Yes
+0xFF615C18 FLASHLIGHT_UP_CARRY_PROPERTY               16        Yes
+0xFFF2B7A3 WALL1                                      16        Yes
+0xFFF2B7A4 WALL2                                      16        Yes
+
+Checksum Validation
+-------------------
+AssetID     Name                             Packed      UnPacked    Status  
+-------     ----                             ------      --------    ------  
+0x001126CD  AAA                              0x2298553B  0x2298553B  ok      
+0x025CD21C  FLASHLIGHT_MOVE_TO_SIMP_01       0x23AF5C46  0x23AF5C46  ok      
+0x025CD21D  FLASHLIGHT_MOVE_TO_SIMP_02       0x31B6ADAA  0x31B6ADAA  ok      
+0x025CD21E  FLASHLIGHT_MOVE_TO_SIMP_03       0xB4236660  0xB4236660  ok      
+0x025CD21F  FLASHLIGHT_MOVE_TO_SIMP_04       0xA63A978C  0xA63A978C  ok      
+0x040CBEC6  HIDE_PROPERTY_01                 0x97B4C41D  0x97B4C41D  ok      
+0x059A47DE  FLASHLIGHT_FRWD_STOP_RIGHT_COND  0x1F0600D2  0x1F0600D2  ok      
+0x06AE71C3  SCENE_PREPARE_DISP_01            0xF8B81A5F  0xF8B81A5F  ok      
+0x06AE71C4  SCENE_PREPARE_DISP_02            0xBFDE2641  0xBFDE2641  ok      
+0x08DCAFA2  SET_UPDATE_DIST_DUMMY_PLAT       0xDA3BE5B8  0xDA3BE5B8  ok      
+0x09946CF3  pl_lightkit                      0xC9AAA01A  0xC9AAA01A  ok      
+0x0B57A120  TTTT                             0x3FC7CB28  0x3FC7CB28  ok      
+0x0CAE4952  FLASHLIGHT_FRWD_STOP_UP_COND     0x784EDD16  0x784EDD16  ok      
+0x0D067B6C  R0X_NPC_NAV_GROUP_01             0xD1B1CAF5  0xD1B1CAF5  ok      
+0x0E801108  FOOT_METL_SGRP                   0x442408EF  0x442408EF  ok      
+0x0F9F44F9  BLOCKER_BOTTLE_01                0x7701C887  0x7701C887  ok      
+0x0F9F44FA  BLOCKER_BOTTLE_02                0x7B3C9A2B  0x7B3C9A2B  ok      
+0x0F9F44FB  BLOCKER_BOTTLE_03                0xE6268A99  0xE6268A99  ok      
+0x0F9F44FC  BLOCKER_BOTTLE_04                0x97F1A193  0x97F1A193  ok      
+0x0F9F44FD  BLOCKER_BOTTLE_05                0x0AEBB121  0x0AEBB121  ok      
+0x0F9F44FE  BLOCKER_BOTTLE_06                0x5DB303A0  0x5DB303A0  ok      
+0x0F9F44FF  BLOCKER_BOTTLE_07                0xC0A91312  0xC0A91312  ok      
+0x103E239A  RAMP_01                          0xA7E54694  0xA7E54694  ok      
+0x103E239B  RAMP_02                          0xFEC26C5B  0xFEC26C5B  ok      
+0x103E239C  RAMP_03                          0x0DC26BBA  0x0DC26BBA  ok      
+0x103E239D  RAMP_04                          0x3B6287FC  0x3B6287FC  ok      
+0x103E239E  RAMP_05                          0x8FBD041D  0x8FBD041D  ok      
+0x103E239F  RAMP_06                          0x232807E1  0x232807E1  ok      
+0x128DE65B  FLASHLIGHT_UP_CONTROLLER         0x7E56A3CC  0x7E56A3CC  ok      
+0x1328F0F9  FLASHLIGHT_FWRD_TRIG_01          0x819BCE18  0x819BCE18  ok      
+0x1328F0FA  FLASHLIGHT_FWRD_TRIG_02          0x19D79BB0  0x19D79BB0  ok      
+0x1328F0FB  FLASHLIGHT_FWRD_TRIG_03          0x3BC2A4BA  0x3BC2A4BA  ok      
+0x1328F0FC  FLASHLIGHT_FWRD_TRIG_04          0x8F02B724  0x8F02B724  ok      
+0x1328F0FD  FLASHLIGHT_FWRD_TRIG_05          0x667EBB17  0x667EBB17  ok      
+0x1328F0FE  FLASHLIGHT_FWRD_TRIG_06          0x7396BC71  0x7396BC71  ok      
+0x1328F0FF  FLASHLIGHT_FWRD_TRIG_07          0xD6F74D39  0xD6F74D39  ok      
+0x1328F100  FLASHLIGHT_FWRD_TRIG_08          0x44CC37A0  0x44CC37A0  ok      
+0x1328F101  FLASHLIGHT_FWRD_TRIG_09          0xA012467D  0xA012467D  ok      
+0x1328F17B  FLASHLIGHT_FWRD_TRIG_10          0x60F903EC  0x60F903EC  ok      
+0x1328F17C  FLASHLIGHT_FWRD_TRIG_11          0xCCB4B7FE  0xCCB4B7FE  ok      
+0x1491D381  LINGUINI_ATTACK_PLAT_02          0xE097DA7A  0xE097DA7A  ok      
+0x155F6C45  FLASHLIGHT_FRWD_STOP_RIGHT_COND  0xBF559B48  0xBF559B48  ok      
+0x169C1B40  TL60_TELEPORT_SIMP_01            0xD3FA3E93  0xD3FA3E93  ok      
+0x169C1B41  TL60_TELEPORT_SIMP_02            0x274D6630  0x274D6630  ok      
+0x175F7F3B  ATTRACT_CARRY_01                 0x498F16AB  0x498F16AB  ok      
+0x1B888FB3  GLIDE_PROPERTY                   0x6B3F7A80  0x6B3F7A80  ok      
+0x1C1193B4  FLASHLIGHT_UP_TARGET_SIMP        0x2842AFB2  0x2842AFB2  ok      
+0x23DB29B3  GLIDE_CARRY_01                   0xF4E6C5CC  0xF4E6C5CC  ok      
+0x2AC3D1F0  THIEF_AVOID_CUBE_SIMP_01         0x0F20D419  0x0F20D419  ok      
+0x2AC3D1F1  THIEF_AVOID_CUBE_SIMP_02         0xF24B2889  0xF24B2889  ok      
+0x2AC3D1F2  THIEF_AVOID_CUBE_SIMP_03         0x83CEEB25  0x83CEEB25  ok      
+0x2AC3D1F3  THIEF_AVOID_CUBE_SIMP_04         0xE168EE59  0xE168EE59  ok      
+0x2AC3D1F4  THIEF_AVOID_CUBE_SIMP_05         0x1AF5EFDD  0x1AF5EFDD  ok      
+0x2B73158A  LASER1                           0x4B55E428  0x4B55E428  ok      
+0x2B73158B  LASER2                           0x825C4324  0x825C4324  ok      
+0x2B73158C  LASER3                           0x882E4A00  0x882E4A00  ok      
+0x2B73158D  LASER4                           0x8638B31C  0x8638B31C  ok      
+0x2B73158E  LASER5                           0x62305EC1  0x62305EC1  ok      
+0x2B73158F  LASER6                           0xC41D71D7  0xC41D71D7  ok      
+0x2B731590  LASER7                           0xDE2A66C9  0xDE2A66C9  ok      
+0x2B731591  LASER8                           0x36595B3D  0x36595B3D  ok      
+0x2B731592  LASER9                           0x3B0BC827  0x3B0BC827  ok      
+0x2B940418  LINGUINI_DETECTOR_01             0x23120818  0x23120818  ok      
+0x2E452247  FLASHLIGHT_FRWD_STOP_DOWN_COND   0x19D5B343  0x19D5B343  ok      
+0x32133A2A  FLASHLIGHT_FRWD_STOP_LEFT_COND   0x44966687  0x44966687  ok      
+0x396EFFB5  FLY_PROPERTY                     0x2DC11E0F  0x2DC11E0F  ok      
+0x39A6D758  TEXT_SWARM_SCRIPT_01             0x03C3AED3  0x03C3AED3  ok      
+0x3A1FF0AA  dishpile_md_a_kd.MINF            0xBFD634FE  0xBFD634FE  ok      
+0x3A6F48BF  FOOT_ROCK_SGRP                   0x04572EFB  0x04572EFB  ok      
+0x3BE405CE  LASER10                          0x50ADD3A7  0x50ADD3A7  ok      
+0x3BE405CF  LASER11                          0x177E99A7  0x177E99A7  ok      
+0x3BE405D0  LASER12                          0x97E00D3F  0x97E00D3F  ok      
+0x3BE405D1  LASER13                          0x99F6F423  0x99F6F423  ok      
+0x3BE405D2  LASER14                          0x84D83570  0x84D83570  ok      
+0x3BE405D3  LASER15                          0x4DD1927C  0x4DD1927C  ok      
+0x3C0AB25A  FLASHLIGHT_FRWD_TARGET_SIMP      0xF0EF9C39  0xF0EF9C39  ok      
+0x40492A91  VERT WALL                        0x5B2944C7  0x5B2944C7  ok      
+0x43D1843A  linguini_npc_bind.ATBL           0x8B04FEC4  0x8B04FEC4  ok      
+0x456A4C39  linguini_npc_bind.MINF           0xEC22C239  0xEC22C239  ok      
+0x48930017  CURVE_CAMT_01                    0x11FB5802  0x11FB5802  ok      
+0x4A43861C  SIMP LASER VERTTGT0              0x66D48AD4  0x66D48AD4  ok      
+0x4A43861D  SIMP LASER VERTTGT1              0x454661AE  0x454661AE  ok      
+0x4A43861E  SIMP LASER VERTTGT2              0x526D4CEE  0x526D4CEE  ok      
+0x4A43861F  SIMP LASER VERTTGT3              0x5E820970  0x5E820970  ok      
+0x4A438620  SIMP LASER VERTTGT4              0xF1630895  0xF1630895  ok      
+0x4A438621  SIMP LASER VERTTGT5              0x85227197  0x85227197  ok      
+0x4A5B18E4  ENEMY_AREA_TEXT_01               0x2E1A5B41  0x2E1A5B41  ok      
+0x4B2DFB19  Destroy_obj_metal_10_0__         0xBD194CA2  0xBD194CA2  ok      
+0x4B2E3E22  Destroy_obj_metal_10_1__         0x952226F0  0x952226F0  ok      
+0x4BEF5009  RAT_ON_BALL_PROPERTY_01          0xAE7DF2D5  0xAE7DF2D5  ok      
+0x4CFC4A05  JSPDATA                          0xD2C0D400  0xD2C0D400  ok      
+0x4D6CA03D  FLASHLIGHT_FRWD_CONTROLLER       0x859FE0F2  0x859FE0F2  ok      
+0x5770CACF  TEST_SWARM                       0xF5B705C0  0xF5B705C0  ok      
+0x583AAD6C  CURVEC_01                        0xB9770623  0xB9770623  ok      
+0x590B281D  thief_bind.ATBL                  0xEF109CF0  0xEF109CF0  ok      
+0x59B79645  FLASHLIGHT_LIGHT_GROUP           0x563CD69E  0x563CD69E  ok      
+0x59F89E4B  CURVEP_01                        0xABD6EA2F  0xABD6EA2F  ok      
+0x5AA3F01C  thief_bind.MINF                  0x98F3FFED  0x98F3FFED  ok      
+0x5B7AD89A  FLASHLIGHT_FRWD_CARRY_PROPERTY   0xDD0F99A8  0xDD0F99A8  ok      
+0x5CB21514  FLASHLIGHT_FRWD_STOP_DOWN_COND_  0x4C64A997  0x4C64A997  ok      
+0x5D7C34F8  JETPACK_GLIDE_CARRY_01           0x3F5DC8BE  0x3F5DC8BE  ok      
+0x5ED55C4B  LINGUINI_MP_01                   0x69E7311C  0x69E7311C  ok      
+0x5ED55C4C  LINGUINI_MP_02                   0xCD581D0B  0xCD581D0B  ok      
+0x5F720187  OBJECT_CARRY_PROPERTY_01         0x4D46DEF7  0x4D46DEF7  ok      
+0x61EA5770  TEST_SCRIPT                      0x2D4871D7  0x2D4871D7  ok      
+0x629B67AA  ENABLE CAM TWEAK                 0xF13CBC48  0xF13CBC48  ok      
+0x6442190E  R0X_NPC_MOVE_MP_01               0x99CD871E  0x99CD871E  ok      
+0x6442190F  R0X_NPC_MOVE_MP_02               0x4F2204A6  0x4F2204A6  ok      
+0x64421910  R0X_NPC_MOVE_MP_03               0x12B95777  0x12B95777  ok      
+0x64421911  R0X_NPC_MOVE_MP_04               0x1D6C7F65  0x1D6C7F65  ok      
+0x64421912  R0X_NPC_MOVE_MP_05               0x775BB56C  0x775BB56C  ok      
+0x64421913  R0X_NPC_MOVE_MP_06               0xD3E01E0E  0xD3E01E0E  ok      
+0x64421914  R0X_NPC_MOVE_MP_07               0x3630BFED  0x3630BFED  ok      
+0x64421915  R0X_NPC_MOVE_MP_08               0x818F6253  0x818F6253  ok      
+0x64421916  R0X_NPC_MOVE_MP_09               0x385AFB92  0x385AFB92  ok      
+0x64421990  R0X_NPC_MOVE_MP_10               0xF33EB204  0xF33EB204  ok      
+0x64421991  R0X_NPC_MOVE_MP_11               0xB0450D4D  0xB0450D4D  ok      
+0x64421992  R0X_NPC_MOVE_MP_12               0x9505AA54  0x9505AA54  ok      
+0x649EFD2E  DOOR_MECH_01                     0x3C566274  0x3C566274  ok      
+0x649EFD30  DOOR_MECH_03                     0x52E62114  0x52E62114  ok      
+0x649EFD31  DOOR_MECH_04                     0xFB997C56  0xFB997C56  ok      
+0x6507CCEA  TL60_PORTAL_TRIG_01              0x06662AA3  0x06662AA3  ok      
+0x6507CCEB  TL60_PORTAL_TRIG_02              0xE0E78CD2  0xE0E78CD2  ok      
+0x6507CCEC  TL60_PORTAL_TRIG_03              0x71671873  0x71671873  ok      
+0x6507CCED  TL60_PORTAL_TRIG_04              0x4A7253B9  0x4A7253B9  ok      
+0x655FBC6C  FLASHLIGHT_UP_ATTACH_SIMP        0x2FE69436  0x2FE69436  ok      
+0x6CB28476  wine_bottle_kd.MINF              0xB4DFC91D  0xB4DFC91D  ok      
+0x6DB2D078  CAM_CURVE_00                     0xFC3E84A9  0xFC3E84A9  ok      
+0x6DB2D079  CAM_CURVE_01                     0xB8D9F1D9  0xB8D9F1D9  ok      
+0x6FB082D1  ATTRACT_PROPERTY_01              0x0E759253  0x0E759253  ok      
+0x707FAEC5  FLASHLIGHT_UP_SPOTLIGHT          0xB05650DE  0xB05650DE  ok      
+0x720BDA29  cube_1x1x1.MINF                  0x0AA2D0F1  0x0AA2D0F1  ok      
+0x72172518  CAM_TRIG_01                      0x27AA7B7D  0x27AA7B7D  ok      
+0x72879DD3  FLASHLIGHT_DRIVE_CONNECTOR       0x7703BA6B  0x7703BA6B  ok      
+0x72999E7D  _MEASURE_MP_01                   0x56E3416B  0x56E3416B  ok      
+0x72999E7E  _MEASURE_MP_02                   0x026F870D  0x026F870D  ok      
+0x72999E7F  _MEASURE_MP_03                   0x7A7A9570  0x7A7A9570  ok      
+0x72999E80  _MEASURE_MP_04                   0xA127A113  0xA127A113  ok      
+0x72999E81  _MEASURE_MP_05                   0x2B31C8DC  0x2B31C8DC  ok      
+0x72999E82  _MEASURE_MP_06                   0x8DFF2C77  0x8DFF2C77  ok      
+0x72999E83  _MEASURE_MP_07                   0x267E1E87  0x267E1E87  ok      
+0x72999E84  _MEASURE_MP_08                   0x66648CA1  0x66648CA1  ok      
+0x75038D86  RAMP_SIMP_01                     0xAED1FBA8  0xAED1FBA8  ok      
+0x75038D87  RAMP_SIMP_02                     0xB76B73C5  0xB76B73C5  ok      
+0x75038D88  RAMP_SIMP_03                     0x2AD0C04B  0x2AD0C04B  ok      
+0x75038D89  RAMP_SIMP_04                     0x17FCA710  0x17FCA710  ok      
+0x75038D8A  RAMP_SIMP_05                     0xE3F99D85  0xE3F99D85  ok      
+0x788795E5  LASER SRC0                       0x965E0E6B  0x965E0E6B  ok      
+0x79F7FEF2  JSPDATAGROUP                     0x28AF7B59  0x28AF7B59  ok      
+0x7B8ADDD9  FLASHLIGHT_FRWD_TOGGLE_CONDITIO  0xBFBC1A40  0xBFBC1A40  ok      
+0x7C30518F  MID PLAT                         0x67118E61  0x67118E61  ok      
+0x7D315FA7  FLASHLIGHT_FRWD_STOP_UP_COUNT    0xD7408FD4  0xD7408FD4  ok      
+0x7D38C271  FOOT_DIRT_SGRP                   0x09219670  0x09219670  ok      
+0x7D692963  FLASHLIGHT_FRWD_SWITCH_VALUE_CO  0xB4D09BCB  0xB4D09BCB  ok      
+0x7F64D4C2  MEASURE_CURVE_01                 0xC748470F  0xC748470F  ok      
+0x7F64D4C3  MEASURE_CURVE_02                 0x1C388BD1  0x1C388BD1  ok      
+0x84176EF7  DISABLE CAM TWEAK                0xDF1D11E4  0xDF1D11E4  ok      
+0x8558DB12  FLASHLIGHT_FRWD_ATTACH_SIMP      0xADDE3973  0xADDE3973  ok      
+0x86C15FEB  R0X_NPC_NAV_WALL_01              0x4F32A440  0x4F32A440  ok      
+0x87E718B1  STARTCAM                         0xBDFD4F91  0xBDFD4F91  ok      
+0x8875B2E1  jar_olive_kd.MINF                0x43FC7D81  0x43FC7D81  ok      
+0x88F57CEA  HIDE_CARRY_01                    0x4ACA2BD4  0x4ACA2BD4  ok      
+0x88F57CEB  HIDE_CARRY_02                    0xEB35F690  0xEB35F690  ok      
+0x88F57CEC  HIDE_CARRY_03                    0x751AE322  0x751AE322  ok      
+0x88F57CED  HIDE_CARRY_04                    0xDCB8404B  0xDCB8404B  ok      
+0x8C677520  PROPERTY_SWIPE_01                0xB36B8A73  0xB36B8A73  ok      
+0x8C8278A6  ELEVATOR                         0xA1615056  0xA1615056  ok      
+0x913DA7B8  HORIZONTAL_GROUP                 0xFCE8204F  0xFCE8204F  ok      
+0x916530C0  Glass_break_22_0__               0x9A61D5F7  0x9A61D5F7  ok      
+0x92256C35  light_kit_raz                    0x0E995EFE  0x0E995EFE  ok      
+0x930F7747  FLASHLIGHT_UP_TOGGLE_CONDITION   0x34CD1831  0x34CD1831  ok      
+0x94AA44B4  FLASHLIGHT_UP_CARRY              0xE4AF732D  0xE4AF732D  ok      
+0x95FFEBCD  CAMTWEAK                         0x4B586EA4  0x4B586EA4  ok      
+0x968B4A38  FLASHLIGHT_UP_COUNT              0x3617DDB7  0x3617DDB7  ok      
+0x9D94411D  FLASHLIGHT_UP_SWITCH_VALUE_CONT  0x4B6C81B1  0x4B6C81B1  ok      
+0x9FD89E2F  FLASHLIGHT_FRWD_STOP_LEFT_COUNT  0x4A88DD64  0x4A88DD64  ok      
+0xA303DCFE  TEST_MOVE_TO_MP_01               0x4CF11946  0x4CF11946  ok      
+0xA303DCFF  TEST_MOVE_TO_MP_02               0xD2E7C5F7  0xD2E7C5F7  ok      
+0xA303DD00  TEST_MOVE_TO_MP_03               0xBF55DC25  0xBF55DC25  ok      
+0xA621D0B2  FLASHLIGHT_FRWD_BACKLIGHT_ATTAC  0xEB44F1C5  0xEB44F1C5  ok      
+0xA622430D  VERTICAL_TRIG_MECH_01            0xC38C4426  0xC38C4426  ok      
+0xA622430E  VERTICAL_TRIG_MECH_02            0x51294BC9  0x51294BC9  ok      
+0xA622430F  VERTICAL_TRIG_MECH_03            0xF5DBFEEF  0xF5DBFEEF  ok      
+0xA6224310  VERTICAL_TRIG_MECH_04            0xA8AD0CB5  0xA8AD0CB5  ok      
+0xA6224311  VERTICAL_TRIG_MECH_05            0x029DD01A  0x029DD01A  ok      
+0xA6224312  VERTICAL_TRIG_MECH_06            0xAB31BF2C  0xAB31BF2C  ok      
+0xA6224313  VERTICAL_TRIG_MECH_07            0x202AA928  0x202AA928  ok      
+0xA6224314  VERTICAL_TRIG_MECH_08            0x051EBB8B  0x051EBB8B  ok      
+0xA6224315  VERTICAL_TRIG_MECH_09            0x014ED9B5  0x014ED9B5  ok      
+0xA622438F  VERTICAL_TRIG_MECH_10            0x7D01F7BE  0x7D01F7BE  ok      
+0xA6224390  VERTICAL_TRIG_MECH_11            0x6D18DF6E  0x6D18DF6E  ok      
+0xAD626506  FLASHLIGHT_FRWD_STOP_DOWN_COUNT  0x1450236F  0x1450236F  ok      
+0xAEF8F2DE  SWIPE_CARRY_01                   0x826FAADA  0x826FAADA  ok      
+0xB326D65A  FLASHLIGHT_FRWD_CAMERA_TARGET_S  0xD7DCCDD1  0xD7DCCDD1  ok      
+0xB62C04F2  FLASHLIGHT_FRWD_BACKLIGHT_01     0x52097F5C  0x52097F5C  ok      
+0xB7A3FB16  SIMP LASER DEST0                 0x99E2D649  0x99E2D649  ok      
+0xB7A3FB17  SIMP LASER DEST1                 0x185F41F1  0x185F41F1  ok      
+0xB7A3FB18  SIMP LASER DEST2                 0xD57C8EA7  0xD57C8EA7  ok      
+0xB7A3FB19  SIMP LASER DEST3                 0xC5DF4203  0xC5DF4203  ok      
+0xB7A3FB1A  SIMP LASER DEST4                 0x788E2A76  0x788E2A76  ok      
+0xB7A3FB1B  SIMP LASER DEST5                 0x4336D4A4  0x4336D4A4  ok      
+0xB7A3FB1C  SIMP LASER DEST6                 0x2DF6D55D  0x2DF6D55D  ok      
+0xB7A3FB1D  SIMP LASER DEST7                 0xB1E02460  0xB1E02460  ok      
+0xB7A3FB1E  SIMP LASER DEST8                 0x0CB14C15  0x0CB14C15  ok      
+0xB7A3FB1F  SIMP LASER DEST9                 0x1C1280B1  0x1C1280B1  ok      
+0xB9D1ED6F  FLASHLIGHT_FRWD_LIGHT_01         0x10E4B5F2  0x10E4B5F2  ok      
+0xB9D1ED70  FLASHLIGHT_FRWD_LIGHT_02         0x07BD703B  0x07BD703B  ok      
+0xB9D1ED71  FLASHLIGHT_FRWD_LIGHT_03         0xD16F4554  0xD16F4554  ok      
+0xB9D1ED72  FLASHLIGHT_FRWD_LIGHT_04         0x6457D0DE  0x6457D0DE  ok      
+0xB9D1ED73  FLASHLIGHT_FRWD_LIGHT_05         0x0364E403  0x0364E403  ok      
+0xB9D1ED74  FLASHLIGHT_FRWD_LIGHT_06         0xAF8D783F  0xAF8D783F  ok      
+0xB9D1ED75  FLASHLIGHT_FRWD_LIGHT_07         0x41332DF7  0x41332DF7  ok      
+0xB9D1ED76  FLASHLIGHT_FRWD_LIGHT_08         0x620CA095  0x620CA095  ok      
+0xB9D1ED77  FLASHLIGHT_FRWD_LIGHT_09         0xE40C05BB  0xE40C05BB  ok      
+0xB9D1EDF1  FLASHLIGHT_FRWD_LIGHT_10         0x2C56F717  0x2C56F717  ok      
+0xB9D1EDF2  FLASHLIGHT_FRWD_LIGHT_11         0x996E629D  0x996E629D  ok      
+0xBC98D663  RAT_ON_BALL_CARRY_01             0xE9322C76  0xE9322C76  ok      
+0xC0AB583B  SIMP LASER SRC10                 0x1A2A56BC  0x1A2A56BC  ok      
+0xC0AB583C  SIMP LASER SRC11                 0x21CE1C4E  0x21CE1C4E  ok      
+0xC0AB583D  SIMP LASER SRC12                 0xF557C0FD  0xF557C0FD  ok      
+0xC0AB583E  SIMP LASER SRC13                 0x8C3CB89F  0x8C3CB89F  ok      
+0xC0AB583F  SIMP LASER SRC14                 0x58A5642C  0x58A5642C  ok      
+0xC673B768  REPEL_CARRY_01                   0xA14EFA32  0xA14EFA32  ok      
+0xC7EA62C7  TL60_PORTAL_01                   0xB38CC8C0  0xB38CC8C0  ok      
+0xC84AC490  PLAYER_START                     0xA96A4111  0xA96A4111  ok      
+0xC88299B2  FLASHLIGHT_FRWD_CAMT_01          0x704E9BB4  0x704E9BB4  ok      
+0xCEBFE269  FOLLOW_CAMT_01                   0xEE41FC3B  0xEE41FC3B  ok      
+0xD04B17E2  BOMB_CARRY                       0x5D6C94C9  0x5D6C94C9  ok      
+0xD19301DE  MEASURE_RAZ_01                   0x395B689F  0x395B689F  ok      
+0xD19301DF  MEASURE_RAZ_02                   0xB7720B01  0xB7720B01  ok      
+0xD19301E0  MEASURE_RAZ_03                   0x279CC3B1  0x279CC3B1  ok      
+0xD19301E1  MEASURE_RAZ_04                   0xE9536767  0xE9536767  ok      
+0xD19301E2  MEASURE_RAZ_05                   0xB2B95DC1  0xB2B95DC1  ok      
+0xD19301E3  MEASURE_RAZ_06                   0xA0077A3E  0xA0077A3E  ok      
+0xD19301E4  MEASURE_RAZ_07                   0x0ED3D252  0x0ED3D252  ok      
+0xD19301E5  MEASURE_RAZ_08                   0x9D52590A  0x9D52590A  ok      
+0xD324E1F0  ENVIRONMENT_WIDGET               0xD0B0E96F  0xD0B0E96F  ok      
+0xD3CFD285  FLASHLIGHT_FRWD_STOP_LEFT_COND_  0xBC355B21  0xBC355B21  ok      
+0xD4BB8D9F  FOOT_WD_SGRP                     0xEB0FE994  0xEB0FE994  ok      
+0xD69107BD  FLASHLIGHT_FRWD_STOP_UP_COND_00  0xD15E1210  0xD15E1210  ok      
+0xDB0DF36A  FLASHLIGHT_CAMT_01               0xA16EE055  0xA16EE055  ok      
+0xDD40CDBE  LING_LOOP_ANIM_LIST_01           0x9B2DC8B8  0x9B2DC8B8  ok      
+0xDFC312F8  LINGUINI_SHELF_SIMP_01           0x61FAE4BB  0x61FAE4BB  ok      
+0xDFC312F9  LINGUINI_SHELF_SIMP_02           0xE1B4E2F5  0xE1B4E2F5  ok      
+0xDFC312FA  LINGUINI_SHELF_SIMP_03           0x65A7F590  0x65A7F590  ok      
+0xDFC312FB  LINGUINI_SHELF_SIMP_04           0xE5E9F3DE  0xE5E9F3DE  ok      
+0xDFC312FC  LINGUINI_SHELF_SIMP_05           0x073240EC  0x073240EC  ok      
+0xDFC312FD  LINGUINI_SHELF_SIMP_06           0x39016E2D  0x39016E2D  ok      
+0xDFC312FE  LINGUINI_SHELF_SIMP_07           0x840741F1  0x840741F1  ok      
+0xDFC312FF  LINGUINI_SHELF_SIMP_08           0x7677A33F  0x7677A33F  ok      
+0xE0296954  HORIZONTAL_MECH_01               0x66485B32  0x66485B32  ok      
+0xE357F901  FLASHLIGHT_DRIVE_PLAT            0x02793E1C  0x02793E1C  ok      
+0xEA1BC3BB  FLASHLIGHT_FRWD_SPOTLIGHT        0xA4A2704D  0xA4A2704D  ok      
+0xECCFEF8A  HORIZONTAL_PLAT                  0xACEF592D  0xACEF592D  ok      
+0xEDFFE002  FLASHLIGHT_FRWD_CAM_01           0x69F97508  0x69F97508  ok      
+0xEFD64200  FLASHLIGHT_FRWD_STOP_RIGHT_COUN  0x84F265A8  0x84F265A8  ok      
+0xF24DB329  CYLINDER_4X4_01                  0x6736B2A6  0x6736B2A6  ok      
+0xF34EED41  temp_en_03_bind.ATBL             0xB4C73834  0xB4C73834  ok      
+0xF39A89BF  SIMP LASER VERT0                 0x54B9D122  0x54B9D122  ok      
+0xF39A89C0  SIMP LASER VERT1                 0xBBBBD518  0xBBBBD518  ok      
+0xF39A89C1  SIMP LASER VERT2                 0xC5584C9E  0xC5584C9E  ok      
+0xF39A89C2  SIMP LASER VERT3                 0x0A68AD4A  0x0A68AD4A  ok      
+0xF39A89C3  SIMP LASER VERT4                 0x342E17AD  0x342E17AD  ok      
+0xF39A89C4  SIMP LASER VERT5                 0xFA36B3E5  0xFA36B3E5  ok      
+0xF4E7B540  temp_en_03_bind.MINF             0x89C9B546  0x89C9B546  ok      
+0xF74F65BF  LOOK DOWN                        0x57B0B058  0x57B0B058  ok      
+0xF7B323D8  SIMP LASER SRC0                  0x7F00F153  0x7F00F153  ok      
+0xF7B323D9  SIMP LASER SRC1                  0xFEBD66EB  0xFEBD66EB  ok      
+0xF7B323DA  SIMP LASER SRC2                  0x43EC0E9E  0x43EC0E9E  ok      
+0xF7B323DB  SIMP LASER SRC3                  0x534FC23A  0x534FC23A  ok      
+0xF7B323DC  SIMP LASER SRC4                  0x3D8FC3C3  0x3D8FC3C3  ok      
+0xF7B323DD  SIMP LASER SRC5                  0x98E7C2DD  0x98E7C2DD  ok      
+0xF7B323DE  SIMP LASER SRC6                  0x25B6AAA8  0x25B6AAA8  ok      
+0xF7B323DF  SIMP LASER SRC7                  0xB9A05B95  0xB9A05B95  ok      
+0xF7B323E0  SIMP LASER SRC8                  0xB18815F8  0xB18815F8  ok      
+0xF7B323E1  SIMP LASER SRC9                  0xA12BD95C  0xA12BD95C  ok      
+0xF89A00A8  FLAHSLIGHT_MOVE_TO_PLAT_01       0xB36C62E6  0xB36C62E6  ok      
+0xF8A18F70  LASER SOURCE0                    0x2A4581B2  0x2A4581B2  ok      
+0xF8E97CF5  SIMP LASER DEST10                0xFF2EFD43  0xFF2EFD43  ok      
+0xF8E97CF6  SIMP LASER DEST11                0x175BDE3D  0x175BDE3D  ok      
+0xF8E97CF7  SIMP LASER DEST12                0xC3C2028E  0xC3C2028E  ok      
+0xF8E97CF8  SIMP LASER DEST13                0xCADBDDCF  0xCADBDDCF  ok      
+0xF8E97CF9  SIMP LASER DEST14                0x1E42017C  0x1E42017C  ok      
+0xF8E97CFA  SIMP LASER DEST15                0xAB6FBE45  0xAB6FBE45  ok      
+0xF8E97CFB  SIMP LASER DEST16                0x7FF662F6  0x7FF662F6  ok      
+0xF8E97CFC  SIMP LASER DEST17                0x59B94E81  0x59B94E81  ok      
+0xF8E97CFD  SIMP LASER DEST18                0x8D209232  0x8D209232  ok      
+0xF8E97CFE  SIMP LASER DEST19                0xF44BEA50  0xF44BEA50  ok      
+0xF9463BB0  TOTL60_PTR_01                    0x42A6B2B4  0x42A6B2B4  ok      
+0xFA51E3A6  VERTICAL_GROUP                   0x96C3DD02  0x96C3DD02  ok      
+0xFBCE0F10  REPEL_PROPERTY_01                0xDC9062CD  0xDC9062CD  ok      
+0xFBF58ECA  FLASHLIGHT_FRWD_CARRY            0xFDD670B2  0xFDD670B2  ok      
+0xFC686033  BLOCKER_BOTTLE_SIMP_01           0x9FE5320F  0x9FE5320F  ok      
+0xFC686034  BLOCKER_BOTTLE_SIMP_02           0xFE23341C  0xFE23341C  ok      
+0xFC686035  BLOCKER_BOTTLE_SIMP_03           0x7579DD24  0x7579DD24  ok      
+0xFC686036  BLOCKER_BOTTLE_SIMP_04           0x69B6F250  0x69B6F250  ok      
+0xFC686037  BLOCKER_BOTTLE_SIMP_05           0x396D032B  0x396D032B  ok      
+0xFC686038  BLOCKER_BOTTLE_SIMP_06           0xF6331441  0xF6331441  ok      
+0xFC686039  BLOCKER_BOTTLE_SIMP_07           0x66C60559  0x66C60559  ok      
+0xFDD5598E  TEST_MOVE_TO_SCRIPT_01           0x51E8F735  0x51E8F735  ok      
+0xFDD5598F  TEST_MOVE_TO_SCRIPT_02           0xE8768508  0xE8768508  ok      
+0xFDD55990  TEST_MOVE_TO_SCRIPT_03           0x3F52B806  0x3F52B806  ok      
+0xFDD6944E  FLASHLIGHT_FRWD_COUNT            0xE78A633C  0xE78A633C  ok      
+0xFE8611E3  SET_UPDATE_DIST_GROUP            0xC904B2B7  0xC904B2B7  ok      
+0xFF615C18  FLASHLIGHT_UP_CARRY_PROPERTY     0x133338F7  0x133338F7  ok      
+0xFFF2B7A3  WALL1                            0x86A38AB1  0x86A38AB1  ok      
+0xFFF2B7A4  WALL2                            0x5CCA066D  0x5CCA066D  ok      
+
+
+------MISSING FROM LODSPEC------
+
+
+------MISSING FROM PIPESPEC------
+door_size
+cube_1x1x1
+pu_attract
+pu_repel
+en_swarm_fly
+thief_bind
+cylinder_4x4x4
+wine_bottle_kd
+wine_bottle_shrap_a_kd
+wine_bottle_shrap_b_kd
+wine_bottle_shrap_c_kd
+dishpile_md_a_kd
+dishpile_md_shrap_a_kd
+dishpile_md_shrap_b_kd
+dishpile_md_shrap_c_kd
+jar_olive_kd
+jar_olive_shrap_a_kd
+jar_olive_shrap_b_kd
+jar_olive_shrap_c_kd
+jar_olive_shrap_d_kd
+temp_en_03_bind
+wire_ring_rd
+wine_bottle_rs
+Remy_Stick_object
+prop_Remy_spoon
+linguini_npc_bind
+plat_8x25x_5
+plat_20x80x_5
+cube_3x3x3
+platform_8x12xp5
+ball_mg
+ball_C_mg
+ball_D_mg
+ball_B_mg
+wine_bottle_exploding
+cylinder_1x1x2
+
+
+------UNUSED MODELS------
+pu_attract
+pu_repel
+en_swarm_fly
+thief_bind
+wine_bottle_kd
+dishpile_md_a_kd
+jar_olive_kd
+temp_en_03_bind
+wine_bottle_rs
+Remy_Stick_object
+prop_Remy_spoon
+platform_8x12xp5
+ball_mg
+ball_C_mg
+ball_D_mg
+
+
+------PERSISTENT DATA------
+
+
+#### End of HIP Log Report ####

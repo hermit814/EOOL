@@ -82,7 +82,6 @@ namespace
         zEntEvent(object, eEventKill);
         return 1;
     }
-
     U32 CollideCB(F32& blastRadius, xEnt* thrown, xEnt* hit, const xVec3* point, const xVec3*, F32 damageMultiplier,
                   F32 radiusMultiplier, void*)
     {
@@ -93,8 +92,8 @@ namespace
 #endif
         zHitTarget hitTarget = (zHitTarget)zCombatGetHitTarget(thrown, hit);
 #if RAT
-        sphere_damage(CURPLAYERS[0], *point, blastRadius, THROWN_DAMAGE * damageMultiplier, 0.0f, 0.0f, zHS_THROW,
-                      zHT_GENERAL);
+        sphere_damage(CURPLAYERS[0], *point, blastRadius, THROWN_DAMAGE * damageMultiplier, 0.0f,
+                      0.0f, zHS_THROW, zHT_GENERAL);
 #else
         sphere_damage(CURPLAYERS.GetMrI(), *point, blastRadius, THROWN_DAMAGE * damageMultiplier, 1.0f, 0.0f, zHS_THROW,
                       hitTarget);
@@ -154,7 +153,6 @@ namespace
                 innerModel->Alpha = 1.0f;
                 innerModel->Scale.assign(0.0f);
             }
-
             xModelBucket_Add(innerModel, false);
 
             xEntBoulder_Render(this);
@@ -182,10 +180,8 @@ namespace
     void zNPCProjectileFrozen::SceneSetup()
     {
         meltedPoolCurve.reset(6, meltedPoolCurveNodes, ARRAY_LENGTH(meltedPoolCurveNodes));
-
 #if DEBUG || RELEASE
         meltedPoolCurve.add_tweaks("Player|Frozone|Freeze|Projectile|Effect|Melted Pool|Curve|", (const char**)xDecal::animix_labels);
-
         const char* prefix = "Player|Frozone|Freeze|Projectile|Effect|Melted Pool|";
         xAUTOTWEAK_VAR(prefix, DECAL_LIFETIME, 0.0f, 1000.0f, NULL, NULL, 0, true);
         xAUTOTWEAK_VAR(prefix, DECAL_SIZE, 0.0f, 1000.0f, NULL, NULL, 0, true);
@@ -194,14 +190,12 @@ namespace
         xAUTOTWEAK_VAR(prefix, FROZEN_LIFETIME, 0.0f, 1000.0f, NULL, NULL, 0, true);
         snowConfig.AddTweaks("Player|Frozone|Freeze|Projectile|Effect|Snow|");
 #endif
-
         zEnv* zen = globals.sceneCur->zen;
         xEnvAsset* easset = zen->easset;
 
         if (easset->objectLightKit) {
             envLightKit = (xLightKit*)xSTFindAsset(easset->objectLightKit);
         }
-
         for (S32 i = 0; i < ezNPCProjectileFrozenType_Count; i++) {
             assets[i].shrapnel = (zShrapnelAsset*)xSTFindAsset(assets[i].shrapnelID);
             assets[i].innerModelFile = xModelFindAtomic(assets[i].innerModelID);
@@ -218,7 +212,6 @@ namespace
             assets[i].entAsset.scale.assign(1.0f);
             assets[i].entAsset.seeThru = 1.0f;
             assets[i].entAsset.modelInfoID = assets[i].outerModelID;
-
             assets[i].boulderAsset.gravity = 10.0f;
             assets[i].boulderAsset.mass = 1.0f;
             assets[i].boulderAsset.bounce = 0.3f;
@@ -235,14 +228,12 @@ namespace
             assets[i].boulderAsset.maxSoundVel = 7.5f;
             assets[i].boulderAsset.fSphereRadius = 1.0f;
             assets[i].boulderAsset.uBoneIndex = 0;
-
             if (!zThrowableSystemModelAddedBeforeSort(assets[i].outerModelID)) {
-                zThrowableSystemRegister(assets[i].outerModelID, HASH_Small, 50.0f, 100.0f, 3.0f, 0.5f, 8.0f * M_PI,
-                                         CollideCB, NULL, DestroyCB, NULL, assets[i].shrapnel, NULL, 0, NULL, NULL);
+                zThrowableSystemRegister(assets[i].outerModelID, HASH_Small, 50.0f, 100.0f, 3.0f,
+                                         0.5f, 8.0f * M_PI, CollideCB, NULL, DestroyCB, NULL, assets[i].shrapnel, NULL, 0, NULL, NULL);
             }
         }
     }
-
     void FrozenEventWrapper(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget,
                             U32 toParamWidgetID)
     {
@@ -302,7 +293,6 @@ namespace
                 zEntEvent(this, eEventKill);
                 return;
             }
-
             xEntBoulder_Update(this, globals.sceneCur, dt);
         }
     }
@@ -321,7 +311,6 @@ namespace
         xEntShow(this);
         timer = GetParticleMeltTime();
         melting = true;
-
         flags |= k_XENT_NO_SHADOW;
         if (assets[type].decalTexture) {
             xDecal::emit_context decalContext;
@@ -343,7 +332,6 @@ namespace
             xDecal::emit(decalContext, mat, k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_ENV);
         }
     }
-
     void zNPCProjectileFrozen::HandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget,
                                            U32 toParamWidgetID)
     {
@@ -365,7 +353,6 @@ namespace
             break;
         }
     }
-
     void zNPCProjectileFrozen::Activate(const xMat4x3& frameMatrix, const xVec3& velocity,
                                         zNPCProjectileFrozenType newType)
     {
@@ -375,7 +362,6 @@ namespace
         } else {
             xEntBoulder_Reset(this, globals.sceneCur);
         }
-
         if (model && innerModel) {
             update = (xEntUpdateCallback)xEntBoulder_Update;
             bupdate = xEntBoulder_BUpdate;
@@ -418,7 +404,6 @@ namespace
                 xIF_SPHERE_VISIBLE(proj->frame->mat.pos.m_RwV3d, proj->bound.sph.r) {
                     continue;
                 }
-
                 return &currentNode->value;
             }
             return NULL;
@@ -451,7 +436,6 @@ namespace
                 }
                 newFrozen->RemoveFromGrid();
             }
-
             if (newFrozen) {
                 newFrozen->Activate(frameMatrix, velocity, type);
             }

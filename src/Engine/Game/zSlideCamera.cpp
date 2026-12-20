@@ -4,6 +4,8 @@
 #include "xEnt.h"
 #include "zAutoTweak.h"
 
+bool SLIDE_CAM = true;
+
 void zSlideCam::create()
 {
     xCam::create();
@@ -51,8 +53,13 @@ static xVec3 SpringDamp(const xVec3& currPos, const xVec3& trgPos, const xVec3& 
     xVec3 disp, velocity;
     F32 forceMag;
 
+#if RAT || ROTU
     disp.Sub(currPos, trgPos);
     velocity.ScaleDiff(prevTrgPos, trgPos, deltaTime);
+#else
+    disp = currPos - trgPos;
+    velocity = (prevTrgPos - trgPos) * deltaTime;
+#endif
     F32 len = xVec3Length(&disp);
     F32 dot = xVec3Dot(&disp, &velocity);
     forceMag = springConst * (springLen - len) + dampConst * (dot / len);
@@ -68,13 +75,13 @@ static xVec3 SpringDamp(const xVec3& currPos, const xVec3& trgPos, const xVec3& 
 void zSlideCam::setCurrTgtPos(const xVec3& pos, const xVec3& up)
 {
     curr_tgt_pos = pos;
-    curr_tgt_pos.AddScale(up, cfg.vertical_offset);
+    xVEC3ADDSCALETO(curr_tgt_pos, up, cfg.vertical_offset);
 }
 
 void zSlideCam::setPrevTgtPos(const xVec3& pos, const xVec3& up)
 {
     prev_tgt_pos = pos;
-    prev_tgt_pos.AddScale(up, cfg.vertical_offset);
+    xVEC3ADDSCALETO(prev_tgt_pos, up, cfg.vertical_offset);
 }
 
 void zSlideCam::update(xScene&, F32 dt)
@@ -90,7 +97,7 @@ void zSlideCam::update(xScene&, F32 dt)
     xVec3 y_axis = { 0.0f, 1.0f, 0.0f };
     mat.up = y_axis;
 
-    mat.at.Sub(prev_tgt_pos, cam_pos);
+    xVEC3SUB(mat.at, prev_tgt_pos, cam_pos);
     xVec3Normalize(&mat.at, &mat.at);
 
     xVec3Cross(&mat.right, &mat.up, &mat.at);

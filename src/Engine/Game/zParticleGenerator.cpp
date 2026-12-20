@@ -16,6 +16,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+// GUESSED NAMES
 #define EXTRA_GENERATORS 128
 #define NUM_HANDLER_SETS 7
 
@@ -34,12 +35,12 @@ void validate_asset(const zParticleAsset& asset, S32 asset_size)
 {
     xASSERT_L(55, asset.type == xStrHash(asset.type_name()));
 
-    xASSERT_FMT_L(58, asset.version == zParticleAsset::VERSION, "%s %s - Wrong version: %d (expected %d).  Get latest and repack.",
-                  asset.type_name(), xSTAssetName((void*)&asset), asset.version, zParticleAsset::VERSION);
+    xASSERT_FMT_L(58, asset.version == zParticleAsset::VERSION,
+                  "%s %s - Wrong version: %d (expected %d).  Get latest and repack.", asset.type_name(), xSTAssetName((void*)&asset), asset.version, zParticleAsset::VERSION);
     S32 expected_asset_size = sizeof(zParticleAsset) + max_system_asset_size + asset.linkCount * sizeof(xLinkAsset);
 
-    xASSERT_FMT_L(63, asset_size == expected_asset_size, "%s %s - Wrong asset size: %d (expected %d).  Get latest and repack.",
-                  asset.type_name(), xSTAssetName((void*)&asset), asset_size, expected_asset_size);
+    xASSERT_FMT_L(63, asset_size == expected_asset_size,
+                  "%s %s - Wrong asset size: %d (expected %d).  Get latest and repack.", asset.type_name(), xSTAssetName((void*)&asset), asset_size, expected_asset_size);
     xASSERT_L(64, asset.type == xStrHash(asset.type_name()));
     xASSERT_L(65, asset.attach_type < asset.MAX_ATTACH);
     xASSERT_L(66, asset.motion_type < asset.MAX_MOTION);
@@ -103,7 +104,6 @@ S32 compare_generator_systems_function(const void* e1, const void* e2)
 void sort_generators()
 {
     qsort(generators, generators_used, sizeof(zParticleGenerator*), compare_generator_systems_function);
-
     zParticleSystem** sys = systems;
     zParticleSystem** end_sys = sys + zParticleAsset::MAX_SYSTEM;
     zParticleGenerator** first_gen = generators;
@@ -144,7 +144,9 @@ void create_generators()
     generators = xMEMNEW(eMemMgrTag_Particle) zParticleGenerator*[max_generators];
 
     zParticleGenerator** gen = generators;
+#if RAT || ROTU
     if (total > 0) {
+#endif
         for (S32 i = 0; i < asses; i++) {
             zParticleAsset* asset = (zParticleAsset*)xSTFindAssetByType('DYNA', i, NULL);
             if (asset->type != type)
@@ -153,8 +155,9 @@ void create_generators()
             if (*gen)
                 gen++;
         }
+#if RAT || ROTU
     }
-
+#endif
     generators_used = gen - generators;
     sort_generators();
 }
@@ -198,7 +201,9 @@ void zParticleSceneExit()
     zParticleSystem** end_set = set + system_handler_set_size[1];
     for (; set != end_set; set++)
         (*set)->scene_exit();
+#if RAT || ROTU
     zParticleLocator::scene_exit();
+#endif
 }
 
 #if DEBUG || RELEASE
@@ -225,7 +230,8 @@ void zParticleSetup()
 
         zParticleGenerator** gen = (*sys)->generators, **end_gen = gen + (*sys)->generators_size;
         for (; gen != end_gen; gen++) {
-            sprintf(prefix, "FX|Particles|%s|%s", (*sys)->name, xSTAssetNameOrID((*gen)->asset->id));
+            sprintf(prefix, "FX|Particles|%s|%s", (*sys)->name,
+                    xSTAssetNameOrID((*gen)->asset->id));
             sprintf((*gen)->tweakPrefix, "%s|", prefix);
             static tweak_callback tweakCallback = tweak_callback::create_expand(zParticleGenerator::addTweaksCB);
             xTWEAK_BRANCH(prefix, &tweakCallback, *gen, 2);
@@ -281,6 +287,7 @@ void zParticleRender()
 #endif
 }
 
+#if RAT || ROTU
 void zParticleSystem::reset()
 {
     zParticleGenerator** gen = generators, **end_gen = gen + generators_size;
@@ -288,27 +295,35 @@ void zParticleSystem::reset()
         (*gen)->reset();
     }
 }
+#endif
 
-void zParticleGenerator::create(zParticleSystem&, zParticleAsset& asset)
+void zParticleGenerator::create(zParticleSystem& system, zParticleAsset& asset)
 {
     xBaseInit(this, &asset);
     this->asset = &asset;
     baseType = eBaseTypeParticleGenerator;
     flags = 0;
     eventFunc = event_handler;
+#if RAT || ROTU
     if (linkCount) link = (xLinkAsset*)((U8*)(&asset + 1) + max_system_asset_size);
+#else
+    if (linkCount) link = (xLinkAsset*)((U8*)&asset + system.get_asset_size());
+#endif
     zSceneObjHashtableAdd(id, this);
 }
 
 void zParticleGenerator::reset()
 {
+#if RAT || ROTU
     lifetime = 0.0f;
+#endif
     if (asset->flags & 0x1)
         flags |= FLAG_ON;
     else
         flags &= ~FLAG_ON;
 }
 
+#if RAT || ROTU
 void zParticleGenerator::activate(xEnt*)
 {
     flags |= FLAG_ON | FLAG_RUNNING;
@@ -333,21 +348,35 @@ void zParticleGenerator::resume()
 {
     flags |= FLAG_RUNNING;
 }
+#else
+void zParticleGenerator::activate()
+{
+    flags |= FLAG_ON;
+}
+
+void zParticleGenerator::deactivate()
+{
+    flags &= ~FLAG_ON;
+}
+#endif
 
 void zParticleGenerator::event_handler(xBase*, xBase* to, U32 event, const F32* argf, xBase*, U32)
 {
     xASSERT_L(418, to != 0);
     xASSERT_L(419, to->baseType == eBaseTypeParticleGenerator);
-
     zParticleGenerator& gen = *(zParticleGenerator*)to;
     switch (event) {
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         gen.reset();
         break;
     case eEventOn:
         gen.activate();
+#if RAT || ROTU
         gen.lifetime = argf[0];
+#endif
         break;
     case eEventOff:
         gen.deactivate();
@@ -370,19 +399,31 @@ xEnt* zParticleGenerator::get_attach_entity(const zParticleAsset& asset)
         return NULL;
     }
 
+#if RAT || ROTU
     xBase* ent = zSceneFindObject(id);
+#else
+    xBase* ent = (xBase*)xSTFindAsset(id);
+#endif
 
-    xASSERT_FMT_L(457, (ent != 0) && xEntValidType(ent->baseType), "Particle Generator %s - attach entity is not a valid entity type: %s",
-                  xSTAssetNameOrID((void*)&asset), xSTAssetNameOrID(id));
+    xASSERT_FMT_L(457, (ent != 0) && xEntValidType(ent->baseType),
+                  "Particle Generator %s - attach entity is not a valid entity type: %s", xSTAssetNameOrID((void*)&asset), xSTAssetNameOrID(id));
+#if RAT || ROTU
     if (!ent || !xEntValidType(ent->baseType)) {
         return NULL;
     }
+#else
+    if (!ent) {
+        return NULL;
+    }
 
+    if (!(ent->baseFlags & k_XBASE_IS_ENTITY)) {
+        return NULL;
+    }
+#endif
     xEnt* pEnt = (xEnt*)ent;
     if (pEnt->model == NULL) {
         return NULL;
     }
-
     return pEnt;
 }
 
@@ -414,7 +455,9 @@ void zParticleGenerator::add_tweaks(const char* prefix)
 
     zParticleAsset& a = *asset;
     xAUTOTWEAK_MEMBER(prefix, a., rate, 0.0f, 1e9f, NULL, NULL, 0, true);
+#if RAT || ROTU
     xAUTOTWEAK_MEMBER(prefix, a., emitDistance, 0.0f, 1e9f, NULL, NULL, 0, true);
+#endif
 }
 
 void zParticleGenerator::debug_render(bool all)

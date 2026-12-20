@@ -15,6 +15,9 @@
 #include "zGlobals.h"
 #include "zMain.h"
 #include "zScene.h"
+#if !RAT && !ROTU
+#include "zGame.h"
+#endif
 
 S32 gGameState = eGameState_Dead;
 eGameMode gGameMode;
@@ -166,7 +169,6 @@ void zGameStateSwitchEvent(S32 event)
             }
         }
     }
-
     if (new_mode != cur_mode) {
         zGameModeSwitch((eGameMode)new_mode);
     }
@@ -180,6 +182,7 @@ void zGameStateSwitchEvent(S32 event)
             }
         }
 
+#if RAT || ROTU
         S32 startidx = 0;
         while (xTRCPadFindFirstPadState(startidx, TRC_PadStatePresent)) {
             xPad* pad;
@@ -189,6 +192,9 @@ void zGameStateSwitchEvent(S32 event)
             pad->pressed = 0;
             startidx++;
         }
+#else
+        globals.pad0->pressed = 0;
+#endif
     }
 }
 
@@ -200,12 +206,15 @@ void zGameStateSwitch(S32 theNewState)
     stateOld = gGameState;
     gGameState = theNewState;
 
-#if RAT || (ROTU && PAL)
+#if RAT || IN2_SEP15
     if (theNewState == eGameState_Play && stateOld == eGameState_FirstTime && zGameModeGet() != eGameMode_Title) {
 #else
     if (theNewState == eGameState_Play && stateOld == eGameState_FirstTime) {
 #endif
         xTextureManager::Get().FreeMemory();
+#if !RAT && !ROTU
+        startPressed = TRUE;
+#endif
     }
 
     switch (gGameMode) {
@@ -253,27 +262,40 @@ void zGameModeSwitch(eGameMode modeNew)
 
     if ((modeOld == eGameMode_Game && modeNew == eGameMode_Pause) ||
         (modeOld == eGameMode_Game && modeNew == eGameMode_Save)) {
+#if !IN_JUL19
         xSndMgrPauseSounds(xSndCat_CUTSCENE, true);
+#endif
         xSndMgrPauseSounds(xSndCat_DIALOG, true, false);
+#if RAT || ROTU
         xSndMgrPauseSounds(xSndCat_DIALOG_3D, true);
         xSndMgrPauseSounds(xSndCat_GAME_2D, true);
         xSndMgrPauseSounds(xSndCat_GAME_3D, true);
         xSndMgrPauseSounds(xSndCat_MUSIC, true, false);
+#else
+        xSndMgrPauseSounds(xSndCat_GAME_2D, true);
+        xSndMgrPauseSounds(xSndCat_GAME_3D, true);
+        xSndMgrPauseSounds(xSndCat_MUSIC, true);
+#endif
     }
     else if ((modeOld == eGameMode_Pause || modeOld == eGameMode_Save || modeOld == eGameMode_Load) &&
              modeNew == eGameMode_Game) {
+#if !IN_JUL19
         if (globals.sceneCur->sceneID != SCENE_ID_MNU_START) {
             xSndMgrStopSounds(xSndCat_DIALOG, true);
         }
-
         if (globals.sceneCur->pendingPortal == NULL) {
             xSndMgrPauseSounds(xSndCat_CUTSCENE, false);
+#endif
             xSndMgrPauseSounds(xSndCat_DIALOG, false);
+#if RAT || ROTU
             xSndMgrPauseSounds(xSndCat_DIALOG_3D, false);
+#endif
             xSndMgrPauseSounds(xSndCat_GAME_2D, false);
             xSndMgrPauseSounds(xSndCat_GAME_3D, false);
             xSndMgrPauseSounds(xSndCat_MUSIC, false);
+#if !IN_JUL19
         }
+#endif
     }
 
     switch (modeOld) {

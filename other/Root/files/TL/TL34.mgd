@@ -1,0 +1,86 @@
+# minigame data test
+
+[defaultCurve]
+curvepoint =  0.0	-1.0
+curvepoint =  0.5	 1.0
+curvepoint =  1.0	-1.0
+
+[another curve with spaces in the name]
+curvepoint =  0.0	-1.0
+curvepoint =  0.3	-0.2
+curvepoint =  0.6	 0.0
+curvepoint =  0.8	 1.0
+curvepoint =  0.9	 0.0
+curvepoint =  1.0	-1.0
+
+######################
+
+[DDR=0]
+camera = 66C36420
+type = DDR
+target_score = 14.0
+
+7	input = pressA
+9	input = pressB
+11	input = pressC
+13	input = pressD
+15	input = pressA
+17	input = pressB
+19	input = pressA
+21	input = pressB
+23	input = pressA
+25	input = pressC
+26	input = pressA
+27	input = pressC
+28	input = pressB
+29	input = pressD
+
+######################
+
+[GJCG=1]
+camera = 66C36420
+type = 1
+
+#5.00	input = pressA
+#7.00	input = pressB
+#9.00	input = pressC
+#11.00	input = pressD
+#13.00	input = pressA
+#15.00	input = pressB
+
+input = pressA
+input = pressB
+input = pressC
+input = pressD
+input = pressA
+input = pressB
+input = pressC
+input = pressD
+input = pressA
+input = pressB
+input = pressC
+input = pressD
+
+######################
+
+[DDR2=2]
+camera = 66C36420
+
+ 5.00	input = pressA
+ 6.50	input = pressB
+ 8.00	input = pressC
+ 9.50	input = pressD
+11.00	input = pressA
+12.50	input = pressB
+
+######################
+
+[DDR3=3]
+camera = 66C36420
+
+ 5.00	input = pressA
+ 6.00	input = pressB
+ 7.00	input = pressC
+ 8.00	input = pressD
+ 8.50	input = pressA
+ 9.00	input = pressA

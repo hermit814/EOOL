@@ -62,7 +62,7 @@ enum en_NAMEGEN_TYPE
     ISG_NGTYP_ICONTHUM
 };
 
-typedef void(*ISGChangeCallback)(void* cltdata, en_CHGCODE what);
+typedef void(*ISGChangeCallback)(void* cltdata, en_CHGCODE what); // GUESSED NAME
 
 S32 iSGStartup();
 S32 iSGShutdown();
@@ -111,7 +111,11 @@ void CheckExCallback(s32, s32 result);
 void CardCreateCallback(s32, s32 result);
 void CardDeleteCallback(s32, s32 result);
 S32 iSGCheckForWrongDevice();
+#if IN_JUL19
+bool iSGCheckForCorruptFiles(st_ISGSESSION* isgdata, char (*fileName)[64]);
+#else
 S32 iSGCheckForCorruptFiles(st_ISGSESSION* isgdata, char (*fileName)[64]);
+#endif
 bool iSGIsGameCorrupt(st_ISGSESSION* sess, S32 gidx);
 bool iSGCheckMemoryCard(st_ISGSESSION* isgdata, S32 index);
 void iSGAutoSave_Startup();

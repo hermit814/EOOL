@@ -1,0 +1,6999 @@
+
+Packer Library Information
+---------------------------
+Library Version        : 1
+
+General Package Information
+---------------------------
+Package File    : C:\RatsFPAutobuild\rt\BUILD_GC\PG\pg93.HIP
+Created         : Tue Jan 17 01:55:17 2006
+Modified        : Tue Jan 17 01:55:17 2006
+Package Version : HIPA
+Sub-Version     : 2
+Compatible      : 1
+Client Version  : 10.15 (655375)
+# of Layers     : 17
+# of Assets     : 356
+Package Settings:
+                   GameTime               Disabled
+                   Statistics Tracking    Enabled
+                   Extra Info             Available
+                   Layered Sorting        Enabled
+
+Type Totals
+-----------
+Following types are defined using indicated byte totals
+
+processing
+...........
++++++++++++++++++
+  Type:  Count #DataBytes  #Pad(Raw)    #Loaded    #Dumped   #Ignored
+  ----:  ----- ----------  ---------    -------    -------   --------
+  TRWT:      0          0          0          0          0          0
+  RANM:      0          0          0          0          0          0
+  TPIK:      0          0          0          0          0          0
+  CSN :      0          0          0          0          0          0
+  CSNM:      0          0          0          0          0          0
+  CTOC:      0          0          0          0          0          0
+  BSP :      0          0          0          0          0          0
+  JSP :      0          0          0          0          0          0
+  TXD :      0          0          0          0          0          0
+  ANIM:      0          0          0          0          0          0
+  ATBL:      3        672         12        684          0          0
+  MINF:      7        660         28        688          0          0
+  MODL:      0          0          0          0          0          0
+  RWTX:      0          0          0          0          0          0
+  TEX :      0          0          0          0          0          0
+  PNG :      0          0          0          0          0          0
+  BMP :      0          0          0          0          0          0
+  TXT :      0          0          0          0          0          0
+  ENV :      1         92          4         96          0          0
+  GRUP:      1         32          0         32          0          0
+  SDF :      0          0          0          0          0          0
+  PORT:      0          0          0          0          0          0
+  TRIG:      4       1056          0       1056          0          0
+  DPAT:      1        104          8        112          0          0
+  NPC :      0          0          0          0          0          0
+  VIL :      0          0          0          0          0          0
+  VILP:      0          0          0          0          0          0
+  PKUP:      0          0          0          0          0          0
+  PLYR:      1         84         12         96          0          0
+  CAM :      1        136          8        144          0          0
+  CCRV:      0          0          0          0          0          0
+  DOOR:      0          0          0          0          0          0
+  TIMR:      0          0          0          0          0          0
+  TEXT:      0          0          0          0          0          0
+  PICK:      0          0          0          0          0          0
+  PLAT:     31       8056        248       8304          0          0
+  PEND:      0          0          0          0          0          0
+  MVPT:    103       6756        428       7184          0          0
+  MRKR:      0          0          0          0          0          0
+  SFX :      0          0          0          0          0          0
+  SND :      0          0          0          0          0          0
+  SNDS:      0          0          0          0          0          0
+  CSSS:      0          0          0          0          0          0
+  MPHT:      0          0          0          0          0          0
+  SPLN:      2        248          8        256          0          0
+  SIMP:     61       6636        244       6880          0          0
+  TRCK:      0          0          0          0          0          0
+  SLID:      0          0          0          0          0          0
+  SNDI:      0          0          0          0          0          0
+  CNTR:     12        144         48        192          0          0
+  HANG:      0          0          0          0          0          0
+  BUTN:      0          0          0          0          0          0
+  SURF:      0          0          0          0          0          0
+  DSTR:      0          0          0          0          0          0
+  BOUL:      5        740         60        800          0          0
+  MAPR:      0          0          0          0          0          0
+  GUST:      0          0          0          0          0          0
+  VOLU:      0          0          0          0          0          0
+  COND:     11        744         88        832          0          0
+  UI  :      0          0          0          0          0          0
+  UIFT:      0          0          0          0          0          0
+  PRJT:      0          0          0          0          0          0
+  LOBM:      0          0          0          0          0          0
+  FOG :      1         68         12         80          0          0
+  PARS:      0          0          0          0          0          0
+  PARE:      0          0          0          0          0          0
+  EGEN:      0          0          0          0          0          0
+  ALST:      1         92          4         96          0          0
+  LODT:      0          0          0          0          0          0
+  SHDW:      0          0          0          0          0          0
+  DYNA:     95       8768        416       9184          0          0
+  COLL:      0          0          0          0          0          0
+  PARP:      0          0          0          0          0          0
+  LKIT:      1        500         12        512          0          0
+  PIPT:      0          0          0          0          0          0
+  DSCO:      0          0          0          0          0          0
+  JAW :      0          0          0          0          0          0
+  SHRP:      0          0          0          0          0          0
+  FLY :      0          0          0          0          0          0
+  RAW :      0          0          0          0          0          0
+  ZLIN:      0          0          0          0          0          0
+  ARNA:      0          0          0          0          0          0
+  DUPC:      0          0          0          0          0          0
+  NGMS:      0          0          0          0          0          0
+  DTRK:      0          0          0          0          0          0
+  GRSM:      0          0          0          0          0          0
+  CRDT:      0          0          0          0          0          0
+  ONEL:      0          0          0          0          0          0
+  SGRP:      7        544          0        544          0          0
+  NPCS:      0          0          0          0          0          0
+  SDFX:      0          0          0          0          0          0
+  UIM :      0          0          0          0          0          0
+  DEST:      0          0          0          0          0          0
+  SSET:      0          0          0          0          0          0
+  SCRP:      7       3128         56       3184          0          0
+  PGRS:      0          0          0          0          0          0
+  TEXS:      0          0          0          0          0          0
+  SPLP:      0          0          0          0          0          0
+  SUBT:      0          0          0          0          0          0
+  WIRE:      0          0          0          0          0          0
+  BINK:      0          0          0          0          0          0
+
+  Sums:    356      39260       1696      40956          0          0
+
+
+Supported Package Types:
+------------------------
+	TRWT::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RANM::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TPIK::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CSN ::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSNM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CTOC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	JSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXD ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ANIM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ATBL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MINF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MODL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	RWTX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	TEX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PNG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BMP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXT ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ENV ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	GRUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDF ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PORT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRIG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DPAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPC ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VIL ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VILP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PKUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLYR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CAM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CCRV::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DOOR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TIMR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PICK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PEND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MVPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MRKR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SFX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SND ::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SNDS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSSS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MPHT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SPLN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SIMP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRCK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SLID::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SNDI::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CNTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	HANG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BUTN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SURF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BOUL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MAPR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GUST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VOLU::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UI  ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIFT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PRJT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LOBM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FOG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARE::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	EGEN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ALST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LODT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHDW::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DYNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COLL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LKIT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PIPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSCO::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	JAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FLY ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ZLIN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ARNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DUPC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NGMS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DTRK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GRSM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CRDT::Flags00000000
+	{
+		Default Align: 4
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ONEL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SGRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPCS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDFX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DEST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SSET::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SCRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PGRS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXS::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SPLP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SUBT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	WIRE::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BINK::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+
+Layer Information
+-----------------
+Following layers are defined (ordering is load order)
+
+
+Layer #1 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #2 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #3 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #4 is Type 2    (TEXTURE_STRM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #5 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #6 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #7 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #8 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #9 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #10 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #11 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #12 is Type 5    (ANIMATION)
+Referenced Assets:
+	0x724C9530  (ATBL)  springboard_bind.ATBL             (         292)
+	0x732C1EE0  (ATBL)  StirringRemy_Bind.ATBL            (         224)
+	0x43D1843A  (ATBL)  linguini_npc_bind.ATBL            (         156)
+	------------------------------------
+	Size (base/forLoad)...:          684 / 704
+	Size Expected (TOC)...:         2048
+	Amt Asset Data........:          672
+	Amt Pad (total).......:           12
+	Amt Pad (used)........:           12
+	Amt Read Filler.......:           20
+	====================================
+
+Layer #13 is Type 0    (DEFAULT)
+Referenced Assets:
+	0xD836DA19  (PLYR)  PLAYER                            (          84)
+	0xA896A123  (TRIG)  START_HEIST_TRIG                  (         272)
+	0xB82A7BC4  (TRIG)  SPLATULA_GO_TRIG                  (         272)
+	0x611FE9E0  (TRIG)  SHELVES_BLOCKER_TRIG_01           (         304)
+	0xA1D2251D  (TRIG)  SEND_HAULER_ON_WAY_TRIG           (         208)
+	0x8F029FC2  (CAM )  START_CAM                         (         136)
+	0x0570F06F  (SPLN)  S01_TIGHTROPE_CURVE_01            (         124)
+	0xE20C19CB  (SPLN)  S02_TIGHTROPE_CURVE_02            (         124)
+	0xBB745EAF  (ENV )  TEST_KITCHEN_ENV_01               (          92)
+	0x33BDB4FF  (PLAT)  RAT_GANG_BRIDGEDUDE_01            (         232)
+	0xBADA7E27  (PLAT)  RAT_GANG_TRAPDUDE_01              (         232)
+	0x7AFAFFCB  (PLAT)  RAT_GANG_HAULERDUDE_01            (         232)
+	0x33BDB500  (PLAT)  RAT_GANG_BRIDGEDUDE_02            (         264)
+	0x7AFAFFCC  (PLAT)  RAT_GANG_HAULERDUDE_02            (         264)
+	0x1491D380  (PLAT)  LINGUINI_ATTACK_PLAT_01           (         232)
+	0xBADA7E28  (PLAT)  RAT_GANG_TRAPDUDE_02              (         264)
+	0x1491D381  (PLAT)  LINGUINI_ATTACK_PLAT_02           (         232)
+	0x869F3AC1  (PLAT)  LINGUINI_ATTACK_PLAT_01A          (         200)
+	0xA0A18C98  (PLAT)  PLAYER_LOC_PLAT_01                (         200)
+	0xE40FA55D  (PLAT)  LING_01_BGEN_PLAT_01              (         232)
+	0x07C701F6  (MVPT)  HUMAN_01_LOOP_MP_01               (          40)
+	0x0E20059D  (MVPT)  RAT_BRIDGE_MP_01                  (          44)
+	0x0E20059E  (MVPT)  RAT_BRIDGE_MP_02                  (          44)
+	0x0E20059F  (MVPT)  RAT_BRIDGE_MP_03                  (          44)
+	0x0E2005A0  (MVPT)  RAT_BRIDGE_MP_04                  (          44)
+	0x0E2005A1  (MVPT)  RAT_BRIDGE_MP_05                  (          44)
+	0x0E2005A2  (MVPT)  RAT_BRIDGE_MP_06                  (          44)
+	0x0E2005A3  (MVPT)  RAT_BRIDGE_MP_07                  (          76)
+	0x0E2005A4  (MVPT)  RAT_BRIDGE_MP_08                  (          44)
+	0x0E2005A5  (MVPT)  RAT_BRIDGE_MP_09                  (          44)
+	0x0E20061F  (MVPT)  RAT_BRIDGE_MP_10                  (          44)
+	0x0E200620  (MVPT)  RAT_BRIDGE_MP_11                  (          44)
+	0x0E200621  (MVPT)  RAT_BRIDGE_MP_12                  (          44)
+	0x0E200622  (MVPT)  RAT_BRIDGE_MP_13                  (          76)
+	0x0E200623  (MVPT)  RAT_BRIDGE_MP_14                  (          76)
+	0x0E200624  (MVPT)  RAT_BRIDGE_MP_15                  (          76)
+	0x0E200625  (MVPT)  RAT_BRIDGE_MP_16                  (          76)
+	0xE795BDE1  (MVPT)  RAT_HAULER_MP_01                  (          44)
+	0xE795BDE2  (MVPT)  RAT_HAULER_MP_02                  (          44)
+	0xE795BDE3  (MVPT)  RAT_HAULER_MP_03                  (          44)
+	0xE795BDE4  (MVPT)  RAT_HAULER_MP_04                  (          44)
+	0xE795BDE5  (MVPT)  RAT_HAULER_MP_05                  (          44)
+	0xE795BDE6  (MVPT)  RAT_HAULER_MP_06                  (          76)
+	0xE795BDE7  (MVPT)  RAT_HAULER_MP_07                  (          44)
+	0xE795BDE8  (MVPT)  RAT_HAULER_MP_08                  (          44)
+	0xE795BDE9  (MVPT)  RAT_HAULER_MP_09                  (          44)
+	0xE795BE63  (MVPT)  RAT_HAULER_MP_10                  (          44)
+	0xE795BE64  (MVPT)  RAT_HAULER_MP_11                  (          44)
+	0xE795BE65  (MVPT)  RAT_HAULER_MP_12                  (          44)
+	0xE795BE66  (MVPT)  RAT_HAULER_MP_13                  (          44)
+	0xE795BE67  (MVPT)  RAT_HAULER_MP_14                  (          44)
+	0xE795BE68  (MVPT)  RAT_HAULER_MP_15                  (          76)
+	0xE795BE69  (MVPT)  RAT_HAULER_MP_16                  (          76)
+	0xE795BE6A  (MVPT)  RAT_HAULER_MP_17                  (          44)
+	0x1DD9F715  (MVPT)  RAT_TRAP_MP_01                    (          44)
+	0x1DD9F716  (MVPT)  RAT_TRAP_MP_02                    (          44)
+	0x1DD9F717  (MVPT)  RAT_TRAP_MP_03                    (          44)
+	0x1DD9F718  (MVPT)  RAT_TRAP_MP_04                    (          44)
+	0x1DD9F719  (MVPT)  RAT_TRAP_MP_05                    (          44)
+	0x1DD9F71A  (MVPT)  RAT_TRAP_MP_06                    (          44)
+	0x1DD9F71B  (MVPT)  RAT_TRAP_MP_07                    (          44)
+	0x1DD9F71C  (MVPT)  RAT_TRAP_MP_08                    (          76)
+	0x1DD9F71D  (MVPT)  RAT_TRAP_MP_09                    (          44)
+	0x1DD9F797  (MVPT)  RAT_TRAP_MP_10                    (          44)
+	0x1DD9F798  (MVPT)  RAT_TRAP_MP_11                    (          76)
+	0x1DD9F799  (MVPT)  RAT_TRAP_MP_12                    (          76)
+	0x1DD9F79A  (MVPT)  RAT_TRAP_MP_13                    (          76)
+	0x1DD9F79B  (MVPT)  RAT_TRAP_MP_14                    (          76)
+	0x1DD9F79C  (MVPT)  RAT_TRAP_MP_15                    (          76)
+	0x1DD9F79D  (MVPT)  RAT_TRAP_MP_16                    (          44)
+	0x1DD9F79E  (MVPT)  RAT_TRAP_MP_17                    (          44)
+	0x1DD9F79F  (MVPT)  RAT_TRAP_MP_18                    (          44)
+	0x1DD9F7A0  (MVPT)  RAT_TRAP_MP_19                    (          44)
+	0x1DD9F81A  (MVPT)  RAT_TRAP_MP_20                    (          76)
+	0x1DD9F81B  (MVPT)  RAT_TRAP_MP_21                    (          76)
+	0x1DD9F81C  (MVPT)  RAT_TRAP_MP_22                    (          76)
+	0xE795BE6B  (MVPT)  RAT_HAULER_MP_18                  (         108)
+	0x1DD9F81D  (MVPT)  RAT_TRAP_MP_23                    (          76)
+	0x1DD9F81E  (MVPT)  RAT_TRAP_MP_24                    (          44)
+	0x1DD9F81F  (MVPT)  RAT_TRAP_MP_25                    (          44)
+	0x1DD9F820  (MVPT)  RAT_TRAP_MP_26                    (          44)
+	0x1DD9F821  (MVPT)  RAT_TRAP_MP_27                    (          76)
+	0x1DD9F822  (MVPT)  RAT_TRAP_MP_28                    (          76)
+	0x1DD9F823  (MVPT)  RAT_TRAP_MP_29                    (          76)
+	0x1DD9F89D  (MVPT)  RAT_TRAP_MP_30                    (          76)
+	0x1DD9F89E  (MVPT)  RAT_TRAP_MP_31                    (          76)
+	0x1DD9F89F  (MVPT)  RAT_TRAP_MP_32                    (          76)
+	0x1DD9F8A0  (MVPT)  RAT_TRAP_MP_33                    (         140)
+	0x1DD9F8A1  (MVPT)  RAT_TRAP_MP_34                    (          40)
+	0x0E200626  (MVPT)  RAT_BRIDGE_MP_17                  (          76)
+	0x0E200627  (MVPT)  RAT_BRIDGE_MP_18                  (          76)
+	0x0E200628  (MVPT)  RAT_BRIDGE_MP_19                  (         140)
+	0x0E2006A2  (MVPT)  RAT_BRIDGE_MP_20                  (          76)
+	0x0E2006A3  (MVPT)  RAT_BRIDGE_MP_21                  (         136)
+	0xE795BE6C  (MVPT)  RAT_HAULER_MP_19                  (          76)
+	0xE795BEE6  (MVPT)  RAT_HAULER_MP_20                  (          76)
+	0xE795BEE7  (MVPT)  RAT_HAULER_MP_21                  (          44)
+	0xE795BEE8  (MVPT)  RAT_HAULER_MP_22                  (          44)
+	0xE795BEE9  (MVPT)  RAT_HAULER_MP_23                  (          44)
+	0xE795BEEA  (MVPT)  RAT_HAULER_MP_24                  (          44)
+	0xE795BEEB  (MVPT)  RAT_HAULER_MP_25                  (         140)
+	0xE795BEEC  (MVPT)  RAT_HAULER_MP_26                  (         140)
+	0xE795BEED  (MVPT)  RAT_HAULER_MP_27                  (         140)
+	0xE795BEEE  (MVPT)  RAT_HAULER_MP_28                  (         140)
+	0xE795BEEF  (MVPT)  RAT_HAULER_MP_29                  (         140)
+	0xE795BF69  (MVPT)  RAT_HAULER_MP_30                  (         236)
+	0xE795BF6A  (MVPT)  RAT_HAULER_MP_31                  (          44)
+	0xE795BF6B  (MVPT)  RAT_HAULER_MP_32                  (          76)
+	0xE795BF6C  (MVPT)  RAT_HAULER_MP_33                  (          76)
+	0xE795BF6D  (MVPT)  RAT_HAULER_MP_34                  (          44)
+	0xE795BF6E  (MVPT)  RAT_HAULER_MP_35                  (          44)
+	0xE795BF6F  (MVPT)  RAT_HAULER_MP_36                  (          44)
+	0xE795BF70  (MVPT)  RAT_HAULER_MP_37                  (          44)
+	0xE795BF71  (MVPT)  RAT_HAULER_MP_38                  (          44)
+	0xE795BF72  (MVPT)  RAT_HAULER_MP_39                  (          44)
+	0xE795BFEC  (MVPT)  RAT_HAULER_MP_40                  (          44)
+	0xE795BFED  (MVPT)  RAT_HAULER_MP_41                  (          44)
+	0xE795BFEE  (MVPT)  RAT_HAULER_MP_42                  (          76)
+	0xE795BFEF  (MVPT)  RAT_HAULER_MP_43                  (          44)
+	0xE795BFF0  (MVPT)  RAT_HAULER_MP_44                  (          44)
+	0xE795BFF1  (MVPT)  RAT_HAULER_MP_45                  (          44)
+	0xE795BFF2  (MVPT)  RAT_HAULER_MP_46                  (          76)
+	0xE795BFF3  (MVPT)  RAT_HAULER_MP_47                  (         200)
+	0x48D83A3F  (GRUP)  BOULDER_GEN_01_BLDR_GRP           (          32)
+	0xB322C5E1  (CNTR)  R1_BUTTON_PRESSED_COUNT           (          12)
+	0x92FBC4E5  (CNTR)  BLOB_LAUNCH_COUNT                 (          12)
+	0xEFB54A93  (CNTR)  BURNER_COUNTER_01                 (          12)
+	0xEFB54A94  (CNTR)  BURNER_COUNTER_02                 (          12)
+	0xEFB54A95  (CNTR)  BURNER_COUNTER_03                 (          12)
+	0xEFB54A96  (CNTR)  BURNER_COUNTER_04                 (          12)
+	0xEFB54A97  (CNTR)  BURNER_COUNTER_05                 (          12)
+	0xEFB54A98  (CNTR)  BURNER_COUNTER_06                 (          12)
+	0xEFB54A99  (CNTR)  BURNER_COUNTER_07                 (          12)
+	0xEFB54A9A  (CNTR)  BURNER_COUNTER_08                 (          12)
+	0x5CBF3435  (CNTR)  CHEESE_PICKUP_COUNTER             (          12)
+	0xAB5E52DA  (CNTR)  LING_01_HAS_RESET_COUNTER         (          12)
+	0x0015E2A5  (PLAT)  SKY                               (         232)
+	0x5D3993D9  (PLAT)  CHEESE_01                         (         232)
+	0x4B403AF7  (PLAT)  CHEESE_01_GLOW                    (         264)
+	0x57AC1BB6  (PLAT)  WINEGLASS_DISTRACTION_01          (         328)
+	0x57AC1BB8  (PLAT)  WINEGLASS_DISTRACTION_03          (         328)
+	0x57AC1BBA  (PLAT)  WINEGLASS_DISTRACTION_05          (         328)
+	0x57AC1BBB  (PLAT)  WINEGLASS_DISTRACTION_06          (         328)
+	0x57AC1BBC  (PLAT)  WINEGLASS_DISTRACTION_07          (         328)
+	0x57AC1BBD  (PLAT)  WINEGLASS_DISTRACTION_08          (         328)
+	0x57AC1BBE  (PLAT)  WINEGLASS_DISTRACTION_09          (         328)
+	0x4C37E7B1  (PLAT)  RAT_BRIDGE_GLOW_MECH_01           (         264)
+	0x3D4DD29D  (PLAT)  RAT_HAULER_GLOW_MECH_01           (         264)
+	0x7AA747D9  (PLAT)  RAT_TRAP_GLOW_MECH_01             (         264)
+	0xA3BC5C4D  (PLAT)  SPLATULA_LAUNCHER_01              (         232)
+	0x585E6134  (PLAT)  SPLATULA_01                       (         200)
+	0x4155D9CF  (PLAT)  SHELVES_BLOCKER_MECH_01           (         200)
+	0xC9CDD990  (PLAT)  PALLET_MECH_01                    (         296)
+	0xA6B63915  (PLAT)  CHEESE_CARRY_01                   (         264)
+	0x85E55CD3  (PLAT)  CHEESE_CARRY_GLOW_01              (         264)
+	0xEDF67B89  (PLAT)  CHEESE_END_01                     (         200)
+	0xFE638AA3  (SIMP)  CUTTINGBOARD_STATION_SIMP_01      (          92)
+	0xCE4289D0  (SIMP)  FOODPREP_STATION_SIMP_01          (          92)
+	0x87350915  (SIMP)  STOVETOP_STATION_SIMP_01          (          92)
+	0xEF01A29A  (SIMP)  WINEBTL_NO_DISTRACTION_01         (          92)
+	0xEF01A29B  (SIMP)  WINEBTL_NO_DISTRACTION_02         (          92)
+	0x5063497A  (SIMP)  WINEGLASS_NO_DISTRACTION_03       (          92)
+	0x5063497B  (SIMP)  WINEGLASS_NO_DISTRACTION_04       (          92)
+	0x5063497C  (SIMP)  WINEGLASS_NO_DISTRACTION_05       (          92)
+	0x506349FA  (SIMP)  WINEGLASS_NO_DISTRACTION_10       (          92)
+	0xCE4289D1  (SIMP)  FOODPREP_STATION_SIMP_02          (          92)
+	0x85A4421A  (SIMP)  WALL_01                           (          92)
+	0xA4AA3A74  (SIMP)  PALLET_SIMP_01                    (          92)
+	0x9EEAE9CA  (SIMP)  TABLE_SIMP_01                     (          92)
+	0x506349FB  (SIMP)  WINEGLASS_NO_DISTRACTION_11       (          92)
+	0x3ABBCED4  (SIMP)  WINEBOTTLE_NO_DISTRACTION_01      (          92)
+	0x3ABBCED5  (SIMP)  WINEBOTTLE_NO_DISTRACTION_02      (          92)
+	0xC4D8D9D4  (SIMP)  SHELVES_SIMP_01                   (          92)
+	0x3ABBCED6  (SIMP)  WINEBOTTLE_NO_DISTRACTION_03      (          92)
+	0x3ABBCED7  (SIMP)  WINEBOTTLE_NO_DISTRACTION_04      (          92)
+	0x024D28EA  (SIMP)  2X2X2_CUBE_SIMP_01                (          92)
+	0x421A62DD  (SIMP)  KNIFE_SIMP_01                     (          92)
+	0x3ABBCED8  (SIMP)  WINEBOTTLE_NO_DISTRACTION_05      (          92)
+	0x705713E0  (SIMP)  BLOCK_DISH_SIMP_01                (          92)
+	0x705713E1  (SIMP)  BLOCK_DISH_SIMP_02                (          92)
+	0x508BBA4F  (SIMP)  BURNER_KNOB_01                    (         252)
+	0x2BC0D059  (SIMP)  POT_SCALE_08_01                   (          92)
+	0x2BC0D05A  (SIMP)  POT_SCALE_08_02                   (          92)
+	0x2BC0D05B  (SIMP)  POT_SCALE_08_03                   (          92)
+	0x2BC0D05C  (SIMP)  POT_SCALE_08_04                   (          92)
+	0x2BC0D05D  (SIMP)  POT_SCALE_08_05                   (          92)
+	0x2BC0D05E  (SIMP)  POT_SCALE_08_06                   (          92)
+	0x508BBA50  (SIMP)  BURNER_KNOB_02                    (         252)
+	0x508BBA51  (SIMP)  BURNER_KNOB_03                    (         252)
+	0x508BBA52  (SIMP)  BURNER_KNOB_04                    (         252)
+	0x508BBA53  (SIMP)  BURNER_KNOB_05                    (         188)
+	0x508BBA54  (SIMP)  BURNER_KNOB_06                    (         188)
+	0x508BBA55  (SIMP)  BURNER_KNOB_07                    (         188)
+	0x508BBA56  (SIMP)  BURNER_KNOB_08                    (         188)
+	0x024D28F1  (SIMP)  2X2X2_CUBE_SIMP_08                (          92)
+	0x024D28F2  (SIMP)  2X2X2_CUBE_SIMP_09                (          92)
+	0x024D296C  (SIMP)  2X2X2_CUBE_SIMP_10                (          92)
+	0x024D296D  (SIMP)  2X2X2_CUBE_SIMP_11                (          92)
+	0x024D296E  (SIMP)  2X2X2_CUBE_SIMP_12                (          92)
+	0x024D296F  (SIMP)  2X2X2_CUBE_SIMP_13                (          92)
+	0x024D2970  (SIMP)  2X2X2_CUBE_SIMP_14                (          92)
+	0x024D2971  (SIMP)  2X2X2_CUBE_SIMP_15                (          92)
+	0x024D2972  (SIMP)  2X2X2_CUBE_SIMP_16                (          92)
+	0x024D2973  (SIMP)  2X2X2_CUBE_SIMP_17                (          92)
+	0x024D2974  (SIMP)  2X2X2_CUBE_SIMP_18                (          92)
+	0x15B71346  (SIMP)  WINEBOTTLE_AMB_01                 (          92)
+	0x15B71347  (SIMP)  WINEBOTTLE_AMB_02                 (          92)
+	0x15B71348  (SIMP)  WINEBOTTLE_AMB_03                 (          92)
+	0x15B71349  (SIMP)  WINEBOTTLE_AMB_04                 (          92)
+	0x15B7134A  (SIMP)  WINEBOTTLE_AMB_05                 (          92)
+	0x15B7134B  (SIMP)  WINEBOTTLE_AMB_06                 (          92)
+	0x15B7134C  (SIMP)  WINEBOTTLE_AMB_07                 (          92)
+	0x15B7134D  (SIMP)  WINEBOTTLE_AMB_08                 (          92)
+	0x15B7134E  (SIMP)  WINEBOTTLE_AMB_09                 (          92)
+	0x15B713C8  (SIMP)  WINEBOTTLE_AMB_10                 (          92)
+	0x15B713C9  (SIMP)  WINEBOTTLE_AMB_11                 (          92)
+	0x024D2975  (SIMP)  2X2X2_CUBE_SIMP_19                (          92)
+	0x2B0AB385  (DPAT)  SCENE_PREP_DISP                   (         104)
+	0xF3B02110  (COND)  R1_BUTTON_PRESSED_COND            (          88)
+	0x87F62EBC  (COND)  BLOB_LAUNCH_COND                  (          88)
+	0x1F240891  (COND)  BURNER_01_MOVE_COND               (          88)
+	0x85F89E3A  (COND)  BURNER_02_MOVE_COND               (          88)
+	0xECCD33E3  (COND)  BURNER_03_MOVE_COND               (          88)
+	0x53A1C98C  (COND)  BURNER_04_MOVE_COND               (          88)
+	0xBA765F35  (COND)  BURNER_05_MOVE_COND               (          24)
+	0x214AF4DE  (COND)  BURNER_06_MOVE_COND               (          24)
+	0x881F8A87  (COND)  BURNER_07_MOVE_COND               (          24)
+	0xEEF42030  (COND)  BURNER_08_MOVE_COND               (          24)
+	0xA7BF248D  (COND)  CHEESE_PICKUP_GLOW_COND           (         120)
+	0x00127D2A  (FOG )  FOG                               (          68)
+	0x0700E285  (ALST)  LING_ANIM_LIST_01                 (          92)
+	0x99C113C7  (BOUL)  THROW_01_APPLE_BOULDER            (         148)
+	0xADCD1F05  (BOUL)  THROW_01_APPLE_BOULDER0           (         148)
+	0xADCD1F06  (BOUL)  THROW_01_APPLE_BOULDER1           (         148)
+	0xADCD1F07  (BOUL)  THROW_01_APPLE_BOULDER2           (         148)
+	0xADCD1F08  (BOUL)  THROW_01_APPLE_BOULDER3           (         148)
+	0x389EAE1E  (LKIT)  Ratz_heists_kitchen_lightkit      (         500)
+	0xA8365C02  (SCRP)  TRAP_DUDE_DELAY_SCRIPT            (          56)
+	0x0098940D  (SCRP)  R1_BUTTON_PRESSED_OFF_SCRIPT      (         236)
+	0xE33BAC85  (SCRP)  R1_BUTTON_PRESSED_ON_SCRIPT       (         200)
+	0x4C949515  (SCRP)  LING_02_GET_ATTENTION_SCRIPT      (         164)
+	0x74281A7F  (SCRP)  LING_01_DISTRACT_SCRIPT           (        1784)
+	0x387A49C0  (SCRP)  LING_02_DISTRACT_SCRIPT           (         344)
+	0xCBC2216B  (SCRP)  LING_01_ATTACK_REMY_SCRIPT_01     (         344)
+	0x4BC86901  (DYNA)  CARRY_OBJ_01                      (         112)
+	0x4BC86902  (DYNA)  CARRY_OBJ_02                      (         112)
+	0x4BC86903  (DYNA)  CARRY_OBJ_03                      (         112)
+	0x4BC86904  (DYNA)  CARRY_OBJ_04                      (         112)
+	0x4BC86905  (DYNA)  CARRY_OBJ_05                      (         112)
+	0x6E9328F3  (DYNA)  ZZZZZZZZSZ                        (          32)
+	0x5F720187  (DYNA)  OBJECT_CARRY_PROPERTY_01          (          32)
+	0x8F4A603C  (DYNA)  S01_CLIMBROPE_01                  (          36)
+	0x8F4A603D  (DYNA)  S01_CLIMBROPE_02                  (          36)
+	0x8F4A603E  (DYNA)  S01_CLIMBROPE_03                  (          36)
+	0xA679A39D  (DYNA)  BOUNCEPAD0                        (          52)
+	0xA679A39E  (DYNA)  BOUNCEPAD1                        (          52)
+	0x26426E47  (DYNA)  S01_TIGHTROPE_01                  (          28)
+	0x3A6EE09B  (DYNA)  S02_TIGHTROPE_02                  (          28)
+	0xF2E95E69  (DYNA)  INT_GLINT_VFX_01                  (         184)
+	0xF2E95E6A  (DYNA)  INT_GLINT_VFX_02                  (         184)
+	0xF2E95E6B  (DYNA)  INT_GLINT_VFX_03                  (         184)
+	0xF2E95E6C  (DYNA)  INT_GLINT_VFX_04                  (         184)
+	0xF2E95E6D  (DYNA)  INT_GLINT_VFX_05                  (         184)
+	0xF2E95E6E  (DYNA)  INT_GLINT_VFX_06                  (         184)
+	0xF2E95E6F  (DYNA)  INT_GLINT_VFX_07                  (         184)
+	0xF2E95E70  (DYNA)  INT_GLINT_VFX_08                  (         184)
+	0x4D6B5391  (DYNA)  INT_GLINT_VFX_08A                 (         184)
+	0xF2E95E71  (DYNA)  INT_GLINT_VFX_09                  (         184)
+	0xF2E95EEB  (DYNA)  INT_GLINT_VFX_10                  (         184)
+	0x4D6B9282  (DYNA)  INT_GLINT_VFX_10A                 (         184)
+	0xF2E95EEC  (DYNA)  INT_GLINT_VFX_11                  (         184)
+	0x4D6B9305  (DYNA)  INT_GLINT_VFX_11A                 (         184)
+	0x0EB8B1B0  (DYNA)  INT_GLINT_VFX_GLASS_01            (         184)
+	0x0EB8B1B2  (DYNA)  INT_GLINT_VFX_GLASS_03            (         184)
+	0x0EB8B1B4  (DYNA)  INT_GLINT_VFX_GLASS_05            (         184)
+	0x0EB8B1B5  (DYNA)  INT_GLINT_VFX_GLASS_06            (         184)
+	0x0EB8B1B6  (DYNA)  INT_GLINT_VFX_GLASS_07            (         184)
+	0x0EB8B1B7  (DYNA)  INT_GLINT_VFX_GLASS_08            (         184)
+	0x0EB8B1B8  (DYNA)  INT_GLINT_VFX_GLASS_09            (         184)
+	0x1F216622  (DYNA)  INT_GLINT_VFX_KNOB_01             (         184)
+	0x1F216623  (DYNA)  INT_GLINT_VFX_KNOB_02             (         184)
+	0x1F216624  (DYNA)  INT_GLINT_VFX_KNOB_03             (         184)
+	0x1F216625  (DYNA)  INT_GLINT_VFX_KNOB_04             (         184)
+	0x1F216626  (DYNA)  INT_GLINT_VFX_KNOB_05             (         184)
+	0x1F216627  (DYNA)  INT_GLINT_VFX_KNOB_06             (         184)
+	0x1F216628  (DYNA)  INT_GLINT_VFX_KNOB_07             (         184)
+	0x1F216629  (DYNA)  INT_GLINT_VFX_KNOB_08             (         184)
+	0x40E81192  (DYNA)  BOULDER_GEN_01                    (         104)
+	0x02AB5FB3  (DYNA)  GAS_STOVE_A_FLAME_01              (          80)
+	0x02AB5FB4  (DYNA)  GAS_STOVE_A_FLAME_02              (          80)
+	0x02AB5FB5  (DYNA)  GAS_STOVE_A_FLAME_03              (          80)
+	0x02AB5FB6  (DYNA)  GAS_STOVE_A_FLAME_04              (          80)
+	0x02AB5FB7  (DYNA)  GAS_STOVE_A_FLAME_05              (          80)
+	0x02AB5FB8  (DYNA)  GAS_STOVE_A_FLAME_06              (          80)
+	0x02AB5FB9  (DYNA)  GAS_STOVE_A_FLAME_07              (          80)
+	0x02AB5FBA  (DYNA)  GAS_STOVE_A_FLAME_08              (          80)
+	0x08F289AC  (DYNA)  LING_01A_TIMER_HUD_BEAD           (          40)
+	0xA192B417  (DYNA)  LING_01_HUD_BEAD                  (          40)
+	0xEAE21B19  (DYNA)  HUD_COM_OBJ_TRAP_01               (          40)
+	0xE4C85971  (DYNA)  HUD_COM_OBJ_BRIDGE_01             (          40)
+	0xC092687D  (DYNA)  HUD_COM_OBJ_HAULER_01             (          40)
+	0x5E54CCD8  (DYNA)  HUD_COMPASS_SYS                   (          52)
+	0x2B29FFB2  (DYNA)  HUD_HUMAN_COMPASS_SYS             (          52)
+	0xCE2601B7  (DYNA)  S01_CLIMBROPE_LOC_01              (          28)
+	0xCE2601B8  (DYNA)  S01_CLIMBROPE_LOC_02              (          28)
+	0xCE2601B9  (DYNA)  S01_CLIMBROPE_LOC_03              (          28)
+	0x4627E666  (DYNA)  PLAYER_LOC_01                     (          24)
+	0xE03A98A1  (DYNA)  LING_01_DETECTOR_01               (         216)
+	0x20DF1692  (DYNA)  LING_02_DETECTOR_01               (          56)
+	0xA08B7D22  (DYNA)  BLOCKER_JAR_01                    (          32)
+	0x0F9F44F9  (DYNA)  BLOCKER_BOTTLE_01                 (          32)
+	0x0F9F44FA  (DYNA)  BLOCKER_BOTTLE_02                 (          32)
+	0x0F9F44FB  (DYNA)  BLOCKER_BOTTLE_03                 (          32)
+	0x0F9F44FC  (DYNA)  BLOCKER_BOTTLE_04                 (          32)
+	0x0F9F44FD  (DYNA)  BLOCKER_BOTTLE_05                 (          32)
+	0x0F9F44FE  (DYNA)  BLOCKER_BOTTLE_06                 (          32)
+	0x0271F087  (DYNA)  BLOCKER_GLASS_03                  (          32)
+	0xD5D8C8A1  (DYNA)  BLOCKER_DISH_01                   (          32)
+	0x0F9F4500  (DYNA)  BLOCKER_BOTTLE_08                 (          32)
+	0xD5D8C8A2  (DYNA)  BLOCKER_DISH_02                   (          32)
+	0x412869A8  (DYNA)  BLOCKER_AMB_BOTTLE_01             (          32)
+	0x412869A9  (DYNA)  BLOCKER_AMB_BOTTLE_02             (          32)
+	0x412869AA  (DYNA)  BLOCKER_AMB_BOTTLE_03             (          32)
+	0x412869AB  (DYNA)  BLOCKER_AMB_BOTTLE_04             (          32)
+	0x412869AC  (DYNA)  BLOCKER_AMB_BOTTLE_05             (          32)
+	0x412869AD  (DYNA)  BLOCKER_AMB_BOTTLE_06             (          32)
+	0x412869AE  (DYNA)  BLOCKER_AMB_BOTTLE_07             (          32)
+	0x412869AF  (DYNA)  BLOCKER_AMB_BOTTLE_08             (          32)
+	0x412869B0  (DYNA)  BLOCKER_AMB_BOTTLE_09             (          32)
+	0x41286A2A  (DYNA)  BLOCKER_AMB_BOTTLE_10             (          32)
+	0x41286A2B  (DYNA)  BLOCKER_AMB_BOTTLE_11             (          32)
+	0x1C65A8F8  (DYNA)  BLOCKER_POT_SCALE_08_01           (          32)
+	0x1C65A8F9  (DYNA)  BLOCKER_POT_SCALE_08_02           (          32)
+	0x1C65A8FA  (DYNA)  BLOCKER_POT_SCALE_08_03           (          32)
+	0x1C65A8FB  (DYNA)  BLOCKER_POT_SCALE_08_04           (          32)
+	0x1C65A8FC  (DYNA)  BLOCKER_POT_SCALE_08_05           (          32)
+	0x1C65A8FD  (DYNA)  BLOCKER_POT_SCALE_08_06           (          32)
+	0x8F34AA67  (DYNA)  SCENE SETTINGS                    (         104)
+	0xA1B7030C  (DYNA)  R1_BUTTON_UI_CONT_01              (         112)
+	0x8875B2E1  (MINF)  jar_olive_kd.MINF                 (          76)
+	0x73E55D2F  (MINF)  springboard_bind.MINF             (          76)
+	0x74C4E6DF  (MINF)  StirringRemy_Bind.MINF            (          76)
+	0x456A4C39  (MINF)  linguini_npc_bind.MINF            (         204)
+	0x6CB28476  (MINF)  wine_bottle_kd.MINF               (          76)
+	0x4D3234A0  (MINF)  cylinder_1x1x1.MINF               (          76)
+	0x3A1FF0AA  (MINF)  dishpile_md_a_kd.MINF             (          76)
+	0x4B2DFB19  (SGRP)  Destroy_obj_metal_10_0__          (          48)
+	0x7D38C271  (SGRP)  FOOT_DIRT_SGRP                    (          96)
+	0x0E801108  (SGRP)  FOOT_METL_SGRP                    (          96)
+	0x3A6F48BF  (SGRP)  FOOT_ROCK_SGRP                    (         112)
+	0xD4BB8D9F  (SGRP)  FOOT_WD_SGRP                      (          96)
+	0x916530C0  (SGRP)  Glass_break_22_0__                (          48)
+	0x4B2E3E22  (SGRP)  Destroy_obj_metal_10_1__          (          48)
+	------------------------------------
+	Size (base/forLoad)...:        40272 / 40288
+	Size Expected (TOC)...:        40960
+	Amt Asset Data........:        38588
+	Amt Pad (total).......:         1684
+	Amt Pad (used)........:         1684
+	Amt Read Filler.......:           16
+	====================================
+
+Layer #14 is Type 9    (CUTSCENE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #15 is Type 7    (SRAM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #16 is Type 8    (SNDTOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #17 is Type 10   (CUTSCENETOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Asset Details
+-------------
+AID: 0x00127D2A  (FOG)
+{
+	    Type:        FOG 
+	    Size:          68
+	  Offset:       52896
+	    Plus:          12
+	   Check:  0x93B8050B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0015E2A5  (SKY)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       39440
+	    Plus:           8
+	   Check:  0x564B410B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0098940D  (R1_BUTTON_PRESSED_OFF_SCRIPT)
+{
+	    Type:        SCRP
+	    Size:         236
+	  Offset:       54448
+	    Plus:           4
+	   Check:  0x8B7F50F9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x024D28EA  (2X2X2_CUBE_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46896
+	    Plus:           4
+	   Check:  0x4F124D9A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x024D28F1  (2X2X2_CUBE_SIMP_08)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       49744
+	    Plus:           4
+	   Check:  0x09E5144A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x024D28F2  (2X2X2_CUBE_SIMP_09)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       49840
+	    Plus:           4
+	   Check:  0x3D56B357
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x024D296C  (2X2X2_CUBE_SIMP_10)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       49936
+	    Plus:           4
+	   Check:  0x6EF5FAD0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x024D296D  (2X2X2_CUBE_SIMP_11)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       50032
+	    Plus:           4
+	   Check:  0xBA7A02AD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x024D296E  (2X2X2_CUBE_SIMP_12)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       50128
+	    Plus:           4
+	   Check:  0xA086F543
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x024D296F  (2X2X2_CUBE_SIMP_13)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       50224
+	    Plus:           4
+	   Check:  0x3EAC04AC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x024D2970  (2X2X2_CUBE_SIMP_14)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       50320
+	    Plus:           4
+	   Check:  0xF17C4FBD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x024D2971  (2X2X2_CUBE_SIMP_15)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       50416
+	    Plus:           4
+	   Check:  0x23C08EEB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x024D2972  (2X2X2_CUBE_SIMP_16)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       50512
+	    Plus:           4
+	   Check:  0xDF64E230
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x024D2973  (2X2X2_CUBE_SIMP_17)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       50608
+	    Plus:           4
+	   Check:  0xC73F2C2D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x024D2974  (2X2X2_CUBE_SIMP_18)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       50704
+	    Plus:           4
+	   Check:  0x1946EA3B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x024D2975  (2X2X2_CUBE_SIMP_19)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       51856
+	    Plus:           4
+	   Check:  0x6B8CAE90
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0271F087  (BLOCKER_GLASS_03)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       65856
+	    Plus:           0
+	   Check:  0x11CE8645
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x02AB5FB3  (GAS_STOVE_A_FLAME_01)
+{
+	    Type:        DYNA
+	    Size:          80
+	  Offset:       64208
+	    Plus:           0
+	   Check:  0xD5F589D5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x02AB5FB4  (GAS_STOVE_A_FLAME_02)
+{
+	    Type:        DYNA
+	    Size:          80
+	  Offset:       64288
+	    Plus:           0
+	   Check:  0x91194ADD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x02AB5FB5  (GAS_STOVE_A_FLAME_03)
+{
+	    Type:        DYNA
+	    Size:          80
+	  Offset:       64368
+	    Plus:           0
+	   Check:  0x6BBA0B13
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x02AB5FB6  (GAS_STOVE_A_FLAME_04)
+{
+	    Type:        DYNA
+	    Size:          80
+	  Offset:       64448
+	    Plus:           0
+	   Check:  0x609ED4F6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x02AB5FB7  (GAS_STOVE_A_FLAME_05)
+{
+	    Type:        DYNA
+	    Size:          80
+	  Offset:       64528
+	    Plus:           0
+	   Check:  0x1BA0B9B7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x02AB5FB8  (GAS_STOVE_A_FLAME_06)
+{
+	    Type:        DYNA
+	    Size:          80
+	  Offset:       64608
+	    Plus:           0
+	   Check:  0x89DF0DAA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x02AB5FB9  (GAS_STOVE_A_FLAME_07)
+{
+	    Type:        DYNA
+	    Size:          80
+	  Offset:       64688
+	    Plus:           0
+	   Check:  0x737C4C64
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x02AB5FBA  (GAS_STOVE_A_FLAME_08)
+{
+	    Type:        DYNA
+	    Size:          80
+	  Offset:       64768
+	    Plus:           0
+	   Check:  0x78589381
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0570F06F  (S01_TIGHTROPE_CURVE_01)
+{
+	    Type:        SPLN
+	    Size:         124
+	  Offset:       29008
+	    Plus:           4
+	   Check:  0x6B50D660
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0700E285  (LING_ANIM_LIST_01)
+{
+	    Type:        ALST
+	    Size:          92
+	  Offset:       52976
+	    Plus:           4
+	   Check:  0x3861AC75
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x07C701F6  (HUMAN_01_LOOP_MP_01)
+{
+	    Type:        MVPT
+	    Size:          40
+	  Offset:       32032
+	    Plus:           8
+	   Check:  0x22F40141
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x08F289AC  (LING_01A_TIMER_HUD_BEAD)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       64848
+	    Plus:           8
+	   Check:  0xEA69F69B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E20059D  (RAT_BRIDGE_MP_01)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32080
+	    Plus:           4
+	   Check:  0x2D345229
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E20059E  (RAT_BRIDGE_MP_02)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32128
+	    Plus:           4
+	   Check:  0xA536BA61
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E20059F  (RAT_BRIDGE_MP_03)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32176
+	    Plus:           4
+	   Check:  0x14536539
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E2005A0  (RAT_BRIDGE_MP_04)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32224
+	    Plus:           4
+	   Check:  0xCEDDDF96
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E2005A1  (RAT_BRIDGE_MP_05)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32272
+	    Plus:           4
+	   Check:  0xCD9C5560
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E2005A2  (RAT_BRIDGE_MP_06)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32320
+	    Plus:           4
+	   Check:  0x4BF0054B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E2005A3  (RAT_BRIDGE_MP_07)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       32368
+	    Plus:           4
+	   Check:  0x94250CD3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E2005A4  (RAT_BRIDGE_MP_08)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32448
+	    Plus:           4
+	   Check:  0x199A4A55
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E2005A5  (RAT_BRIDGE_MP_09)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32496
+	    Plus:           4
+	   Check:  0x9CFA3A8E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E20061F  (RAT_BRIDGE_MP_10)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32544
+	    Plus:           4
+	   Check:  0xFE3BD7B7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E200620  (RAT_BRIDGE_MP_11)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32592
+	    Plus:           4
+	   Check:  0x8A86DCC9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E200621  (RAT_BRIDGE_MP_12)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       32640
+	    Plus:           4
+	   Check:  0x36124688
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E200622  (RAT_BRIDGE_MP_13)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       32688
+	    Plus:           4
+	   Check:  0x0C1466A8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E200623  (RAT_BRIDGE_MP_14)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       32768
+	    Plus:           4
+	   Check:  0x71568C67
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E200624  (RAT_BRIDGE_MP_15)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       32848
+	    Plus:           4
+	   Check:  0x1B9DC199
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E200625  (RAT_BRIDGE_MP_16)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       32928
+	    Plus:           4
+	   Check:  0xF7B4FF58
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E200626  (RAT_BRIDGE_MP_17)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       36272
+	    Plus:           4
+	   Check:  0x2676FF6F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E200627  (RAT_BRIDGE_MP_18)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       36352
+	    Plus:           4
+	   Check:  0xCEDC328F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E200628  (RAT_BRIDGE_MP_19)
+{
+	    Type:        MVPT
+	    Size:         140
+	  Offset:       36432
+	    Plus:           4
+	   Check:  0xE616EDBA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E2006A2  (RAT_BRIDGE_MP_20)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       36576
+	    Plus:           4
+	   Check:  0xF7E01BA5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E2006A3  (RAT_BRIDGE_MP_21)
+{
+	    Type:        MVPT
+	    Size:         136
+	  Offset:       36656
+	    Plus:           8
+	   Check:  0x9708B8D2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0E801108  (FOOT_METL_SGRP)
+{
+	    Type:        SGRP
+	    Size:          96
+	  Offset:       67584
+	    Plus:           0
+	   Check:  0x442408EF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0EB8B1B0  (INT_GLINT_VFX_GLASS_01)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       61216
+	    Plus:           8
+	   Check:  0x1BE0E1DD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0EB8B1B2  (INT_GLINT_VFX_GLASS_03)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       61408
+	    Plus:           8
+	   Check:  0x37A128B9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0EB8B1B4  (INT_GLINT_VFX_GLASS_05)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       61600
+	    Plus:           8
+	   Check:  0x2DB578D4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0EB8B1B5  (INT_GLINT_VFX_GLASS_06)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       61792
+	    Plus:           8
+	   Check:  0x78CA6D48
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0EB8B1B6  (INT_GLINT_VFX_GLASS_07)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       61984
+	    Plus:           8
+	   Check:  0xE6D42C8B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0EB8B1B7  (INT_GLINT_VFX_GLASS_08)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       62176
+	    Plus:           8
+	   Check:  0x37B86589
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0EB8B1B8  (INT_GLINT_VFX_GLASS_09)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       62368
+	    Plus:           8
+	   Check:  0xA95582A9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0F9F44F9  (BLOCKER_BOTTLE_01)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       65664
+	    Plus:           0
+	   Check:  0x3D81ABE2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0F9F44FA  (BLOCKER_BOTTLE_02)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       65696
+	    Plus:           0
+	   Check:  0x4BE7363E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0F9F44FB  (BLOCKER_BOTTLE_03)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       65728
+	    Plus:           0
+	   Check:  0x03749731
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0F9F44FC  (BLOCKER_BOTTLE_04)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       65760
+	    Plus:           0
+	   Check:  0xA72A0D86
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0F9F44FD  (BLOCKER_BOTTLE_05)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       65792
+	    Plus:           0
+	   Check:  0x0C0EE0DE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0F9F44FE  (BLOCKER_BOTTLE_06)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       65824
+	    Plus:           0
+	   Check:  0x7A687D02
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0F9F4500  (BLOCKER_BOTTLE_08)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       65920
+	    Plus:           0
+	   Check:  0xAD3DFC62
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1491D380  (LINGUINI_ATTACK_PLAT_01)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       30624
+	    Plus:           8
+	   Check:  0x2807DF5C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1491D381  (LINGUINI_ATTACK_PLAT_02)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       31136
+	    Plus:           8
+	   Check:  0xB1981565
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x15B71346  (WINEBOTTLE_AMB_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       50800
+	    Plus:           4
+	   Check:  0xFC43FAF5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x15B71347  (WINEBOTTLE_AMB_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       50896
+	    Plus:           4
+	   Check:  0xE6C5F30F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x15B71348  (WINEBOTTLE_AMB_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       50992
+	    Plus:           4
+	   Check:  0x0F64933F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x15B71349  (WINEBOTTLE_AMB_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       51088
+	    Plus:           4
+	   Check:  0x4F9BE8BE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x15B7134A  (WINEBOTTLE_AMB_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       51184
+	    Plus:           4
+	   Check:  0x93DF1F61
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x15B7134B  (WINEBOTTLE_AMB_06)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       51280
+	    Plus:           4
+	   Check:  0x2B977762
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x15B7134C  (WINEBOTTLE_AMB_07)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       51376
+	    Plus:           4
+	   Check:  0x93633526
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x15B7134D  (WINEBOTTLE_AMB_08)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       51472
+	    Plus:           4
+	   Check:  0x2581A925
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x15B7134E  (WINEBOTTLE_AMB_09)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       51568
+	    Plus:           4
+	   Check:  0xA0A46DC2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x15B713C8  (WINEBOTTLE_AMB_10)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       51664
+	    Plus:           4
+	   Check:  0x84C0B198
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x15B713C9  (WINEBOTTLE_AMB_11)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       51760
+	    Plus:           4
+	   Check:  0x1910C7EE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1C65A8F8  (BLOCKER_POT_SCALE_08_01)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       66336
+	    Plus:           0
+	   Check:  0x62DB893A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1C65A8F9  (BLOCKER_POT_SCALE_08_02)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       66368
+	    Plus:           0
+	   Check:  0x2A482835
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1C65A8FA  (BLOCKER_POT_SCALE_08_03)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       66400
+	    Plus:           0
+	   Check:  0x5C2EB5E9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1C65A8FB  (BLOCKER_POT_SCALE_08_04)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       66432
+	    Plus:           0
+	   Check:  0xBB6F6A2B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1C65A8FC  (BLOCKER_POT_SCALE_08_05)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       66464
+	    Plus:           0
+	   Check:  0x1F31F09C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1C65A8FD  (BLOCKER_POT_SCALE_08_06)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       66496
+	    Plus:           0
+	   Check:  0x57A25193
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F715  (RAT_TRAP_MP_01)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33920
+	    Plus:           4
+	   Check:  0x3A4CFE2B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F716  (RAT_TRAP_MP_02)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33968
+	    Plus:           4
+	   Check:  0x39F6600D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F717  (RAT_TRAP_MP_03)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       34016
+	    Plus:           4
+	   Check:  0xFD395744
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F718  (RAT_TRAP_MP_04)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       34064
+	    Plus:           4
+	   Check:  0x989AECEB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F719  (RAT_TRAP_MP_05)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       34112
+	    Plus:           4
+	   Check:  0x9FCE4D93
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F71A  (RAT_TRAP_MP_06)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       34160
+	    Plus:           4
+	   Check:  0xC0FEDA84
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F71B  (RAT_TRAP_MP_07)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       34208
+	    Plus:           4
+	   Check:  0xB50A8537
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F71C  (RAT_TRAP_MP_08)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       34256
+	    Plus:           4
+	   Check:  0x82FA4417
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F71D  (RAT_TRAP_MP_09)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       34336
+	    Plus:           4
+	   Check:  0x86389352
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F797  (RAT_TRAP_MP_10)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       34384
+	    Plus:           4
+	   Check:  0x8065877A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F798  (RAT_TRAP_MP_11)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       34432
+	    Plus:           4
+	   Check:  0x69B83F14
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F799  (RAT_TRAP_MP_12)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       34512
+	    Plus:           4
+	   Check:  0xCF168BB2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F79A  (RAT_TRAP_MP_13)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       34592
+	    Plus:           4
+	   Check:  0xBED48579
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F79B  (RAT_TRAP_MP_14)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       34672
+	    Plus:           4
+	   Check:  0xB64E690E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F79C  (RAT_TRAP_MP_15)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       34752
+	    Plus:           4
+	   Check:  0x7F68F40C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F79D  (RAT_TRAP_MP_16)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       34832
+	    Plus:           4
+	   Check:  0xE14BA955
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F79E  (RAT_TRAP_MP_17)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       34880
+	    Plus:           4
+	   Check:  0xDE9060C6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F79F  (RAT_TRAP_MP_18)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       34928
+	    Plus:           4
+	   Check:  0x9114CA45
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F7A0  (RAT_TRAP_MP_19)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       34976
+	    Plus:           4
+	   Check:  0xFD093117
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F81A  (RAT_TRAP_MP_20)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       35024
+	    Plus:           4
+	   Check:  0xBE3E9D13
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F81B  (RAT_TRAP_MP_21)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       35104
+	    Plus:           4
+	   Check:  0x9E2C9855
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F81C  (RAT_TRAP_MP_22)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       35184
+	    Plus:           4
+	   Check:  0x3EBAEB66
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F81D  (RAT_TRAP_MP_23)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       35376
+	    Plus:           4
+	   Check:  0x439AC7F0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F81E  (RAT_TRAP_MP_24)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       35456
+	    Plus:           4
+	   Check:  0x19112C71
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F81F  (RAT_TRAP_MP_25)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       35504
+	    Plus:           4
+	   Check:  0x92B0AFAC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F820  (RAT_TRAP_MP_26)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       35552
+	    Plus:           4
+	   Check:  0xFF9F52A1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F821  (RAT_TRAP_MP_27)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       35600
+	    Plus:           4
+	   Check:  0x970A9634
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F822  (RAT_TRAP_MP_28)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       35680
+	    Plus:           4
+	   Check:  0x881056EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F823  (RAT_TRAP_MP_29)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       35760
+	    Plus:           4
+	   Check:  0xF23D9507
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F89D  (RAT_TRAP_MP_30)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       35840
+	    Plus:           4
+	   Check:  0x7306EB4E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F89E  (RAT_TRAP_MP_31)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       35920
+	    Plus:           4
+	   Check:  0xE0A1307B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F89F  (RAT_TRAP_MP_32)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       36000
+	    Plus:           4
+	   Check:  0x182D4F8C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F8A0  (RAT_TRAP_MP_33)
+{
+	    Type:        MVPT
+	    Size:         140
+	  Offset:       36080
+	    Plus:           4
+	   Check:  0xD5633B0A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DD9F8A1  (RAT_TRAP_MP_34)
+{
+	    Type:        MVPT
+	    Size:          40
+	  Offset:       36224
+	    Plus:           8
+	   Check:  0xB1CAAD4B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1F216622  (INT_GLINT_VFX_KNOB_01)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       62560
+	    Plus:           8
+	   Check:  0x654B4870
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1F216623  (INT_GLINT_VFX_KNOB_02)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       62752
+	    Plus:           8
+	   Check:  0x995ABD50
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1F216624  (INT_GLINT_VFX_KNOB_03)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       62944
+	    Plus:           8
+	   Check:  0x2B3C0ACF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1F216625  (INT_GLINT_VFX_KNOB_04)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       63136
+	    Plus:           8
+	   Check:  0x44B1A5D4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1F216626  (INT_GLINT_VFX_KNOB_05)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       63328
+	    Plus:           8
+	   Check:  0x9FADDE15
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1F216627  (INT_GLINT_VFX_KNOB_06)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       63520
+	    Plus:           8
+	   Check:  0x63BC2B35
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1F216628  (INT_GLINT_VFX_KNOB_07)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       63712
+	    Plus:           8
+	   Check:  0x6C3DF6A7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1F216629  (INT_GLINT_VFX_KNOB_08)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       63904
+	    Plus:           8
+	   Check:  0x03B059BC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1F240891  (BURNER_01_MOVE_COND)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       52256
+	    Plus:           8
+	   Check:  0x011170A9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x20DF1692  (LING_02_DETECTOR_01)
+{
+	    Type:        DYNA
+	    Size:          56
+	  Offset:       65568
+	    Plus:           8
+	   Check:  0xA48D48B6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x214AF4DE  (BURNER_06_MOVE_COND)
+{
+	    Type:        COND
+	    Size:          24
+	  Offset:       52672
+	    Plus:           8
+	   Check:  0x537200C6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x26426E47  (S01_TIGHTROPE_01)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       58464
+	    Plus:           4
+	   Check:  0x105DD79B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2B0AB385  (SCENE_PREP_DISP)
+{
+	    Type:        DPAT
+	    Size:         104
+	  Offset:       51952
+	    Plus:           8
+	   Check:  0x68BC82BA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2B29FFB2  (HUD_HUMAN_COMPASS_SYS)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       65152
+	    Plus:          12
+	   Check:  0x0876702E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2BC0D059  (POT_SCALE_08_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47632
+	    Plus:           4
+	   Check:  0xDE15CC0D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2BC0D05A  (POT_SCALE_08_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47728
+	    Plus:           4
+	   Check:  0x65CC9639
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2BC0D05B  (POT_SCALE_08_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47824
+	    Plus:           4
+	   Check:  0x3E0B6FCD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2BC0D05C  (POT_SCALE_08_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47920
+	    Plus:           4
+	   Check:  0xB2000523
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2BC0D05D  (POT_SCALE_08_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       48016
+	    Plus:           4
+	   Check:  0x72E856E2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2BC0D05E  (POT_SCALE_08_06)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       48112
+	    Plus:           4
+	   Check:  0x22F39121
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x33BDB4FF  (RAT_GANG_BRIDGEDUDE_01)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       29360
+	    Plus:           8
+	   Check:  0x34094479
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x33BDB500  (RAT_GANG_BRIDGEDUDE_02)
+{
+	    Type:        PLAT
+	    Size:         264
+	  Offset:       30080
+	    Plus:           8
+	   Check:  0x7D621365
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x387A49C0  (LING_02_DISTRACT_SCRIPT)
+{
+	    Type:        SCRP
+	    Size:         344
+	  Offset:       56864
+	    Plus:           8
+	   Check:  0x1911763C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x389EAE1E  (Ratz_heists_kitchen_lightkit)
+{
+	    Type:        LKIT
+	    Size:         500
+	  Offset:       53872
+	    Plus:          12
+	   Check:  0xAEDE9F5A
+	Filename:  \\Job\rats\CG\Levels\Test_Levels\heists\lights\Ratz_heists_kitchen_lightkit.lkt
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; READ_TRANSFORM; 
+}
+
+AID: 0x3A1FF0AA  (dishpile_md_a_kd.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       67360
+	    Plus:           4
+	   Check:  0xBFD634FE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3A6EE09B  (S02_TIGHTROPE_02)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       58496
+	    Plus:           4
+	   Check:  0x0070E704
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3A6F48BF  (FOOT_ROCK_SGRP)
+{
+	    Type:        SGRP
+	    Size:         112
+	  Offset:       67680
+	    Plus:           0
+	   Check:  0x04572EFB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3ABBCED4  (WINEBOTTLE_NO_DISTRACTION_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46416
+	    Plus:           4
+	   Check:  0xFFD527F6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3ABBCED5  (WINEBOTTLE_NO_DISTRACTION_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46512
+	    Plus:           4
+	   Check:  0x038B6CC7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3ABBCED6  (WINEBOTTLE_NO_DISTRACTION_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46704
+	    Plus:           4
+	   Check:  0x5EABD7D7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3ABBCED7  (WINEBOTTLE_NO_DISTRACTION_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46800
+	    Plus:           4
+	   Check:  0x892D0219
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3ABBCED8  (WINEBOTTLE_NO_DISTRACTION_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47088
+	    Plus:           4
+	   Check:  0x7FC9E468
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3D4DD29D  (RAT_HAULER_GLOW_MECH_01)
+{
+	    Type:        PLAT
+	    Size:         264
+	  Offset:       42816
+	    Plus:           8
+	   Check:  0xDAE1DD29
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x40E81192  (BOULDER_GEN_01)
+{
+	    Type:        DYNA
+	    Size:         104
+	  Offset:       64096
+	    Plus:           8
+	   Check:  0xF4F202B9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x412869A8  (BLOCKER_AMB_BOTTLE_01)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       65984
+	    Plus:           0
+	   Check:  0xFD520ED6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x412869A9  (BLOCKER_AMB_BOTTLE_02)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       66016
+	    Plus:           0
+	   Check:  0x60481E64
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x412869AA  (BLOCKER_AMB_BOTTLE_03)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       66048
+	    Plus:           0
+	   Check:  0x3710ACE5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x412869AB  (BLOCKER_AMB_BOTTLE_04)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       66080
+	    Plus:           0
+	   Check:  0xAA0ABC57
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x412869AC  (BLOCKER_AMB_BOTTLE_05)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       66112
+	    Plus:           0
+	   Check:  0xDBDD975D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x412869AD  (BLOCKER_AMB_BOTTLE_06)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       66144
+	    Plus:           0
+	   Check:  0x46C787EF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x412869AE  (BLOCKER_AMB_BOTTLE_07)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       66176
+	    Plus:           0
+	   Check:  0x4AFAD543
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x412869AF  (BLOCKER_AMB_BOTTLE_08)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       66208
+	    Plus:           0
+	   Check:  0xD7E0C5F1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x412869B0  (BLOCKER_AMB_BOTTLE_09)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       66240
+	    Plus:           0
+	   Check:  0x4325C6EF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x41286A2A  (BLOCKER_AMB_BOTTLE_10)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       66272
+	    Plus:           0
+	   Check:  0x6948670C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x41286A2B  (BLOCKER_AMB_BOTTLE_11)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       66304
+	    Plus:           0
+	   Check:  0xF45277BE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4155D9CF  (SHELVES_BLOCKER_MECH_01)
+{
+	    Type:        PLAT
+	    Size:         200
+	  Offset:       43808
+	    Plus:           8
+	   Check:  0x83D40657
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x421A62DD  (KNIFE_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46992
+	    Plus:           4
+	   Check:  0x91436261
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x43D1843A  (linguini_npc_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         156
+	  Offset:       27536
+	    Plus:           0
+	   Check:  0x8B04FEC4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x456A4C39  (linguini_npc_bind.MINF)
+{
+	    Type:        MINF
+	    Size:         204
+	  Offset:       66992
+	    Plus:           4
+	   Check:  0xEC22C239
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4627E666  (PLAYER_LOC_01)
+{
+	    Type:        DYNA
+	    Size:          24
+	  Offset:       65312
+	    Plus:           8
+	   Check:  0xCC328CCB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x48D83A3F  (BOULDER_GEN_01_BLDR_GRP)
+{
+	    Type:        GRUP
+	    Size:          32
+	  Offset:       39216
+	    Plus:           0
+	   Check:  0xBEF6AD2D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4B2DFB19  (Destroy_obj_metal_10_0__)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       67440
+	    Plus:           0
+	   Check:  0xBD194CA2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4B2E3E22  (Destroy_obj_metal_10_1__)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       67936
+	    Plus:           0
+	   Check:  0x952226F0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4B403AF7  (CHEESE_01_GLOW)
+{
+	    Type:        PLAT
+	    Size:         264
+	  Offset:       39920
+	    Plus:           8
+	   Check:  0xB961873B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4BC86901  (CARRY_OBJ_01)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       57568
+	    Plus:           0
+	   Check:  0xCCA4606F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4BC86902  (CARRY_OBJ_02)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       57680
+	    Plus:           0
+	   Check:  0xE05199C4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4BC86903  (CARRY_OBJ_03)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       57792
+	    Plus:           0
+	   Check:  0x97BF4981
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4BC86904  (CARRY_OBJ_04)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       57904
+	    Plus:           0
+	   Check:  0x88CC2E95
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4BC86905  (CARRY_OBJ_05)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       58016
+	    Plus:           0
+	   Check:  0x458137E6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4C37E7B1  (RAT_BRIDGE_GLOW_MECH_01)
+{
+	    Type:        PLAT
+	    Size:         264
+	  Offset:       42544
+	    Plus:           8
+	   Check:  0x5B73C7E5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4C949515  (LING_02_GET_ATTENTION_SCRIPT)
+{
+	    Type:        SCRP
+	    Size:         164
+	  Offset:       54896
+	    Plus:          12
+	   Check:  0xDA3B52AA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4D3234A0  (cylinder_1x1x1.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       67280
+	    Plus:           4
+	   Check:  0xFF922FDF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4D6B5391  (INT_GLINT_VFX_08A)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       60064
+	    Plus:           8
+	   Check:  0x03DA65A1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4D6B9282  (INT_GLINT_VFX_10A)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       60640
+	    Plus:           8
+	   Check:  0xC86C3C0D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4D6B9305  (INT_GLINT_VFX_11A)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       61024
+	    Plus:           8
+	   Check:  0xE5E44024
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5063497A  (WINEGLASS_NO_DISTRACTION_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45552
+	    Plus:           4
+	   Check:  0xD526BE8E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5063497B  (WINEGLASS_NO_DISTRACTION_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45648
+	    Plus:           4
+	   Check:  0x3FB1A4FE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5063497C  (WINEGLASS_NO_DISTRACTION_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45744
+	    Plus:           4
+	   Check:  0x1984E881
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x506349FA  (WINEGLASS_NO_DISTRACTION_10)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45840
+	    Plus:           4
+	   Check:  0x705BA744
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x506349FB  (WINEGLASS_NO_DISTRACTION_11)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46320
+	    Plus:           4
+	   Check:  0xFB0AF28F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x508BBA4F  (BURNER_KNOB_01)
+{
+	    Type:        SIMP
+	    Size:         252
+	  Offset:       47376
+	    Plus:           4
+	   Check:  0xCD0860FB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x508BBA50  (BURNER_KNOB_02)
+{
+	    Type:        SIMP
+	    Size:         252
+	  Offset:       48208
+	    Plus:           4
+	   Check:  0xEB8971C0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x508BBA51  (BURNER_KNOB_03)
+{
+	    Type:        SIMP
+	    Size:         252
+	  Offset:       48464
+	    Plus:           4
+	   Check:  0x0F9CBD09
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x508BBA52  (BURNER_KNOB_04)
+{
+	    Type:        SIMP
+	    Size:         252
+	  Offset:       48720
+	    Plus:           4
+	   Check:  0xDF449BE7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x508BBA53  (BURNER_KNOB_05)
+{
+	    Type:        SIMP
+	    Size:         188
+	  Offset:       48976
+	    Plus:           4
+	   Check:  0x51EAE557
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x508BBA54  (BURNER_KNOB_06)
+{
+	    Type:        SIMP
+	    Size:         188
+	  Offset:       49168
+	    Plus:           4
+	   Check:  0xADBFFE81
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x508BBA55  (BURNER_KNOB_07)
+{
+	    Type:        SIMP
+	    Size:         188
+	  Offset:       49360
+	    Plus:           4
+	   Check:  0xA39BB04D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x508BBA56  (BURNER_KNOB_08)
+{
+	    Type:        SIMP
+	    Size:         188
+	  Offset:       49552
+	    Plus:           4
+	   Check:  0x5C3EB32D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x53A1C98C  (BURNER_04_MOVE_COND)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       52544
+	    Plus:           8
+	   Check:  0x63D151A2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x57AC1BB6  (WINEGLASS_DISTRACTION_01)
+{
+	    Type:        PLAT
+	    Size:         328
+	  Offset:       40192
+	    Plus:           8
+	   Check:  0xDA0B797F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x57AC1BB8  (WINEGLASS_DISTRACTION_03)
+{
+	    Type:        PLAT
+	    Size:         328
+	  Offset:       40528
+	    Plus:           8
+	   Check:  0xC6405CA1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x57AC1BBA  (WINEGLASS_DISTRACTION_05)
+{
+	    Type:        PLAT
+	    Size:         328
+	  Offset:       40864
+	    Plus:           8
+	   Check:  0xC7DDC08C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x57AC1BBB  (WINEGLASS_DISTRACTION_06)
+{
+	    Type:        PLAT
+	    Size:         328
+	  Offset:       41200
+	    Plus:           8
+	   Check:  0xDB88433B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x57AC1BBC  (WINEGLASS_DISTRACTION_07)
+{
+	    Type:        PLAT
+	    Size:         328
+	  Offset:       41536
+	    Plus:           8
+	   Check:  0x23802FD0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x57AC1BBD  (WINEGLASS_DISTRACTION_08)
+{
+	    Type:        PLAT
+	    Size:         328
+	  Offset:       41872
+	    Plus:           8
+	   Check:  0x7FE8E2D9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x57AC1BBE  (WINEGLASS_DISTRACTION_09)
+{
+	    Type:        PLAT
+	    Size:         328
+	  Offset:       42208
+	    Plus:           8
+	   Check:  0x4261792F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x585E6134  (SPLATULA_01)
+{
+	    Type:        PLAT
+	    Size:         200
+	  Offset:       43600
+	    Plus:           8
+	   Check:  0xF339C976
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5CBF3435  (CHEESE_PICKUP_COUNTER)
+{
+	    Type:        CNTR
+	    Size:          12
+	  Offset:       39408
+	    Plus:           4
+	   Check:  0xC63D78B5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5D3993D9  (CHEESE_01)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       39680
+	    Plus:           8
+	   Check:  0x212D7013
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5E54CCD8  (HUD_COMPASS_SYS)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       65088
+	    Plus:          12
+	   Check:  0xDC4E3C4E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5F720187  (OBJECT_CARRY_PROPERTY_01)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       58160
+	    Plus:           0
+	   Check:  0x4D46DEF7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x611FE9E0  (SHELVES_BLOCKER_TRIG_01)
+{
+	    Type:        TRIG
+	    Size:         304
+	  Offset:       28352
+	    Plus:           0
+	   Check:  0xEC968542
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6CB28476  (wine_bottle_kd.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       67200
+	    Plus:           4
+	   Check:  0xB4DFC91D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6E9328F3  (ZZZZZZZZSZ)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       58128
+	    Plus:           0
+	   Check:  0xEFA1181F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x705713E0  (BLOCK_DISH_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47184
+	    Plus:           4
+	   Check:  0x6C087204
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x705713E1  (BLOCK_DISH_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47280
+	    Plus:           4
+	   Check:  0xF291302E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x724C9530  (springboard_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       27008
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x732C1EE0  (StirringRemy_Bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         224
+	  Offset:       27312
+	    Plus:           0
+	   Check:  0x27E3CA4F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x73E55D2F  (springboard_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       66832
+	    Plus:           4
+	   Check:  0x15690CAB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x74281A7F  (LING_01_DISTRACT_SCRIPT)
+{
+	    Type:        SCRP
+	    Size:        1784
+	  Offset:       55072
+	    Plus:           8
+	   Check:  0x9E7FFE13
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x74C4E6DF  (StirringRemy_Bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       66912
+	    Plus:           4
+	   Check:  0x85DACA60
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7AA747D9  (RAT_TRAP_GLOW_MECH_01)
+{
+	    Type:        PLAT
+	    Size:         264
+	  Offset:       43088
+	    Plus:           8
+	   Check:  0x6C77A2D4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7AFAFFCB  (RAT_GANG_HAULERDUDE_01)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       29840
+	    Plus:           8
+	   Check:  0x6355679F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7AFAFFCC  (RAT_GANG_HAULERDUDE_02)
+{
+	    Type:        PLAT
+	    Size:         264
+	  Offset:       30352
+	    Plus:           8
+	   Check:  0x731AB52E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7D38C271  (FOOT_DIRT_SGRP)
+{
+	    Type:        SGRP
+	    Size:          96
+	  Offset:       67488
+	    Plus:           0
+	   Check:  0x09219670
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x85A4421A  (WALL_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46032
+	    Plus:           4
+	   Check:  0x22E1276E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x85E55CD3  (CHEESE_CARRY_GLOW_01)
+{
+	    Type:        PLAT
+	    Size:         264
+	  Offset:       44592
+	    Plus:           8
+	   Check:  0x9472A359
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x85F89E3A  (BURNER_02_MOVE_COND)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       52352
+	    Plus:           8
+	   Check:  0x8CBAA731
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x869F3AC1  (LINGUINI_ATTACK_PLAT_01A)
+{
+	    Type:        PLAT
+	    Size:         200
+	  Offset:       31376
+	    Plus:           8
+	   Check:  0xAC4D21E1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x87350915  (STOVETOP_STATION_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45264
+	    Plus:           4
+	   Check:  0x7F4BAA8E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x87F62EBC  (BLOB_LAUNCH_COND)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       52160
+	    Plus:           8
+	   Check:  0x22737F28
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x881F8A87  (BURNER_07_MOVE_COND)
+{
+	    Type:        COND
+	    Size:          24
+	  Offset:       52704
+	    Plus:           8
+	   Check:  0xCE484714
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8875B2E1  (jar_olive_kd.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       66752
+	    Plus:           4
+	   Check:  0x43FC7D81
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8F029FC2  (START_CAM)
+{
+	    Type:        CAM 
+	    Size:         136
+	  Offset:       28864
+	    Plus:           8
+	   Check:  0xF295BC44
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8F34AA67  (SCENE SETTINGS)
+{
+	    Type:        DYNA
+	    Size:         104
+	  Offset:       66528
+	    Plus:           8
+	   Check:  0xB1BF201B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8F4A603C  (S01_CLIMBROPE_01)
+{
+	    Type:        DYNA
+	    Size:          36
+	  Offset:       58192
+	    Plus:          12
+	   Check:  0x9B3B12A9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8F4A603D  (S01_CLIMBROPE_02)
+{
+	    Type:        DYNA
+	    Size:          36
+	  Offset:       58240
+	    Plus:          12
+	   Check:  0xAB458C9B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8F4A603E  (S01_CLIMBROPE_03)
+{
+	    Type:        DYNA
+	    Size:          36
+	  Offset:       58288
+	    Plus:          12
+	   Check:  0x995EF28C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x916530C0  (Glass_break_22_0__)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       67888
+	    Plus:           0
+	   Check:  0x9A61D5F7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x92FBC4E5  (BLOB_LAUNCH_COUNT)
+{
+	    Type:        CNTR
+	    Size:          12
+	  Offset:       39264
+	    Plus:           4
+	   Check:  0x843826CA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x99C113C7  (THROW_01_APPLE_BOULDER)
+{
+	    Type:        BOUL
+	    Size:         148
+	  Offset:       53072
+	    Plus:          12
+	   Check:  0x582C1B4C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9EEAE9CA  (TABLE_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46224
+	    Plus:           4
+	   Check:  0x10AB9C28
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA08B7D22  (BLOCKER_JAR_01)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       65632
+	    Plus:           0
+	   Check:  0x59803D95
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA0A18C98  (PLAYER_LOC_PLAT_01)
+{
+	    Type:        PLAT
+	    Size:         200
+	  Offset:       31584
+	    Plus:           8
+	   Check:  0x82F92274
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA192B417  (LING_01_HUD_BEAD)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       64896
+	    Plus:           8
+	   Check:  0x49E4F291
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA1B7030C  (R1_BUTTON_UI_CONT_01)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       66640
+	    Plus:           0
+	   Check:  0x3283D8B0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA1D2251D  (SEND_HAULER_ON_WAY_TRIG)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       28656
+	    Plus:           0
+	   Check:  0x3116CCCC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA3BC5C4D  (SPLATULA_LAUNCHER_01)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       43360
+	    Plus:           8
+	   Check:  0xD3A57C8C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA4AA3A74  (PALLET_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46128
+	    Plus:           4
+	   Check:  0x9823692E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA679A39D  (BOUNCEPAD0)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       58336
+	    Plus:          12
+	   Check:  0x9FC02CC3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA679A39E  (BOUNCEPAD1)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       58400
+	    Plus:          12
+	   Check:  0x5AF70632
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA6B63915  (CHEESE_CARRY_01)
+{
+	    Type:        PLAT
+	    Size:         264
+	  Offset:       44320
+	    Plus:           8
+	   Check:  0xA7F58F04
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA7BF248D  (CHEESE_PICKUP_GLOW_COND)
+{
+	    Type:        COND
+	    Size:         120
+	  Offset:       52768
+	    Plus:           8
+	   Check:  0xE980F61B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA8365C02  (TRAP_DUDE_DELAY_SCRIPT)
+{
+	    Type:        SCRP
+	    Size:          56
+	  Offset:       54384
+	    Plus:           8
+	   Check:  0x419E5A16
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA896A123  (START_HEIST_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       27808
+	    Plus:           0
+	   Check:  0xDFD1B77F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xAB5E52DA  (LING_01_HAS_RESET_COUNTER)
+{
+	    Type:        CNTR
+	    Size:          12
+	  Offset:       39424
+	    Plus:           4
+	   Check:  0x415BD5E7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xADCD1F05  (THROW_01_APPLE_BOULDER0)
+{
+	    Type:        BOUL
+	    Size:         148
+	  Offset:       53232
+	    Plus:          12
+	   Check:  0x8205C9B0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xADCD1F06  (THROW_01_APPLE_BOULDER1)
+{
+	    Type:        BOUL
+	    Size:         148
+	  Offset:       53392
+	    Plus:          12
+	   Check:  0x07E48031
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xADCD1F07  (THROW_01_APPLE_BOULDER2)
+{
+	    Type:        BOUL
+	    Size:         148
+	  Offset:       53552
+	    Plus:          12
+	   Check:  0x7B44474E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xADCD1F08  (THROW_01_APPLE_BOULDER3)
+{
+	    Type:        BOUL
+	    Size:         148
+	  Offset:       53712
+	    Plus:          12
+	   Check:  0xE0A213A5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB322C5E1  (R1_BUTTON_PRESSED_COUNT)
+{
+	    Type:        CNTR
+	    Size:          12
+	  Offset:       39248
+	    Plus:           4
+	   Check:  0x30ADE675
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB82A7BC4  (SPLATULA_GO_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       28080
+	    Plus:           0
+	   Check:  0xB92522A4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBA765F35  (BURNER_05_MOVE_COND)
+{
+	    Type:        COND
+	    Size:          24
+	  Offset:       52640
+	    Plus:           8
+	   Check:  0xC566A698
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBADA7E27  (RAT_GANG_TRAPDUDE_01)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       29600
+	    Plus:           8
+	   Check:  0xAFD239EA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBADA7E28  (RAT_GANG_TRAPDUDE_02)
+{
+	    Type:        PLAT
+	    Size:         264
+	  Offset:       30864
+	    Plus:           8
+	   Check:  0x6D993C4F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBB745EAF  (TEST_KITCHEN_ENV_01)
+{
+	    Type:        ENV 
+	    Size:          92
+	  Offset:       29264
+	    Plus:           4
+	   Check:  0xC20D1EB6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC092687D  (HUD_COM_OBJ_HAULER_01)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       65040
+	    Plus:           8
+	   Check:  0x2968C4C2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC4D8D9D4  (SHELVES_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46608
+	    Plus:           4
+	   Check:  0xB7FFB705
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC9CDD990  (PALLET_MECH_01)
+{
+	    Type:        PLAT
+	    Size:         296
+	  Offset:       44016
+	    Plus:           8
+	   Check:  0xFB2BF74A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCBC2216B  (LING_01_ATTACK_REMY_SCRIPT_01)
+{
+	    Type:        SCRP
+	    Size:         344
+	  Offset:       57216
+	    Plus:           8
+	   Check:  0x85BB2142
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCE2601B7  (S01_CLIMBROPE_LOC_01)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       65216
+	    Plus:           4
+	   Check:  0xA8828338
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCE2601B8  (S01_CLIMBROPE_LOC_02)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       65248
+	    Plus:           4
+	   Check:  0xBC1879D6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCE2601B9  (S01_CLIMBROPE_LOC_03)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       65280
+	    Plus:           4
+	   Check:  0x3205345F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCE4289D0  (FOODPREP_STATION_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45168
+	    Plus:           4
+	   Check:  0x98EB72EA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCE4289D1  (FOODPREP_STATION_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45936
+	    Plus:           4
+	   Check:  0xF289C4E7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD4BB8D9F  (FOOT_WD_SGRP)
+{
+	    Type:        SGRP
+	    Size:          96
+	  Offset:       67792
+	    Plus:           0
+	   Check:  0xEB0FE994
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD5D8C8A1  (BLOCKER_DISH_01)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       65888
+	    Plus:           0
+	   Check:  0xD6DC143D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD5D8C8A2  (BLOCKER_DISH_02)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       65952
+	    Plus:           0
+	   Check:  0xA0BA89E1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD836DA19  (PLAYER)
+{
+	    Type:        PLYR
+	    Size:          84
+	  Offset:       27712
+	    Plus:          12
+	   Check:  0x224EFBF9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE03A98A1  (LING_01_DETECTOR_01)
+{
+	    Type:        DYNA
+	    Size:         216
+	  Offset:       65344
+	    Plus:           8
+	   Check:  0xE0134E11
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE20C19CB  (S02_TIGHTROPE_CURVE_02)
+{
+	    Type:        SPLN
+	    Size:         124
+	  Offset:       29136
+	    Plus:           4
+	   Check:  0x2BD8F89B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE33BAC85  (R1_BUTTON_PRESSED_ON_SCRIPT)
+{
+	    Type:        SCRP
+	    Size:         200
+	  Offset:       54688
+	    Plus:           8
+	   Check:  0xA36F4153
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE40FA55D  (LING_01_BGEN_PLAT_01)
+{
+	    Type:        PLAT
+	    Size:         232
+	  Offset:       31792
+	    Plus:           8
+	   Check:  0x8D3DCDD3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE4C85971  (HUD_COM_OBJ_BRIDGE_01)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       64992
+	    Plus:           8
+	   Check:  0x03A4DA19
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BDE1  (RAT_HAULER_MP_01)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33008
+	    Plus:           4
+	   Check:  0xC381E63C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BDE2  (RAT_HAULER_MP_02)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33056
+	    Plus:           4
+	   Check:  0x2A4A7B2B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BDE3  (RAT_HAULER_MP_03)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33104
+	    Plus:           4
+	   Check:  0x2F05C674
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BDE4  (RAT_HAULER_MP_04)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33152
+	    Plus:           4
+	   Check:  0xA4E260E1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BDE5  (RAT_HAULER_MP_05)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33200
+	    Plus:           4
+	   Check:  0x1C939672
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BDE6  (RAT_HAULER_MP_06)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       33248
+	    Plus:           4
+	   Check:  0xA9578A89
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BDE7  (RAT_HAULER_MP_07)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33328
+	    Plus:           4
+	   Check:  0x0FA20403
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BDE8  (RAT_HAULER_MP_08)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33376
+	    Plus:           4
+	   Check:  0x1FDE65CB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BDE9  (RAT_HAULER_MP_09)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33424
+	    Plus:           4
+	   Check:  0x66C90359
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BE63  (RAT_HAULER_MP_10)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33472
+	    Plus:           4
+	   Check:  0x3189278F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BE64  (RAT_HAULER_MP_11)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33520
+	    Plus:           4
+	   Check:  0x95AD8FD8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BE65  (RAT_HAULER_MP_12)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33568
+	    Plus:           4
+	   Check:  0xA23AD984
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BE66  (RAT_HAULER_MP_13)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33616
+	    Plus:           4
+	   Check:  0x1F873A2A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BE67  (RAT_HAULER_MP_14)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33664
+	    Plus:           4
+	   Check:  0x46EB078F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BE68  (RAT_HAULER_MP_15)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       33712
+	    Plus:           4
+	   Check:  0xF966C228
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BE69  (RAT_HAULER_MP_16)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       33792
+	    Plus:           4
+	   Check:  0x619E5801
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BE6A  (RAT_HAULER_MP_17)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       33872
+	    Plus:           4
+	   Check:  0x864ABC6E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BE6B  (RAT_HAULER_MP_18)
+{
+	    Type:        MVPT
+	    Size:         108
+	  Offset:       35264
+	    Plus:           4
+	   Check:  0x7651CE69
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BE6C  (RAT_HAULER_MP_19)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       36800
+	    Plus:           4
+	   Check:  0x184BA9D3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BEE6  (RAT_HAULER_MP_20)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       36880
+	    Plus:           4
+	   Check:  0x6E8171CE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BEE7  (RAT_HAULER_MP_21)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       36960
+	    Plus:           4
+	   Check:  0x100D7739
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BEE8  (RAT_HAULER_MP_22)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       37008
+	    Plus:           4
+	   Check:  0x1EEF4CB4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BEE9  (RAT_HAULER_MP_23)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       37056
+	    Plus:           4
+	   Check:  0x78F7C938
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BEEA  (RAT_HAULER_MP_24)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       37104
+	    Plus:           4
+	   Check:  0xE7D10D5E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BEEB  (RAT_HAULER_MP_25)
+{
+	    Type:        MVPT
+	    Size:         140
+	  Offset:       37152
+	    Plus:           4
+	   Check:  0xBEAABE8F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BEEC  (RAT_HAULER_MP_26)
+{
+	    Type:        MVPT
+	    Size:         140
+	  Offset:       37296
+	    Plus:           4
+	   Check:  0xBB761682
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BEED  (RAT_HAULER_MP_27)
+{
+	    Type:        MVPT
+	    Size:         140
+	  Offset:       37440
+	    Plus:           4
+	   Check:  0x158895AA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BEEE  (RAT_HAULER_MP_28)
+{
+	    Type:        MVPT
+	    Size:         140
+	  Offset:       37584
+	    Plus:           4
+	   Check:  0xCF19839B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BEEF  (RAT_HAULER_MP_29)
+{
+	    Type:        MVPT
+	    Size:         140
+	  Offset:       37728
+	    Plus:           4
+	   Check:  0xAE0B50F1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BF69  (RAT_HAULER_MP_30)
+{
+	    Type:        MVPT
+	    Size:         236
+	  Offset:       37872
+	    Plus:           4
+	   Check:  0x0DAC2248
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BF6A  (RAT_HAULER_MP_31)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       38112
+	    Plus:           4
+	   Check:  0xE3D6F57E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BF6B  (RAT_HAULER_MP_32)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       38160
+	    Plus:           4
+	   Check:  0x1624CC11
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BF6C  (RAT_HAULER_MP_33)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       38240
+	    Plus:           4
+	   Check:  0x07D54F22
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BF6D  (RAT_HAULER_MP_34)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       38320
+	    Plus:           4
+	   Check:  0xD225C89C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BF6E  (RAT_HAULER_MP_35)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       38368
+	    Plus:           4
+	   Check:  0x595EC856
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BF6F  (RAT_HAULER_MP_36)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       38416
+	    Plus:           4
+	   Check:  0xE072AEE1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BF70  (RAT_HAULER_MP_37)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       38464
+	    Plus:           4
+	   Check:  0x5B6786FD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BF71  (RAT_HAULER_MP_38)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       38512
+	    Plus:           4
+	   Check:  0x450A7407
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BF72  (RAT_HAULER_MP_39)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       38560
+	    Plus:           4
+	   Check:  0x844EAC83
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BFEC  (RAT_HAULER_MP_40)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       38608
+	    Plus:           4
+	   Check:  0x1ECD6678
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BFED  (RAT_HAULER_MP_41)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       38656
+	    Plus:           4
+	   Check:  0x00930745
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BFEE  (RAT_HAULER_MP_42)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       38704
+	    Plus:           4
+	   Check:  0x2CBE9146
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BFEF  (RAT_HAULER_MP_43)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       38784
+	    Plus:           4
+	   Check:  0x7A44C916
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BFF0  (RAT_HAULER_MP_44)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       38832
+	    Plus:           4
+	   Check:  0x77C165FA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BFF1  (RAT_HAULER_MP_45)
+{
+	    Type:        MVPT
+	    Size:          44
+	  Offset:       38880
+	    Plus:           4
+	   Check:  0x0CA571EA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BFF2  (RAT_HAULER_MP_46)
+{
+	    Type:        MVPT
+	    Size:          76
+	  Offset:       38928
+	    Plus:           4
+	   Check:  0x101D0180
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE795BFF3  (RAT_HAULER_MP_47)
+{
+	    Type:        MVPT
+	    Size:         200
+	  Offset:       39008
+	    Plus:           8
+	   Check:  0x7AE0FF78
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEAE21B19  (HUD_COM_OBJ_TRAP_01)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       64944
+	    Plus:           8
+	   Check:  0x2D000FC1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xECCD33E3  (BURNER_03_MOVE_COND)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       52448
+	    Plus:           8
+	   Check:  0x2EEDD60B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEDF67B89  (CHEESE_END_01)
+{
+	    Type:        PLAT
+	    Size:         200
+	  Offset:       44864
+	    Plus:           8
+	   Check:  0x7C255631
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEEF42030  (BURNER_08_MOVE_COND)
+{
+	    Type:        COND
+	    Size:          24
+	  Offset:       52736
+	    Plus:           8
+	   Check:  0x8E6AFACE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEF01A29A  (WINEBTL_NO_DISTRACTION_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45360
+	    Plus:           4
+	   Check:  0x3FC8B470
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEF01A29B  (WINEBTL_NO_DISTRACTION_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45456
+	    Plus:           4
+	   Check:  0xFB24A6CE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEFB54A93  (BURNER_COUNTER_01)
+{
+	    Type:        CNTR
+	    Size:          12
+	  Offset:       39280
+	    Plus:           4
+	   Check:  0x9E93FBA7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEFB54A94  (BURNER_COUNTER_02)
+{
+	    Type:        CNTR
+	    Size:          12
+	  Offset:       39296
+	    Plus:           4
+	   Check:  0x491297FB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEFB54A95  (BURNER_COUNTER_03)
+{
+	    Type:        CNTR
+	    Size:          12
+	  Offset:       39312
+	    Plus:           4
+	   Check:  0xBB123D9D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEFB54A96  (BURNER_COUNTER_04)
+{
+	    Type:        CNTR
+	    Size:          12
+	  Offset:       39328
+	    Plus:           4
+	   Check:  0xA9D2DE80
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEFB54A97  (BURNER_COUNTER_05)
+{
+	    Type:        CNTR
+	    Size:          12
+	  Offset:       39344
+	    Plus:           4
+	   Check:  0x5BD274E6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEFB54A98  (BURNER_COUNTER_06)
+{
+	    Type:        CNTR
+	    Size:          12
+	  Offset:       39360
+	    Plus:           4
+	   Check:  0x02111B8F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEFB54A99  (BURNER_COUNTER_07)
+{
+	    Type:        CNTR
+	    Size:          12
+	  Offset:       39376
+	    Plus:           4
+	   Check:  0xF011B1E9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEFB54A9A  (BURNER_COUNTER_08)
+{
+	    Type:        CNTR
+	    Size:          12
+	  Offset:       39392
+	    Plus:           4
+	   Check:  0xE2D152F4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF2E95E69  (INT_GLINT_VFX_01)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       58528
+	    Plus:           8
+	   Check:  0xA263603E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF2E95E6A  (INT_GLINT_VFX_02)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       58720
+	    Plus:           8
+	   Check:  0x83D85234
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF2E95E6B  (INT_GLINT_VFX_03)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       58912
+	    Plus:           8
+	   Check:  0x3A50D2A4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF2E95E6C  (INT_GLINT_VFX_04)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       59104
+	    Plus:           8
+	   Check:  0xA5643BCB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF2E95E6D  (INT_GLINT_VFX_05)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       59296
+	    Plus:           8
+	   Check:  0xD6A64AC8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF2E95E6E  (INT_GLINT_VFX_06)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       59488
+	    Plus:           8
+	   Check:  0x21FA3085
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF2E95E6F  (INT_GLINT_VFX_07)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       59680
+	    Plus:           8
+	   Check:  0x30F3D845
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF2E95E70  (INT_GLINT_VFX_08)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       59872
+	    Plus:           8
+	   Check:  0x0796E58E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF2E95E71  (INT_GLINT_VFX_09)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       60256
+	    Plus:           8
+	   Check:  0x23990694
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF2E95EEB  (INT_GLINT_VFX_10)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       60448
+	    Plus:           8
+	   Check:  0xA5321653
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF2E95EEC  (INT_GLINT_VFX_11)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       60832
+	    Plus:           8
+	   Check:  0xCCB18258
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF3B02110  (R1_BUTTON_PRESSED_COND)
+{
+	    Type:        COND
+	    Size:          88
+	  Offset:       52064
+	    Plus:           8
+	   Check:  0x629EA867
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFE638AA3  (CUTTINGBOARD_STATION_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45072
+	    Plus:           4
+	   Check:  0xDD45FB90
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+
+Layer Alignment
+---------------
+Index   Type   SectorSize   Aligned?  HIPPosition
+-----   ----   ----------   --------  -----------
+0          1           32        N/A          N/A
+1          1           32        N/A          N/A
+2          1           32        N/A          N/A
+3          2           32        N/A          N/A
+4          3           32        N/A          N/A
+5          3           32        N/A          N/A
+6          3           32        N/A          N/A
+7         11           32        N/A          N/A
+8          4           32        N/A          N/A
+9          4           32        N/A          N/A
+10         4           32        N/A          N/A
+11         5           32        Yes        27008
+12         0           32        Yes        27712
+13         9           32        N/A          N/A
+14         7           32        N/A          N/A
+15         8           32        N/A          N/A
+16        10           32        N/A          N/A
+
+Asset Alignment
+---------------
+AssetID    Name                                Requested   Aligned?
+-------    ----                                ---------   --------
+0x00127D2A FOG                                        16        Yes
+0x0015E2A5 SKY                                        16        Yes
+0x0098940D R1_BUTTON_PRESSED_OFF_SCRIPT               16        Yes
+0x024D28EA 2X2X2_CUBE_SIMP_01                         16        Yes
+0x024D28F1 2X2X2_CUBE_SIMP_08                         16        Yes
+0x024D28F2 2X2X2_CUBE_SIMP_09                         16        Yes
+0x024D296C 2X2X2_CUBE_SIMP_10                         16        Yes
+0x024D296D 2X2X2_CUBE_SIMP_11                         16        Yes
+0x024D296E 2X2X2_CUBE_SIMP_12                         16        Yes
+0x024D296F 2X2X2_CUBE_SIMP_13                         16        Yes
+0x024D2970 2X2X2_CUBE_SIMP_14                         16        Yes
+0x024D2971 2X2X2_CUBE_SIMP_15                         16        Yes
+0x024D2972 2X2X2_CUBE_SIMP_16                         16        Yes
+0x024D2973 2X2X2_CUBE_SIMP_17                         16        Yes
+0x024D2974 2X2X2_CUBE_SIMP_18                         16        Yes
+0x024D2975 2X2X2_CUBE_SIMP_19                         16        Yes
+0x0271F087 BLOCKER_GLASS_03                           16        Yes
+0x02AB5FB3 GAS_STOVE_A_FLAME_01                       16        Yes
+0x02AB5FB4 GAS_STOVE_A_FLAME_02                       16        Yes
+0x02AB5FB5 GAS_STOVE_A_FLAME_03                       16        Yes
+0x02AB5FB6 GAS_STOVE_A_FLAME_04                       16        Yes
+0x02AB5FB7 GAS_STOVE_A_FLAME_05                       16        Yes
+0x02AB5FB8 GAS_STOVE_A_FLAME_06                       16        Yes
+0x02AB5FB9 GAS_STOVE_A_FLAME_07                       16        Yes
+0x02AB5FBA GAS_STOVE_A_FLAME_08                       16        Yes
+0x0570F06F S01_TIGHTROPE_CURVE_01                     16        Yes
+0x0700E285 LING_ANIM_LIST_01                          16        Yes
+0x07C701F6 HUMAN_01_LOOP_MP_01                        16        Yes
+0x08F289AC LING_01A_TIMER_HUD_BEAD                    16        Yes
+0x0E20059D RAT_BRIDGE_MP_01                           16        Yes
+0x0E20059E RAT_BRIDGE_MP_02                           16        Yes
+0x0E20059F RAT_BRIDGE_MP_03                           16        Yes
+0x0E2005A0 RAT_BRIDGE_MP_04                           16        Yes
+0x0E2005A1 RAT_BRIDGE_MP_05                           16        Yes
+0x0E2005A2 RAT_BRIDGE_MP_06                           16        Yes
+0x0E2005A3 RAT_BRIDGE_MP_07                           16        Yes
+0x0E2005A4 RAT_BRIDGE_MP_08                           16        Yes
+0x0E2005A5 RAT_BRIDGE_MP_09                           16        Yes
+0x0E20061F RAT_BRIDGE_MP_10                           16        Yes
+0x0E200620 RAT_BRIDGE_MP_11                           16        Yes
+0x0E200621 RAT_BRIDGE_MP_12                           16        Yes
+0x0E200622 RAT_BRIDGE_MP_13                           16        Yes
+0x0E200623 RAT_BRIDGE_MP_14                           16        Yes
+0x0E200624 RAT_BRIDGE_MP_15                           16        Yes
+0x0E200625 RAT_BRIDGE_MP_16                           16        Yes
+0x0E200626 RAT_BRIDGE_MP_17                           16        Yes
+0x0E200627 RAT_BRIDGE_MP_18                           16        Yes
+0x0E200628 RAT_BRIDGE_MP_19                           16        Yes
+0x0E2006A2 RAT_BRIDGE_MP_20                           16        Yes
+0x0E2006A3 RAT_BRIDGE_MP_21                           16        Yes
+0x0E801108 FOOT_METL_SGRP                             16        Yes
+0x0EB8B1B0 INT_GLINT_VFX_GLASS_01                     16        Yes
+0x0EB8B1B2 INT_GLINT_VFX_GLASS_03                     16        Yes
+0x0EB8B1B4 INT_GLINT_VFX_GLASS_05                     16        Yes
+0x0EB8B1B5 INT_GLINT_VFX_GLASS_06                     16        Yes
+0x0EB8B1B6 INT_GLINT_VFX_GLASS_07                     16        Yes
+0x0EB8B1B7 INT_GLINT_VFX_GLASS_08                     16        Yes
+0x0EB8B1B8 INT_GLINT_VFX_GLASS_09                     16        Yes
+0x0F9F44F9 BLOCKER_BOTTLE_01                          16        Yes
+0x0F9F44FA BLOCKER_BOTTLE_02                          16        Yes
+0x0F9F44FB BLOCKER_BOTTLE_03                          16        Yes
+0x0F9F44FC BLOCKER_BOTTLE_04                          16        Yes
+0x0F9F44FD BLOCKER_BOTTLE_05                          16        Yes
+0x0F9F44FE BLOCKER_BOTTLE_06                          16        Yes
+0x0F9F4500 BLOCKER_BOTTLE_08                          16        Yes
+0x1491D380 LINGUINI_ATTACK_PLAT_01                    16        Yes
+0x1491D381 LINGUINI_ATTACK_PLAT_02                    16        Yes
+0x15B71346 WINEBOTTLE_AMB_01                          16        Yes
+0x15B71347 WINEBOTTLE_AMB_02                          16        Yes
+0x15B71348 WINEBOTTLE_AMB_03                          16        Yes
+0x15B71349 WINEBOTTLE_AMB_04                          16        Yes
+0x15B7134A WINEBOTTLE_AMB_05                          16        Yes
+0x15B7134B WINEBOTTLE_AMB_06                          16        Yes
+0x15B7134C WINEBOTTLE_AMB_07                          16        Yes
+0x15B7134D WINEBOTTLE_AMB_08                          16        Yes
+0x15B7134E WINEBOTTLE_AMB_09                          16        Yes
+0x15B713C8 WINEBOTTLE_AMB_10                          16        Yes
+0x15B713C9 WINEBOTTLE_AMB_11                          16        Yes
+0x1C65A8F8 BLOCKER_POT_SCALE_08_01                    16        Yes
+0x1C65A8F9 BLOCKER_POT_SCALE_08_02                    16        Yes
+0x1C65A8FA BLOCKER_POT_SCALE_08_03                    16        Yes
+0x1C65A8FB BLOCKER_POT_SCALE_08_04                    16        Yes
+0x1C65A8FC BLOCKER_POT_SCALE_08_05                    16        Yes
+0x1C65A8FD BLOCKER_POT_SCALE_08_06                    16        Yes
+0x1DD9F715 RAT_TRAP_MP_01                             16        Yes
+0x1DD9F716 RAT_TRAP_MP_02                             16        Yes
+0x1DD9F717 RAT_TRAP_MP_03                             16        Yes
+0x1DD9F718 RAT_TRAP_MP_04                             16        Yes
+0x1DD9F719 RAT_TRAP_MP_05                             16        Yes
+0x1DD9F71A RAT_TRAP_MP_06                             16        Yes
+0x1DD9F71B RAT_TRAP_MP_07                             16        Yes
+0x1DD9F71C RAT_TRAP_MP_08                             16        Yes
+0x1DD9F71D RAT_TRAP_MP_09                             16        Yes
+0x1DD9F797 RAT_TRAP_MP_10                             16        Yes
+0x1DD9F798 RAT_TRAP_MP_11                             16        Yes
+0x1DD9F799 RAT_TRAP_MP_12                             16        Yes
+0x1DD9F79A RAT_TRAP_MP_13                             16        Yes
+0x1DD9F79B RAT_TRAP_MP_14                             16        Yes
+0x1DD9F79C RAT_TRAP_MP_15                             16        Yes
+0x1DD9F79D RAT_TRAP_MP_16                             16        Yes
+0x1DD9F79E RAT_TRAP_MP_17                             16        Yes
+0x1DD9F79F RAT_TRAP_MP_18                             16        Yes
+0x1DD9F7A0 RAT_TRAP_MP_19                             16        Yes
+0x1DD9F81A RAT_TRAP_MP_20                             16        Yes
+0x1DD9F81B RAT_TRAP_MP_21                             16        Yes
+0x1DD9F81C RAT_TRAP_MP_22                             16        Yes
+0x1DD9F81D RAT_TRAP_MP_23                             16        Yes
+0x1DD9F81E RAT_TRAP_MP_24                             16        Yes
+0x1DD9F81F RAT_TRAP_MP_25                             16        Yes
+0x1DD9F820 RAT_TRAP_MP_26                             16        Yes
+0x1DD9F821 RAT_TRAP_MP_27                             16        Yes
+0x1DD9F822 RAT_TRAP_MP_28                             16        Yes
+0x1DD9F823 RAT_TRAP_MP_29                             16        Yes
+0x1DD9F89D RAT_TRAP_MP_30                             16        Yes
+0x1DD9F89E RAT_TRAP_MP_31                             16        Yes
+0x1DD9F89F RAT_TRAP_MP_32                             16        Yes
+0x1DD9F8A0 RAT_TRAP_MP_33                             16        Yes
+0x1DD9F8A1 RAT_TRAP_MP_34                             16        Yes
+0x1F216622 INT_GLINT_VFX_KNOB_01                      16        Yes
+0x1F216623 INT_GLINT_VFX_KNOB_02                      16        Yes
+0x1F216624 INT_GLINT_VFX_KNOB_03                      16        Yes
+0x1F216625 INT_GLINT_VFX_KNOB_04                      16        Yes
+0x1F216626 INT_GLINT_VFX_KNOB_05                      16        Yes
+0x1F216627 INT_GLINT_VFX_KNOB_06                      16        Yes
+0x1F216628 INT_GLINT_VFX_KNOB_07                      16        Yes
+0x1F216629 INT_GLINT_VFX_KNOB_08                      16        Yes
+0x1F240891 BURNER_01_MOVE_COND                        16        Yes
+0x20DF1692 LING_02_DETECTOR_01                        16        Yes
+0x214AF4DE BURNER_06_MOVE_COND                        16        Yes
+0x26426E47 S01_TIGHTROPE_01                           16        Yes
+0x2B0AB385 SCENE_PREP_DISP                            16        Yes
+0x2B29FFB2 HUD_HUMAN_COMPASS_SYS                      16        Yes
+0x2BC0D059 POT_SCALE_08_01                            16        Yes
+0x2BC0D05A POT_SCALE_08_02                            16        Yes
+0x2BC0D05B POT_SCALE_08_03                            16        Yes
+0x2BC0D05C POT_SCALE_08_04                            16        Yes
+0x2BC0D05D POT_SCALE_08_05                            16        Yes
+0x2BC0D05E POT_SCALE_08_06                            16        Yes
+0x33BDB4FF RAT_GANG_BRIDGEDUDE_01                     16        Yes
+0x33BDB500 RAT_GANG_BRIDGEDUDE_02                     16        Yes
+0x387A49C0 LING_02_DISTRACT_SCRIPT                    16        Yes
+0x389EAE1E Ratz_heists_kitchen_lightkit               16        Yes
+0x3A1FF0AA dishpile_md_a_kd.MINF                      16        Yes
+0x3A6EE09B S02_TIGHTROPE_02                           16        Yes
+0x3A6F48BF FOOT_ROCK_SGRP                             16        Yes
+0x3ABBCED4 WINEBOTTLE_NO_DISTRACTION_01               16        Yes
+0x3ABBCED5 WINEBOTTLE_NO_DISTRACTION_02               16        Yes
+0x3ABBCED6 WINEBOTTLE_NO_DISTRACTION_03               16        Yes
+0x3ABBCED7 WINEBOTTLE_NO_DISTRACTION_04               16        Yes
+0x3ABBCED8 WINEBOTTLE_NO_DISTRACTION_05               16        Yes
+0x3D4DD29D RAT_HAULER_GLOW_MECH_01                    16        Yes
+0x40E81192 BOULDER_GEN_01                             16        Yes
+0x412869A8 BLOCKER_AMB_BOTTLE_01                      16        Yes
+0x412869A9 BLOCKER_AMB_BOTTLE_02                      16        Yes
+0x412869AA BLOCKER_AMB_BOTTLE_03                      16        Yes
+0x412869AB BLOCKER_AMB_BOTTLE_04                      16        Yes
+0x412869AC BLOCKER_AMB_BOTTLE_05                      16        Yes
+0x412869AD BLOCKER_AMB_BOTTLE_06                      16        Yes
+0x412869AE BLOCKER_AMB_BOTTLE_07                      16        Yes
+0x412869AF BLOCKER_AMB_BOTTLE_08                      16        Yes
+0x412869B0 BLOCKER_AMB_BOTTLE_09                      16        Yes
+0x41286A2A BLOCKER_AMB_BOTTLE_10                      16        Yes
+0x41286A2B BLOCKER_AMB_BOTTLE_11                      16        Yes
+0x4155D9CF SHELVES_BLOCKER_MECH_01                    16        Yes
+0x421A62DD KNIFE_SIMP_01                              16        Yes
+0x43D1843A linguini_npc_bind.ATBL                     16        Yes
+0x456A4C39 linguini_npc_bind.MINF                     16        Yes
+0x4627E666 PLAYER_LOC_01                              16        Yes
+0x48D83A3F BOULDER_GEN_01_BLDR_GRP                    16        Yes
+0x4B2DFB19 Destroy_obj_metal_10_0__                   16        Yes
+0x4B2E3E22 Destroy_obj_metal_10_1__                   16        Yes
+0x4B403AF7 CHEESE_01_GLOW                             16        Yes
+0x4BC86901 CARRY_OBJ_01                               16        Yes
+0x4BC86902 CARRY_OBJ_02                               16        Yes
+0x4BC86903 CARRY_OBJ_03                               16        Yes
+0x4BC86904 CARRY_OBJ_04                               16        Yes
+0x4BC86905 CARRY_OBJ_05                               16        Yes
+0x4C37E7B1 RAT_BRIDGE_GLOW_MECH_01                    16        Yes
+0x4C949515 LING_02_GET_ATTENTION_SCRIPT               16        Yes
+0x4D3234A0 cylinder_1x1x1.MINF                        16        Yes
+0x4D6B5391 INT_GLINT_VFX_08A                          16        Yes
+0x4D6B9282 INT_GLINT_VFX_10A                          16        Yes
+0x4D6B9305 INT_GLINT_VFX_11A                          16        Yes
+0x5063497A WINEGLASS_NO_DISTRACTION_03                16        Yes
+0x5063497B WINEGLASS_NO_DISTRACTION_04                16        Yes
+0x5063497C WINEGLASS_NO_DISTRACTION_05                16        Yes
+0x506349FA WINEGLASS_NO_DISTRACTION_10                16        Yes
+0x506349FB WINEGLASS_NO_DISTRACTION_11                16        Yes
+0x508BBA4F BURNER_KNOB_01                             16        Yes
+0x508BBA50 BURNER_KNOB_02                             16        Yes
+0x508BBA51 BURNER_KNOB_03                             16        Yes
+0x508BBA52 BURNER_KNOB_04                             16        Yes
+0x508BBA53 BURNER_KNOB_05                             16        Yes
+0x508BBA54 BURNER_KNOB_06                             16        Yes
+0x508BBA55 BURNER_KNOB_07                             16        Yes
+0x508BBA56 BURNER_KNOB_08                             16        Yes
+0x53A1C98C BURNER_04_MOVE_COND                        16        Yes
+0x57AC1BB6 WINEGLASS_DISTRACTION_01                   16        Yes
+0x57AC1BB8 WINEGLASS_DISTRACTION_03                   16        Yes
+0x57AC1BBA WINEGLASS_DISTRACTION_05                   16        Yes
+0x57AC1BBB WINEGLASS_DISTRACTION_06                   16        Yes
+0x57AC1BBC WINEGLASS_DISTRACTION_07                   16        Yes
+0x57AC1BBD WINEGLASS_DISTRACTION_08                   16        Yes
+0x57AC1BBE WINEGLASS_DISTRACTION_09                   16        Yes
+0x585E6134 SPLATULA_01                                16        Yes
+0x5CBF3435 CHEESE_PICKUP_COUNTER                      16        Yes
+0x5D3993D9 CHEESE_01                                  16        Yes
+0x5E54CCD8 HUD_COMPASS_SYS                            16        Yes
+0x5F720187 OBJECT_CARRY_PROPERTY_01                   16        Yes
+0x611FE9E0 SHELVES_BLOCKER_TRIG_01                    16        Yes
+0x6CB28476 wine_bottle_kd.MINF                        16        Yes
+0x6E9328F3 ZZZZZZZZSZ                                 16        Yes
+0x705713E0 BLOCK_DISH_SIMP_01                         16        Yes
+0x705713E1 BLOCK_DISH_SIMP_02                         16        Yes
+0x724C9530 springboard_bind.ATBL                      16        Yes
+0x732C1EE0 StirringRemy_Bind.ATBL                     16        Yes
+0x73E55D2F springboard_bind.MINF                      16        Yes
+0x74281A7F LING_01_DISTRACT_SCRIPT                    16        Yes
+0x74C4E6DF StirringRemy_Bind.MINF                     16        Yes
+0x7AA747D9 RAT_TRAP_GLOW_MECH_01                      16        Yes
+0x7AFAFFCB RAT_GANG_HAULERDUDE_01                     16        Yes
+0x7AFAFFCC RAT_GANG_HAULERDUDE_02                     16        Yes
+0x7D38C271 FOOT_DIRT_SGRP                             16        Yes
+0x85A4421A WALL_01                                    16        Yes
+0x85E55CD3 CHEESE_CARRY_GLOW_01                       16        Yes
+0x85F89E3A BURNER_02_MOVE_COND                        16        Yes
+0x869F3AC1 LINGUINI_ATTACK_PLAT_01A                   16        Yes
+0x87350915 STOVETOP_STATION_SIMP_01                   16        Yes
+0x87F62EBC BLOB_LAUNCH_COND                           16        Yes
+0x881F8A87 BURNER_07_MOVE_COND                        16        Yes
+0x8875B2E1 jar_olive_kd.MINF                          16        Yes
+0x8F029FC2 START_CAM                                  16        Yes
+0x8F34AA67 SCENE SETTINGS                             16        Yes
+0x8F4A603C S01_CLIMBROPE_01                           16        Yes
+0x8F4A603D S01_CLIMBROPE_02                           16        Yes
+0x8F4A603E S01_CLIMBROPE_03                           16        Yes
+0x916530C0 Glass_break_22_0__                         16        Yes
+0x92FBC4E5 BLOB_LAUNCH_COUNT                          16        Yes
+0x99C113C7 THROW_01_APPLE_BOULDER                     16        Yes
+0x9EEAE9CA TABLE_SIMP_01                              16        Yes
+0xA08B7D22 BLOCKER_JAR_01                             16        Yes
+0xA0A18C98 PLAYER_LOC_PLAT_01                         16        Yes
+0xA192B417 LING_01_HUD_BEAD                           16        Yes
+0xA1B7030C R1_BUTTON_UI_CONT_01                       16        Yes
+0xA1D2251D SEND_HAULER_ON_WAY_TRIG                    16        Yes
+0xA3BC5C4D SPLATULA_LAUNCHER_01                       16        Yes
+0xA4AA3A74 PALLET_SIMP_01                             16        Yes
+0xA679A39D BOUNCEPAD0                                 16        Yes
+0xA679A39E BOUNCEPAD1                                 16        Yes
+0xA6B63915 CHEESE_CARRY_01                            16        Yes
+0xA7BF248D CHEESE_PICKUP_GLOW_COND                    16        Yes
+0xA8365C02 TRAP_DUDE_DELAY_SCRIPT                     16        Yes
+0xA896A123 START_HEIST_TRIG                           16        Yes
+0xAB5E52DA LING_01_HAS_RESET_COUNTER                  16        Yes
+0xADCD1F05 THROW_01_APPLE_BOULDER0                    16        Yes
+0xADCD1F06 THROW_01_APPLE_BOULDER1                    16        Yes
+0xADCD1F07 THROW_01_APPLE_BOULDER2                    16        Yes
+0xADCD1F08 THROW_01_APPLE_BOULDER3                    16        Yes
+0xB322C5E1 R1_BUTTON_PRESSED_COUNT                    16        Yes
+0xB82A7BC4 SPLATULA_GO_TRIG                           16        Yes
+0xBA765F35 BURNER_05_MOVE_COND                        16        Yes
+0xBADA7E27 RAT_GANG_TRAPDUDE_01                       16        Yes
+0xBADA7E28 RAT_GANG_TRAPDUDE_02                       16        Yes
+0xBB745EAF TEST_KITCHEN_ENV_01                        16        Yes
+0xC092687D HUD_COM_OBJ_HAULER_01                      16        Yes
+0xC4D8D9D4 SHELVES_SIMP_01                            16        Yes
+0xC9CDD990 PALLET_MECH_01                             16        Yes
+0xCBC2216B LING_01_ATTACK_REMY_SCRIPT_01              16        Yes
+0xCE2601B7 S01_CLIMBROPE_LOC_01                       16        Yes
+0xCE2601B8 S01_CLIMBROPE_LOC_02                       16        Yes
+0xCE2601B9 S01_CLIMBROPE_LOC_03                       16        Yes
+0xCE4289D0 FOODPREP_STATION_SIMP_01                   16        Yes
+0xCE4289D1 FOODPREP_STATION_SIMP_02                   16        Yes
+0xD4BB8D9F FOOT_WD_SGRP                               16        Yes
+0xD5D8C8A1 BLOCKER_DISH_01                            16        Yes
+0xD5D8C8A2 BLOCKER_DISH_02                            16        Yes
+0xD836DA19 PLAYER                                     16        Yes
+0xE03A98A1 LING_01_DETECTOR_01                        16        Yes
+0xE20C19CB S02_TIGHTROPE_CURVE_02                     16        Yes
+0xE33BAC85 R1_BUTTON_PRESSED_ON_SCRIPT                16        Yes
+0xE40FA55D LING_01_BGEN_PLAT_01                       16        Yes
+0xE4C85971 HUD_COM_OBJ_BRIDGE_01                      16        Yes
+0xE795BDE1 RAT_HAULER_MP_01                           16        Yes
+0xE795BDE2 RAT_HAULER_MP_02                           16        Yes
+0xE795BDE3 RAT_HAULER_MP_03                           16        Yes
+0xE795BDE4 RAT_HAULER_MP_04                           16        Yes
+0xE795BDE5 RAT_HAULER_MP_05                           16        Yes
+0xE795BDE6 RAT_HAULER_MP_06                           16        Yes
+0xE795BDE7 RAT_HAULER_MP_07                           16        Yes
+0xE795BDE8 RAT_HAULER_MP_08                           16        Yes
+0xE795BDE9 RAT_HAULER_MP_09                           16        Yes
+0xE795BE63 RAT_HAULER_MP_10                           16        Yes
+0xE795BE64 RAT_HAULER_MP_11                           16        Yes
+0xE795BE65 RAT_HAULER_MP_12                           16        Yes
+0xE795BE66 RAT_HAULER_MP_13                           16        Yes
+0xE795BE67 RAT_HAULER_MP_14                           16        Yes
+0xE795BE68 RAT_HAULER_MP_15                           16        Yes
+0xE795BE69 RAT_HAULER_MP_16                           16        Yes
+0xE795BE6A RAT_HAULER_MP_17                           16        Yes
+0xE795BE6B RAT_HAULER_MP_18                           16        Yes
+0xE795BE6C RAT_HAULER_MP_19                           16        Yes
+0xE795BEE6 RAT_HAULER_MP_20                           16        Yes
+0xE795BEE7 RAT_HAULER_MP_21                           16        Yes
+0xE795BEE8 RAT_HAULER_MP_22                           16        Yes
+0xE795BEE9 RAT_HAULER_MP_23                           16        Yes
+0xE795BEEA RAT_HAULER_MP_24                           16        Yes
+0xE795BEEB RAT_HAULER_MP_25                           16        Yes
+0xE795BEEC RAT_HAULER_MP_26                           16        Yes
+0xE795BEED RAT_HAULER_MP_27                           16        Yes
+0xE795BEEE RAT_HAULER_MP_28                           16        Yes
+0xE795BEEF RAT_HAULER_MP_29                           16        Yes
+0xE795BF69 RAT_HAULER_MP_30                           16        Yes
+0xE795BF6A RAT_HAULER_MP_31                           16        Yes
+0xE795BF6B RAT_HAULER_MP_32                           16        Yes
+0xE795BF6C RAT_HAULER_MP_33                           16        Yes
+0xE795BF6D RAT_HAULER_MP_34                           16        Yes
+0xE795BF6E RAT_HAULER_MP_35                           16        Yes
+0xE795BF6F RAT_HAULER_MP_36                           16        Yes
+0xE795BF70 RAT_HAULER_MP_37                           16        Yes
+0xE795BF71 RAT_HAULER_MP_38                           16        Yes
+0xE795BF72 RAT_HAULER_MP_39                           16        Yes
+0xE795BFEC RAT_HAULER_MP_40                           16        Yes
+0xE795BFED RAT_HAULER_MP_41                           16        Yes
+0xE795BFEE RAT_HAULER_MP_42                           16        Yes
+0xE795BFEF RAT_HAULER_MP_43                           16        Yes
+0xE795BFF0 RAT_HAULER_MP_44                           16        Yes
+0xE795BFF1 RAT_HAULER_MP_45                           16        Yes
+0xE795BFF2 RAT_HAULER_MP_46                           16        Yes
+0xE795BFF3 RAT_HAULER_MP_47                           16        Yes
+0xEAE21B19 HUD_COM_OBJ_TRAP_01                        16        Yes
+0xECCD33E3 BURNER_03_MOVE_COND                        16        Yes
+0xEDF67B89 CHEESE_END_01                              16        Yes
+0xEEF42030 BURNER_08_MOVE_COND                        16        Yes
+0xEF01A29A WINEBTL_NO_DISTRACTION_01                  16        Yes
+0xEF01A29B WINEBTL_NO_DISTRACTION_02                  16        Yes
+0xEFB54A93 BURNER_COUNTER_01                          16        Yes
+0xEFB54A94 BURNER_COUNTER_02                          16        Yes
+0xEFB54A95 BURNER_COUNTER_03                          16        Yes
+0xEFB54A96 BURNER_COUNTER_04                          16        Yes
+0xEFB54A97 BURNER_COUNTER_05                          16        Yes
+0xEFB54A98 BURNER_COUNTER_06                          16        Yes
+0xEFB54A99 BURNER_COUNTER_07                          16        Yes
+0xEFB54A9A BURNER_COUNTER_08                          16        Yes
+0xF2E95E69 INT_GLINT_VFX_01                           16        Yes
+0xF2E95E6A INT_GLINT_VFX_02                           16        Yes
+0xF2E95E6B INT_GLINT_VFX_03                           16        Yes
+0xF2E95E6C INT_GLINT_VFX_04                           16        Yes
+0xF2E95E6D INT_GLINT_VFX_05                           16        Yes
+0xF2E95E6E INT_GLINT_VFX_06                           16        Yes
+0xF2E95E6F INT_GLINT_VFX_07                           16        Yes
+0xF2E95E70 INT_GLINT_VFX_08                           16        Yes
+0xF2E95E71 INT_GLINT_VFX_09                           16        Yes
+0xF2E95EEB INT_GLINT_VFX_10                           16        Yes
+0xF2E95EEC INT_GLINT_VFX_11                           16        Yes
+0xF3B02110 R1_BUTTON_PRESSED_COND                     16        Yes
+0xFE638AA3 CUTTINGBOARD_STATION_SIMP_01               16        Yes
+
+Checksum Validation
+-------------------
+AssetID     Name                             Packed      UnPacked    Status  
+-------     ----                             ------      --------    ------  
+0x00127D2A  FOG                              0x93B8050B  0x93B8050B  ok      
+0x0015E2A5  SKY                              0x564B410B  0x564B410B  ok      
+0x0098940D  R1_BUTTON_PRESSED_OFF_SCRIPT     0x8B7F50F9  0x8B7F50F9  ok      
+0x024D28EA  2X2X2_CUBE_SIMP_01               0x4F124D9A  0x4F124D9A  ok      
+0x024D28F1  2X2X2_CUBE_SIMP_08               0x09E5144A  0x09E5144A  ok      
+0x024D28F2  2X2X2_CUBE_SIMP_09               0x3D56B357  0x3D56B357  ok      
+0x024D296C  2X2X2_CUBE_SIMP_10               0x6EF5FAD0  0x6EF5FAD0  ok      
+0x024D296D  2X2X2_CUBE_SIMP_11               0xBA7A02AD  0xBA7A02AD  ok      
+0x024D296E  2X2X2_CUBE_SIMP_12               0xA086F543  0xA086F543  ok      
+0x024D296F  2X2X2_CUBE_SIMP_13               0x3EAC04AC  0x3EAC04AC  ok      
+0x024D2970  2X2X2_CUBE_SIMP_14               0xF17C4FBD  0xF17C4FBD  ok      
+0x024D2971  2X2X2_CUBE_SIMP_15               0x23C08EEB  0x23C08EEB  ok      
+0x024D2972  2X2X2_CUBE_SIMP_16               0xDF64E230  0xDF64E230  ok      
+0x024D2973  2X2X2_CUBE_SIMP_17               0xC73F2C2D  0xC73F2C2D  ok      
+0x024D2974  2X2X2_CUBE_SIMP_18               0x1946EA3B  0x1946EA3B  ok      
+0x024D2975  2X2X2_CUBE_SIMP_19               0x6B8CAE90  0x6B8CAE90  ok      
+0x0271F087  BLOCKER_GLASS_03                 0x11CE8645  0x11CE8645  ok      
+0x02AB5FB3  GAS_STOVE_A_FLAME_01             0xD5F589D5  0xD5F589D5  ok      
+0x02AB5FB4  GAS_STOVE_A_FLAME_02             0x91194ADD  0x91194ADD  ok      
+0x02AB5FB5  GAS_STOVE_A_FLAME_03             0x6BBA0B13  0x6BBA0B13  ok      
+0x02AB5FB6  GAS_STOVE_A_FLAME_04             0x609ED4F6  0x609ED4F6  ok      
+0x02AB5FB7  GAS_STOVE_A_FLAME_05             0x1BA0B9B7  0x1BA0B9B7  ok      
+0x02AB5FB8  GAS_STOVE_A_FLAME_06             0x89DF0DAA  0x89DF0DAA  ok      
+0x02AB5FB9  GAS_STOVE_A_FLAME_07             0x737C4C64  0x737C4C64  ok      
+0x02AB5FBA  GAS_STOVE_A_FLAME_08             0x78589381  0x78589381  ok      
+0x0570F06F  S01_TIGHTROPE_CURVE_01           0x6B50D660  0x6B50D660  ok      
+0x0700E285  LING_ANIM_LIST_01                0x3861AC75  0x3861AC75  ok      
+0x07C701F6  HUMAN_01_LOOP_MP_01              0x22F40141  0x22F40141  ok      
+0x08F289AC  LING_01A_TIMER_HUD_BEAD          0xEA69F69B  0xEA69F69B  ok      
+0x0E20059D  RAT_BRIDGE_MP_01                 0x2D345229  0x2D345229  ok      
+0x0E20059E  RAT_BRIDGE_MP_02                 0xA536BA61  0xA536BA61  ok      
+0x0E20059F  RAT_BRIDGE_MP_03                 0x14536539  0x14536539  ok      
+0x0E2005A0  RAT_BRIDGE_MP_04                 0xCEDDDF96  0xCEDDDF96  ok      
+0x0E2005A1  RAT_BRIDGE_MP_05                 0xCD9C5560  0xCD9C5560  ok      
+0x0E2005A2  RAT_BRIDGE_MP_06                 0x4BF0054B  0x4BF0054B  ok      
+0x0E2005A3  RAT_BRIDGE_MP_07                 0x94250CD3  0x94250CD3  ok      
+0x0E2005A4  RAT_BRIDGE_MP_08                 0x199A4A55  0x199A4A55  ok      
+0x0E2005A5  RAT_BRIDGE_MP_09                 0x9CFA3A8E  0x9CFA3A8E  ok      
+0x0E20061F  RAT_BRIDGE_MP_10                 0xFE3BD7B7  0xFE3BD7B7  ok      
+0x0E200620  RAT_BRIDGE_MP_11                 0x8A86DCC9  0x8A86DCC9  ok      
+0x0E200621  RAT_BRIDGE_MP_12                 0x36124688  0x36124688  ok      
+0x0E200622  RAT_BRIDGE_MP_13                 0x0C1466A8  0x0C1466A8  ok      
+0x0E200623  RAT_BRIDGE_MP_14                 0x71568C67  0x71568C67  ok      
+0x0E200624  RAT_BRIDGE_MP_15                 0x1B9DC199  0x1B9DC199  ok      
+0x0E200625  RAT_BRIDGE_MP_16                 0xF7B4FF58  0xF7B4FF58  ok      
+0x0E200626  RAT_BRIDGE_MP_17                 0x2676FF6F  0x2676FF6F  ok      
+0x0E200627  RAT_BRIDGE_MP_18                 0xCEDC328F  0xCEDC328F  ok      
+0x0E200628  RAT_BRIDGE_MP_19                 0xE616EDBA  0xE616EDBA  ok      
+0x0E2006A2  RAT_BRIDGE_MP_20                 0xF7E01BA5  0xF7E01BA5  ok      
+0x0E2006A3  RAT_BRIDGE_MP_21                 0x9708B8D2  0x9708B8D2  ok      
+0x0E801108  FOOT_METL_SGRP                   0x442408EF  0x442408EF  ok      
+0x0EB8B1B0  INT_GLINT_VFX_GLASS_01           0x1BE0E1DD  0x1BE0E1DD  ok      
+0x0EB8B1B2  INT_GLINT_VFX_GLASS_03           0x37A128B9  0x37A128B9  ok      
+0x0EB8B1B4  INT_GLINT_VFX_GLASS_05           0x2DB578D4  0x2DB578D4  ok      
+0x0EB8B1B5  INT_GLINT_VFX_GLASS_06           0x78CA6D48  0x78CA6D48  ok      
+0x0EB8B1B6  INT_GLINT_VFX_GLASS_07           0xE6D42C8B  0xE6D42C8B  ok      
+0x0EB8B1B7  INT_GLINT_VFX_GLASS_08           0x37B86589  0x37B86589  ok      
+0x0EB8B1B8  INT_GLINT_VFX_GLASS_09           0xA95582A9  0xA95582A9  ok      
+0x0F9F44F9  BLOCKER_BOTTLE_01                0x3D81ABE2  0x3D81ABE2  ok      
+0x0F9F44FA  BLOCKER_BOTTLE_02                0x4BE7363E  0x4BE7363E  ok      
+0x0F9F44FB  BLOCKER_BOTTLE_03                0x03749731  0x03749731  ok      
+0x0F9F44FC  BLOCKER_BOTTLE_04                0xA72A0D86  0xA72A0D86  ok      
+0x0F9F44FD  BLOCKER_BOTTLE_05                0x0C0EE0DE  0x0C0EE0DE  ok      
+0x0F9F44FE  BLOCKER_BOTTLE_06                0x7A687D02  0x7A687D02  ok      
+0x0F9F4500  BLOCKER_BOTTLE_08                0xAD3DFC62  0xAD3DFC62  ok      
+0x1491D380  LINGUINI_ATTACK_PLAT_01          0x2807DF5C  0x2807DF5C  ok      
+0x1491D381  LINGUINI_ATTACK_PLAT_02          0xB1981565  0xB1981565  ok      
+0x15B71346  WINEBOTTLE_AMB_01                0xFC43FAF5  0xFC43FAF5  ok      
+0x15B71347  WINEBOTTLE_AMB_02                0xE6C5F30F  0xE6C5F30F  ok      
+0x15B71348  WINEBOTTLE_AMB_03                0x0F64933F  0x0F64933F  ok      
+0x15B71349  WINEBOTTLE_AMB_04                0x4F9BE8BE  0x4F9BE8BE  ok      
+0x15B7134A  WINEBOTTLE_AMB_05                0x93DF1F61  0x93DF1F61  ok      
+0x15B7134B  WINEBOTTLE_AMB_06                0x2B977762  0x2B977762  ok      
+0x15B7134C  WINEBOTTLE_AMB_07                0x93633526  0x93633526  ok      
+0x15B7134D  WINEBOTTLE_AMB_08                0x2581A925  0x2581A925  ok      
+0x15B7134E  WINEBOTTLE_AMB_09                0xA0A46DC2  0xA0A46DC2  ok      
+0x15B713C8  WINEBOTTLE_AMB_10                0x84C0B198  0x84C0B198  ok      
+0x15B713C9  WINEBOTTLE_AMB_11                0x1910C7EE  0x1910C7EE  ok      
+0x1C65A8F8  BLOCKER_POT_SCALE_08_01          0x62DB893A  0x62DB893A  ok      
+0x1C65A8F9  BLOCKER_POT_SCALE_08_02          0x2A482835  0x2A482835  ok      
+0x1C65A8FA  BLOCKER_POT_SCALE_08_03          0x5C2EB5E9  0x5C2EB5E9  ok      
+0x1C65A8FB  BLOCKER_POT_SCALE_08_04          0xBB6F6A2B  0xBB6F6A2B  ok      
+0x1C65A8FC  BLOCKER_POT_SCALE_08_05          0x1F31F09C  0x1F31F09C  ok      
+0x1C65A8FD  BLOCKER_POT_SCALE_08_06          0x57A25193  0x57A25193  ok      
+0x1DD9F715  RAT_TRAP_MP_01                   0x3A4CFE2B  0x3A4CFE2B  ok      
+0x1DD9F716  RAT_TRAP_MP_02                   0x39F6600D  0x39F6600D  ok      
+0x1DD9F717  RAT_TRAP_MP_03                   0xFD395744  0xFD395744  ok      
+0x1DD9F718  RAT_TRAP_MP_04                   0x989AECEB  0x989AECEB  ok      
+0x1DD9F719  RAT_TRAP_MP_05                   0x9FCE4D93  0x9FCE4D93  ok      
+0x1DD9F71A  RAT_TRAP_MP_06                   0xC0FEDA84  0xC0FEDA84  ok      
+0x1DD9F71B  RAT_TRAP_MP_07                   0xB50A8537  0xB50A8537  ok      
+0x1DD9F71C  RAT_TRAP_MP_08                   0x82FA4417  0x82FA4417  ok      
+0x1DD9F71D  RAT_TRAP_MP_09                   0x86389352  0x86389352  ok      
+0x1DD9F797  RAT_TRAP_MP_10                   0x8065877A  0x8065877A  ok      
+0x1DD9F798  RAT_TRAP_MP_11                   0x69B83F14  0x69B83F14  ok      
+0x1DD9F799  RAT_TRAP_MP_12                   0xCF168BB2  0xCF168BB2  ok      
+0x1DD9F79A  RAT_TRAP_MP_13                   0xBED48579  0xBED48579  ok      
+0x1DD9F79B  RAT_TRAP_MP_14                   0xB64E690E  0xB64E690E  ok      
+0x1DD9F79C  RAT_TRAP_MP_15                   0x7F68F40C  0x7F68F40C  ok      
+0x1DD9F79D  RAT_TRAP_MP_16                   0xE14BA955  0xE14BA955  ok      
+0x1DD9F79E  RAT_TRAP_MP_17                   0xDE9060C6  0xDE9060C6  ok      
+0x1DD9F79F  RAT_TRAP_MP_18                   0x9114CA45  0x9114CA45  ok      
+0x1DD9F7A0  RAT_TRAP_MP_19                   0xFD093117  0xFD093117  ok      
+0x1DD9F81A  RAT_TRAP_MP_20                   0xBE3E9D13  0xBE3E9D13  ok      
+0x1DD9F81B  RAT_TRAP_MP_21                   0x9E2C9855  0x9E2C9855  ok      
+0x1DD9F81C  RAT_TRAP_MP_22                   0x3EBAEB66  0x3EBAEB66  ok      
+0x1DD9F81D  RAT_TRAP_MP_23                   0x439AC7F0  0x439AC7F0  ok      
+0x1DD9F81E  RAT_TRAP_MP_24                   0x19112C71  0x19112C71  ok      
+0x1DD9F81F  RAT_TRAP_MP_25                   0x92B0AFAC  0x92B0AFAC  ok      
+0x1DD9F820  RAT_TRAP_MP_26                   0xFF9F52A1  0xFF9F52A1  ok      
+0x1DD9F821  RAT_TRAP_MP_27                   0x970A9634  0x970A9634  ok      
+0x1DD9F822  RAT_TRAP_MP_28                   0x881056EB  0x881056EB  ok      
+0x1DD9F823  RAT_TRAP_MP_29                   0xF23D9507  0xF23D9507  ok      
+0x1DD9F89D  RAT_TRAP_MP_30                   0x7306EB4E  0x7306EB4E  ok      
+0x1DD9F89E  RAT_TRAP_MP_31                   0xE0A1307B  0xE0A1307B  ok      
+0x1DD9F89F  RAT_TRAP_MP_32                   0x182D4F8C  0x182D4F8C  ok      
+0x1DD9F8A0  RAT_TRAP_MP_33                   0xD5633B0A  0xD5633B0A  ok      
+0x1DD9F8A1  RAT_TRAP_MP_34                   0xB1CAAD4B  0xB1CAAD4B  ok      
+0x1F216622  INT_GLINT_VFX_KNOB_01            0x654B4870  0x654B4870  ok      
+0x1F216623  INT_GLINT_VFX_KNOB_02            0x995ABD50  0x995ABD50  ok      
+0x1F216624  INT_GLINT_VFX_KNOB_03            0x2B3C0ACF  0x2B3C0ACF  ok      
+0x1F216625  INT_GLINT_VFX_KNOB_04            0x44B1A5D4  0x44B1A5D4  ok      
+0x1F216626  INT_GLINT_VFX_KNOB_05            0x9FADDE15  0x9FADDE15  ok      
+0x1F216627  INT_GLINT_VFX_KNOB_06            0x63BC2B35  0x63BC2B35  ok      
+0x1F216628  INT_GLINT_VFX_KNOB_07            0x6C3DF6A7  0x6C3DF6A7  ok      
+0x1F216629  INT_GLINT_VFX_KNOB_08            0x03B059BC  0x03B059BC  ok      
+0x1F240891  BURNER_01_MOVE_COND              0x011170A9  0x011170A9  ok      
+0x20DF1692  LING_02_DETECTOR_01              0xA48D48B6  0xA48D48B6  ok      
+0x214AF4DE  BURNER_06_MOVE_COND              0x537200C6  0x537200C6  ok      
+0x26426E47  S01_TIGHTROPE_01                 0x105DD79B  0x105DD79B  ok      
+0x2B0AB385  SCENE_PREP_DISP                  0x68BC82BA  0x68BC82BA  ok      
+0x2B29FFB2  HUD_HUMAN_COMPASS_SYS            0x0876702E  0x0876702E  ok      
+0x2BC0D059  POT_SCALE_08_01                  0xDE15CC0D  0xDE15CC0D  ok      
+0x2BC0D05A  POT_SCALE_08_02                  0x65CC9639  0x65CC9639  ok      
+0x2BC0D05B  POT_SCALE_08_03                  0x3E0B6FCD  0x3E0B6FCD  ok      
+0x2BC0D05C  POT_SCALE_08_04                  0xB2000523  0xB2000523  ok      
+0x2BC0D05D  POT_SCALE_08_05                  0x72E856E2  0x72E856E2  ok      
+0x2BC0D05E  POT_SCALE_08_06                  0x22F39121  0x22F39121  ok      
+0x33BDB4FF  RAT_GANG_BRIDGEDUDE_01           0x34094479  0x34094479  ok      
+0x33BDB500  RAT_GANG_BRIDGEDUDE_02           0x7D621365  0x7D621365  ok      
+0x387A49C0  LING_02_DISTRACT_SCRIPT          0x1911763C  0x1911763C  ok      
+0x389EAE1E  Ratz_heists_kitchen_lightkit     0xAEDE9F5A  0xAEDE9F5A  ok      
+0x3A1FF0AA  dishpile_md_a_kd.MINF            0xBFD634FE  0xBFD634FE  ok      
+0x3A6EE09B  S02_TIGHTROPE_02                 0x0070E704  0x0070E704  ok      
+0x3A6F48BF  FOOT_ROCK_SGRP                   0x04572EFB  0x04572EFB  ok      
+0x3ABBCED4  WINEBOTTLE_NO_DISTRACTION_01     0xFFD527F6  0xFFD527F6  ok      
+0x3ABBCED5  WINEBOTTLE_NO_DISTRACTION_02     0x038B6CC7  0x038B6CC7  ok      
+0x3ABBCED6  WINEBOTTLE_NO_DISTRACTION_03     0x5EABD7D7  0x5EABD7D7  ok      
+0x3ABBCED7  WINEBOTTLE_NO_DISTRACTION_04     0x892D0219  0x892D0219  ok      
+0x3ABBCED8  WINEBOTTLE_NO_DISTRACTION_05     0x7FC9E468  0x7FC9E468  ok      
+0x3D4DD29D  RAT_HAULER_GLOW_MECH_01          0xDAE1DD29  0xDAE1DD29  ok      
+0x40E81192  BOULDER_GEN_01                   0xF4F202B9  0xF4F202B9  ok      
+0x412869A8  BLOCKER_AMB_BOTTLE_01            0xFD520ED6  0xFD520ED6  ok      
+0x412869A9  BLOCKER_AMB_BOTTLE_02            0x60481E64  0x60481E64  ok      
+0x412869AA  BLOCKER_AMB_BOTTLE_03            0x3710ACE5  0x3710ACE5  ok      
+0x412869AB  BLOCKER_AMB_BOTTLE_04            0xAA0ABC57  0xAA0ABC57  ok      
+0x412869AC  BLOCKER_AMB_BOTTLE_05            0xDBDD975D  0xDBDD975D  ok      
+0x412869AD  BLOCKER_AMB_BOTTLE_06            0x46C787EF  0x46C787EF  ok      
+0x412869AE  BLOCKER_AMB_BOTTLE_07            0x4AFAD543  0x4AFAD543  ok      
+0x412869AF  BLOCKER_AMB_BOTTLE_08            0xD7E0C5F1  0xD7E0C5F1  ok      
+0x412869B0  BLOCKER_AMB_BOTTLE_09            0x4325C6EF  0x4325C6EF  ok      
+0x41286A2A  BLOCKER_AMB_BOTTLE_10            0x6948670C  0x6948670C  ok      
+0x41286A2B  BLOCKER_AMB_BOTTLE_11            0xF45277BE  0xF45277BE  ok      
+0x4155D9CF  SHELVES_BLOCKER_MECH_01          0x83D40657  0x83D40657  ok      
+0x421A62DD  KNIFE_SIMP_01                    0x91436261  0x91436261  ok      
+0x43D1843A  linguini_npc_bind.ATBL           0x8B04FEC4  0x8B04FEC4  ok      
+0x456A4C39  linguini_npc_bind.MINF           0xEC22C239  0xEC22C239  ok      
+0x4627E666  PLAYER_LOC_01                    0xCC328CCB  0xCC328CCB  ok      
+0x48D83A3F  BOULDER_GEN_01_BLDR_GRP          0xBEF6AD2D  0xBEF6AD2D  ok      
+0x4B2DFB19  Destroy_obj_metal_10_0__         0xBD194CA2  0xBD194CA2  ok      
+0x4B2E3E22  Destroy_obj_metal_10_1__         0x952226F0  0x952226F0  ok      
+0x4B403AF7  CHEESE_01_GLOW                   0xB961873B  0xB961873B  ok      
+0x4BC86901  CARRY_OBJ_01                     0xCCA4606F  0xCCA4606F  ok      
+0x4BC86902  CARRY_OBJ_02                     0xE05199C4  0xE05199C4  ok      
+0x4BC86903  CARRY_OBJ_03                     0x97BF4981  0x97BF4981  ok      
+0x4BC86904  CARRY_OBJ_04                     0x88CC2E95  0x88CC2E95  ok      
+0x4BC86905  CARRY_OBJ_05                     0x458137E6  0x458137E6  ok      
+0x4C37E7B1  RAT_BRIDGE_GLOW_MECH_01          0x5B73C7E5  0x5B73C7E5  ok      
+0x4C949515  LING_02_GET_ATTENTION_SCRIPT     0xDA3B52AA  0xDA3B52AA  ok      
+0x4D3234A0  cylinder_1x1x1.MINF              0xFF922FDF  0xFF922FDF  ok      
+0x4D6B5391  INT_GLINT_VFX_08A                0x03DA65A1  0x03DA65A1  ok      
+0x4D6B9282  INT_GLINT_VFX_10A                0xC86C3C0D  0xC86C3C0D  ok      
+0x4D6B9305  INT_GLINT_VFX_11A                0xE5E44024  0xE5E44024  ok      
+0x5063497A  WINEGLASS_NO_DISTRACTION_03      0xD526BE8E  0xD526BE8E  ok      
+0x5063497B  WINEGLASS_NO_DISTRACTION_04      0x3FB1A4FE  0x3FB1A4FE  ok      
+0x5063497C  WINEGLASS_NO_DISTRACTION_05      0x1984E881  0x1984E881  ok      
+0x506349FA  WINEGLASS_NO_DISTRACTION_10      0x705BA744  0x705BA744  ok      
+0x506349FB  WINEGLASS_NO_DISTRACTION_11      0xFB0AF28F  0xFB0AF28F  ok      
+0x508BBA4F  BURNER_KNOB_01                   0xCD0860FB  0xCD0860FB  ok      
+0x508BBA50  BURNER_KNOB_02                   0xEB8971C0  0xEB8971C0  ok      
+0x508BBA51  BURNER_KNOB_03                   0x0F9CBD09  0x0F9CBD09  ok      
+0x508BBA52  BURNER_KNOB_04                   0xDF449BE7  0xDF449BE7  ok      
+0x508BBA53  BURNER_KNOB_05                   0x51EAE557  0x51EAE557  ok      
+0x508BBA54  BURNER_KNOB_06                   0xADBFFE81  0xADBFFE81  ok      
+0x508BBA55  BURNER_KNOB_07                   0xA39BB04D  0xA39BB04D  ok      
+0x508BBA56  BURNER_KNOB_08                   0x5C3EB32D  0x5C3EB32D  ok      
+0x53A1C98C  BURNER_04_MOVE_COND              0x63D151A2  0x63D151A2  ok      
+0x57AC1BB6  WINEGLASS_DISTRACTION_01         0xDA0B797F  0xDA0B797F  ok      
+0x57AC1BB8  WINEGLASS_DISTRACTION_03         0xC6405CA1  0xC6405CA1  ok      
+0x57AC1BBA  WINEGLASS_DISTRACTION_05         0xC7DDC08C  0xC7DDC08C  ok      
+0x57AC1BBB  WINEGLASS_DISTRACTION_06         0xDB88433B  0xDB88433B  ok      
+0x57AC1BBC  WINEGLASS_DISTRACTION_07         0x23802FD0  0x23802FD0  ok      
+0x57AC1BBD  WINEGLASS_DISTRACTION_08         0x7FE8E2D9  0x7FE8E2D9  ok      
+0x57AC1BBE  WINEGLASS_DISTRACTION_09         0x4261792F  0x4261792F  ok      
+0x585E6134  SPLATULA_01                      0xF339C976  0xF339C976  ok      
+0x5CBF3435  CHEESE_PICKUP_COUNTER            0xC63D78B5  0xC63D78B5  ok      
+0x5D3993D9  CHEESE_01                        0x212D7013  0x212D7013  ok      
+0x5E54CCD8  HUD_COMPASS_SYS                  0xDC4E3C4E  0xDC4E3C4E  ok      
+0x5F720187  OBJECT_CARRY_PROPERTY_01         0x4D46DEF7  0x4D46DEF7  ok      
+0x611FE9E0  SHELVES_BLOCKER_TRIG_01          0xEC968542  0xEC968542  ok      
+0x6CB28476  wine_bottle_kd.MINF              0xB4DFC91D  0xB4DFC91D  ok      
+0x6E9328F3  ZZZZZZZZSZ                       0xEFA1181F  0xEFA1181F  ok      
+0x705713E0  BLOCK_DISH_SIMP_01               0x6C087204  0x6C087204  ok      
+0x705713E1  BLOCK_DISH_SIMP_02               0xF291302E  0xF291302E  ok      
+0x724C9530  springboard_bind.ATBL            0x62EF64EB  0x62EF64EB  ok      
+0x732C1EE0  StirringRemy_Bind.ATBL           0x27E3CA4F  0x27E3CA4F  ok      
+0x73E55D2F  springboard_bind.MINF            0x15690CAB  0x15690CAB  ok      
+0x74281A7F  LING_01_DISTRACT_SCRIPT          0x9E7FFE13  0x9E7FFE13  ok      
+0x74C4E6DF  StirringRemy_Bind.MINF           0x85DACA60  0x85DACA60  ok      
+0x7AA747D9  RAT_TRAP_GLOW_MECH_01            0x6C77A2D4  0x6C77A2D4  ok      
+0x7AFAFFCB  RAT_GANG_HAULERDUDE_01           0x6355679F  0x6355679F  ok      
+0x7AFAFFCC  RAT_GANG_HAULERDUDE_02           0x731AB52E  0x731AB52E  ok      
+0x7D38C271  FOOT_DIRT_SGRP                   0x09219670  0x09219670  ok      
+0x85A4421A  WALL_01                          0x22E1276E  0x22E1276E  ok      
+0x85E55CD3  CHEESE_CARRY_GLOW_01             0x9472A359  0x9472A359  ok      
+0x85F89E3A  BURNER_02_MOVE_COND              0x8CBAA731  0x8CBAA731  ok      
+0x869F3AC1  LINGUINI_ATTACK_PLAT_01A         0xAC4D21E1  0xAC4D21E1  ok      
+0x87350915  STOVETOP_STATION_SIMP_01         0x7F4BAA8E  0x7F4BAA8E  ok      
+0x87F62EBC  BLOB_LAUNCH_COND                 0x22737F28  0x22737F28  ok      
+0x881F8A87  BURNER_07_MOVE_COND              0xCE484714  0xCE484714  ok      
+0x8875B2E1  jar_olive_kd.MINF                0x43FC7D81  0x43FC7D81  ok      
+0x8F029FC2  START_CAM                        0xF295BC44  0xF295BC44  ok      
+0x8F34AA67  SCENE SETTINGS                   0xB1BF201B  0xB1BF201B  ok      
+0x8F4A603C  S01_CLIMBROPE_01                 0x9B3B12A9  0x9B3B12A9  ok      
+0x8F4A603D  S01_CLIMBROPE_02                 0xAB458C9B  0xAB458C9B  ok      
+0x8F4A603E  S01_CLIMBROPE_03                 0x995EF28C  0x995EF28C  ok      
+0x916530C0  Glass_break_22_0__               0x9A61D5F7  0x9A61D5F7  ok      
+0x92FBC4E5  BLOB_LAUNCH_COUNT                0x843826CA  0x843826CA  ok      
+0x99C113C7  THROW_01_APPLE_BOULDER           0x582C1B4C  0x582C1B4C  ok      
+0x9EEAE9CA  TABLE_SIMP_01                    0x10AB9C28  0x10AB9C28  ok      
+0xA08B7D22  BLOCKER_JAR_01                   0x59803D95  0x59803D95  ok      
+0xA0A18C98  PLAYER_LOC_PLAT_01               0x82F92274  0x82F92274  ok      
+0xA192B417  LING_01_HUD_BEAD                 0x49E4F291  0x49E4F291  ok      
+0xA1B7030C  R1_BUTTON_UI_CONT_01             0x3283D8B0  0x3283D8B0  ok      
+0xA1D2251D  SEND_HAULER_ON_WAY_TRIG          0x3116CCCC  0x3116CCCC  ok      
+0xA3BC5C4D  SPLATULA_LAUNCHER_01             0xD3A57C8C  0xD3A57C8C  ok      
+0xA4AA3A74  PALLET_SIMP_01                   0x9823692E  0x9823692E  ok      
+0xA679A39D  BOUNCEPAD0                       0x9FC02CC3  0x9FC02CC3  ok      
+0xA679A39E  BOUNCEPAD1                       0x5AF70632  0x5AF70632  ok      
+0xA6B63915  CHEESE_CARRY_01                  0xA7F58F04  0xA7F58F04  ok      
+0xA7BF248D  CHEESE_PICKUP_GLOW_COND          0xE980F61B  0xE980F61B  ok      
+0xA8365C02  TRAP_DUDE_DELAY_SCRIPT           0x419E5A16  0x419E5A16  ok      
+0xA896A123  START_HEIST_TRIG                 0xDFD1B77F  0xDFD1B77F  ok      
+0xAB5E52DA  LING_01_HAS_RESET_COUNTER        0x415BD5E7  0x415BD5E7  ok      
+0xADCD1F05  THROW_01_APPLE_BOULDER0          0x8205C9B0  0x8205C9B0  ok      
+0xADCD1F06  THROW_01_APPLE_BOULDER1          0x07E48031  0x07E48031  ok      
+0xADCD1F07  THROW_01_APPLE_BOULDER2          0x7B44474E  0x7B44474E  ok      
+0xADCD1F08  THROW_01_APPLE_BOULDER3          0xE0A213A5  0xE0A213A5  ok      
+0xB322C5E1  R1_BUTTON_PRESSED_COUNT          0x30ADE675  0x30ADE675  ok      
+0xB82A7BC4  SPLATULA_GO_TRIG                 0xB92522A4  0xB92522A4  ok      
+0xBA765F35  BURNER_05_MOVE_COND              0xC566A698  0xC566A698  ok      
+0xBADA7E27  RAT_GANG_TRAPDUDE_01             0xAFD239EA  0xAFD239EA  ok      
+0xBADA7E28  RAT_GANG_TRAPDUDE_02             0x6D993C4F  0x6D993C4F  ok      
+0xBB745EAF  TEST_KITCHEN_ENV_01              0xC20D1EB6  0xC20D1EB6  ok      
+0xC092687D  HUD_COM_OBJ_HAULER_01            0x2968C4C2  0x2968C4C2  ok      
+0xC4D8D9D4  SHELVES_SIMP_01                  0xB7FFB705  0xB7FFB705  ok      
+0xC9CDD990  PALLET_MECH_01                   0xFB2BF74A  0xFB2BF74A  ok      
+0xCBC2216B  LING_01_ATTACK_REMY_SCRIPT_01    0x85BB2142  0x85BB2142  ok      
+0xCE2601B7  S01_CLIMBROPE_LOC_01             0xA8828338  0xA8828338  ok      
+0xCE2601B8  S01_CLIMBROPE_LOC_02             0xBC1879D6  0xBC1879D6  ok      
+0xCE2601B9  S01_CLIMBROPE_LOC_03             0x3205345F  0x3205345F  ok      
+0xCE4289D0  FOODPREP_STATION_SIMP_01         0x98EB72EA  0x98EB72EA  ok      
+0xCE4289D1  FOODPREP_STATION_SIMP_02         0xF289C4E7  0xF289C4E7  ok      
+0xD4BB8D9F  FOOT_WD_SGRP                     0xEB0FE994  0xEB0FE994  ok      
+0xD5D8C8A1  BLOCKER_DISH_01                  0xD6DC143D  0xD6DC143D  ok      
+0xD5D8C8A2  BLOCKER_DISH_02                  0xA0BA89E1  0xA0BA89E1  ok      
+0xD836DA19  PLAYER                           0x224EFBF9  0x224EFBF9  ok      
+0xE03A98A1  LING_01_DETECTOR_01              0xE0134E11  0xE0134E11  ok      
+0xE20C19CB  S02_TIGHTROPE_CURVE_02           0x2BD8F89B  0x2BD8F89B  ok      
+0xE33BAC85  R1_BUTTON_PRESSED_ON_SCRIPT      0xA36F4153  0xA36F4153  ok      
+0xE40FA55D  LING_01_BGEN_PLAT_01             0x8D3DCDD3  0x8D3DCDD3  ok      
+0xE4C85971  HUD_COM_OBJ_BRIDGE_01            0x03A4DA19  0x03A4DA19  ok      
+0xE795BDE1  RAT_HAULER_MP_01                 0xC381E63C  0xC381E63C  ok      
+0xE795BDE2  RAT_HAULER_MP_02                 0x2A4A7B2B  0x2A4A7B2B  ok      
+0xE795BDE3  RAT_HAULER_MP_03                 0x2F05C674  0x2F05C674  ok      
+0xE795BDE4  RAT_HAULER_MP_04                 0xA4E260E1  0xA4E260E1  ok      
+0xE795BDE5  RAT_HAULER_MP_05                 0x1C939672  0x1C939672  ok      
+0xE795BDE6  RAT_HAULER_MP_06                 0xA9578A89  0xA9578A89  ok      
+0xE795BDE7  RAT_HAULER_MP_07                 0x0FA20403  0x0FA20403  ok      
+0xE795BDE8  RAT_HAULER_MP_08                 0x1FDE65CB  0x1FDE65CB  ok      
+0xE795BDE9  RAT_HAULER_MP_09                 0x66C90359  0x66C90359  ok      
+0xE795BE63  RAT_HAULER_MP_10                 0x3189278F  0x3189278F  ok      
+0xE795BE64  RAT_HAULER_MP_11                 0x95AD8FD8  0x95AD8FD8  ok      
+0xE795BE65  RAT_HAULER_MP_12                 0xA23AD984  0xA23AD984  ok      
+0xE795BE66  RAT_HAULER_MP_13                 0x1F873A2A  0x1F873A2A  ok      
+0xE795BE67  RAT_HAULER_MP_14                 0x46EB078F  0x46EB078F  ok      
+0xE795BE68  RAT_HAULER_MP_15                 0xF966C228  0xF966C228  ok      
+0xE795BE69  RAT_HAULER_MP_16                 0x619E5801  0x619E5801  ok      
+0xE795BE6A  RAT_HAULER_MP_17                 0x864ABC6E  0x864ABC6E  ok      
+0xE795BE6B  RAT_HAULER_MP_18                 0x7651CE69  0x7651CE69  ok      
+0xE795BE6C  RAT_HAULER_MP_19                 0x184BA9D3  0x184BA9D3  ok      
+0xE795BEE6  RAT_HAULER_MP_20                 0x6E8171CE  0x6E8171CE  ok      
+0xE795BEE7  RAT_HAULER_MP_21                 0x100D7739  0x100D7739  ok      
+0xE795BEE8  RAT_HAULER_MP_22                 0x1EEF4CB4  0x1EEF4CB4  ok      
+0xE795BEE9  RAT_HAULER_MP_23                 0x78F7C938  0x78F7C938  ok      
+0xE795BEEA  RAT_HAULER_MP_24                 0xE7D10D5E  0xE7D10D5E  ok      
+0xE795BEEB  RAT_HAULER_MP_25                 0xBEAABE8F  0xBEAABE8F  ok      
+0xE795BEEC  RAT_HAULER_MP_26                 0xBB761682  0xBB761682  ok      
+0xE795BEED  RAT_HAULER_MP_27                 0x158895AA  0x158895AA  ok      
+0xE795BEEE  RAT_HAULER_MP_28                 0xCF19839B  0xCF19839B  ok      
+0xE795BEEF  RAT_HAULER_MP_29                 0xAE0B50F1  0xAE0B50F1  ok      
+0xE795BF69  RAT_HAULER_MP_30                 0x0DAC2248  0x0DAC2248  ok      
+0xE795BF6A  RAT_HAULER_MP_31                 0xE3D6F57E  0xE3D6F57E  ok      
+0xE795BF6B  RAT_HAULER_MP_32                 0x1624CC11  0x1624CC11  ok      
+0xE795BF6C  RAT_HAULER_MP_33                 0x07D54F22  0x07D54F22  ok      
+0xE795BF6D  RAT_HAULER_MP_34                 0xD225C89C  0xD225C89C  ok      
+0xE795BF6E  RAT_HAULER_MP_35                 0x595EC856  0x595EC856  ok      
+0xE795BF6F  RAT_HAULER_MP_36                 0xE072AEE1  0xE072AEE1  ok      
+0xE795BF70  RAT_HAULER_MP_37                 0x5B6786FD  0x5B6786FD  ok      
+0xE795BF71  RAT_HAULER_MP_38                 0x450A7407  0x450A7407  ok      
+0xE795BF72  RAT_HAULER_MP_39                 0x844EAC83  0x844EAC83  ok      
+0xE795BFEC  RAT_HAULER_MP_40                 0x1ECD6678  0x1ECD6678  ok      
+0xE795BFED  RAT_HAULER_MP_41                 0x00930745  0x00930745  ok      
+0xE795BFEE  RAT_HAULER_MP_42                 0x2CBE9146  0x2CBE9146  ok      
+0xE795BFEF  RAT_HAULER_MP_43                 0x7A44C916  0x7A44C916  ok      
+0xE795BFF0  RAT_HAULER_MP_44                 0x77C165FA  0x77C165FA  ok      
+0xE795BFF1  RAT_HAULER_MP_45                 0x0CA571EA  0x0CA571EA  ok      
+0xE795BFF2  RAT_HAULER_MP_46                 0x101D0180  0x101D0180  ok      
+0xE795BFF3  RAT_HAULER_MP_47                 0x7AE0FF78  0x7AE0FF78  ok      
+0xEAE21B19  HUD_COM_OBJ_TRAP_01              0x2D000FC1  0x2D000FC1  ok      
+0xECCD33E3  BURNER_03_MOVE_COND              0x2EEDD60B  0x2EEDD60B  ok      
+0xEDF67B89  CHEESE_END_01                    0x7C255631  0x7C255631  ok      
+0xEEF42030  BURNER_08_MOVE_COND              0x8E6AFACE  0x8E6AFACE  ok      
+0xEF01A29A  WINEBTL_NO_DISTRACTION_01        0x3FC8B470  0x3FC8B470  ok      
+0xEF01A29B  WINEBTL_NO_DISTRACTION_02        0xFB24A6CE  0xFB24A6CE  ok      
+0xEFB54A93  BURNER_COUNTER_01                0x9E93FBA7  0x9E93FBA7  ok      
+0xEFB54A94  BURNER_COUNTER_02                0x491297FB  0x491297FB  ok      
+0xEFB54A95  BURNER_COUNTER_03                0xBB123D9D  0xBB123D9D  ok      
+0xEFB54A96  BURNER_COUNTER_04                0xA9D2DE80  0xA9D2DE80  ok      
+0xEFB54A97  BURNER_COUNTER_05                0x5BD274E6  0x5BD274E6  ok      
+0xEFB54A98  BURNER_COUNTER_06                0x02111B8F  0x02111B8F  ok      
+0xEFB54A99  BURNER_COUNTER_07                0xF011B1E9  0xF011B1E9  ok      
+0xEFB54A9A  BURNER_COUNTER_08                0xE2D152F4  0xE2D152F4  ok      
+0xF2E95E69  INT_GLINT_VFX_01                 0xA263603E  0xA263603E  ok      
+0xF2E95E6A  INT_GLINT_VFX_02                 0x83D85234  0x83D85234  ok      
+0xF2E95E6B  INT_GLINT_VFX_03                 0x3A50D2A4  0x3A50D2A4  ok      
+0xF2E95E6C  INT_GLINT_VFX_04                 0xA5643BCB  0xA5643BCB  ok      
+0xF2E95E6D  INT_GLINT_VFX_05                 0xD6A64AC8  0xD6A64AC8  ok      
+0xF2E95E6E  INT_GLINT_VFX_06                 0x21FA3085  0x21FA3085  ok      
+0xF2E95E6F  INT_GLINT_VFX_07                 0x30F3D845  0x30F3D845  ok      
+0xF2E95E70  INT_GLINT_VFX_08                 0x0796E58E  0x0796E58E  ok      
+0xF2E95E71  INT_GLINT_VFX_09                 0x23990694  0x23990694  ok      
+0xF2E95EEB  INT_GLINT_VFX_10                 0xA5321653  0xA5321653  ok      
+0xF2E95EEC  INT_GLINT_VFX_11                 0xCCB18258  0xCCB18258  ok      
+0xF3B02110  R1_BUTTON_PRESSED_COND           0x629EA867  0x629EA867  ok      
+0xFE638AA3  CUTTINGBOARD_STATION_SIMP_01     0xDD45FB90  0xDD45FB90  ok      
+
+
+------MISSING FROM LODSPEC------
+
+
+------MISSING FROM PIPESPEC------
+springboard_bind
+stirringremy_bind
+wire_shelving_kd
+wine_glass_dest_mc
+linguini_npc_bind
+plane_40x60_fence
+pallet_kd
+target_ca
+table_rd
+spatula_kd
+knife_kd
+pu_attract
+heists_kitchen_celing_hk
+pot_large_ch
+apple_kd
+
+
+------UNUSED MODELS------
+springboard_bind
+target_ca
+pu_attract
+heists_kitchen_celing_hk
+
+
+------PERSISTENT DATA------
+
+
+#### End of HIP Log Report ####

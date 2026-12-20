@@ -7,6 +7,7 @@
 struct zScene;
 
 // zNPCAssetRATS::flags
+// GUESSED NAMES
 #define k_ZNPCASSETRATS_SPAWN_AT_START 0x1
 #define k_ZNPCASSETRATS_NO_UPDATE_DISTANCE 0x2
 
@@ -26,7 +27,12 @@ void zNPCAsset_CreateNPCs();
 void zNPCAsset_RegisterNPCs(zScene*, S32* base_idx);
 bool zNPCAsset_IsNPC(const xDynAsset& asset);
 
-#if !RAT
+#if RAT && ALLGAMES_SUPPORT
+// ADDED (evilengine, --allgames): Rise of the Underminer's IN2 NPC asset is Ratatouille's zNPCAssetIN2
+#include "zNPCAssetIN2.h"
+typedef zNPCAssetIN2 zNPCAsset;
+#elif !RAT
+#line 31
 struct zNPCAsset : xDynAsset
 {
     xEntAsset ent_asset;
@@ -38,5 +44,7 @@ struct zNPCAsset : xDynAsset
     U32 lightKitID;
 };
 #endif
+#line 42
 
 #endif
+#line 44

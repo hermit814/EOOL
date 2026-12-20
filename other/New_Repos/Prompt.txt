@@ -1,0 +1,6 @@
+git init
+git add .
+git commit -m "Initial commit"
+
+bash
+gh repo create EOOL --public --source=. --remote=origin --push

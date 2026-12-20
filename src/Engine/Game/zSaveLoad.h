@@ -16,9 +16,16 @@ struct zSaveLoadUI;
 
 extern S32 g_promptUserSelection;
 extern zSaveLoadGame zSaveLoadGameTable[];
+#if !RAT && !ROTU
+extern bool autosaveErrorHack;
 
+void zUpdateThumbIcon();
+#endif
 void zSaveLoad_Tick();
 U32 zSaveLoad_poll(S32 retValue);
+#if !RAT && !ROTU
+void zSendEventToThumbIcon(U32 toEvent); // UNUSED
+#endif
 void zSaveLoadInit();
 void zSaveLoadGameTableInit(zSaveLoadGame* table);
 void zSaveLoadUITableInit(zSaveLoadUI* table);
@@ -34,15 +41,21 @@ S32 zSaveLoadGetAutoSaveCard();
 S32 format(S32 num, S32 mode);
 S32 CardtoTgt(S32 card);
 S32 zSaveLoad_CardCount();
+#if RAT || ROTU
 S32 zSaveLoad_Loop(bool freeInv, S32 returnEvent = -1, S32 pollEvent = -1);
+#endif
 S32 zSaveLoad_CardPrompt(S32 mode);
 S32 zSaveLoad_CardPromptFormat(S32 mode);
 S32 zSaveLoad_CardPromptSpace(S32 mode);
 S32 zSaveLoad_CardPromptGames(S32 mode);
 S32 zSaveLoad_LoadNoFormatPrompt(S32 mode); // UNUSED
+#if RAT || ROTU
 S32 zSaveLoad_CardPromptGameSlotEmpty(S32 mode);
+#else
+S32 zSaveLoad_CardPromptGameSlotEmpty();
+#endif
 S32 zSaveLoad_CardPromptOverwrite();
-S32 zSaveLoad_CardPromptOverwriteDamaged(); // UNUSED
+S32 zSaveLoad_CardPromptOverwriteDamaged();
 S32 zSaveLoad_ErrorPrompt(S32 mode);
 S32 zSaveLoad_DamagedSaveGameErrorPrompt(S32);
 S32 zSaveLoad_CardWrongDeviceErrorPrompt(S32 mode);
@@ -66,11 +79,23 @@ S32 zSaveLoad_CardCheckValid(S32 cardNumber, S32 mode);
 S32 zSaveLoad_CardCheckSpace(S32 cardNumber, S32 mode);
 S32 zSaveLoad_CardCheckGames(S32 cardNumber, S32 mode);
 S32 zSaveLoad_CardCheckGameSlot(S32 cardNumber, S32 gameNumber, S32 mode);
+#if RAT || ROTU
 S32 zSaveLoad_CardCheckSlotEmpty(S32 cardNumber, S32 gameNumber, S32 mode);
+#else
+S32 zSaveLoad_CardCheckSlotEmpty(S32 cardNumber, S32 gameNumber);
+#endif
 S32 zSaveLoad_CardCheckSlotOverwrite(S32 cardNumber, S32 gameNumber);
 S32 zSaveLoad_CardPick(S32 mode);
+#if IN_JUL19
+void zSaveLoad_BuildName(char* name_txt, S32 idx);
+#else
 void zSaveLoad_BuildName(char* name_txt, size_t max_len, S32 idx);
+#endif
+#if RAT || ROTU
 S32 zSaveLoad_GameSelect(S32 mode, bool waitInput);
+#else
+S32 zSaveLoad_GameSelect(S32 mode);
+#endif
 bool zSaveLoadGetPreAutoSave();
 void zSaveLoadPreAutoSave(bool onOff);
 void zSaveLoadAutoSaveUpdate();

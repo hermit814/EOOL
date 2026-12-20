@@ -30,7 +30,9 @@ struct xEntBoulderAsset
     U8 uPad1;
     U8 uPad2;
     U8 uBoneIndex;
+#if RAT || ROTU
     F32 fInitNonCollideTime;
+#endif
 };
 
 struct xBoulderGeneratorAsset : xDynAsset

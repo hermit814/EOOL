@@ -28,8 +28,8 @@ S32 zGrapple_Recurse(U32 id, zGrapplePoint* gpList, zGrapple* grapple);
 void zGrapple_SceneInit(zScene* zsc);
 void zGrapple_Reset();
 void zGrapple_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32);
-S32 zGrapple_NumGrapplePoints(); // UNUSED
-zGrapplePoint* zGrapple_GetGrapplePoint(S32 i); // UNUSED
-void zGrapple_GetPosition(zGrapplePoint* point, xVec3* pos); // UNUSED
+S32 zGrapple_NumGrapplePoints();
+zGrapplePoint* zGrapple_GetGrapplePoint(S32 i);
+void zGrapple_GetPosition(zGrapplePoint* point, xVec3* pos);
 
 #endif

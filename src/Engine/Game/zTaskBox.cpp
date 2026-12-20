@@ -44,19 +44,16 @@ public:
         this->task = &task;
         answer = ztalkbox::ANSWER_CONTINUE;
     }
-
     virtual void on_start()
     {
         xASSERT_L(44, task != 0);
         task->on_talk_start();
     }
-
     virtual void on_stop()
     {
         xASSERT_L(49, task != 0);
         task->on_talk_stop(answer);
     }
-
     virtual void on_answer(ztalkbox::answer_enum answer)
     {
         this->answer = answer;
@@ -98,7 +95,11 @@ void ztaskbox::write(xSerial& s)
     s.Write((U8)state);
 }
 
+#if RAT || ROTU
 void ztaskbox::start_talk(zNPC::zNPCBaseIN2* npc)
+#else
+void ztaskbox::start_talk(zNPC::base* npc)
+#endif
 {
     if (!current) return;
     if (current != this) {
@@ -106,7 +107,6 @@ void ztaskbox::start_talk(zNPC::zNPCBaseIN2* npc)
         current->start_talk(NULL);
         return;
     }
-
     if (!flag.enabled || state == STATE_INVALID) return;
     if (shared.active && shared.active != this)
         shared.active->stop_talk();
@@ -132,7 +132,6 @@ void ztaskbox::stop_talk()
     if (current != this) { current->stop_talk(); return; }
     if (!flag.enabled || state == STATE_INVALID) return;
     if (shared.active != this) return;
-
     xASSERT_L(139, asset != 0);
 
     ztalkbox* talk = (ztalkbox*)zSceneFindObject(asset->talk_box);
@@ -157,6 +156,13 @@ void ztaskbox::disable()
     stop_talk();
     flag.enabled = 0;
     set_state(STATE_INVALID);
+}
+
+bool ztaskbox::enabled()
+{
+    if (!current) return false;
+    if (current == this && flag.enabled) return true;
+    return current->enabled();
 }
 
 void ztaskbox::reset()
@@ -227,7 +233,6 @@ void ztaskbox::set_state(state_enum state)
     xASSERT_L(243, asset != 0);
     this->state = state;
     current = this;
-
     switch (state) {
     case STATE_BEGIN:
         if (!exists(state))
@@ -264,7 +269,6 @@ void ztaskbox::on_talk_stop(ztalkbox::answer_enum)
 {
     xASSERT_L(292, asset != 0);
     flag.running = 0;
-
     switch (state) {
     case STATE_DESCRIPTION:
         set_state(STATE_REMINDER);
@@ -293,7 +297,11 @@ const char* ztaskbox::get_text(U32 id)
     xGroup* text_group = (xGroup*)zSceneFindObject(id);
     if (text_group) {
         if (text_group->baseType != eBaseTypeGroup) return NULL;
+#if RAT || ROTU
         id = xGroupGetAny(text_group);
+#else
+        id = text_group->get_any();
+#endif
     }
 
     if (!id) return NULL;
@@ -310,7 +318,9 @@ void ztaskbox::cb_dispatch(xBase*, xBase* to, U32 event, const F32*, xBase*, U32
 
     switch (event) {
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         e.reset();
         break;
     case eEventStartConversation:

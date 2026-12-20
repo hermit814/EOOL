@@ -13,7 +13,12 @@
 #include "zGlobals.h"
 #include "zPlayer.h"
 #include "zScene.h"
+#if RAT || ROTU
 #include "zShrapnel.h"
+#else
+#include "zMain.h"
+#include "zShrapnelAsset.h"
+#endif
 
 static F32 sRedMultiplier = 1.0f;
 static F32 sGreenMultiplier = 1.0f;
@@ -25,7 +30,6 @@ void zEntButton_Init(void* ent, void* asset)
 {
     zEntButton_Init((zEntButton*)ent, (xEntAsset*)asset);
 }
-
 void zEntButton_Init(zEntButton* ent, xEntAsset* asset)
 {
     zEntInit(ent, asset, 'BUTN');
@@ -87,17 +91,20 @@ void zEntButton_Init(zEntButton* ent, xEntAsset* asset)
 void zEntButton_Move(zEntButton* ent, xScene* s, F32 dt, xEntFrame* frame)
 {
     if (ent->driver) {
+#if IN_JUL19
+        xEntFrame* dframe = ent->driver->frame;
+        if (ent->driveMode == 0) {
+#else
         xASSERT_DESIGN_L(151, ent->driveInfo == NULL, "Buttons Support only driverMode 0 'translation only' (in param 1). Button Asset ID %x", ent->id);
         if (ent->driveInfo == NULL) {
             xEntFrame* dframe = ent->driver->frame;
+#endif
             xVec3 dpos;
-
             xVec3Sub(&dpos, &dframe->mat.pos, &dframe->oldmat.pos);
             xVec3Add(&ent->motion.mech.original_position, &ent->motion.mech.original_position, &dpos);
             xVec3Add(&ent->motion.mech.destination_position, &ent->motion.mech.destination_position, &dpos);
         }
     }
-
     xEntMotionMove(&ent->motion, s, dt, frame);
 }
 
@@ -188,7 +195,6 @@ void zEntButton_Update(zEntButton* ent, xScene* sc, F32 dt)
             if (!xEntMotionIsStopped(&ent->motion))
                 ent->state = 3;
             break;
-
         case k_XENTMECHSTATE_SLIDE_BACK:
             ent->state = 4;
             break;
@@ -207,24 +213,24 @@ void zEntButton_Update(zEntButton* ent, xScene* sc, F32 dt)
         case 1:
             xEntMotionRun(&ent->motion);
             break;
-
         case 2:
             break;
-
         case 3:
             xEntMotionStop(&ent->motion);
             break;
-
         case 4:
             xEntMotionRun(&ent->motion);
             break;
-
         case 0:
             if (ent->motion.mech.state == k_XENTMECHSTATE_SLIDE_FORTH)
                 xEntMotionStop(&ent->motion);
             if (ent->basset->actMethod == 1) {
                 zEntEvent(ent, ent, eEventUnpress);
+#if IN_JUL19
+                xSndMgrPlay(xSndMgrGetSoundGroup("Button_up"), 0, NULL);
+#else
                 xSndMgrPlay(xSndMgrGetSoundGroup("Button_up"), 0, &((xMat4x3*)ent->model->Mat)->pos);
+#endif
             }
             break;
         }
@@ -239,7 +245,11 @@ void zEntButton_Update(zEntButton* ent, xScene* sc, F32 dt)
 
         if (ent->counter > ent->basset->resetDelay && ent->state == 3) {
             zEntEvent(ent, ent, eEventUnpress);
+#if IN_JUL19
+            xSndMgrPlay(xSndMgrGetSoundGroup("Button_up"), 0, NULL);
+#else
             xSndMgrPlay(xSndMgrGetSoundGroup("Button_up"), 0, &((xMat4x3*)ent->model->Mat)->pos);
+#endif
         }
     }
     else if (ent->basset->actMethod == 1) {
@@ -293,9 +303,17 @@ static void zEntButton_Press(zEntButton* ent)
     }
 }
 
+#if IN_JUL19
+static void _PressButtonSound(U32)
+#else
 static void _PressButtonSound(zEntButton* ent, U32)
+#endif
 {
+#if IN_JUL19
+    xSndMgrPlay(xSndMgrGetSoundGroup("Button_press"), 0, NULL);
+#else
     xSndMgrPlay(xSndMgrGetSoundGroup("Button_press"), 0, &((xMat4x3*)ent->model->Mat)->pos);
+#endif
 }
 
 void zEntButton_Press(zEntButton* ent, U32 mask)
@@ -303,7 +321,11 @@ void zEntButton_Press(zEntButton* ent, U32 mask)
     if (ent->basset->buttonActFlags & mask) {
         if (ent->state == 0) {
             zEntEvent(ent, eEventPress);
+#if IN_JUL19
+            _PressButtonSound(mask);
+#else
             _PressButtonSound(ent, mask);
+#endif
         }
     }
 }
@@ -316,7 +338,6 @@ void zEntButton_Hold(zEntButton* ent, U32 mask)
             case k_XBOUNDTYPE_SPHERE:
                 iDebugBreak();
                 break;
-
             case k_XBOUNDTYPE_BOX:
                 iDebugBreak();
                 break;
@@ -326,7 +347,11 @@ void zEntButton_Hold(zEntButton* ent, U32 mask)
                 break;
 
             case k_XBOUNDTYPE_OBB:
+#if RAT || ROTU
                 xVec3* player = &((xMat4x3*)CURPLAYERS[0]->model->Mat)->pos;
+#else
+                xVec3* player = &((xMat4x3*)ZPLAYER->model->Mat)->pos;
+#endif
                 xBound* bound = &ent->bound;
                 xVec3 lv;
 
@@ -342,7 +367,11 @@ void zEntButton_Hold(zEntButton* ent, U32 mask)
 
         if (ent->state == 0) {
             zEntEvent(ent, eEventPress);
+#if IN_JUL19
+            _PressButtonSound(0);
+#else
             _PressButtonSound(ent, 0);
+#endif
         } else {
             ent->hold = TRUE;
         }
@@ -354,7 +383,6 @@ void zEntButtonEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase
     xASSERT_L(554, to);
 
     zEntButton* s = (zEntButton*)to;
-
     xASSERT_L(557, s->baseType == eBaseTypeButton);
 
     switch (toEvent) {
@@ -376,13 +404,14 @@ void zEntButtonEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase
     case eEventCameraCollideOn:
         zCollGeom_CamEnable(s);
         break;
-
     case eEventCameraCollideOff:
         zCollGeom_CamDisable(s);
         break;
 
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         zEntButton_Reset(s, globals.sceneCur);
         break;
 
@@ -398,10 +427,18 @@ void zEntButtonEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase
     case eEventToggle:
         if (s->state) {
             zEntEvent(s, s, eEventUnpress);
+#if IN_JUL19
+            xSndMgrPlay(xSndMgrGetSoundGroup("Button_up"), 0, NULL);
+#else
             xSndMgrPlay(xSndMgrGetSoundGroup("Button_up"), 0, &((xMat4x3*)s->model->Mat)->pos);
+#endif
         } else {
             zEntEvent(s, s, eEventPress);
+#if IN_JUL19
+            xSndMgrPlay(xSndMgrGetSoundGroup("Button_press"), 0, NULL);
+#else
             xSndMgrPlay(xSndMgrGetSoundGroup("Button_press"), 0, &((xMat4x3*)s->model->Mat)->pos);
+#endif
         }
         break;
 
@@ -432,7 +469,11 @@ void zEntButtonEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase
     {
         zShrapnelAsset* shrap = (zShrapnelAsset*)toParamWidget;
         if (shrap && shrap->initCB) {
+#if RAT || ROTU
             shrap->initCB(shrap, s->model, NULL, NULL, NULL);
+#else
+            shrap->initCB(shrap, s->model, NULL, NULL);
+#endif
         }
         break;
     }

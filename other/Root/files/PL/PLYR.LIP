@@ -1,0 +1,4331 @@
+
+Packer Library Information
+---------------------------
+Library Version        : 1
+
+General Package Information
+---------------------------
+Package File    : C:\RatsAutobuild\rt\BUILD_GC\PL\PLYR.HIP
+Created         : Wed Jan 11 01:42:21 2006
+Modified        : Wed Jan 11 01:42:21 2006
+Package Version : HIPA
+Sub-Version     : 2
+Compatible      : 1
+Client Version  : 10.15 (655375)
+# of Layers     : 13
+# of Assets     : 196
+Package Settings:
+                   GameTime               Disabled
+                   Statistics Tracking    Enabled
+                   Extra Info             Available
+                   Layered Sorting        Enabled
+
+Type Totals
+-----------
+Following types are defined using indicated byte totals
+
+processing
+......
++++++++++++++
+  Type:  Count #DataBytes  #Pad(Raw)    #Loaded    #Dumped   #Ignored
+  ----:  ----- ----------  ---------    -------    -------   --------
+  TRWT:      0          0          0          0          0          0
+  RANM:      0          0          0          0          0          0
+  TPIK:      0          0          0          0          0          0
+  CSN :      0          0          0          0          0          0
+  CSNM:      0          0          0          0          0          0
+  CTOC:      0          0          0          0          0          0
+  BSP :      0          0          0          0          0          0
+  JSP :      0          0          0          0          0          0
+  TXD :      0          0          0          0          0          0
+  ANIM:    120     887808        848     888656          0          0
+  ATBL:      1      10728          0      10728          0          0
+  MINF:      1        540          4        544          0          0
+  MODL:      1     148340          0     148340     148340          0
+  RWTX:      3      17960          0      17960      17960          0
+  TEX :      0          0          0          0          0          0
+  PNG :      0          0          0          0          0          0
+  BMP :      0          0          0          0          0          0
+  TXT :      0          0          0          0          0          0
+  ENV :      0          0          0          0          0          0
+  GRUP:      0          0          0          0          0          0
+  SDF :      0          0          0          0          0          0
+  PORT:      0          0          0          0          0          0
+  TRIG:      0          0          0          0          0          0
+  DPAT:      0          0          0          0          0          0
+  NPC :      0          0          0          0          0          0
+  VIL :      0          0          0          0          0          0
+  VILP:      0          0          0          0          0          0
+  PKUP:      0          0          0          0          0          0
+  PLYR:      0          0          0          0          0          0
+  CAM :      0          0          0          0          0          0
+  CCRV:      0          0          0          0          0          0
+  DOOR:      0          0          0          0          0          0
+  TIMR:      0          0          0          0          0          0
+  TEXT:      0          0          0          0          0          0
+  PICK:      0          0          0          0          0          0
+  PLAT:      0          0          0          0          0          0
+  PEND:      0          0          0          0          0          0
+  MVPT:      0          0          0          0          0          0
+  MRKR:      0          0          0          0          0          0
+  SFX :      0          0          0          0          0          0
+  SND :     48          0          0          0          0          0
+  SNDS:      0          0          0          0          0          0
+  CSSS:      0          0          0          0          0          0
+  MPHT:      0          0          0          0          0          0
+  SPLN:      0          0          0          0          0          0
+  SIMP:      0          0          0          0          0          0
+  TRCK:      0          0          0          0          0          0
+  SLID:      0          0          0          0          0          0
+  SNDI:      1     439908          0     439908          0          0
+  CNTR:      0          0          0          0          0          0
+  HANG:      0          0          0          0          0          0
+  BUTN:      0          0          0          0          0          0
+  SURF:      0          0          0          0          0          0
+  DSTR:      0          0          0          0          0          0
+  BOUL:      0          0          0          0          0          0
+  MAPR:      0          0          0          0          0          0
+  GUST:      0          0          0          0          0          0
+  VOLU:      0          0          0          0          0          0
+  COND:      0          0          0          0          0          0
+  UI  :      0          0          0          0          0          0
+  UIFT:      0          0          0          0          0          0
+  PRJT:      0          0          0          0          0          0
+  LOBM:      0          0          0          0          0          0
+  FOG :      0          0          0          0          0          0
+  PARS:      0          0          0          0          0          0
+  PARE:      0          0          0          0          0          0
+  EGEN:      0          0          0          0          0          0
+  ALST:      0          0          0          0          0          0
+  LODT:      0          0          0          0          0          0
+  SHDW:      0          0          0          0          0          0
+  DYNA:      0          0          0          0          0          0
+  COLL:      0          0          0          0          0          0
+  PARP:      0          0          0          0          0          0
+  LKIT:      0          0          0          0          0          0
+  PIPT:      1         20          0         20          0          0
+  DSCO:      0          0          0          0          0          0
+  JAW :      0          0          0          0          0          0
+  SHRP:      0          0          0          0          0          0
+  FLY :      0          0          0          0          0          0
+  RAW :      0          0          0          0          0          0
+  ZLIN:      0          0          0          0          0          0
+  ARNA:      0          0          0          0          0          0
+  DUPC:      0          0          0          0          0          0
+  NGMS:      0          0          0          0          0          0
+  DTRK:      0          0          0          0          0          0
+  GRSM:      0          0          0          0          0          0
+  CRDT:      0          0          0          0          0          0
+  ONEL:      0          0          0          0          0          0
+  SGRP:     20       1408          0       1408          0          0
+  NPCS:      0          0          0          0          0          0
+  SDFX:      0          0          0          0          0          0
+  UIM :      0          0          0          0          0          0
+  DEST:      0          0          0          0          0          0
+  SSET:      0          0          0          0          0          0
+  SCRP:      0          0          0          0          0          0
+  PGRS:      0          0          0          0          0          0
+  TEXS:      0          0          0          0          0          0
+  SPLP:      0          0          0          0          0          0
+  SUBT:      0          0          0          0          0          0
+  WIRE:      0          0          0          0          0          0
+  BINK:      0          0          0          0          0          0
+
+  Sums:    196    1506712        852    1507564     166300          0
+
+
+Supported Package Types:
+------------------------
+	TRWT::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RANM::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TPIK::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CSN ::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSNM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CTOC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	JSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXD ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ANIM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ATBL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MINF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MODL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	RWTX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	TEX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PNG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BMP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXT ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ENV ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	GRUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDF ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PORT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRIG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DPAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPC ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VIL ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VILP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PKUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLYR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CAM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CCRV::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DOOR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TIMR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PICK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PEND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MVPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MRKR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SFX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SND ::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SNDS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSSS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MPHT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SPLN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SIMP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRCK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SLID::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SNDI::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CNTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	HANG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BUTN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SURF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BOUL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MAPR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GUST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VOLU::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UI  ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIFT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PRJT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LOBM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FOG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARE::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	EGEN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ALST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LODT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHDW::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DYNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COLL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LKIT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PIPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSCO::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	JAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FLY ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ZLIN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ARNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DUPC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NGMS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DTRK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GRSM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CRDT::Flags00000000
+	{
+		Default Align: 4
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ONEL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SGRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPCS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDFX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DEST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SSET::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SCRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PGRS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXS::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SPLP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SUBT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	WIRE::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BINK::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+
+Layer Information
+-----------------
+Following layers are defined (ordering is load order)
+
+
+Layer #1 is Type 1    (TEXTURE)
+Referenced Assets:
+	0xCC58F58D  (RWTX)  Ratz_rat_NG.RW3                   (        8376)
+	------------------------------------
+	Size (base/forLoad)...:         8376 / 8384
+	Size Expected (TOC)...:        10240
+	Amt Asset Data........:         8376
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            8
+	====================================
+
+Layer #2 is Type 1    (TEXTURE)
+Referenced Assets:
+	0xDCDD4B8B  (RWTX)  fx_bot_dust                       (        4792)
+	------------------------------------
+	Size (base/forLoad)...:         4792 / 4800
+	Size Expected (TOC)...:         6144
+	Amt Asset Data........:         4792
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            8
+	====================================
+
+Layer #3 is Type 1    (TEXTURE)
+Referenced Assets:
+	0xAB07D593  (RWTX)  PunchStars                        (        4792)
+	------------------------------------
+	Size (base/forLoad)...:         4792 / 4800
+	Size Expected (TOC)...:         6144
+	Amt Asset Data........:         4792
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            8
+	====================================
+
+Layer #4 is Type 2    (TEXTURE_STRM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #5 is Type 4    (MODEL)
+Referenced Assets:
+	0x0311D9F3  (MODL)  remy_bind.dff                     (      148340)
+	------------------------------------
+	Size (base/forLoad)...:       148340 / 148352
+	Size Expected (TOC)...:       149504
+	Amt Asset Data........:       148340
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:           12
+	====================================
+
+Layer #6 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #7 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #8 is Type 5    (ANIMATION)
+Referenced Assets:
+	0xC73BDE56  (ANIM)  Remy_Nav_Idle.anm                 (       10458)
+	0x9A06D14B  (ANIM)  Remy_Nav_Walk.anm                 (        6588)
+	0x7E3A165B  (ANIM)  Remy_RunL.anm                     (        6860)
+	0x1469E081  (ANIM)  Remy_run.anm                      (        7092)
+	0xE78C5C41  (ANIM)  Remy_RunR.anm                     (        6304)
+	0xD620F589  (ANIM)  Remy_StartWalk.anm                (        2554)
+	0x707FBC9A  (ANIM)  Remy_RunFastIn.anm                (        3850)
+	0x8F6354A9  (ANIM)  Remy_RunFast.anm                  (        6872)
+	0x46A520E9  (ANIM)  Remy_RunFastOut.anm               (        6018)
+	0x3B3C2A8B  (ANIM)  Remy_JumpStart01.anm              (        7320)
+	0x4CC9E0DC  (ANIM)  Remy_JumpStart02.anm              (        7464)
+	0x53C0897A  (ANIM)  Remy_DoubleJump01.anm             (        6208)
+	0x654E3FCB  (ANIM)  Remy_DoubleJump02.anm             (        5860)
+	0xAB909B26  (ANIM)  Remy_Fall01.anm                   (       11116)
+	0xBD1E5177  (ANIM)  Remy_Fall02.anm                   (       11918)
+	0xEBCF04C6  (ANIM)  Remy_Land01.anm                   (        5466)
+	0xFD5CBB17  (ANIM)  Remy_Land02.anm                   (        5066)
+	0x01BD4A0C  (ANIM)  Remy_LandHigh01.anm               (        7170)
+	0x82F830F7  (ANIM)  Remy_ledgegrab.anm                (        2976)
+	0xE952F14A  (ANIM)  Remy_ledgeup.anm                  (       10594)
+	0xC0EBD93E  (ANIM)  Remy_ledgeland.anm                (        3730)
+	0x77F0EF3B  (ANIM)  remy_mediumpickup.anm             (        9490)
+	0xABF92F23  (ANIM)  remy_mediumpickup_object.anm      (         344)
+	0x0A83A1C7  (ANIM)  remy_mediumidle.anm               (        3876)
+	0x836BDB27  (ANIM)  remy_mediumidle_object.anm        (          82)
+	0xDD4E94BC  (ANIM)  remy_mediumwalk.anm               (        7510)
+	0x86050BAE  (ANIM)  remy_mediumwalk_object.anm        (         468)
+	0x4AEF1F42  (ANIM)  remy_mediumdrop.anm               (       13600)
+	0x94AD7F70  (ANIM)  remy_mediumdrop_object.anm        (         562)
+	0x4620E0E1  (ANIM)  Remy_Stick_Pickup.anm             (        3876)
+	0xFDC31145  (ANIM)  Remy_Stick_Pickup_object.anm      (         202)
+	0x7AF5B1BD  (ANIM)  Remy_Stick_Idle.anm               (        1464)
+	0x8A590AB9  (ANIM)  Remy_Stick_Idle_object.anm        (          82)
+	0x4DC0A4B2  (ANIM)  Remy_Stick_Walk.anm               (        5936)
+	0x8CF23B40  (ANIM)  Remy_Stick_Walk_object.anm        (         468)
+	0xBB612F38  (ANIM)  Remy_Stick_Drop.anm               (        4730)
+	0x9B9AAF02  (ANIM)  Remy_Stick_Drop_object.anm        (         230)
+	0x30CA6515  (ANIM)  Remy_Stick_Swing.anm              (        7206)
+	0x8AB6BF81  (ANIM)  Remy_Stick_Swing_object.anm       (         468)
+	0xFE27E5F9  (ANIM)  Remy_Cup_Hideidle.anm             (        1856)
+	0x545A494D  (ANIM)  Remy_Cup_Hideidle_object.anm      (         170)
+	0x0D7CDDF0  (ANIM)  Remy_Attract_Idle.anm             (        1856)
+	0x5C6D30EA  (ANIM)  Remy_Attract_Idle_object.anm      (         170)
+	0x9621C15D  (ANIM)  Remy_Repel_Idle.anm               (        1732)
+	0x4B15B699  (ANIM)  Remy_Repel_Idle_object.anm        (         124)
+	0x4B01D85F  (ANIM)  Remy_roll.anm                     (        7092)
+	0x031114F7  (ANIM)  Remy_Bind.ATBL                    (           0)
+	0x4E08E6AC  (ANIM)  Remy_SpringboardCycle01.anm       (        7408)
+	0xED10B626  (ANIM)  Remy_SpringboardCompress01.anm    (        6666)
+	0x2F6FF253  (ANIM)  Remy_SpringboardLaunch01.anm      (        3822)
+	0x3CD4FAE5  (ANIM)  Remy_SpringboardFly01.anm         (        6600)
+	0x809B5A2A  (ANIM)  Remy_SpringboardApex01.anm        (       10262)
+	0x91011EAA  (ANIM)  Remy_Springboardfail01.anm        (        9846)
+	0xF7325ECB  (ANIM)  Remy_Springboardfall01.anm        (        7208)
+	0x537BF246  (ANIM)  Remy_PunchR.anm                   (        6390)
+	0xC92092A9  (ANIM)  Remy_polejump_jump.anm            (        5194)
+	0x84E3FD2B  (ANIM)  Remy_polejump_grab.anm            (       21984)
+	0x6F2D88BC  (ANIM)  Remy_polejump_grab_idle.anm       (        9370)
+	0xB5117ADA  (ANIM)  Remy_polejump_launch.anm          (        8938)
+	0x5DCBBB11  (ANIM)  Remy_polejump_fallup.anm          (        9014)
+	0xA330EA10  (ANIM)  Remy_polejump_flip.anm            (        7294)
+	0x23C051F8  (ANIM)  Remy_polejump_falldown.anm        (       10892)
+	0xC2D7A572  (ANIM)  Remy_polejump_land.anm            (        8690)
+	0x96854CB3  (ANIM)  Remy_actionjump01.anm             (       10332)
+	0x1984D440  (ANIM)  Remy_tightropeidleR.anm           (        9468)
+	0x246DBA56  (ANIM)  Remy_tightropeidle.anm            (        9956)
+	0xB0328E5A  (ANIM)  Remy_tightropeidleL.anm           (        9306)
+	0xF75F279F  (ANIM)  Remy_tightropewalkR.anm           (        5546)
+	0xF738AD4B  (ANIM)  Remy_tightropewalk.anm            (        5932)
+	0x8E0CE1B9  (ANIM)  Remy_tightropewalkL.anm           (        5910)
+	0xC8BE81C3  (ANIM)  Remy_tightropeturn.anm            (       10688)
+	0x74E276FB  (ANIM)  Remy_tightropeidleRpeak.anm       (        7074)
+	0xDE7AD535  (ANIM)  Remy_tightropeidleLpeak.anm       (        9696)
+	0x5F60BAC9  (ANIM)  Remy_tightropedismount.anm        (        6704)
+	0xDF6B8D7B  (ANIM)  Remy_tightropefallL.anm           (        8994)
+	0x48BDD361  (ANIM)  Remy_tightropefallR.anm           (        9268)
+	0xA9142A48  (ANIM)  Remy_tightropehang.anm            (        7068)
+	0x9986325F  (ANIM)  Remy_tightropegetup.anm           (       18732)
+	0x4412B7E9  (ANIM)  Remy_tightropeletgo.anm           (        5348)
+	0x6C685141  (ANIM)  Remy_tightropeLandR.anm           (        9468)
+	0x52020781  (ANIM)  Remy_tightropeLand.anm            (        9956)
+	0x03160B5B  (ANIM)  Remy_tightropeLandL.anm           (        9306)
+	0xE38D569E  (ANIM)  Remy_polespinreverse.anm          (        5328)
+	0xC1EA7D36  (ANIM)  Remy_polegrab.anm                 (        4638)
+	0xA0112D6C  (ANIM)  Remy_polespin.anm                 (       11732)
+	0x799A59AE  (ANIM)  Remy_polefling.anm                (       22530)
+	0x98023EF5  (ANIM)  Remy_rope_mount_cycle.anm         (        6942)
+	0xDCDAE11E  (ANIM)  Remy_rope_mount.anm               (       10024)
+	0x93E16E04  (ANIM)  Remy_rope_swing_up_l.anm          (        7762)
+	0x5AB77B1F  (ANIM)  Remy_rope_idle_up.anm             (       11372)
+	0xFD33B3EA  (ANIM)  Remy_rope_swing_up_r.anm          (        7922)
+	0x0AEF794E  (ANIM)  Remy_rope_move_up.anm             (       11004)
+	0x97B9BB33  (ANIM)  Remy_rope_swing_down_l.anm        (        7784)
+	0xBB4DBC76  (ANIM)  Remy_rope_idle_down.anm           (        7816)
+	0x010C0119  (ANIM)  Remy_rope_swing_down_r.anm        (        7458)
+	0x94CBF91D  (ANIM)  Remy_rope_move_down.anm           (        9070)
+	0xA016031E  (ANIM)  Remy_rope_turn_up.anm             (        7414)
+	0xE938416D  (ANIM)  Remy_rope_turn_down.anm           (        7142)
+	0xD1044726  (ANIM)  Remy_rope_dismount_up_top.anm     (       21016)
+	0x4BC51C0F  (ANIM)  Remy_rope_dismount_down.anm       (        5200)
+	0x93895275  (ANIM)  Remy_rope_jumpstart_up.anm        (        9830)
+	0xA609D07C  (ANIM)  Remy_rope_jumpstart_down.anm      (        9238)
+	0xDDF753C1  (ANIM)  remy_wallrunL.anm                 (       19274)
+	0x474999A7  (ANIM)  remy_wallrunR.anm                 (       19528)
+	0x89B77308  (ANIM)  Remy_wall_move_up_left.anm        (       11216)
+	0xADBCD092  (ANIM)  Remy_wall_move_up.anm             (       10614)
+	0x6FD7785F  (ANIM)  Remy_wall_move_up_right.anm       (       11394)
+	0x6D9803A2  (ANIM)  Remy_wall_move_left.anm           (       11098)
+	0xC4DD8613  (ANIM)  Remy_wall_idle.anm                (       11166)
+	0x0BC1772D  (ANIM)  Remy_wall_move_right.anm          (       11278)
+	0x012D2265  (ANIM)  Remy_wall_move_down_left.anm      (       11098)
+	0x0BDAD681  (ANIM)  Remy_wall_move_down.anm           (       10680)
+	0x911034F6  (ANIM)  Remy_wall_move_down_right.anm     (       10976)
+	0x21B1A99D  (ANIM)  Remy_WallPose.anm                 (        1888)
+	0xD1F6B3C5  (ANIM)  Remy_wall_ledgeup.anm             (        9840)
+	0xCA93E091  (ANIM)  Remy_wall_ledgeland.anm           (        4500)
+	0xE5432FE9  (ANIM)  remy_pushin.anm                   (        3602)
+	0x515794E0  (ANIM)  remy_pushidle.anm                 (        1464)
+	0x242287D5  (ANIM)  remy_pushwalk.anm                 (        7516)
+	0xBD8934A4  (ANIM)  remy_pullwalk.anm                 (        6046)
+	0x91BF4746  (ATBL)  Remy_Bind.ATBL                    (       10728)
+	------------------------------------
+	Size (base/forLoad)...:       899384 / 899392
+	Size Expected (TOC)...:       901120
+	Amt Asset Data........:       898536
+	Amt Pad (total).......:          848
+	Amt Pad (used)........:          848
+	Amt Read Filler.......:            8
+	====================================
+
+Layer #9 is Type 0    (DEFAULT)
+Referenced Assets:
+	0x93580F45  (MINF)  Remy_Bind.MINF                    (         540)
+	0x922F4FAB  (SGRP)  REM_med_drop                      (          48)
+	0xA273B22D  (SGRP)  REM_swing                         (          48)
+	0x264AABDF  (SGRP)  REM_dash                          (          48)
+	0x9F931897  (SGRP)  REM_ledge_grab                    (          48)
+	0x0F0CB0F6  (SGRP)  REM_compress1                     (          48)
+	0x6D873D91  (SGRP)  REM_punch                         (          64)
+	0xA7879FF2  (SGRP)  REM_spring                        (          80)
+	0x113376AD  (SGRP)  REM_rope_mount                    (          48)
+	0x24A2549D  (SGRP)  REM_land1                         (          80)
+	0x7A1BAA29  (SGRP)  REM_rope_slide                    (          48)
+	0xCD55BAB9  (SGRP)  REM_rope_mount2                   (          64)
+	0x0434BB32  (SGRP)  REM_jump1                         (          48)
+	0x0434BB33  (SGRP)  REM_jump2                         (          48)
+	0x0FD2F870  (SGRP)  REM_wall_climb1                   (          64)
+	0x7D38C271  (SGRP)  FOOT_DIRT_SGRP                    (          96)
+	0x14D8A142  (SGRP)  FOOT_PLAS_SGRP                    (         112)
+	0x0E801108  (SGRP)  FOOT_METL_SGRP                    (         112)
+	0x3A6F48BF  (SGRP)  FOOT_ROCK_SGRP                    (         112)
+	0xD4BB8D9F  (SGRP)  FOOT_WD_SGRP                      (          96)
+	0x9AE8E9AD  (SGRP)  FOOT_SQSH_SGRP                    (          96)
+	0xFBF0C091  (PIPT)  PLYR.pipe info table              (          20)
+	------------------------------------
+	Size (base/forLoad)...:         1972 / 1984
+	Size Expected (TOC)...:         2048
+	Amt Asset Data........:         1968
+	Amt Pad (total).......:            4
+	Amt Pad (used)........:            4
+	Amt Read Filler.......:           12
+	====================================
+
+Layer #10 is Type 9    (CUTSCENE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #11 is Type 7    (SRAM)
+Referenced Assets:
+	0xA42F71CA  (SND )  lantern_drop.WAV                  (           0)
+	0xC36F22DC  (SND )  Remy_swing.WAV                    (           0)
+	0x454535BF  (SND )  MRI_ledgegrab_04.WAV              (           0)
+	0xA14F4CC1  (SND )  EG_swing_detach_01.WAV            (           0)
+	0xB2DD0312  (SND )  EG_swing_detach_02.WAV            (           0)
+	0xADE3290D  (SND )  Temp_rat_shuffle_loop.WAV         (           0)
+	0x01DDE37E  (SND )  EG_jump_04.WAV                    (           0)
+	0xDEC276DC  (SND )  EG_jump_02.WAV                    (           0)
+	0x4A6B08F4  (SND )  hench0_jumpland_dirt_1.WAV        (           0)
+	0x6898163D  (SND )  DASH_step_gravel_5.WAV            (           0)
+	0xAD1A5ED8  (SND )  MRI_Fit_run2_07.WAV               (           0)
+	0xCD1A8B43  (SND )  Elastigirl_stretch_17.WAV         (           0)
+	0xE3AA9D01  (SND )  sb_bungee_up01.WAV                (           0)
+	0x5C4C8413  (SND )  wgt_bungee02.WAV                  (           0)
+	0x4ABECDC2  (SND )  wgt_bungee01.WAV                  (           0)
+	0xC008897F  (SND )  Elastigirl_stretch_06.WAV         (           0)
+	0x21E5314D  (SND )  Vine_swing03_loop.WAV             (           0)
+	0x7A37EE87  (SND )  Vine_swing01_loop.WAV             (           0)
+	0xA62A84C6  (SND )  Temp_rope_slide_loop.WAV          (           0)
+	0x2716A53D  (SND )  Hit_ChainFence_08.WAV             (           0)
+	0xA7BAF479  (SND )  Hit_ChainFence_11.WAV             (           0)
+	0x7445DA0E  (SND )  MRI_walk3_04.WAV                  (           0)
+	0x976146B0  (SND )  MRI_walk3_06.WAV                  (           0)
+	0xA8EEFD01  (SND )  MRI_walk3_07.WAV                  (           0)
+	0xBA7CB352  (SND )  MRI_walk3_08.WAV                  (           0)
+	0xA7FCD061  (SND )  IBALL_footstep_01.WAV             (           0)
+	0xB98A86B2  (SND )  IBALL_footstep_02.WAV             (           0)
+	0xCB183D03  (SND )  IBALL_footstep_03.WAV             (           0)
+	0xDCA5F354  (SND )  IBALL_footstep_04.WAV             (           0)
+	0xEE33A9A5  (SND )  IBALL_footstep_05.WAV             (           0)
+	0x32939908  (SND )  MRI_Fit_run4_01.WAV               (           0)
+	0x44214F59  (SND )  MRI_Fit_run4_02.WAV               (           0)
+	0x55AF05AA  (SND )  MRI_Fit_run4_03.WAV               (           0)
+	0x673CBBFB  (SND )  MRI_Fit_run4_04.WAV               (           0)
+	0x78CA724C  (SND )  MRI_Fit_run4_05.WAV               (           0)
+	0xA9F95913  (SND )  MRI_Fit_run5_01.WAV               (           0)
+	0xBB870F64  (SND )  MRI_Fit_run5_02.WAV               (           0)
+	0xCD14C5B5  (SND )  MRI_Fit_run5_03.WAV               (           0)
+	0xDEA27C06  (SND )  MRI_Fit_run5_04.WAV               (           0)
+	0xF0303257  (SND )  MRI_Fit_run5_05.WAV               (           0)
+	0x02DC745D  (SND )  MRI_walk6_01_soft.WAV             (           0)
+	0xD6B315C0  (SND )  MRI_walk6_02_soft.WAV             (           0)
+	0xAA89B723  (SND )  MRI_walk6_03_soft.WAV             (           0)
+	0x7E605886  (SND )  MRI_walk6_04_soft.WAV             (           0)
+	0x36B8E168  (SND )  ps_run3_a.WAV                     (           0)
+	0x6B62045B  (SND )  ps_run3_d.WAV                     (           0)
+	0x7CEFBAAC  (SND )  ps_run3_e.WAV                     (           0)
+	0x761662A4  (SND )  ps_run_f.WAV                      (           0)
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #12 is Type 8    (SNDTOC)
+Referenced Assets:
+	0xDCBD9A7D  (SNDI)  PLYR.SNDI                         (      439908)
+	------------------------------------
+	Size (base/forLoad)...:       439908 / 439936
+	Size Expected (TOC)...:       440320
+	Amt Asset Data........:       439908
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:           28
+	====================================
+
+Layer #13 is Type 10   (CUTSCENETOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Asset Details
+-------------
+AID: 0x010C0119  (Remy_rope_swing_down_r.anm)
+{
+	    Type:        ANIM
+	    Size:        7458
+	  Offset:      828544
+	    Plus:          14
+	   Check:  0x03E38835
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_rope_swing_down_r.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x012D2265  (Remy_wall_move_down_left.anm)
+{
+	    Type:        ANIM
+	    Size:       11098
+	  Offset:     1010592
+	    Plus:           6
+	   Check:  0xD3F73CC3
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_wall_move_down_left.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x01BD4A0C  (Remy_LandHigh01.anm)
+{
+	    Type:        ANIM
+	    Size:        7170
+	  Offset:      306720
+	    Plus:          14
+	   Check:  0x229DA1C3
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_LandHigh01.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x01DDE37E  (EG_jump_04.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\EG_jump_04_032000_464704C2.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x02DC745D  (MRI_walk6_01_soft.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_walk6_01_soft_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x031114F7  (Remy_Bind.ATBL)
+{
+	    Type:        ANIM
+	    Size:           0
+	  Offset:      405040
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  C:\RatsAutobuild\rt\AssetScripts\CG\Chr\Remy\Remy_Bind.ini
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x0311D9F3  (remy_bind.dff)
+{
+	    Type:        MODL
+	    Size:      148340
+	  Offset:       41248
+	    Plus:           0
+	   Check:  0x2595145E
+	Filename:  \\job\rats\CG\Chr\Remy\remy_bind.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0x03160B5B  (Remy_tightropeLandL.anm)
+{
+	    Type:        ANIM
+	    Size:        9306
+	  Offset:      704288
+	    Plus:           6
+	   Check:  0x917E4D67
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropeLandL.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x0434BB32  (REM_jump1)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:     1090160
+	    Plus:           0
+	   Check:  0x07AA8E60
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0434BB33  (REM_jump2)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:     1090208
+	    Plus:           0
+	   Check:  0x38367F7B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0A83A1C7  (remy_mediumidle.anm)
+{
+	    Type:        ANIM
+	    Size:        3876
+	  Offset:      341088
+	    Plus:          12
+	   Check:  0x22EBC201
+	Filename:  \\job\rats\CG\Chr\Remy\remy_mediumidle.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x0AEF794E  (Remy_rope_move_up.anm)
+{
+	    Type:        ANIM
+	    Size:       11004
+	  Offset:      801920
+	    Plus:           4
+	   Check:  0x92D20EDD
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_rope_move_up.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x0BC1772D  (Remy_wall_move_right.anm)
+{
+	    Type:        ANIM
+	    Size:       11278
+	  Offset:      999312
+	    Plus:           2
+	   Check:  0xD6D74FF1
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_wall_move_right.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x0BDAD681  (Remy_wall_move_down.anm)
+{
+	    Type:        ANIM
+	    Size:       10680
+	  Offset:     1021696
+	    Plus:           8
+	   Check:  0x3C52E71F
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_wall_move_down.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x0D7CDDF0  (Remy_Attract_Idle.anm)
+{
+	    Type:        ANIM
+	    Size:        1856
+	  Offset:      394032
+	    Plus:           0
+	   Check:  0x61468066
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Attract_Idle.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x0E801108  (FOOT_METL_SGRP)
+{
+	    Type:        SGRP
+	    Size:         112
+	  Offset:     1090528
+	    Plus:           0
+	   Check:  0xB2F6C700
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0F0CB0F6  (REM_compress1)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:     1089728
+	    Plus:           0
+	   Check:  0x1196FBB9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0FD2F870  (REM_wall_climb1)
+{
+	    Type:        SGRP
+	    Size:          64
+	  Offset:     1090256
+	    Plus:           0
+	   Check:  0xFB826BD5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x113376AD  (REM_rope_mount)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:     1089920
+	    Plus:           0
+	   Check:  0x42EAEDC6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1469E081  (Remy_run.anm)
+{
+	    Type:        ANIM
+	    Size:        7092
+	  Offset:      213520
+	    Plus:          12
+	   Check:  0xE2B17AB6
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_run.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x14D8A142  (FOOT_PLAS_SGRP)
+{
+	    Type:        SGRP
+	    Size:         112
+	  Offset:     1090416
+	    Plus:           0
+	   Check:  0x17900623
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1984D440  (Remy_tightropeidleR.anm)
+{
+	    Type:        ANIM
+	    Size:        9468
+	  Offset:      555056
+	    Plus:           4
+	   Check:  0x5FCCBB5E
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropeidleR.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x21B1A99D  (Remy_WallPose.anm)
+{
+	    Type:        ANIM
+	    Size:        1888
+	  Offset:     1043360
+	    Plus:           0
+	   Check:  0x5FC271F2
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_WallPose.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x21E5314D  (Vine_swing03_loop.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\Vine_swing03_loop_032000_AAA633FA.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x23C051F8  (Remy_polejump_falldown.anm)
+{
+	    Type:        ANIM
+	    Size:       10892
+	  Offset:      525120
+	    Plus:           4
+	   Check:  0x019B9E59
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_polejump_falldown.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x242287D5  (remy_pushwalk.anm)
+{
+	    Type:        ANIM
+	    Size:        7516
+	  Offset:     1064688
+	    Plus:           4
+	   Check:  0xF74BA299
+	Filename:  \\job\rats\CG\Chr\Remy\remy_pushwalk.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x246DBA56  (Remy_tightropeidle.anm)
+{
+	    Type:        ANIM
+	    Size:        9956
+	  Offset:      564528
+	    Plus:          12
+	   Check:  0xF10F12BA
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropeidle.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x24A2549D  (REM_land1)
+{
+	    Type:        SGRP
+	    Size:          80
+	  Offset:     1089968
+	    Plus:           0
+	   Check:  0x6D62364F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x264AABDF  (REM_dash)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:     1089632
+	    Plus:           0
+	   Check:  0x3B50AE5D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2716A53D  (Hit_ChainFence_08.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\Hit_ChainFence_08_032000_BF91F609.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x2F6FF253  (Remy_SpringboardLaunch01.anm)
+{
+	    Type:        ANIM
+	    Size:        3822
+	  Offset:      419120
+	    Plus:           2
+	   Check:  0xEC3F53B7
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_SpringboardLaunch01.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x30CA6515  (Remy_Stick_Swing.anm)
+{
+	    Type:        ANIM
+	    Size:        7206
+	  Offset:      384304
+	    Plus:          10
+	   Check:  0x0CFB46F7
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Stick_Swing.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x32939908  (MRI_Fit_run4_01.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_Fit_run4_01_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x36B8E168  (ps_run3_a.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\ps_run3_a_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x3A6F48BF  (FOOT_ROCK_SGRP)
+{
+	    Type:        SGRP
+	    Size:         112
+	  Offset:     1090640
+	    Plus:           0
+	   Check:  0xA9BA293C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3B3C2A8B  (Remy_JumpStart01.anm)
+{
+	    Type:        ANIM
+	    Size:        7320
+	  Offset:      246256
+	    Plus:           8
+	   Check:  0x4D7228D2
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_JumpStart01.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x3CD4FAE5  (Remy_SpringboardFly01.anm)
+{
+	    Type:        ANIM
+	    Size:        6600
+	  Offset:      422944
+	    Plus:           8
+	   Check:  0x4D665A40
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_SpringboardFly01.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x4412B7E9  (Remy_tightropeletgo.anm)
+{
+	    Type:        ANIM
+	    Size:        5348
+	  Offset:      679488
+	    Plus:          12
+	   Check:  0x1B420DE5
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropeletgo.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x44214F59  (MRI_Fit_run4_02.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_Fit_run4_02_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x454535BF  (MRI_ledgegrab_04.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_ledgegrab_04_032000_B0F6AAB3.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x4620E0E1  (Remy_Stick_Pickup.anm)
+{
+	    Type:        ANIM
+	    Size:        3876
+	  Offset:      367248
+	    Plus:          12
+	   Check:  0x3A1AF942
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Stick_Pickup.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x46A520E9  (Remy_RunFastOut.anm)
+{
+	    Type:        ANIM
+	    Size:        6018
+	  Offset:      240224
+	    Plus:          14
+	   Check:  0x2E6FDE53
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_RunFastOut.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x474999A7  (remy_wallrunR.anm)
+{
+	    Type:        ANIM
+	    Size:       19528
+	  Offset:      924256
+	    Plus:           8
+	   Check:  0xD773E544
+	Filename:  \\job\rats\CG\Chr\Remy\remy_wallrunR.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x48BDD361  (Remy_tightropefallR.anm)
+{
+	    Type:        ANIM
+	    Size:        9268
+	  Offset:      644400
+	    Plus:          12
+	   Check:  0x15F8C638
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropefallR.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x4A6B08F4  (hench0_jumpland_dirt_1.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\hench0_jumpland_dirt_1_032000_50387F62.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x4ABECDC2  (wgt_bungee01.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\wgt_bungee01_032000_402E4A1B.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x4AEF1F42  (remy_mediumdrop.anm)
+{
+	    Type:        ANIM
+	    Size:       13600
+	  Offset:      353072
+	    Plus:           0
+	   Check:  0x13BBB1A8
+	Filename:  \\job\rats\CG\Chr\Remy\remy_mediumdrop.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x4B01D85F  (Remy_roll.anm)
+{
+	    Type:        ANIM
+	    Size:        7092
+	  Offset:      397936
+	    Plus:          12
+	   Check:  0xE2B17AB6
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_roll.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x4B15B699  (Remy_Repel_Idle_object.anm)
+{
+	    Type:        ANIM
+	    Size:         124
+	  Offset:      397808
+	    Plus:           4
+	   Check:  0x029B7DAB
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Repel_Idle_object.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x4BC51C0F  (Remy_rope_dismount_down.anm)
+{
+	    Type:        ANIM
+	    Size:        5200
+	  Offset:      880688
+	    Plus:           0
+	   Check:  0x1BCD5410
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_rope_dismount_down.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x4CC9E0DC  (Remy_JumpStart02.anm)
+{
+	    Type:        ANIM
+	    Size:        7464
+	  Offset:      253584
+	    Plus:           8
+	   Check:  0x763663EC
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_JumpStart02.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x4DC0A4B2  (Remy_Stick_Walk.anm)
+{
+	    Type:        ANIM
+	    Size:        5936
+	  Offset:      372912
+	    Plus:           0
+	   Check:  0x4C5A7408
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Stick_Walk.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x4E08E6AC  (Remy_SpringboardCycle01.anm)
+{
+	    Type:        ANIM
+	    Size:        7408
+	  Offset:      405040
+	    Plus:           0
+	   Check:  0xF838B394
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_SpringboardCycle01.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x515794E0  (remy_pushidle.anm)
+{
+	    Type:        ANIM
+	    Size:        1464
+	  Offset:     1063216
+	    Plus:           8
+	   Check:  0x61044FCA
+	Filename:  \\job\rats\CG\Chr\Remy\remy_pushidle.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x52020781  (Remy_tightropeLand.anm)
+{
+	    Type:        ANIM
+	    Size:        9956
+	  Offset:      694320
+	    Plus:          12
+	   Check:  0xF10F12BA
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropeLand.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x537BF246  (Remy_PunchR.anm)
+{
+	    Type:        ANIM
+	    Size:        6390
+	  Offset:      456896
+	    Plus:          10
+	   Check:  0xF91455CA
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_PunchR.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x53C0897A  (Remy_DoubleJump01.anm)
+{
+	    Type:        ANIM
+	    Size:        6208
+	  Offset:      261056
+	    Plus:           0
+	   Check:  0x3DDCDAAD
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_DoubleJump01.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x545A494D  (Remy_Cup_Hideidle_object.anm)
+{
+	    Type:        ANIM
+	    Size:         170
+	  Offset:      393856
+	    Plus:           6
+	   Check:  0x9E211CC2
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Cup_Hideidle_object.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x55AF05AA  (MRI_Fit_run4_03.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_Fit_run4_03_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x5AB77B1F  (Remy_rope_idle_up.anm)
+{
+	    Type:        ANIM
+	    Size:       11372
+	  Offset:      782608
+	    Plus:           4
+	   Check:  0x018610AF
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_rope_idle_up.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x5C4C8413  (wgt_bungee02.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\wgt_bungee02_032000_402E4A1B.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x5C6D30EA  (Remy_Attract_Idle_object.anm)
+{
+	    Type:        ANIM
+	    Size:         170
+	  Offset:      395888
+	    Plus:           6
+	   Check:  0x9E211CC2
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Attract_Idle_object.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x5DCBBB11  (Remy_polejump_fallup.anm)
+{
+	    Type:        ANIM
+	    Size:        9014
+	  Offset:      508800
+	    Plus:          10
+	   Check:  0xE174EA96
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_polejump_fallup.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x5F60BAC9  (Remy_tightropedismount.anm)
+{
+	    Type:        ANIM
+	    Size:        6704
+	  Offset:      628688
+	    Plus:           0
+	   Check:  0xDEAD2061
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropedismount.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x654E3FCB  (Remy_DoubleJump02.anm)
+{
+	    Type:        ANIM
+	    Size:        5860
+	  Offset:      267264
+	    Plus:          12
+	   Check:  0x953D30C0
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_DoubleJump02.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x673CBBFB  (MRI_Fit_run4_04.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_Fit_run4_04_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x6898163D  (DASH_step_gravel_5.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\DASH_step_gravel_5_032000_4AAFB390.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x6B62045B  (ps_run3_d.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\ps_run3_d_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x6C685141  (Remy_tightropeLandR.anm)
+{
+	    Type:        ANIM
+	    Size:        9468
+	  Offset:      684848
+	    Plus:           4
+	   Check:  0x5FCCBB5E
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropeLandR.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x6D873D91  (REM_punch)
+{
+	    Type:        SGRP
+	    Size:          64
+	  Offset:     1089776
+	    Plus:           0
+	   Check:  0x892ED5D5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6D9803A2  (Remy_wall_move_left.anm)
+{
+	    Type:        ANIM
+	    Size:       11098
+	  Offset:      977040
+	    Plus:           6
+	   Check:  0xBC6A89F6
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_wall_move_left.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x6F2D88BC  (Remy_polejump_grab_idle.anm)
+{
+	    Type:        ANIM
+	    Size:        9370
+	  Offset:      490480
+	    Plus:           6
+	   Check:  0x86CAF6EA
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_polejump_grab_idle.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x6FD7785F  (Remy_wall_move_up_right.anm)
+{
+	    Type:        ANIM
+	    Size:       11394
+	  Offset:      965632
+	    Plus:          14
+	   Check:  0xA193D978
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_wall_move_up_right.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x707FBC9A  (Remy_RunFastIn.anm)
+{
+	    Type:        ANIM
+	    Size:        3850
+	  Offset:      229488
+	    Plus:           6
+	   Check:  0x657487F3
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_RunFastIn.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x7445DA0E  (MRI_walk3_04.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_walk3_04_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x74E276FB  (Remy_tightropeidleRpeak.anm)
+{
+	    Type:        ANIM
+	    Size:        7074
+	  Offset:      611904
+	    Plus:          14
+	   Check:  0xE63A5752
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropeidleRpeak.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x761662A4  (ps_run_f.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\ps_run_f_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x77F0EF3B  (remy_mediumpickup.anm)
+{
+	    Type:        ANIM
+	    Size:        9490
+	  Offset:      331232
+	    Plus:          14
+	   Check:  0x434B99A0
+	Filename:  \\job\rats\CG\Chr\Remy\remy_mediumpickup.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x78CA724C  (MRI_Fit_run4_05.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_Fit_run4_05_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x799A59AE  (Remy_polefling.anm)
+{
+	    Type:        ANIM
+	    Size:       22530
+	  Offset:      735312
+	    Plus:          14
+	   Check:  0xBA636DEC
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_polefling.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x7A1BAA29  (REM_rope_slide)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:     1090048
+	    Plus:           0
+	   Check:  0xC3DF9BC5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7A37EE87  (Vine_swing01_loop.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\Vine_swing01_loop_032000_AAA633FA.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x7AF5B1BD  (Remy_Stick_Idle.anm)
+{
+	    Type:        ANIM
+	    Size:        1464
+	  Offset:      371344
+	    Plus:           8
+	   Check:  0xB917B5A8
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Stick_Idle.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x7CEFBAAC  (ps_run3_e.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\ps_run3_e_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x7D38C271  (FOOT_DIRT_SGRP)
+{
+	    Type:        SGRP
+	    Size:          96
+	  Offset:     1090320
+	    Plus:           0
+	   Check:  0x6104BB22
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7E3A165B  (Remy_RunL.anm)
+{
+	    Type:        ANIM
+	    Size:        6860
+	  Offset:      206656
+	    Plus:           4
+	   Check:  0x8ACD6D8A
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_RunL.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x7E605886  (MRI_walk6_04_soft.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_walk6_04_soft_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x809B5A2A  (Remy_SpringboardApex01.anm)
+{
+	    Type:        ANIM
+	    Size:       10262
+	  Offset:      429552
+	    Plus:          10
+	   Check:  0x47523D0E
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_SpringboardApex01.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x82F830F7  (Remy_ledgegrab.anm)
+{
+	    Type:        ANIM
+	    Size:        2976
+	  Offset:      313904
+	    Plus:           0
+	   Check:  0x04DF152A
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_ledgegrab.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x836BDB27  (remy_mediumidle_object.anm)
+{
+	    Type:        ANIM
+	    Size:          82
+	  Offset:      344976
+	    Plus:          14
+	   Check:  0x635DAEA8
+	Filename:  \\job\rats\CG\Chr\Remy\remy_mediumidle_object.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x84E3FD2B  (Remy_polejump_grab.anm)
+{
+	    Type:        ANIM
+	    Size:       21984
+	  Offset:      468496
+	    Plus:           0
+	   Check:  0xF517863A
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_polejump_grab.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x86050BAE  (remy_mediumwalk_object.anm)
+{
+	    Type:        ANIM
+	    Size:         468
+	  Offset:      352592
+	    Plus:          12
+	   Check:  0x5996D8A8
+	Filename:  \\job\rats\CG\Chr\Remy\remy_mediumwalk_object.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x89B77308  (Remy_wall_move_up_left.anm)
+{
+	    Type:        ANIM
+	    Size:       11216
+	  Offset:      943792
+	    Plus:           0
+	   Check:  0xE314D976
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_wall_move_up_left.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x8A590AB9  (Remy_Stick_Idle_object.anm)
+{
+	    Type:        ANIM
+	    Size:          82
+	  Offset:      372816
+	    Plus:          14
+	   Check:  0xF2DCEE82
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Stick_Idle_object.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x8AB6BF81  (Remy_Stick_Swing_object.anm)
+{
+	    Type:        ANIM
+	    Size:         468
+	  Offset:      391520
+	    Plus:          12
+	   Check:  0x34FEDE52
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Stick_Swing_object.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x8CF23B40  (Remy_Stick_Walk_object.anm)
+{
+	    Type:        ANIM
+	    Size:         468
+	  Offset:      378848
+	    Plus:          12
+	   Check:  0xF09A24DB
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Stick_Walk_object.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x8E0CE1B9  (Remy_tightropewalkL.anm)
+{
+	    Type:        ANIM
+	    Size:        5910
+	  Offset:      595296
+	    Plus:          10
+	   Check:  0x787ADB96
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropewalkL.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x8F6354A9  (Remy_RunFast.anm)
+{
+	    Type:        ANIM
+	    Size:        6872
+	  Offset:      233344
+	    Plus:           8
+	   Check:  0xBB945FC9
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_RunFast.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x91011EAA  (Remy_Springboardfail01.anm)
+{
+	    Type:        ANIM
+	    Size:        9846
+	  Offset:      439824
+	    Plus:          10
+	   Check:  0x4B2B1CBB
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Springboardfail01.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x911034F6  (Remy_wall_move_down_right.anm)
+{
+	    Type:        ANIM
+	    Size:       10976
+	  Offset:     1032384
+	    Plus:           0
+	   Check:  0x16FF5864
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_wall_move_down_right.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x91BF4746  (Remy_Bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:       10728
+	  Offset:     1078256
+	    Plus:           0
+	   Check:  0x8DBD51E8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x922F4FAB  (REM_med_drop)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:     1089536
+	    Plus:           0
+	   Check:  0xFCEA5500
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x93580F45  (Remy_Bind.MINF)
+{
+	    Type:        MINF
+	    Size:         540
+	  Offset:     1088992
+	    Plus:           4
+	   Check:  0x49256192
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x93895275  (Remy_rope_jumpstart_up.anm)
+{
+	    Type:        ANIM
+	    Size:        9830
+	  Offset:      885888
+	    Plus:          10
+	   Check:  0x8EF17FC0
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_rope_jumpstart_up.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x93E16E04  (Remy_rope_swing_up_l.anm)
+{
+	    Type:        ANIM
+	    Size:        7762
+	  Offset:      774832
+	    Plus:          14
+	   Check:  0xDD556F59
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_rope_swing_up_l.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x94AD7F70  (remy_mediumdrop_object.anm)
+{
+	    Type:        ANIM
+	    Size:         562
+	  Offset:      366672
+	    Plus:          14
+	   Check:  0x0F34E902
+	Filename:  \\job\rats\CG\Chr\Remy\remy_mediumdrop_object.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x94CBF91D  (Remy_rope_move_down.anm)
+{
+	    Type:        ANIM
+	    Size:        9070
+	  Offset:      836016
+	    Plus:           2
+	   Check:  0xB946FFA2
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_rope_move_down.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x9621C15D  (Remy_Repel_Idle.anm)
+{
+	    Type:        ANIM
+	    Size:        1732
+	  Offset:      396064
+	    Plus:          12
+	   Check:  0xD8944473
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Repel_Idle.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x96854CB3  (Remy_actionjump01.anm)
+{
+	    Type:        ANIM
+	    Size:       10332
+	  Offset:      544720
+	    Plus:           4
+	   Check:  0x9D08B8DD
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_actionjump01.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x976146B0  (MRI_walk3_06.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_walk3_06_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x97B9BB33  (Remy_rope_swing_down_l.anm)
+{
+	    Type:        ANIM
+	    Size:        7784
+	  Offset:      812928
+	    Plus:           8
+	   Check:  0xEDBFE2E7
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_rope_swing_down_l.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x98023EF5  (Remy_rope_mount_cycle.anm)
+{
+	    Type:        ANIM
+	    Size:        6942
+	  Offset:      757856
+	    Plus:           2
+	   Check:  0x56C2D41F
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_rope_mount_cycle.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x9986325F  (Remy_tightropegetup.anm)
+{
+	    Type:        ANIM
+	    Size:       18732
+	  Offset:      660752
+	    Plus:           4
+	   Check:  0x77662F2B
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropegetup.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x9A06D14B  (Remy_Nav_Walk.anm)
+{
+	    Type:        ANIM
+	    Size:        6588
+	  Offset:      200064
+	    Plus:           4
+	   Check:  0xBFB4DB53
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Nav_Walk.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x9AE8E9AD  (FOOT_SQSH_SGRP)
+{
+	    Type:        SGRP
+	    Size:          96
+	  Offset:     1090848
+	    Plus:           0
+	   Check:  0x91B10F35
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9B9AAF02  (Remy_Stick_Drop_object.anm)
+{
+	    Type:        ANIM
+	    Size:         230
+	  Offset:      384064
+	    Plus:          10
+	   Check:  0x1D20595B
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Stick_Drop_object.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0x9F931897  (REM_ledge_grab)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:     1089680
+	    Plus:           0
+	   Check:  0x26C147E2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA0112D6C  (Remy_polespin.anm)
+{
+	    Type:        ANIM
+	    Size:       11732
+	  Offset:      723568
+	    Plus:          12
+	   Check:  0xF3F6A053
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_polespin.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xA016031E  (Remy_rope_turn_up.anm)
+{
+	    Type:        ANIM
+	    Size:        7414
+	  Offset:      845088
+	    Plus:          10
+	   Check:  0x8C3A5861
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_rope_turn_up.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xA14F4CC1  (EG_swing_detach_01.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\EG_swing_detach_01_032000_2C922500.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xA273B22D  (REM_swing)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:     1089584
+	    Plus:           0
+	   Check:  0xBE12822D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA330EA10  (Remy_polejump_flip.anm)
+{
+	    Type:        ANIM
+	    Size:        7294
+	  Offset:      517824
+	    Plus:           2
+	   Check:  0x3B1BDAF4
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_polejump_flip.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xA42F71CA  (lantern_drop.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\lantern_drop_032000_BF91F609.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xA609D07C  (Remy_rope_jumpstart_down.anm)
+{
+	    Type:        ANIM
+	    Size:        9238
+	  Offset:      895728
+	    Plus:          10
+	   Check:  0xAE6C4D68
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_rope_jumpstart_down.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xA62A84C6  (Temp_rope_slide_loop.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\Temp_rope_slide_loop_032000_402E4A1B.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xA7879FF2  (REM_spring)
+{
+	    Type:        SGRP
+	    Size:          80
+	  Offset:     1089840
+	    Plus:           0
+	   Check:  0x073BCED5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA7BAF479  (Hit_ChainFence_11.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\Hit_ChainFence_11_032000_BF91F609.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xA7FCD061  (IBALL_footstep_01.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\IBALL_footstep_01_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xA8EEFD01  (MRI_walk3_07.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_walk3_07_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xA9142A48  (Remy_tightropehang.anm)
+{
+	    Type:        ANIM
+	    Size:        7068
+	  Offset:      653680
+	    Plus:           4
+	   Check:  0xF56DEEDF
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropehang.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xA9F95913  (MRI_Fit_run5_01.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_Fit_run5_01_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xAA89B723  (MRI_walk6_03_soft.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_walk6_03_soft_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xAB07D593  (PunchStars)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:       36448
+	    Plus:           0
+	   Check:  0x7599910A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xAB909B26  (Remy_Fall01.anm)
+{
+	    Type:        ANIM
+	    Size:       11116
+	  Offset:      273136
+	    Plus:           4
+	   Check:  0xECECC3E3
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Fall01.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xABF92F23  (remy_mediumpickup_object.anm)
+{
+	    Type:        ANIM
+	    Size:         344
+	  Offset:      340736
+	    Plus:           8
+	   Check:  0x489FA9DA
+	Filename:  \\job\rats\CG\Chr\Remy\remy_mediumpickup_object.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xAD1A5ED8  (MRI_Fit_run2_07.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_Fit_run2_07_032000_4AAFB390.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xADBCD092  (Remy_wall_move_up.anm)
+{
+	    Type:        ANIM
+	    Size:       10614
+	  Offset:      955008
+	    Plus:          10
+	   Check:  0x31F22418
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_wall_move_up.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xADE3290D  (Temp_rat_shuffle_loop.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\Temp_rat_shuffle_loop_032000_402E4A1B.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xB0328E5A  (Remy_tightropeidleL.anm)
+{
+	    Type:        ANIM
+	    Size:        9306
+	  Offset:      574496
+	    Plus:           6
+	   Check:  0x917E4D67
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropeidleL.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xB2DD0312  (EG_swing_detach_02.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\EG_swing_detach_02_032000_2C922500.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xB5117ADA  (Remy_polejump_launch.anm)
+{
+	    Type:        ANIM
+	    Size:        8938
+	  Offset:      499856
+	    Plus:           6
+	   Check:  0x0FA62188
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_polejump_launch.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xB98A86B2  (IBALL_footstep_02.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\IBALL_footstep_02_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xBA7CB352  (MRI_walk3_08.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_walk3_08_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xBB4DBC76  (Remy_rope_idle_down.anm)
+{
+	    Type:        ANIM
+	    Size:        7816
+	  Offset:      820720
+	    Plus:           8
+	   Check:  0xA8C2C052
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_rope_idle_down.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xBB612F38  (Remy_Stick_Drop.anm)
+{
+	    Type:        ANIM
+	    Size:        4730
+	  Offset:      379328
+	    Plus:           6
+	   Check:  0x3136FB46
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Stick_Drop.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xBB870F64  (MRI_Fit_run5_02.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_Fit_run5_02_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xBD1E5177  (Remy_Fall02.anm)
+{
+	    Type:        ANIM
+	    Size:       11918
+	  Offset:      284256
+	    Plus:           2
+	   Check:  0x74ECCE2A
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Fall02.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xBD8934A4  (remy_pullwalk.anm)
+{
+	    Type:        ANIM
+	    Size:        6046
+	  Offset:     1072208
+	    Plus:           2
+	   Check:  0xD7DAA49F
+	Filename:  \\job\rats\CG\Chr\Remy\remy_pullwalk.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xC008897F  (Elastigirl_stretch_06.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\Elastigirl_stretch_06_032000_EE1D41D9.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xC0EBD93E  (Remy_ledgeland.anm)
+{
+	    Type:        ANIM
+	    Size:        3730
+	  Offset:      327488
+	    Plus:          14
+	   Check:  0x1FAAE705
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_ledgeland.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xC1EA7D36  (Remy_polegrab.anm)
+{
+	    Type:        ANIM
+	    Size:        4638
+	  Offset:      718928
+	    Plus:           2
+	   Check:  0xD741D63B
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_polegrab.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xC2D7A572  (Remy_polejump_land.anm)
+{
+	    Type:        ANIM
+	    Size:        8690
+	  Offset:      536016
+	    Plus:          14
+	   Check:  0xC3AEDEE5
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_polejump_land.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xC36F22DC  (Remy_swing.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\Remy_swing_032000_402E4A1B.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xC4DD8613  (Remy_wall_idle.anm)
+{
+	    Type:        ANIM
+	    Size:       11166
+	  Offset:      988144
+	    Plus:           2
+	   Check:  0x492B52E6
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_wall_idle.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xC73BDE56  (Remy_Nav_Idle.anm)
+{
+	    Type:        ANIM
+	    Size:       10458
+	  Offset:      189600
+	    Plus:           6
+	   Check:  0x8F17262F
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Nav_Idle.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xC8BE81C3  (Remy_tightropeturn.anm)
+{
+	    Type:        ANIM
+	    Size:       10688
+	  Offset:      601216
+	    Plus:           0
+	   Check:  0xF4A79011
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropeturn.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xC92092A9  (Remy_polejump_jump.anm)
+{
+	    Type:        ANIM
+	    Size:        5194
+	  Offset:      463296
+	    Plus:           6
+	   Check:  0x0A684E90
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_polejump_jump.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xCA93E091  (Remy_wall_ledgeland.anm)
+{
+	    Type:        ANIM
+	    Size:        4500
+	  Offset:     1055088
+	    Plus:          12
+	   Check:  0xF73CCC42
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_wall_ledgeland.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xCB183D03  (IBALL_footstep_03.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\IBALL_footstep_03_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xCC58F58D  (Ratz_rat_NG.RW3)
+{
+	    Type:        RWTX
+	    Size:        8376
+	  Offset:       23264
+	    Plus:           0
+	   Check:  0x52EEFE30
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xCD14C5B5  (MRI_Fit_run5_03.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_Fit_run5_03_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xCD1A8B43  (Elastigirl_stretch_17.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\Elastigirl_stretch_17_032000_EE1D41D9.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xCD55BAB9  (REM_rope_mount2)
+{
+	    Type:        SGRP
+	    Size:          64
+	  Offset:     1090096
+	    Plus:           0
+	   Check:  0x26568BEC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD1044726  (Remy_rope_dismount_up_top.anm)
+{
+	    Type:        ANIM
+	    Size:       21016
+	  Offset:      859664
+	    Plus:           8
+	   Check:  0x92EFCC87
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_rope_dismount_up_top.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xD1F6B3C5  (Remy_wall_ledgeup.anm)
+{
+	    Type:        ANIM
+	    Size:        9840
+	  Offset:     1045248
+	    Plus:           0
+	   Check:  0x6673643B
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_wall_ledgeup.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xD4BB8D9F  (FOOT_WD_SGRP)
+{
+	    Type:        SGRP
+	    Size:          96
+	  Offset:     1090752
+	    Plus:           0
+	   Check:  0x4065E268
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD620F589  (Remy_StartWalk.anm)
+{
+	    Type:        ANIM
+	    Size:        2554
+	  Offset:      226928
+	    Plus:           6
+	   Check:  0xECECF9C2
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_StartWalk.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xD6B315C0  (MRI_walk6_02_soft.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_walk6_02_soft_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xDCA5F354  (IBALL_footstep_04.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\IBALL_footstep_04_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xDCBD9A7D  (PLYR.SNDI)
+{
+	    Type:        SNDI
+	    Size:      439908
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0x4F93E3B3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDCDAE11E  (Remy_rope_mount.anm)
+{
+	    Type:        ANIM
+	    Size:       10024
+	  Offset:      764800
+	    Plus:           8
+	   Check:  0x0B335522
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_rope_mount.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xDCDD4B8B  (fx_bot_dust)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:       31648
+	    Plus:           0
+	   Check:  0x5C5F4213
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xDD4E94BC  (remy_mediumwalk.anm)
+{
+	    Type:        ANIM
+	    Size:        7510
+	  Offset:      345072
+	    Plus:          10
+	   Check:  0xDAAF1038
+	Filename:  \\job\rats\CG\Chr\Remy\remy_mediumwalk.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xDDF753C1  (remy_wallrunL.anm)
+{
+	    Type:        ANIM
+	    Size:       19274
+	  Offset:      904976
+	    Plus:           6
+	   Check:  0x1CDD3AEB
+	Filename:  \\job\rats\CG\Chr\Remy\remy_wallrunL.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xDE7AD535  (Remy_tightropeidleLpeak.anm)
+{
+	    Type:        ANIM
+	    Size:        9696
+	  Offset:      618992
+	    Plus:           0
+	   Check:  0x4C45A174
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropeidleLpeak.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xDEA27C06  (MRI_Fit_run5_04.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_Fit_run5_04_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xDEC276DC  (EG_jump_02.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\EG_jump_02_032000_464704C2.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xDF6B8D7B  (Remy_tightropefallL.anm)
+{
+	    Type:        ANIM
+	    Size:        8994
+	  Offset:      635392
+	    Plus:          14
+	   Check:  0x7407AA85
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropefallL.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xE38D569E  (Remy_polespinreverse.anm)
+{
+	    Type:        ANIM
+	    Size:        5328
+	  Offset:      713600
+	    Plus:           0
+	   Check:  0xB7F608AC
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_polespinreverse.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xE3AA9D01  (sb_bungee_up01.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\sb_bungee_up01_032000_402E4A1B.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xE5432FE9  (remy_pushin.anm)
+{
+	    Type:        ANIM
+	    Size:        3602
+	  Offset:     1059600
+	    Plus:          14
+	   Check:  0x9CEE0271
+	Filename:  \\job\rats\CG\Chr\Remy\remy_pushin.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xE78C5C41  (Remy_RunR.anm)
+{
+	    Type:        ANIM
+	    Size:        6304
+	  Offset:      220624
+	    Plus:           0
+	   Check:  0xCB875258
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_RunR.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xE938416D  (Remy_rope_turn_down.anm)
+{
+	    Type:        ANIM
+	    Size:        7142
+	  Offset:      852512
+	    Plus:          10
+	   Check:  0xEEF7B4F9
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_rope_turn_down.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xE952F14A  (Remy_ledgeup.anm)
+{
+	    Type:        ANIM
+	    Size:       10594
+	  Offset:      316880
+	    Plus:          14
+	   Check:  0x0C2CFC0E
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_ledgeup.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xEBCF04C6  (Remy_Land01.anm)
+{
+	    Type:        ANIM
+	    Size:        5466
+	  Offset:      296176
+	    Plus:           6
+	   Check:  0xC1871010
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Land01.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xED10B626  (Remy_SpringboardCompress01.anm)
+{
+	    Type:        ANIM
+	    Size:        6666
+	  Offset:      412448
+	    Plus:           6
+	   Check:  0xC7BCC46A
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_SpringboardCompress01.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xEE33A9A5  (IBALL_footstep_05.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\IBALL_footstep_05_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xF0303257  (MRI_Fit_run5_05.WAV)
+{
+	    Type:        SND 
+	    Size:           0
+	  Offset:     1090976
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  c:\wavcache_RT_GC\MRI_Fit_run5_05_032000_8623A75F.wav
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xF7325ECB  (Remy_Springboardfall01.anm)
+{
+	    Type:        ANIM
+	    Size:        7208
+	  Offset:      449680
+	    Plus:           8
+	   Check:  0x4C54560F
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Springboardfall01.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xF738AD4B  (Remy_tightropewalk.anm)
+{
+	    Type:        ANIM
+	    Size:        5932
+	  Offset:      589360
+	    Plus:           4
+	   Check:  0xD25AE61E
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropewalk.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xF75F279F  (Remy_tightropewalkR.anm)
+{
+	    Type:        ANIM
+	    Size:        5546
+	  Offset:      583808
+	    Plus:           6
+	   Check:  0xC1960022
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_tightropewalkR.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xFBF0C091  (PLYR.pipe info table)
+{
+	    Type:        PIPT
+	    Size:          20
+	  Offset:     1090944
+	    Plus:           0
+	   Check:  0x27EA5311
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFD33B3EA  (Remy_rope_swing_up_r.anm)
+{
+	    Type:        ANIM
+	    Size:        7922
+	  Offset:      793984
+	    Plus:          14
+	   Check:  0x05A4DA95
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_rope_swing_up_r.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xFD5CBB17  (Remy_Land02.anm)
+{
+	    Type:        ANIM
+	    Size:        5066
+	  Offset:      301648
+	    Plus:           6
+	   Check:  0x1CA01D50
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Land02.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xFDC31145  (Remy_Stick_Pickup_object.anm)
+{
+	    Type:        ANIM
+	    Size:         202
+	  Offset:      371136
+	    Plus:           6
+	   Check:  0xFF03FC7A
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Stick_Pickup_object.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+AID: 0xFE27E5F9  (Remy_Cup_Hideidle.anm)
+{
+	    Type:        ANIM
+	    Size:        1856
+	  Offset:      392000
+	    Plus:           0
+	   Check:  0x61468066
+	Filename:  \\job\rats\CG\Chr\Remy\Remy_Cup_Hideidle.anm
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; 
+}
+
+
+Layer Alignment
+---------------
+Index   Type   SectorSize   Aligned?  HIPPosition
+-----   ----   ----------   --------  -----------
+0          1           32        Yes        23264
+1          1           32        Yes        31648
+2          1           32        Yes        36448
+3          2           32        N/A          N/A
+4          4           32        Yes        41248
+5          4           32        N/A          N/A
+6          4           32        N/A          N/A
+7          5           32        Yes       189600
+8          0           32        Yes      1088992
+9          9           32        N/A          N/A
+                  ERROR                  
+            ERROR ERROR ERROR            
+      ERROR ERROR ERROR ERROR ERROR      
+      ERROR ERROR ERROR ERROR ERROR      
+ERROR ERROR ERROR ERROR ERROR ERROR ERROR
+ERROR ERROR ERROR ERROR ERROR ERROR ERROR
+                                         
+      EEEEE RRRR  RRRR   OOO  RRRR       
+      E     R   R R   R O   O R   R      
+      EEE   RRRR  RRRR  O   O RRRR       
+      E     R  R  R  R  O   O R  R       
+      EEEEE R   R R   R  OOO  R   R      
+                                         
+ERROR ERROR ERROR ERROR ERROR ERROR ERROR
+ERROR ERROR ERROR ERROR ERROR ERROR ERROR
+
+
+
+
+
+Layer 10 almost nearly complete evil!
+Asset 'lantern_drop.WAV' (AID:0xA42F71CA Type:'SND ') has size 0!
+
+
+
+
+
+ERROR ERROR ERROR ERROR ERROR ERROR ERROR
+ERROR ERROR ERROR ERROR ERROR ERROR ERROR
+                                         
+      EEEEE RRRR  RRRR   OOO  RRRR       
+      E     R   R R   R O   O R   R      
+      EEE   RRRR  RRRR  O   O RRRR       
+      E     R  R  R  R  O   O R  R       
+      EEEEE R   R R   R  OOO  R   R      
+                                         
+ERROR ERROR ERROR ERROR ERROR ERROR ERROR
+ERROR ERROR ERROR ERROR ERROR ERROR ERROR
+      ERROR ERROR ERROR ERROR ERROR      
+      ERROR ERROR ERROR ERROR ERROR      
+            ERROR ERROR ERROR            
+                  ERROR                  
+
+
+------MISSING FROM LODSPEC------
+remy_bind.dff
+
+
+------MISSING FROM PIPESPEC------
+
+
+------UNUSED MODELS------
+Remy_Bind
+
+
+------PERSISTENT DATA------
+
+
+#### End of HIP Log Report ####

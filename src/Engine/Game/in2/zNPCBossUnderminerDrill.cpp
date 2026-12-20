@@ -386,7 +386,7 @@ bool zNPCBossUnderminerDrillJumpToArena::AttackHit(bool* hitPlayer0, bool* hitPl
             continue;
         }
 
-#if ROTU && PAL
+#if IN2_SEP15
         if (!CURPLAYERS[i]->CanTakeDamage() || ((zCommonPlayer*)CURPLAYERS[i])->Get_Invincibility()) {
             continue;
         }
@@ -529,7 +529,7 @@ void zNPCBossUnderminerDrillFrozen::create_anim_table(xAnimTable* table)
 void zNPCBossUnderminerDrillFrozen::setup()
 {
     thawTime = owner->GetThawTime();
-    thawShrapnel = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_thaw_tank"), NULL);
+    thawShrapnel = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_thaw_tank"));
 }
 
 void zNPCBossUnderminerDrillFrozen::enterBehavior(const zNPCCommonBehavior* prev_behavior)
@@ -1243,7 +1243,7 @@ bool zNPCBossUnderminerDrillSlash::AttackHit(bool* hitPlayer0, bool* hitPlayer1)
             continue;
         }
 
-#if ROTU && PAL
+#if IN2_SEP15
         if (!CURPLAYERS[i]->CanTakeDamage() || ((zCommonPlayer*)CURPLAYERS[i])->Get_Invincibility()) {
             continue;
         }
@@ -1490,7 +1490,7 @@ bool zNPCBossUnderminerDrillSwing::AttackHit(bool* hitPlayer0, bool* hitPlayer1)
             continue;
         }
 
-#if ROTU && PAL
+#if IN2_SEP15
         if (!CURPLAYERS[i]->CanTakeDamage() || ((zCommonPlayer*)CURPLAYERS[i])->Get_Invincibility()) {
             continue;
         }
@@ -1961,7 +1961,7 @@ bool zNPCBossUnderminerDrillRun::AttackHit(bool* hitPlayer0, bool* hitPlayer1)
             continue;
         }
 
-#if ROTU && PAL
+#if IN2_SEP15
         if (!CURPLAYERS[i]->CanTakeDamage() || ((zCommonPlayer*)CURPLAYERS[i])->Get_Invincibility()) {
             continue;
         }
@@ -2054,7 +2054,7 @@ bool zNPCBossUnderminerDrillSpin::AttackHit(bool* hitPlayer0, bool* hitPlayer1)
             continue;
         }
 
-#if ROTU && PAL
+#if IN2_SEP15
         if (!CURPLAYERS[i]->CanTakeDamage() || ((zCommonPlayer*)CURPLAYERS[i])->Get_Invincibility()) {
             continue;
         }
@@ -2480,7 +2480,7 @@ void zNPCBossUnderminerDrill::RefreshBoltDecals()
     bolt.decal_player.max_dist = 1.2f;
     bolt.decal_player.size.x = 0.65f;
     bolt.decal_player.size.y = 0.65f;
-    bolt.decal_player.texture = (RwTexture*)xSTFindAsset(HASH_omni_beam_flare, NULL);
+    bolt.decal_player.texture = (RwTexture*)xSTFindAsset(HASH_omni_beam_flare);
     bolt.decal_player.uv[0].x = 0.1f;
     bolt.decal_player.uv[0].y = 0.1f;
     bolt.decal_player.uv[1].x = 0.9f;
@@ -2498,7 +2498,7 @@ void zNPCBossUnderminerDrill::RefreshBoltDecals()
     bolt.decal_env.max_dist = 1.0f;
     bolt.decal_env.size.x = 2.0f;
     bolt.decal_env.size.y = 2.0f;
-    bolt.decal_env.texture = (RwTexture*)xSTFindAsset(HASH_omni_beam_flare, NULL);
+    bolt.decal_env.texture = (RwTexture*)xSTFindAsset(HASH_omni_beam_flare);
     bolt.decal_env.uv[0].x = 0.05f;
     bolt.decal_env.uv[0].y = 0.05f;
     bolt.decal_env.uv[1].x = 0.95f;
@@ -2561,7 +2561,7 @@ void zNPCBossUnderminerDrill::init(zNPC::zNPCInstance* init_inst)
 
     SoundInitAssetTable();
     bodyIcicle.Init(this);
-    iceShrapnel = (zShrapnelAsset*)xSTFindAsset(HASH_ice_shatter_tank_body, NULL);
+    iceShrapnel = (zShrapnelAsset*)xSTFindAsset(HASH_ice_shatter_tank_body);
 
     sNPCBossUnderminerDrillMovementDirtConfig = zFX::zNPCDrillMovementDust::default_config;
     sNPCBossUnderminerDrillMovementDirtConfig.emit_rate = 50.0f;
@@ -2605,22 +2605,22 @@ void zNPCBossUnderminerDrill::init(zNPC::zNPCInstance* init_inst)
     xEnvAsset* easset = zen->easset;
 
     if (easset->objectLightKit) {
-        lightKit = (xLightKit*)xSTFindAsset(easset->objectLightKit, NULL);
+        lightKit = (xLightKit*)xSTFindAsset(easset->objectLightKit);
     }
 
     if (!lightKit && easset->bspLightKit) {
-        lightKit = (xLightKit*)xSTFindAsset(easset->bspLightKit, NULL);
+        lightKit = (xLightKit*)xSTFindAsset(easset->bspLightKit);
     }
 
     if (npcAsset->lightKitID) {
-        lightKit = (xLightKit*)xSTFindAsset(npcAsset->lightKitID, NULL);
+        lightKit = (xLightKit*)xSTFindAsset(npcAsset->lightKitID);
     }
 
-    damageShrapnel = (zShrapnelAsset*)xSTFindAsset(xStrHash("damage"), NULL);
+    damageShrapnel = (zShrapnelAsset*)xSTFindAsset(xStrHash("damage"));
     sDamageModelInstances[0] = model;
 
     U32 id = xStrHash("UM_car_dmg_bind.dff");
-    RpAtomic* atomic = (RpAtomic*)xSTFindAsset(id, NULL);
+    RpAtomic* atomic = (RpAtomic*)xSTFindAsset(id);
     if (atomic) {
         sDamageModelInstances[1] = xModelInstanceAlloc(atomic, NULL, 0);
         sDamageModelInstances[1]->modelID = id;
@@ -2628,7 +2628,7 @@ void zNPCBossUnderminerDrill::init(zNPC::zNPCInstance* init_inst)
     }
 
     id = xStrHash("UM_car_dmg2_bind.dff");
-    atomic = (RpAtomic*)xSTFindAsset(id, NULL);
+    atomic = (RpAtomic*)xSTFindAsset(id);
     if (atomic) {
         sDamageModelInstances[2] = xModelInstanceAlloc(atomic, NULL, 0);
         sDamageModelInstances[2]->modelID = id;
@@ -3042,7 +3042,7 @@ void zNPCBossUnderminerDrill::SoundInitAssetTable()
     sounds[eSoundRamLoop] = xSndMgrGetSoundGroup(xStrHash("UM_ramloop"));
     sounds[eSoundRamStop] = xSndMgrGetSoundGroup(xStrHash("UM_ramstop"));
     sounds[eSoundJumpLoop] = xSndMgrGetSoundGroup(xStrHash("UM_jumploop"));
-#if ROTU && PAL
+#if IN2_SEP15
     sounds[eSoundJumpStop] = xSndMgrGetSoundGroup(xStrHash("UM_jumpland"));
 #else
     sounds[eSoundJumpStop] = xSndMgrGetSoundGroup(xStrHash("UM_jumpstop"));
@@ -3056,9 +3056,9 @@ void zNPCBossUnderminerDrill::SoundInitAssetTable()
 xSndHandle zNPCBossUnderminerDrill::SoundPlayEffect(eSound sound, F32 volume)
 {
     if (volume == -1.0f) {
-        return xSndMgrPlay(sounds[sound], xSnd_FOLLOW, NULL, NULL, this, NULL, NULL);
+        return xSndMgrPlay(sounds[sound], xSnd_FOLLOW, NULL, NULL, this);
     }
-    return xSndMgrPlay(sounds[sound], xSnd_FOLLOW, NULL, NULL, this, &volume, NULL);
+    return xSndMgrPlay(sounds[sound], xSnd_FOLLOW, NULL, NULL, this, &volume);
 }
 
 xSndHandle zNPCBossUnderminerDrill::SoundPlayDialog(eSound sound)
@@ -3068,7 +3068,7 @@ xSndHandle zNPCBossUnderminerDrill::SoundPlayDialog(eSound sound)
         return XSNDMGR_INVALID_SND_HANDLE;
     }
 
-    tauntSound = xSndMgrPlay(sounds[sound], xSnd_FOLLOW, NULL, NULL, boss, NULL, NULL);
+    tauntSound = xSndMgrPlay(sounds[sound], xSnd_FOLLOW, NULL, NULL, boss);
     return tauntSound;
 }
 
@@ -3101,7 +3101,7 @@ void zNPCBossUnderminerDrill::DoDamageAndKnockback(S32 player, bool knockback, S
 
     knockVec *= 46.0f;
 
-    zCombatDamageInfo info(this, damage, zHS_KNOCKBACK, zHT_GENERAL, knockVec, xVec3::m_Null, xVec3::m_Null, 0);
+    zCombatDamageInfo info(this, damage, zHS_KNOCKBACK, zHT_GENERAL, knockVec, xVec3::m_Null, xVec3::m_Null);
     zCombatDamage(CURPLAYERS[player], info);
 }
 
@@ -3166,7 +3166,7 @@ void zNPCBossUnderminerDrill::damage(const zCombatDamageInfo& damageInfo)
         dustActive = true;
     }
 
-#if ROTU && PAL
+#if IN2_SEP15
     boss->SoundPlayEffect(eSoundHit);
 #endif
 }
@@ -3228,7 +3228,13 @@ void zNPCBossUnderminerDrill::goToNextAttack()
 
 void zNPCBossUnderminerDrill::updateBossMeter()
 {
+#if RAT // ADDED (evilengine, --allgames): a Ratatouille scene may have no boss meter
+    if (!pUICustomGenericHUDManager || !pUICustomGenericHUDManager->get_size_queue()) {
+#else
+#line 3231
     if (!pUICustomGenericHUDManager->get_size_queue()) {
+#endif
+#line 3232
         return;
     }
 
@@ -3569,7 +3575,7 @@ void zNPCBossUnderminerDrill::UpdateFrozen(F32 dt)
 
 void zUMBodyIcicle::Init(xEnt* ent)
 {
-    RpAtomic* atomic = (RpAtomic*)xSTFindAsset(HASH_fx_UM_ice_clump, NULL);
+    RpAtomic* atomic = (RpAtomic*)xSTFindAsset(HASH_fx_UM_ice_clump);
     for (S32 i = 0; i < MAX_BODY_ICICLES; i++) {
         icicles[i].model = xModelInstanceAlloc(atomic, NULL, 0);
         icicles[i].model->modelID = HASH_fx_UM_ice_clump;

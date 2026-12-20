@@ -22,6 +22,19 @@ inline void SetFourVertsAlpha(RwIm2DVertex* pVerts, F32 fAlphaPercent)
     RwIm2DVertexSetIntRGBA(&pVerts[3], 0xFF, 0xFF, 0xFF, uAlpha);
 }
 
+#if !RAT && !ROTU
+inline void SetFourVertsToQuad(RwIm2DVertex* pVerts, F32 fX, F32 fY, F32 fWidth, F32 fHeight, F32 u0, F32 v0, F32 u1, F32 v1,
+                               F32 recipZ)
+{
+    F32 fRight = fX + fWidth;
+    F32 fBottom = fY + fHeight;
+    VertSetXYUV(pVerts[0], fX, fY, u0, v0, recipZ);
+    VertSetXYUV(pVerts[1], fRight, fY, u1, v0, recipZ);
+    VertSetXYUV(pVerts[2], fX, fBottom, u0, v1, recipZ);
+    VertSetXYUV(pVerts[3], fRight, fBottom, u1, v1, recipZ);
+}
+#endif
+
 namespace xhud {
 
 struct image_asset;
@@ -35,9 +48,14 @@ public:
         BOTTOMLEFT,
         BOTTOMRIGHT,
         TOPRIGHT,
+#if IN_JUL19
+        STROBE_EFFECT,
+        OFFSET_CENTERPT,
+#else
         OFFSET_CENTERPT,
         OFFSET_PIE,
         STROBE_EFFECT,
+#endif
         ROTATE_CCW,
         OFFSET_ROTATE_CCW,
         VARIABLE_TOP,
@@ -82,28 +100,28 @@ public:
     bool render_strobe_effect(U32 uLayer);
     bool render_special_strobe(U32 uLayer);
     bool render_random_v(U32 uLayer);
-    bool init_layers(U16 uLayers, U16 nVertsMax, U16 nIndicesMax); // UNUSED
-    bool set_layers_to_render(U16 uLayers); // UNUSED
-    bool set_layer_minmax(U32 whichLayer, F32 fMinPercent, F32 fMaxPercent); // UNUSED
-    bool set_layer_value(U32 whichLayer, F32 fVal); // UNUSED
-    F32 get_layer_value(U32 whichLayer) const; // UNUSED
-    bool set_layer_clamp_top(U32 whichLayer, F32 fPercent); // UNUSED
-    F32 get_layer_clamp_top(U32 whichLayer) const; // UNUSED
-    bool set_layer_scale(U32 whichLayer, F32 fScaleX, F32 fScaleY); // UNUSED
-    bool set_layer_offset(U32 whichLayer, F32 fOffsetX, F32 fOffsetY); // UNUSED
-    bool get_layer_offset(U32 whichLayer, F32& fOffsetX, F32& fOffsetY); // UNUSED
-    bool set_layer_alpha(U32 whichLayer, F32 fAlpha); // UNUSED
-    F32 get_layer_alpha(U32 whichLayer); // UNUSED
-    F32 get_layer_max(U32 whichLayer) const; // UNUSED
-    bool set_layer_uvs(U32 whichLayer, RwTexCoords& upperLeft, RwTexCoords& lowerRight); // UNUSED
-    bool set_layer_type(U32 whichLayer, RENDERTYPE eType, LAYER_FLAGS uBlendFlags); // UNUSED
+    bool init_layers(U16 uLayers, U16 nVertsMax, U16 nIndicesMax);
+    bool set_layers_to_render(U16 uLayers);
+    bool set_layer_minmax(U32 whichLayer, F32 fMinPercent, F32 fMaxPercent);
+    bool set_layer_value(U32 whichLayer, F32 fVal);
+    F32 get_layer_value(U32 whichLayer) const;
+    bool set_layer_clamp_top(U32 whichLayer, F32 fPercent);
+    F32 get_layer_clamp_top(U32 whichLayer) const;
+    bool set_layer_scale(U32 whichLayer, F32 fScaleX, F32 fScaleY);
+    bool set_layer_offset(U32 whichLayer, F32 fOffsetX, F32 fOffsetY);
+    bool get_layer_offset(U32 whichLayer, F32& fOffsetX, F32& fOffsetY);
+    bool set_layer_alpha(U32 whichLayer, F32 fAlpha);
+    F32 get_layer_alpha(U32 whichLayer);
+    F32 get_layer_max(U32 whichLayer) const;
+    bool set_layer_uvs(U32 whichLayer, RwTexCoords& upperLeft, RwTexCoords& lowerRight);
+    bool set_layer_type(U32 whichLayer, RENDERTYPE eType, LAYER_FLAGS uBlendFlags);
     void set_buffer_to_layer(RENDERTYPE eType);
 #if DEBUG || RELEASE
     void addDebugTweaks(const char* assetName, U32 whichLayer); // UNUSED
 #endif
-    bool set_layer_strobe_prop(U32 whichLayer, F32 fStrobeFreq, F32 fStrobeHeight, S32 nStrobeCount); // UNUSED
-    void set_layer_strobe(U32 whichLayer, F32 fStrobe); // UNUSED
-    F32 get_layer_strobe(U32 whichLayer); // UNUSED
+    bool set_layer_strobe_prop(U32 whichLayer, F32 fStrobeFreq, F32 fStrobeHeight, S32 nStrobeCount);
+    void set_layer_strobe(U32 whichLayer, F32 fStrobe);
+    F32 get_layer_strobe(U32 whichLayer);
 
     void flush()
     {
@@ -122,7 +140,6 @@ public:
     {
         return RwRasterGetWidth(m_pRaster);
     }
-
     F32 get_texture_height()
     {
         return RwRasterGetHeight(m_pRaster);

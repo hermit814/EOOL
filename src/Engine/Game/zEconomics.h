@@ -19,15 +19,15 @@ struct AwardXP
     S32 normal;
     S32 below;
     S32 above;
-#if ROTU
-    S32 healthReward;
+#if ROTU || ALLGAMES_SUPPORT
+    S32 healthReward; // GUESSED NAME
 #endif
 };
 
 class zEconomics
 {
 public:
-    enum { MAX_LEVELS = 15, MAX_COMBOS = 10, MAX_UPGRADES = 12 };
+    enum { MAX_LEVELS = 15, MAX_COMBOS = 10, MAX_UPGRADES = 12 }; // GUESSED NAMES: MAX_LEVELS, MAX_COMBOS
 
     static void Init(xIniFile* ini);
     zEconomics();

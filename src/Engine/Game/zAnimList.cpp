@@ -6,6 +6,14 @@
 #include "zAnimCustom.h"
 #include "zAnimListAsset.h"
 
+#if CRASH_SUPPORT
+// ANIM, SKA and ANM assets alike (SKA and ANM in ANIM's format)
+#include "crash/zAnimConvert.h"
+#define zAnimListFindAnim(aid, size) zAnimConvert_FindAnim((aid), (size))
+#else
+#define zAnimListFindAnim(aid, size) xSTFindAsset((aid), (size))
+#endif
+
 static S32 nals;
 static U32* aids;
 static xAnimTable** atbls;
@@ -23,7 +31,7 @@ static void AddAnimCustom(zAnimListAsset* a)
     for (S32 i = 0; i < ZANIMLIST_NUM; i++) {
         if (a->ids[i] && a->stateHashes[i]) {
             U32 size;
-            void* buf = xSTFindAsset(a->ids[i], &size);
+            void* buf = zAnimListFindAnim(a->ids[i], &size);
             if (buf) {
                 xAnimFile* afile = xAnimFileNew(buf, "");
                 afile->ID = a->ids[i];
@@ -49,14 +57,20 @@ void zAnimListInit()
             U32 size;
             zAnimListAsset* zala = (zAnimListAsset*)xSTFindAssetByType('ALST', i, &size);
             xASSERT_L(91, zala);
-
             PKRAssetTOCInfo ainfo;
             xSTGetAssetInfoByType('ALST', i, &ainfo);
 
+#if RAT || ROTU
             if (zala->stateHashes[0] != 0xA0F81E55) {
                 AddAnimCustom(zala);
+#if CRASH_SUPPORT
+                // lists with state names of their own (custom player animations) also get a
+                // table, so simple objects and platforms using them can play them
+#else
                 continue;
+#endif
             }
+#endif
 
             xAnimTable* atbl = xAnimTableNew("");
             xASSERT_L(103, atbl);
@@ -66,7 +80,7 @@ void zAnimListInit()
             anused[i] = 0;
 
             xASSERT_FMT_L(109, zala->ids[0] != 0, "Anim list 0x%08X (%s) has no animations", ainfo.aid, ainfo.assetname);
-            void* buf = zala->ids[0] == 0 ? NULL : xSTFindAsset(zala->ids[0], &size);
+            void* buf = zala->ids[0] == 0 ? NULL : zAnimListFindAnim(zala->ids[0], &size);
             if (buf) {
                 xAnimFile* afile = xAnimFileNew(buf, "");
                 xASSERT_L(113, afile);
@@ -74,13 +88,23 @@ void zAnimListInit()
                 xAnimTableNewState(atbl, "idle", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter);
                 xAnimTableAddFile(atbl, afile, "idle");
 
+#if CRASH_SUPPORT
+                // the first slot can be played by AnimPlay / AnimPlayLoop too (argument 1),
+                // like the others: once, back to idle, or looping
+                xAnimTableNewState(atbl, astnames[0], AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter);
+                xAnimTableNewTransition(atbl, astnames[0], "idle", AlwaysConditional, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.0f);
+                xAnimTableAddFile(atbl, afile, astnames[0]);
+                xAnimTableNewState(atbl, astnames[ZANIMLIST_NUM], AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter);
+                xAnimTableAddFile(atbl, afile, astnames[ZANIMLIST_NUM]);
+#endif
+
                 anused[i]++;
             }
             S32 idle_exists = (S32)buf;
 
             for (S32 j = 1; j < ZANIMLIST_NUM; j++) {
                 if (zala->ids[j]) {
-                    buf = xSTFindAsset(zala->ids[j], &size);
+                    buf = zAnimListFindAnim(zala->ids[j], &size);
                     if (buf) {
                         xAnimFile* afile = xAnimFileNew(buf, "");
                         xASSERT_L(128, afile);
@@ -108,6 +132,9 @@ void zAnimListInit()
 
 void zAnimListExit()
 {
+#if CRASH_SUPPORT
+    zAnimConvert_FreeFound();
+#endif
     nals = 0;
     aids = NULL;
     atbls = NULL;

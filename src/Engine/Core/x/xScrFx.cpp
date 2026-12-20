@@ -12,7 +12,9 @@
 #include "xString.h"
 #include "xstransvc.h"
 #include "xutil.h"
+#if !IN_JUL19
 #include "iAsync.h"
+#endif
 #include "iCamera.h"
 #include "iDebug.h"
 #include "iMath.h"
@@ -27,17 +29,21 @@
 #include "zMenu.h"
 #include "zOtherAsset.h"
 #include "zScene.h"
+#if RAT || ROTU
 #include "zUIMgr.h"
+#endif
 
 #include <float.h>
 #include <string.h>
 
+// GUESSED NAMES
 #define MAX_GLARES 10
 #define MAX_CAMERA_FX 10
 #define MAX_LENS_FLARES 128
 #define NUM_QVERTS 9
 #define LENS_FLARE_SOURCE_VERSION 3
 
+// GUESSED NAMES
 #define CAMERAFX_ACTIVE 0x1
 #define CAMERAFX_KILL 0x2
 
@@ -62,6 +68,9 @@ void xScrFxReset()
 
 void xScrFxUpdate(RwCamera*, F32 dt)
 {
+#if !RAT && !ROTU
+    iScrFxBegin();
+#endif
     xScrFxFadeUpdate(dt);
     xScrFXGlareUpdate(dt);
     xScrFX_PulseGlaresUpdate(dt);
@@ -84,8 +93,11 @@ void xScrFxDrawScreenSizeRectangle()
 {
     RwVideoMode video_mode;
     RwEngineGetVideoModeInfo(&video_mode, RwEngineGetCurrentVideoMode());
-
+#if IN_JUL19
+    iScrFxDrawBox(0.0f, 0.0f, video_mode.width, video_mode.height, 0, 0, 0, 255, false);
+#else
     xScrFxDrawBox(0.0f, 0.0f, video_mode.width, video_mode.height, 0, 0, 0, 255);
+#endif
 }
 
 void xScrFxDrawBox(F32 x1, F32 y1, F32 x2, F32 y2, U8 red, U8 green, U8 blue, U8 alpha, bool clear_z_to_far)
@@ -117,6 +129,10 @@ void xScrFxDrawBox(F32 x1, F32 y1, F32 x2, F32 y2, U8 red, U8 green, U8 blue, U8
     RwIm2DVertexSetU(&v[3], 1.0f, fRecipZ);
     RwIm2DVertexSetV(&v[3], 1.0f, fRecipZ);
 
+#if !RAT && !ROTU
+    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void*)FALSE);
+#endif
+
     if (clear_z_to_far == true) {
         RwReal farz = RwIm2DGetFarScreenZ();
 
@@ -128,11 +144,19 @@ void xScrFxDrawBox(F32 x1, F32 y1, F32 x2, F32 y2, U8 red, U8 green, U8 blue, U8
         RwBool old_z_write;
         RwRenderStateGet(rwRENDERSTATEZWRITEENABLE, &old_z_write);
 
+#if RAT || ROTU
         xRenderStateZModesSet(TRUE, FALSE);
 
         RwIm2DRenderIndexedPrimitive(rwPRIMTYPETRISTRIP, v, 4, indices, 4);
 
         xRenderStateZModesSet(old_z_write, FALSE);
+#else
+        RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)TRUE);
+
+        RwIm2DRenderIndexedPrimitive(rwPRIMTYPETRISTRIP, v, 4, indices, 4);
+
+        RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)old_z_write);
+#endif
     } else {
         RwReal nearz = RwIm2DGetNearScreenZ();
 
@@ -141,7 +165,11 @@ void xScrFxDrawBox(F32 x1, F32 y1, F32 x2, F32 y2, U8 red, U8 green, U8 blue, U8
         RwIm2DVertexSetScreenZ(&v[2], nearz);
         RwIm2DVertexSetScreenZ(&v[3], nearz);
 
+#if RAT || ROTU
         xRenderStateZModesSet(TRUE, FALSE);
+#else
+        RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)TRUE);
+#endif
 
         RwIm2DRenderIndexedPrimitive(rwPRIMTYPETRISTRIP, v, 4, indices, 4);
     }
@@ -156,7 +184,7 @@ typedef struct _xFadeData
     F32 time_passed;
     F32 time_total;
     xColor current_color;
-} xFadeData;
+} xFadeData; // GUESSED NAME
 
 static xFadeData mFade;
 
@@ -172,7 +200,6 @@ static U8 InterpCol(F32 t, U8 s, U8 d)
     F32 val = (F32)(d - s);
     val *= t;
     val += (F32)s;
-
     uval = (U8)val;
     return uval;
 }
@@ -231,18 +258,21 @@ static void xScrFxFadeUpdate(F32 seconds)
     mFade.current_color.b = InterpCol(percent, mFade.src.b, mFade.dest.b);
     mFade.current_color.a = InterpCol(percent, mFade.src.a, mFade.dest.a);
 }
-
 static void xScrFxFadeRender()
 {
     if (mFade.active) {
         RwVideoMode video_mode;
         RwEngineGetVideoModeInfo(&video_mode, RwEngineGetCurrentVideoMode());
 
+#if IN_JUL19
+        iScrFxDrawBox(0.0f, 0.0f, video_mode.width, video_mode.height, mFade.current_color.r, mFade.current_color.g, mFade.current_color.b, mFade.current_color.a, false);
+#else
         xScrFxDrawBox(0.0f, 0.0f, video_mode.width, video_mode.height, mFade.current_color.r, mFade.current_color.g, mFade.current_color.b, mFade.current_color.a, true);
+#endif
     }
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xScrFxShake(F32)
 {
     xFAIL();
@@ -281,14 +311,14 @@ void xScrFxLetterbox(S32 enable)
     if (zMenuRunning()) {
         enable = FALSE;
     }
-
     if (enable) {
         mLetterboxTO = sLetterBoxSize;
 
+#if !IN_JUL19
         if (xglobals->beforeFirstFrame) {
             mLetterboxO = mLetterboxTO;
         }
-
+#endif
 #if DEBUG || RELEASE
         if (xglobals->PlaybackMode) {
             mLetterboxO = mLetterboxTO;
@@ -307,9 +337,13 @@ void xScrFxRenderLetterBox(RwCamera*)
     }
 #endif
 
+#if IN_JUL19
+    if (!zGameIsPaused()) {
+#else
     if (!xglobals->sceneCur->enableDrawing) {
         return;
     }
+#endif
 
     if (mLetterboxO < mLetterboxTO) {
         mLetterboxO += 100.0f * xglobals->update_dt;
@@ -322,24 +356,36 @@ void xScrFxRenderLetterBox(RwCamera*)
             mLetterboxO = mLetterboxTO;
         }
     }
-
+#if IN_JUL19
+    }
+#endif
     if (mLetterboxO > 0.0f) {
+#if RAT || ROTU
         if (!zUIMgrGetScreenLetterBox() && !zGameIsPaused()) {
             zUIMgrSetScreenLetterBox(true);
         }
+#endif
 
         F32 y_offset = mLetterboxO;
 
         RwVideoMode video_mode;
         RwEngineGetVideoModeInfo(&video_mode, RwEngineGetCurrentVideoMode());
 
+#if IN_JUL19
+        iScrFxDrawBox(0.0f, 0.0f, video_mode.width, y_offset, 0, 0, 0, sLetterBoxAlpha, false);
+
+        iScrFxDrawBox(0.0f, video_mode.height - y_offset, video_mode.width, video_mode.height, 0, 0, 0, sLetterBoxAlpha, false);
+#else
         xScrFxDrawBox(0.0f, 0.0f, video_mode.width, y_offset, 0, 0, 0, sLetterBoxAlpha);
 
         xScrFxDrawBox(0.0f, video_mode.height - y_offset, video_mode.width, video_mode.height, 0, 0, 0, sLetterBoxAlpha);
+#endif
+#if RAT || ROTU
     } else {
         if (zUIMgrGetScreenLetterBox()) {
             zUIMgrSetScreenLetterBox(false);
         }
+#endif
     }
 }
 
@@ -347,17 +393,14 @@ void xScrFxDrawSafeArea()
 {
     RwVideoMode videoMode;
     RwEngineGetVideoModeInfo(&videoMode, RwEngineGetCurrentVideoMode());
-
     bool bHiDef = false;
     if (videoMode.flags & (rwVIDEOMODE_XBOX_WIDESCREEN | rwVIDEOMODE_XBOX_PROGRESSIVE)) {
         bHiDef = true;
     }
-
     F32 fSafeArea = 0.85f;
     if (bHiDef) {
         fSafeArea = 0.9f;
     }
-
     U32 screenWidth = videoMode.width;
     U32 screenHeight = videoMode.height;
     U32 safeX = screenWidth * fSafeArea;
@@ -370,11 +413,17 @@ void xScrFxDrawSafeArea()
     S32 left = xMargin;
     S32 right = screenWidth - xMargin;
     S32 width = 2;
-
+#if IN_JUL19
+    iScrFxDrawBox((F32)left - width, (F32)top - width, (F32)right + width, top, 255, 0, 0, 255, false);
+    iScrFxDrawBox((F32)left - width, bottom, (F32)right + width, (F32)bottom + width, 255, 0, 0, 255, false);
+    iScrFxDrawBox((F32)left - width, top, left, bottom, 255, 0, 0, 255, false);
+    iScrFxDrawBox(right, top, (F32)right + width, bottom, 255, 0, 0, 255, false);
+#else
     xScrFxDrawBox((F32)left - width, (F32)top - width, (F32)right + width, top, 255, 0, 0, 255);
     xScrFxDrawBox((F32)left - width, bottom, (F32)right + width, (F32)bottom + width, 255, 0, 0, 255);
     xScrFxDrawBox((F32)left - width, top, left, bottom, 255, 0, 0, 255);
     xScrFxDrawBox(right, top, (F32)right + width, bottom, 255, 0, 0, 255);
+#endif
 }
 
 struct xGlare
@@ -401,10 +450,48 @@ void xScrFXGlareReset()
 {
     xScrFXGlareInit();
 }
-
 void xScrFXGlareDisable(S32 id)
 {
     sGlare[id].flags = 0;
+}
+
+S32 xScrFXGlareAdd(const xVec3* pos, F32 life, F32 intensity, F32 size, F32 r, F32 g, F32 b, F32 a, RwRaster* raster)
+{
+    for (S32 i = 0; i < MAX_GLARES; i++) {
+        if (sGlare[i].flags == 0) {
+            sGlare[i].lifetime = life;
+            sGlare[i].intensity = intensity;
+            sGlare[i].pos = *pos;
+            sGlare[i].flags = 1;
+            sGlare[i].col.alpha = a;
+            sGlare[i].col.red = r;
+            sGlare[i].col.green = g;
+            sGlare[i].col.blue = b;
+#if IN_JUL19
+            sGlare[i].col.alpha *= 255.0f;
+            sGlare[i].col.red *= 255.0f;
+            sGlare[i].col.green *= 255.0f;
+            sGlare[i].col.blue *= 255.0f;
+#endif
+            sGlare[i].size = size;
+            sGlare[i].intensityFadeRate = sGlare[i].intensity / sGlare[i].lifetime;
+
+            if (!raster) {
+                RwTexture* texturePtr = (RwTexture*)xSTFindAsset(HASH_LensFlare01);
+                if (texturePtr) {
+                    sGlare[i].raster = RwTextureGetRaster(texturePtr);
+                } else {
+                    sGlare[i].raster = NULL;
+                }
+            } else {
+                sGlare[i].raster = raster;
+            }
+
+            return i;
+        }
+    }
+
+    return -1;
 }
 
 void xScrFXGlareChange(S32 id, const xVec3* pos, F32 life, F32 intensity)
@@ -460,7 +547,6 @@ void xScrFXFullScreenGlareRender()
             color.red = sFullScreenGlareColor.red;
             color.green = sFullScreenGlareColor.green;
             color.blue = sFullScreenGlareColor.blue;
-
             F32 alpha = sFullScreenGlareColor.alpha * d;
             if (alpha > 255.0f) {
                 alpha = 255.0f;
@@ -475,7 +561,12 @@ void xScrFXFullScreenGlareRender()
                 RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
             }
 
+#if RAT || ROTU
             xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDONE);
+#else
+            RwRenderStateSet(rwRENDERSTATESRCBLEND, (void*)rwBLENDSRCALPHA);
+            RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void*)rwBLENDONE);
+#endif
 
             xScrFxDrawBox(0.0f, 0.0f, FB_XRES, FB_YRES, color.red, color.green, color.blue, color.alpha, dp, 0.0f);
         }
@@ -512,15 +603,23 @@ void xScrFXGlareRender(const xMat4x3& mat)
             val = val * (val * xsqr(val));
 
             F32 glareDirLen = xVec3Length(&glareDir);
+#if !IN_JUL19
             if (glareDirLen != 0.0f) {
+#endif
                 val *= g->intensity / glareDirLen;
 
                 if (val != 0.0f) {
+#if !IN_JUL19
+#if RAT || ROTU
                     xVec3 toCam;
                     toCam.Sub(xglobals->cam->mat.pos, g->pos);
+#else
+                    xVec3 toCam = xglobals->cam->mat.pos - g->pos;
+#endif
                     toCam.normalize();
                     toCam *= 0.5f;
                     g->pos += toCam;
+#endif
 
                     static RwIm3DVertex sStripVert[4];
                     RwIm3DVertex* vert = sStripVert;
@@ -551,9 +650,18 @@ void xScrFXGlareRender(const xMat4x3& mat)
 
                     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, g->raster);
 
+#if IN_JUL19
+                    if (RwIm3DTransform(sStripVert, 4, NULL, rwIM3D_VERTEXUV | rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA)) {
+                        RwIm3DRenderPrimitive(rwPRIMTYPETRISTRIP);
+                        RwIm3DEnd();
+                    }
+#else
                     xIMRenderLegacy(sStripVert, 4, NULL, rwPRIMTYPETRISTRIP);
+#endif
                 }
+#if !IN_JUL19
             }
+#endif
         }
     }
 }
@@ -561,8 +669,11 @@ void xScrFXGlareRender(const xMat4x3& mat)
 void xScrFxDrawBox(F32 x1, F32 y1, F32 x2, F32 y2, U8 red, U8 green, U8 blue, U8 alpha, F32 ushift, F32 vshift)
 {
     static RwIm2DVertex v[4];
+#if IN_JUL19
+    static RwImVertexIndex indices[4] = { 0, 1, 2, 3 };
+#else
     static RwImVertexIndex indices[4] = { 0, 2, 1, 3 };
-
+#endif
     RwReal oocameraNearClipPlane = RwIm2DGetNearScreenZ();
 
     if (!alpha) {
@@ -582,7 +693,6 @@ void xScrFxDrawBox(F32 x1, F32 y1, F32 x2, F32 y2, U8 red, U8 green, U8 blue, U8
     RwIm2DVertexSetScreenZ(&v[1], oocameraNearClipPlane);
     RwIm2DVertexSetScreenZ(&v[2], oocameraNearClipPlane);
     RwIm2DVertexSetScreenZ(&v[3], oocameraNearClipPlane);
-
     RwIm2DVertexSetIntRGBA(&v[0], red, green, blue, alpha);
     RwIm2DVertexSetIntRGBA(&v[1], red, green, blue, alpha);
     RwIm2DVertexSetIntRGBA(&v[2], red, green, blue, alpha);
@@ -611,6 +721,7 @@ void xCameraFXBegin(const xMat4x3& mat)
     xMat4x3Copy(&sCameraFXMatOld, &mat);
 }
 
+// GUESSED NAMES
 enum
 {
     eZoomIn,
@@ -621,6 +732,7 @@ enum
 
 enum
 {
+    // GUESSED NAMES, except eCameraFXShake
     eCameraFXNone,
     eCameraFXZoom,
     eCameraFXShake,
@@ -654,7 +766,6 @@ cameraFX sCameraFX[MAX_CAMERA_FX];
 static void xCameraFXInit()
 {
     memset(sCameraFX, 0, sizeof(sCameraFX));
-
     for (S32 i = 0; i < MAX_CAMERA_FX; i++) {
         sCameraFX[i].flags = 0;
     }
@@ -682,7 +793,6 @@ cameraFX* xCameraFXAlloc()
     }
     return NULL;
 }
-
 void xCameraFXZoomUpdate(cameraFX* f, F32 dt, const xMat4x3*, xMat4x3* m)
 {
     switch (f->zoom.mode) {
@@ -725,7 +835,7 @@ void xCameraFXZoomUpdate(cameraFX* f, F32 dt, const xMat4x3*, xMat4x3* m)
 static const F32 SHAKE_FOREVER = FLT_MAX;
 
 #if DEBUG || RELEASE
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xCameraFXShakeParams::AddTweaks(const char* prefix)
 {
     xAUTOTWEAK_VAR(prefix, maxTime, 0.0f, 1000.0f, NULL, NULL, 0, true);
@@ -760,11 +870,9 @@ cameraFX* xCameraFXShake(F32 maxTime, F32 magnitude, F32 cycleMax, F32 rotate_ma
     if (!f) {
         return NULL;
     }
-
     f->type = eCameraFXShake;
     f->maxTime = maxTime;
     f->shake.magnitude = magnitude;
-
     if (shakeY) {
         f->shake.dir.x = 0.0f;
         f->shake.dir.y = 1.0f;
@@ -772,7 +880,6 @@ cameraFX* xCameraFXShake(F32 maxTime, F32 magnitude, F32 cycleMax, F32 rotate_ma
         f->shake.dir.x = 1.0f;
         f->shake.dir.y = 0.0f;
     }
-
     f->shake.cycleMax = cycleMax;
     f->shake.cycleTime = 0.0f;
     f->shake.dampen = 0.0f;
@@ -788,10 +895,11 @@ cameraFX* xCameraFXShake(F32 maxTime, F32 magnitude, F32 cycleMax, F32 rotate_ma
 
 void xCameraFXShakeUpdate(cameraFX* f, F32 dt, const xMat4x3*, xMat4x3* m)
 {
+#if RAT || ROTU
     if (zGameIsPaused()) {
         return;
     }
-
+#endif
     f->shake.cycleTime += dt;
 
     while (f->shake.cycleTime > f->shake.cycleMax) {
@@ -805,7 +913,6 @@ void xCameraFXShakeUpdate(cameraFX* f, F32 dt, const xMat4x3*, xMat4x3* m)
     if (f->maxTime != SHAKE_FOREVER) {
         scale = f->shake.dampenRate * (f->maxTime - f->elapsedTime);
     }
-
     F32 noise = 0.1f * (xurand() - 0.5f);
 
     if (f->shake.radius > 0.0f && f->shake.epicenterP) {
@@ -833,7 +940,11 @@ void xCameraFXShakeUpdate(cameraFX* f, F32 dt, const xMat4x3*, xMat4x3* m)
 
     xVec3 e;
     xMat3x3GetEuler(m, &e);
+#if IN_JUL19
+    e.z += f->shake.rotate_magnitude * (scale * (0.1f * (0.63661975f * (f->shake.cycleTime / f->shake.cycleMax))));
+#else
     e.z += f->shake.rotate_magnitude * (scale * (0.1f * (0.63661975f * (f->shake.cycleTime / f->shake.cycleMax - 0.5f))));
+#endif
     xMat3x3Euler(m, &e);
 }
 
@@ -844,7 +955,6 @@ void xCameraFXUpdate(xMat4x3& mat, RwCamera* icam, F32 dt)
         return;
     }
 #endif
-
     anycameraFXActive = false;
 
     for (S32 i = 0; i < MAX_CAMERA_FX; i++) {
@@ -876,7 +986,6 @@ void xCameraFXEnd(xMat4x3& mat, RwCamera* icam)
         return;
     }
 #endif
-
     xMat4x3Copy(&mat, &sCameraFXMatOld);
     iCameraUpdatePos(icam, &sCameraFXMatOld);
 }
@@ -912,7 +1021,6 @@ static S32 ObjRecurse(U32 assetID, void (*callback)(void*, U32, void*), void* da
     if (!assetID) {
         return 0;
     }
-
     S32 count = 0;
     xBase* base = zSceneFindObject(assetID);
     if (base) {
@@ -928,7 +1036,6 @@ static S32 ObjRecurse(U32 assetID, void (*callback)(void*, U32, void*), void* da
             if (callback) {
                 callback(base, 0, data);
             }
-
             count++;
         }
     } else {
@@ -1021,7 +1128,8 @@ static void LensFlareSourceCB(void* obj, U32 type, void* data)
                 if (texID == 0) {
                     texID = element->textureID;
                 } else {
-                    xASSERT_MSG_L(1528, element->textureID == texID, ("All lens flare elements assigned to a source must share the same texture!  Element %s is using texture %s, previous element(s) used %s.\n", xSTAssetName(element->id), xSTAssetName(element->textureID), xSTAssetName(texID)));
+                    xASSERT_MSG_L(1528, element->textureID == texID,
+                                  ("All lens flare elements assigned to a source must share the same texture!  Element %s is using texture %s, previous element(s) used %s.\n", xSTAssetName(element->id), xSTAssetName(element->textureID), xSTAssetName(texID)));
                     if (element->textureID != texID)
                         element->textureID = 0;
                 }
@@ -1039,7 +1147,6 @@ static void LensFlareSourceCB(void* obj, U32 type, void* data)
                     RwInt32 width = RwRasterGetWidth(raster);
                     RwInt32 height = RwRasterGetHeight(raster);
                     RwRaster* newRaster;
-
                     RwImage* image = RwImageCreate(width, height, 32);
                     RwImageAllocatePixels(image);
                     RwImageSetFromRaster(image, raster);
@@ -1064,7 +1171,9 @@ static void LensFlareSourceCB(void* obj, U32 type, void* data)
 
 void xScrFxLensFlare_SceneEnter()
 {
+#if !IN_JUL19
     iAsyncLockRWSentry rw_sentry;
+#endif
 
     S32 numDyns = xSTAssetCountByType('DYNA');
 
@@ -1089,7 +1198,8 @@ void xScrFxLensFlare_SceneEnter()
         xDynAsset* dyn = (xDynAsset*)xSTFindAssetByType('DYNA', i, NULL);
         if (dyn->type == HASH_effect_Lens_Flare_Source) {
             if (dyn->version != LENS_FLARE_SOURCE_VERSION) {
-                iprintf("WARNING:  skipping incompatible lens flare source %08X (%s)\n(version %d, current is %d)\n", dyn->id, xSTAssetName(dyn->id), dyn->version, LENS_FLARE_SOURCE_VERSION);
+                iprintf(
+                    "WARNING:  skipping incompatible lens flare source %08X (%s)\n(version %d, current is %d)\n", dyn->id, xSTAssetName(dyn->id), dyn->version, LENS_FLARE_SOURCE_VERSION);
             } else
                 numSources += ObjRecurse(((xScrFxLensFlareSourceAsset*)dyn)->object, NULL, NULL);
         }
@@ -1113,7 +1223,9 @@ void xScrFxLensFlare_SceneEnter()
 void xScrFxLensFlare_SceneExit()
 {
     if (gxFlareFrame) {
+#if RAT || ROTU
         _rwFrameSyncDirty();
+#endif
 
         RwFrameDestroy(gxFlareFrame);
         gxFlareFrame = NULL;
@@ -1128,7 +1240,6 @@ static void xScrFxLensFlare_Add(const xVec3* pos, const xVec3* at, F32 intensity
 
     if (!source)
         return;
-
     xASSERT_L(1666, pos != NULL);
 
     iScrFxLensFlare* flare = &sFlare[sNumFlares];
@@ -1137,7 +1248,6 @@ static void xScrFxLensFlare_Add(const xVec3* pos, const xVec3* at, F32 intensity
         flare->flags |= 0x1;
         flare->at = *at;
     }
-
     flare->intensity = intensity;
     flare->source = source;
     sNumFlares++;
@@ -1215,14 +1325,19 @@ static void xScrFxLensFlare_RenderElements(RwRaster*, RwFrame* frame, U8 vCol, v
     xTEMPTWEAKS_BEGIN(prefix)
         xAUTOTWEAK_SELECT_VAR(prefix, override_texture, all_texture_labels, all_texture_ids, all_texture_count, NULL, NULL, 0, true);
     xTEMPTWEAKS_END
-
     if (override_texture) {
         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster((RwTexture*)xSTFindAsset(override_texture)));
     } else
 #endif
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(gxFlareTexture));
 
+#if RAT || ROTU
     xRenderStateZModesSet(FALSE, FALSE);
+#else
+    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)FALSE);
+    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void*)FALSE);
+    RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void*)rwFILTERLINEAR);
+#endif
 
     S32 done = FALSE;
     xScrFxLensFlareElement* ep;
@@ -1317,12 +1432,14 @@ static void xScrFxLensFlare_RenderElements(RwRaster*, RwFrame* frame, U8 vCol, v
             RwIm3DEnd();
         }
     }
-
+#if RAT || ROTU
     xRenderStateZModesSet(TRUE, TRUE);
+#else
+    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)TRUE);
+    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void*)TRUE);
+#endif
 }
-
 static S32 lfcmp(const void* a, const void* b); // UNUSED
-
 static void dumpFlare(iScrFxLensFlare* flare)
 {
     if (flare->dist2 <= sLensFlareParams->far_dist2) {
@@ -1383,7 +1500,6 @@ void xScrFxLensFlare_Render(RwCamera* cam)
                 if (flare->dist2 >= sLensFlareParams->far_dist2) {
                     continue;
                 }
-
                 if (flare->dist2 > sLensFlareParams->near_dist2) {
                     intensity *= (sLensFlareParams->far_dist2 - flare->dist2) / (sLensFlareParams->far_dist2 - sLensFlareParams->near_dist2);
                 }
@@ -1407,10 +1523,8 @@ void xScrFxLensFlare_Render(RwCamera* cam)
             F32 outer = 1.25f * inner;
             inner = icos(inner);
             outer = icos(outer);
-
             if (dot < outer)
                 continue;
-
             if (dot >= outer && dot < inner) {
                 intensity *= (dot - outer) / (inner - outer);
             }

@@ -21,7 +21,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAX_GOO_INSTANCES 24
+#define MAX_GOO_INSTANCES 24 // GUESSED NAME
 
 enum zFXGooState
 {
@@ -86,7 +86,6 @@ void zFXGooEnable(xModelInstance* gooModel, S32 freezeGroup)
 
         if (goo->atomic == atomic) return;
     }
-
     if (i == MAX_GOO_INSTANCES) {
         xFAIL_MSG_L(225, "Too many goo instances.  Consult your local programmer.");
         return;
@@ -101,7 +100,8 @@ void zFXGooEnable(xModelInstance* gooModel, S32 freezeGroup)
     numtris = RpGeometryGetNumTriangles(geom);
 
     if (!RpGeometryGetPreLightColors(geom)) {
-        goo->geom2 = RpGeometryCreate(numverts, numtris, rpGEOMETRYPOSITIONS | rpGEOMETRYTEXTURED | rpGEOMETRYPRELIT | rpGEOMETRYNORMALS | rpGEOMETRYLIGHT | rpGEOMETRYMODULATEMATERIALCOLOR);
+        goo->geom2 = RpGeometryCreate(numverts, numtris,
+                                      rpGEOMETRYPOSITIONS | rpGEOMETRYTEXTURED | rpGEOMETRYPRELIT | rpGEOMETRYNORMALS | rpGEOMETRYLIGHT | rpGEOMETRYMODULATEMATERIALCOLOR);
 
         RpMorphTarget* mtp2 = RpGeometryGetMorphTarget(goo->geom2, 0);
 
@@ -151,7 +151,8 @@ void zFXGooEnable(xModelInstance* gooModel, S32 freezeGroup)
     memcpy(orig_verts, RpMorphTargetGetVertices(RpGeometryGetMorphTarget(geom, 0)), numverts * sizeof(xVec3));
     memcpy(orig_colors, RpGeometryGetPreLightColors(geom), numverts * sizeof(RwRGBA));
 
-    memcpy(orig_uvs, RpGeometryGetVertexTexCoords(geom, rwTEXTURECOORDINATEINDEX0), numverts * sizeof(RwTexCoords));
+    memcpy(orig_uvs, RpGeometryGetVertexTexCoords(geom, rwTEXTURECOORDINATEINDEX0),
+           numverts * sizeof(RwTexCoords));
 
     RpAtomicSetRenderCallBack(atomic, zFXGooRenderAtomic);
 
@@ -214,7 +215,6 @@ void zFXGoo_SceneExit()
                 RpGeometryDestroy(goo->geom2);
             }
         }
-
         memset(goo, 0, sizeof(zFXGooInstance));
         goo->state = zFXGooStateInactive;
     }
@@ -244,7 +244,6 @@ void zFXGooUpdateInstance(zFXGooInstance* goo, F32 dt)
     if (xabs(goo->state_time[goo->state] < EPSILON)) {
         goo->state_time[goo->state] = EPSILON;
     }
-
     goo->alpha = 1.0f - (goo->timer - goo->time) / goo->state_time[goo->state];
     goo->alpha = CLAMP(goo->alpha, 0.0f, 1.0f);
 
@@ -361,7 +360,6 @@ RpAtomic* zFXGooRenderAtomic(RpAtomic* atomic)
         RwRGBA* color = RpGeometryGetPreLightColors(geom);
 
         if (xabs(goo->max - goo->min) < EPSILON) goo->max += EPSILON;
-
         F32 A = -255.0f * goo->alpha / (goo->max - goo->min);
         F32 B = 255.0f * goo->alpha * goo->min / (goo->max - goo->min);
         U8* alpha = (U8*)xMEMPUSHTEMP_L(geom->numVertices, 0, 853);
@@ -420,9 +418,12 @@ RpAtomic* zFXGooRenderAtomic(RpAtomic* atomic)
                 xDrawLine(&v0, &v1);
             }
 
-            RwIm3DVertexSetRGBA(&imv[0], color[tri->vertIndex[0]].red, color[tri->vertIndex[0]].green, color[tri->vertIndex[0]].blue, alpha[tri->vertIndex[0]]);
-            RwIm3DVertexSetRGBA(&imv[1], color[tri->vertIndex[1]].red, color[tri->vertIndex[1]].green, color[tri->vertIndex[1]].blue, alpha[tri->vertIndex[1]]);
-            RwIm3DVertexSetRGBA(&imv[2], color[tri->vertIndex[2]].red, color[tri->vertIndex[2]].green, color[tri->vertIndex[2]].blue, alpha[tri->vertIndex[2]]);
+            RwIm3DVertexSetRGBA(&imv[0], color[tri->vertIndex[0]].red,
+                                color[tri->vertIndex[0]].green, color[tri->vertIndex[0]].blue, alpha[tri->vertIndex[0]]);
+            RwIm3DVertexSetRGBA(&imv[1], color[tri->vertIndex[1]].red,
+                                color[tri->vertIndex[1]].green, color[tri->vertIndex[1]].blue, alpha[tri->vertIndex[1]]);
+            RwIm3DVertexSetRGBA(&imv[2], color[tri->vertIndex[2]].red,
+                                color[tri->vertIndex[2]].green, color[tri->vertIndex[2]].blue, alpha[tri->vertIndex[2]]);
 
             RwIm3DVertexSetU(&imv[0], goo->orig_uvs[tri->vertIndex[0]].u);
             RwIm3DVertexSetU(&imv[1], goo->orig_uvs[tri->vertIndex[1]].u);
@@ -485,15 +486,12 @@ S32 zFXGooIs(xEnt* obj, F32& depth, U32 playerCheck)
     for (i = 0; i < MAX_GOO_INSTANCES; i++, goo++) {
         if (goo->state != zFXGooStateInactive && goo->atomic == obj->model->Data) break;
     }
-
     if (i == MAX_GOO_INSTANCES) {
         return TRUE;
     }
-
     if (goo->state == zFXGooStateNormal) {
         return TRUE;
     }
-
     xVec3* pos = (xVec3*)&CURPLAYERS[0]->model->Mat->pos;
     xVec3 delta;
     xVec3Sub(&delta, pos, &goo->center);
@@ -521,7 +519,6 @@ void zFXGooEventSetWarb(xEnt* ent, const F32* warb)
     for (i = 0; i < MAX_GOO_INSTANCES; i++, goo++) {
         if (goo->state != zFXGooStateInactive && goo->atomic == ent->model->Data) break;
     }
-
     if (i != MAX_GOO_INSTANCES) {
         memcpy(goo->warbc, warb, sizeof(goo->warbc));
 
@@ -545,7 +542,6 @@ void zFXGooEventSetFreezeDuration(xEnt* ent, F32 duration)
             break;
         }
     }
-
     if (freezeGroup == -1) {
         return;
     }
@@ -573,11 +569,9 @@ void zFXGooEventMelt(xEnt* ent)
             break;
         }
     }
-
     if (freezeGroup == -1) {
         return;
     }
-
     goo = zFXGooInstances;
     for (i = 0; i < MAX_GOO_INSTANCES; i++, goo++) {
         if (goo->freezeGroup == freezeGroup) {

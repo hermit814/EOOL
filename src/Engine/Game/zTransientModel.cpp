@@ -19,12 +19,16 @@
 #include "zPlayer.h"
 #include "zScene.h"
 #include "zTransient.h"
+#if INCREDIBLES
+#include "zMain.h"
+#endif
 
 #include "decomp.h"
 
 #include <stdio.h>
 #include <string.h>
 
+// GUESSED NAMES
 #define DEFAULT_EMITTERS_MAX 8
 #define DEFAULT_INSTANCES_MAX 128
 #define TWEAK_INSTANCES_MAX 64
@@ -64,7 +68,7 @@ namespace
         xSpacePartitionTree2D::entry_data* space_entry;
     };
 
-    typedef pool_list<transient_instance> instance_list;
+    typedef pool_list<transient_instance> instance_list; // GUESSED NAME
 } // namespace
 
 struct zTransientModelEmitter::activity_data
@@ -78,7 +82,9 @@ struct zTransientModelEmitter::activity_data
     const config_type* cfg;
     U32 model_ids[MAX_MODELS];
     RpAtomic* models[MAX_MODELS];
+#if RAT || ROTU
     xBox model_bounds[MAX_MODELS];
+#endif
     S32 models_size;
     instance_list::node_type* head;
     instance_list::node_type* tail;
@@ -136,24 +142,37 @@ namespace
 
     void get_scene_parameters(S32& emitters_max, S32& instances_max)
     {
-        (void)globals;
+#if RAT || ROTU
+        (void)globals; // FAKEMATCH: unused reference
         emitters_max = DEFAULT_EMITTERS_MAX;
         instances_max = DEFAULT_INSTANCES_MAX;
+#else
+        switch (globals.sceneCur->sceneID) {
+        case IDTAG('N','I','0','3'):
+        case IDTAG('N','J','0','3'):
+            emitters_max = DEFAULT_EMITTERS_MAX;
+            instances_max = DEFAULT_INSTANCES_MAX;
+            break;
+        default:
+            emitters_max = 0;
+            instances_max = 0;
+            break;
+        }
+#endif
     }
 } // namespace
-
 module_type::module_type(S32 emitters_max, S32 instances_max, bool tweak_alloc)
 {
 #if DEBUG || RELEASE
     if (tweak_alloc) {
         activities.create(emitters_max, new (eMemTweakType_0, eMemMgrTag_Model) zTransientModelEmitter::activity_data[emitters_max]);
         // BUG: sized as transient_instance, not the list's nodes
-        instances.create(instances_max, xMEMTAG(eMemMgrTag_Model,) new (eMemTweakType_0, eMemMgrTag_Model) transient_instance[instances_max]);
+        pool_list_create(instances, instances_max, eMemMgrTag_Model, new (eMemTweakType_0, eMemMgrTag_Model) transient_instance[instances_max]);
     } else
 #endif
     {
-        activities.create(emitters_max, eMemMgrTag_Model);
-        instances.create(instances_max, xMEMTAG(eMemMgrTag_Model,) NULL);
+        linear_pool_create(activities, emitters_max, eMemMgrTag_Model);
+        pool_list_create(instances, instances_max, eMemMgrTag_Model, NULL);
     }
 
     reset();
@@ -246,7 +265,6 @@ instance_list::node_type* module_type::fade_away(zTransientModelEmitter::activit
         act.head = it->next;
     if (act.tail == it)
         act.tail = it->prev;
-
     instance_list::node_type* dead = it;
     it = it->next;
     act.active--;
@@ -268,7 +286,7 @@ namespace
     };
 } // namespace
 
-DECOMP_FORCEACTIVE("it != it_fade");
+DECOMP_FORCEACTIVE("it != it_fade")
 
 void module_type::add_tweaks()
 {
@@ -299,13 +317,19 @@ void module_type::debug_update(F32 dt)
             debug->test.repeat_time -= tweak::debug::test::repeat_every;
             if (debug->test.repeat_time >= tweak::debug::test::repeat_every)
                 debug->test.repeat_time = tweak::debug::test::repeat_every;
+#if RAT || ROTU
             xMat4x3 mat = *xEntGetFrame(CURPLAYERS[0]);
             if (!debug->test.emitter.active())
                 debug->test.emitter.activate(debug->test.cfg);
             debug->test.emitter.spawn(mat, -1.0f, 0);
+#else
+            xMat4x3 mat = *xEntGetFrame(ZPLAYER);
+            if (!debug->test.emitter.active())
+                debug->test.emitter.activate(debug->test.cfg);
+            debug->test.emitter.spawn(mat, -1.0f);
+#endif
         }
     }
-
     if (debug->test.emitter.active()) {
         debug->test.emitter.set_config(debug->test.cfg);
         if (debug->test.emitter.size() <= 0)
@@ -315,10 +339,17 @@ void module_type::debug_update(F32 dt)
 
 void module_type::on_test_spawn(const tweak_info&)
 {
+#if RAT || ROTU
     xMat4x3 mat = *xEntGetFrame(CURPLAYERS[0]);
     if (!module->debug->test.emitter.active())
         module->debug->test.emitter.activate(module->debug->test.cfg);
     module->debug->test.emitter.spawn(mat, -1.0f, 0);
+#else
+    xMat4x3 mat = *xEntGetFrame(ZPLAYER);
+    if (!module->debug->test.emitter.active())
+        module->debug->test.emitter.activate(module->debug->test.cfg);
+    module->debug->test.emitter.spawn(mat, -1.0f);
+#endif
 }
 #endif
 
@@ -332,7 +363,6 @@ namespace
         S32 hits;
 
         cb_check_overlap(zTransientModelEmitter* owner, const xVec3& center, F32 radius, S32 hits) : owner(owner), center(center), radius2(radius * radius), hits(hits) {}
-
         bool operator()(xSpacePartitionTree2D::entry_data* e)
         {
             if (e->type != k_ZTRANSIENT_TYPE_MODEL)
@@ -438,7 +468,6 @@ void zTransientModelEmitter::activate(const config_type& cfg)
     xASSERT_L(481, !active());
     if (module->activities.full())
         return;
-
     act = alloc_activity();
     act->owner = this;
     act->cfg = &cfg;
@@ -473,14 +502,22 @@ void zTransientModelEmitter::set_config(const config_type& cfg)
     for (S32 i = 0; i < cfg.models_size; i++) {
         act->models[act->models_size] = xModelFindAtomic(cfg.models[i], &act->model_ids[act->models_size]);
         if (act->models[act->models_size]) {
+#if RAT || ROTU
             xBox& box = act->model_bounds[act->models_size];
             memset(&box, 0, sizeof(box));
             xBoxForIModelLocal(box, act->models[act->models_size], true);
+#endif
             act->models_size++;
         }
     }
-
     xASSERT_L(530, act->models_size > 0);
+}
+
+const zTransientModelEmitter::config_type& zTransientModelEmitter::get_config() const
+{
+    xASSERT(module != 0);
+    xASSERT(active());
+    return *act->cfg;
 }
 
 namespace
@@ -513,7 +550,11 @@ namespace
     }
 } // namespace
 
+#if RAT || ROTU
 void zTransientModelEmitter::spawn(const xMat4x3& mat, F32 fade_in_time, U32 flags)
+#else
+void zTransientModelEmitter::spawn(const xMat4x3& mat, F32 fade_in_time)
+#endif
 {
     xASSERT_L(605, module != 0);
     xASSERT_L(606, active());
@@ -528,6 +569,7 @@ void zTransientModelEmitter::spawn(const xMat4x3& mat, F32 fade_in_time, U32 fla
     }
 
     S32 model_index = act->models_size <= 1 ? 0 : xrand_RandomInt32() % act->models_size;
+#if RAT || ROTU
     if (flags & k_ZTRANSIENT_MODEL_SPAWN_GROUNDED) {
         S32 start_model_index = model_index;
         bool found = false;
@@ -553,13 +595,20 @@ void zTransientModelEmitter::spawn(const xMat4x3& mat, F32 fade_in_time, U32 fla
         if (!found)
             return;
     }
+#endif
 
     xModelInstance* model = xModelInstanceAlloc(act->models[model_index], NULL, 0);
+#if RAT || ROTU
     xModelInstanceSetIDSafe_L(658, model, (U32)0);
+#endif
     if (!model)
         return;
 
+#if RAT || ROTU
     model->LightKit = CURPLAYERS[0]->model->LightKit;
+#else
+    model->LightKit = ZPLAYER->model->LightKit;
+#endif
 
     if (act->cfg->max_active > 0 && act->active >= act->cfg->max_active)
         module->fade_away(*act, act->head);
@@ -585,7 +634,6 @@ void zTransientModelEmitter::spawn(const xMat4x3& mat, F32 fade_in_time, U32 fla
     xMat4x3& model_mat = *(xMat4x3*)inst.model->Mat;
     xMat3x3MulScaleC(&model_mat, &mat, scale, scale, scale);
     model_mat.pos = mat.pos;
-
     F32& radius = model->Data->worldBoundingSphere.radius;
     xVec3& center = (xVec3&)model->Data->worldBoundingSphere.center;
     radius = model->Data->boundingSphere.radius * scale;
@@ -632,7 +680,6 @@ void zTransientModelEmitter::update(F32 dt)
 void zTransientModelEmitter::render()
 {
     xASSERT_L(759, active());
-
     const xMat4x3& cam_mat = globals.cam->mat;
     F32 cx = cam_mat.pos.x, cy = cam_mat.pos.y, cz = cam_mat.pos.z;
     F32 max_dist = act->cfg->kill_dist;

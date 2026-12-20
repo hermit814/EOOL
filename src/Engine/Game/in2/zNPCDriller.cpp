@@ -14,6 +14,10 @@
 #include "zGlobals.h"
 #include "zMeshPosition.h"
 #include "zMrIncrediblePlayer.h"
+#if ALLGAMES_SUPPORT
+#include "allgames/zAllGames.h" // ADDED (evilengine, --allgames)
+#endif
+#line 17
 #include "zNPCCombat.h"
 #include "zNPCCoverPoint.h"
 #include "zNPCDrillMovementDust.h"
@@ -787,7 +791,13 @@ void zNPCDriller::NPCFXUpdate(F32 dt)
         offset.x = 0.0f;
         xVec3 pos = get_bone_world_position_offset(6, offset);
         zPlayer* mri = CURPLAYERS.GetMrI();
+#if ALLGAMES_SUPPORT
+        if (zAllGames_ROTUSuperSlamming(mri) && manager.getCurrentBehavior() != manager.getShieldBehavior()) { // ADDED (evilengine)
+#else
+#line 790
         if (((zMrIncrediblePlayer*)mri)->SuperSlamming() && manager.getCurrentBehavior() != manager.getShieldBehavior()) {
+#endif
+#line 791
             sphere_damage_against_player(this, mri, pos, 1.0f, 20, 0.0f, 0.0f, zHS_ENEMY_FLYBACK, zHT_GENERAL);
         }
     }

@@ -31,7 +31,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define PROP_INTERP_COUNT 14
+#define PROP_INTERP_COUNT 14 // GUESSED NAME
 
 static xParEmitterAsset sSaveEmmiterSettings;
 static xParEmitterPropsAsset sSaveEmmiterPropSettings;
@@ -76,7 +76,6 @@ void xParEmitterInit(void* b, void* tasset)
     xParEmitterInit((xBase*)b, (xParEmitterAsset*)tasset);
 #endif
 }
-
 void xParEmitterInit(xBase* b, xParEmitterAsset* pea)
 {
     xParEmitterPropsAsset* prop;
@@ -142,7 +141,9 @@ void xParEmitterInit(xBase* b, xParEmitterAsset* pea)
 
     t->last_attach_loc = HUGE;
 
+#if RAT || ROTU
     t->sortID = 0;
+#endif
 
 #if DEBUG || RELEASE
     t->tweak_flags = 0;
@@ -382,7 +383,6 @@ xPar* xParEmitterEmitSetTexIdxs(xPar* p, const xParSys* ps)
     if (!tex) {
         return NULL;
     }
-
     switch (tex->birthMode) {
     case 1:
         p->m_texIdx[0] = (xrand_RandomInt32() >> 17) % tex->cols;
@@ -410,7 +410,6 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
     if (!pe->parSys) {
         return NULL;
     }
-
     xPar* last_p = NULL;
 
     xASSERT_L(680, pe);
@@ -514,7 +513,6 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
                             marker = TRUE;
                         }
                     }
-
                     attachGroupIndex++;
                     emitAgain = attachGroupIndex < attachGroupTotal ? TRUE : FALSE;
                 }
@@ -586,7 +584,9 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
         const xVec3& camPos = zCamGetMatrix().pos;
 
         for (S32 i = 0; i < count; i++) {
+#if RAT || ROTU
             xParGroupSetSortDistance(camPos.Distance2(emitPosition), pe->sortID);
+#endif
 
             p = xParGroupAddPar(ps->group);
             if (p) {
@@ -599,7 +599,6 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
 
                 p->m_lifetime = life;
                 p->totalLifespan = life;
-
                 p->m_size = size_birth;
                 if (size_death == size_birth)
                     p->m_sizeVel = 0.0f;
@@ -781,7 +780,6 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
 void xParEmitterUpdate(xBase* to, xScene*, F32 dt)
 {
     xParEmitter* pe = (xParEmitter*)to;
-
     xASSERT_L(1301, pe);
     xASSERT_L(1302, pe->tasset);
 
@@ -791,7 +789,7 @@ void xParEmitterUpdate(xBase* to, xScene*, F32 dt)
     }
 }
 
-// UNUSED: needed to match (code from TSSM GC, BFBB GC)
+// UNUSED (code from TSSM GC, BFBB GC)
 void xParEmitterDestroy()
 {
     xTWEAK_REMOVE("Particle Emitters");
@@ -1078,7 +1076,6 @@ void add_interp_tweak(const char* cat, const char* title, xParInterp& pi)
 void verify_tables()
 {
 #if DEBUG
-    // UNUSED: needed to match (speculative code)
     if (0) {
         static bool verified = false;
 
@@ -1126,9 +1123,7 @@ void on_change_texture(const tweak_info& info)
 }
 
 }
-
 static void explode_tweaks(xParEmitter& emit);
-
 static void on_expand_emitter(const tweak_info& info)
 {
     xParEmitter* emit = (xParEmitter*)info.context;
@@ -1139,7 +1134,6 @@ static void on_expand_emitter(const tweak_info& info)
 static void add_tweaks(xParEmitter& emit)
 {
     verify_tables();
-
     char name[128];
     sprintf(name, "Particle Emitters|%s", get_asset_name(emit.tasset));
     static tweak_callback cb_explode = tweak_callback::create_expand(on_expand_emitter);

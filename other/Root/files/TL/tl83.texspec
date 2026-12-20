@@ -1,0 +1,215 @@
+
+
+## This is a sample texture specification file
+## Lines starting with ## are comments
+## Blank lines are ignored
+## Lines starting with # (just one) are texture specification lines
+##   You have to specify values for 
+##   maxX, maxY, minX, minY : Resolution limits
+##                maxLevels : Maximum number of mipmap layers
+##                  tilable : 0 for clamped textures, 1 for tiled textures
+##                palettize : 0 for 32 bit textures,
+##                            1 for images that should be reduced to 8 bit (256 colors)
+##			      2 for images that should be reduced to 4 bit (16 colors)	
+##			      3 for images that should be reduced to 8 bit (256 colors) and
+##			          turned into a pink and black checkerboard pattern
+##                   dither : 0 for no dithering, 
+##                            1 for Floyd-Steinberg (spelling?) dithering
+##                        k : This value specifies how far away the texture
+##                            should be before it starts drawing the 
+##                            highest resolution MipMap.  A value of -2 will
+##                            make the high res texture appear at about
+##                            6 meters (what ever that means), and a value
+##                            of -5 will make the high res texture appear
+##                            really far away.  A good value is -4.
+##                        L : This value says what angle at which this
+##                            texture is typically going to be seen.
+##                            0 means perpindicular to line of sight (most
+##                            things).  3 means parallel to line of sight
+##                            (floors and cielings).
+## 
+## Someone else could probably explain the K and L values better.
+## If this file is causing problems let me know (Phil x165)
+## Someone else could probably explain the K and L values better.
+## Someone else could probably explain the K and L values better.
+
+## ===== BEGIN
+
+##Test Primatives
+# maxX=32 maxY=32 minX=16 minY=16 maxLevels=3 tilable=1 palettize=1 dither=0 k=-4.0 L=0
+HUD_cooking_tick_marker.tif
+
+##Test Primatives
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=1 dither=0 k=-4.0 L=0
+
+HUD_cooking_button_CR.png     
+HUD_cooking_button_SQ.png     
+HUD_cooking_button_TR.png     
+HUD_cooking_button_X.png      
+
+
+## non level specific
+# maxX=256 maxY=256 minX=128 minY=128 maxLevels=2 tilable=1 palettize=1 dither=0 k=-4.0 L=0
+Linguini.tif
+Linguini_arm_spoon.tif
+
+##level specific
+
+# maxX=256 maxY=256 minX=256 minY=256 maxLevels=0 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+
+HUD_cooking_bubble.tif           
+
+skydome_pink_blue_rk.tif
+Tile_BW_kd.tif
+metal_brushed02_dirty_kd.tif
+
+# maxX=128 maxY=128 minX=32 minY=32 maxLevels=3 tilable=2 palettize=1 dither=0 k=-4.0 L=0
+
+temp_texture_rr.tif
+temp_color_rr.tif
+metal_stove01_kd.tif
+Metal_stainless_kd.tif 
+Metal_stainless02_kd.tif
+metal_brushed02_kd.tif
+wood_twotone_kd.tif
+wall_grey_kd.tif
+wall_brick_kd.tif
+whisk_kd.tif
+wood_panel02_kd.tif
+Painted_Wall_kd.tif
+metal_light_kd.tif
+metal_plate_shiny_kd.tif
+metal_material_wall_kd.tif
+Tile_BW_manhole_kd.tif
+Tile_BW02_kd.tif
+Tile_BW02_damg_kd.tif
+Tile_BW02_dirtyS_kd.tif
+Tile_BW02_dirty_kd.tif
+Tile_BW02_dirtyB_kd.tif
+metal_kd.tif
+pyrexbowl_mc.tif
+beverage_machine_mc.bmp
+icecream_vanilla_mc.bmp
+bubbles_mc.bmp
+coffee_mc.bmp
+bubbles_float_mc.tif
+HUD_cooking_flash.tif            
+HUD_cooking_remy.tif             
+HUD_cooking_remy_sad.tif             
+HUD_cooking_remy_normal.tif             
+HUD_cooking_satis_bar.tif       
+HUD_cooking_skinner_angry.tif    
+HUD_cooking_skinner_complacent.tif
+HUD_cooking_skinner_happy.tif    
+
+
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+pipe_blue_kd.tif
+Jar_olive_kd.tif
+temp_door.tif
+temp_blue.tif
+pallet_kd.tif
+jar_kd.tif
+can_tomato_kd.tif
+wine_bottle.tif
+cardboard_box_wet.tif
+dishrack_kd.tif
+jar_tangerine_kd.tif
+barrel.tif
+Floor_mat_kd.tif
+cardboard_box.tif
+crate_one.tif
+temp_yellow_pl.tif
+temp_blue.tif
+temp_texture_rr.tif
+metal_brushed_kd.tif
+temp_texure.tif
+metal_stove_mt.tif
+metal_kd.tif
+temp_grid_rest.tif
+plastic_BLK_kd.tif
+pipes_kd.tif
+light_red_kd.tif
+barrel_rusted_kd.tif
+food_A_kd.tif
+tomato_kd.tif
+food_B_kd.tif
+concrete_lining_ni.bmp
+skydome_pink_blue_ni.bmp
+lightning.bmp
+fx_streak1.bmp
+ND_LightRay_warm.bmp
+FireLong4Volume.bmp
+WallCrackDecal.bmp
+wall_concrete_base_ni.bmp
+grass_triangle_NI.bmp
+light_glow_bc_orange.bmp
+ForceFieldEnergy.bmp
+ND_SpotLightRay_warm.bmp
+swimming_ripples.bmp
+marble_beige.bmp
+red_laser.bmp
+forcefiled_energy.bmp
+FireShort_4volume.bmp
+Splash_Mist_Clumpy.bmp
+wood_twotone_ld.tif
+ui_cross.png
+env_metal02_kd.tif
+UI_CIRCLE.png
+UI_SQUARE.png
+UI_TRIANGLE.png
+spices.tif
+flour_ca.tif
+shaker.tif
+food_boil.tif
+
+
+# maxX=64 maxY=64 minX=32 minY=32 maxLevels=3 tilable=2 palettize=1 dither=0 k=-4.0 L=0
+
+ 
+
+# maxX=8 maxY=8 minX=8 minY=8 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=3
+1x1_square.tif
+1x1_cylinder.tif
+
+# maxX=16 maxY=16 minX=16 minY=16 maxLevels=0 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+laser_beam_cyan.tif
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

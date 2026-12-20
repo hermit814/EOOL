@@ -10,6 +10,7 @@ struct zCutsceneMgr;
 struct NCINEntry;
 struct RpAtomic;
 
+// GUESSED NAMES
 struct cinfx_spray_context
 {
     F32 length;

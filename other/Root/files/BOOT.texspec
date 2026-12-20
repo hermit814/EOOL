@@ -1,0 +1,51 @@
+# maxX=128 maxY=64 minX=128 minY=64 maxLevels=0 tilable=0 palettize=2 dither=0 k=-4.0 L=0
+UI_textbox.tif
+
+# maxX=64 maxY=64 minX=64 minY=64 maxLevels=0 tilable=0 palettize=2 dither=0 k=-4.0 L=0
+punch blast.tif
+UI_textbox_parts.tif
+fx_streak1.tif
+glare_hit_64.tif
+light_glow_bc_orange.bmp
+partex0.png
+blast.tif
+Rubble_Sprite.tif
+spark_sprite_t.tif
+ui_in_reticle_logo.tif
+Water_ripple.tif
+ExplosionFlash_Tan_64.tif
+fx_streak2.tif
+gloss_edge.tif
+lightning.tif
+particle_shine.png
+rainbowfilm_smooth32.bmp
+shadow_round.tif
+spark_sprite.bmp
+water_tile.tif
+ExplosionFlash_Smoke_tan_64.tif
+glare64_2.tif
+LensFlare01.tif
+par_glitter.png
+plyrfoot.tif
+rocket_smoke.tif
+spark_single2.tif
+Splash_particle.tif
+water_blue_64p.bmp
+greenrock.bmp
+pwrup_hlth_new.tif
+pwrup_incpwr_new.tif
+pwrup_bonus.tif
+fx_bot_dust.tif
+particle_sand_v2.tif
+pickup_gallery.tif
+pickup_glow.tif
+vfx_interactive_glint.tif
+
+# maxX=128 maxY=128 minX=128 minY=128 maxLevels=1 tilable=1 palettize=0 dither=0 k=-4.0 L=0
+light_card_b_tl.tif
+FireLong4Volume.tif
+FireLong4Volume_32frames.tif
+FireShort_4volume.tif
+FireShort_4volume_32frames.tif
+
+

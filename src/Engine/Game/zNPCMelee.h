@@ -10,6 +10,7 @@
 
 #include <rwcore.h>
 
+// GUESSED NAMES
 #define MAX_MELEE_SPARKS 3
 #define NUM_MELEE_SPARK_BONES 11
 
@@ -62,7 +63,7 @@ public:
 
     void SetTargetMovePoint(xBase* movePoint);
 
-    xMovePoint* targetMovePoint;
+    xMovePoint* targetMovePoint; // GUESSED NAME
 };
 
 class zNPCMeleeIdle : public move
@@ -99,7 +100,7 @@ public:
     virtual void updateBehavior(F32 dt);
     virtual bool CanBeInterruptedForIncidental() { return true; }
 
-    F32 waitTimer;
+    F32 waitTimer; // GUESSED NAME
 };
 
 class zNPCMeleeEscapeNoEnterVolume : public zNPCMove
@@ -116,6 +117,7 @@ public:
     virtual bool DodgeTransitionAllowable() { return false; }
     virtual bool TreatNoEnterAsCollision() { return false; }
 
+    // GUESSED NAMES
     bool escaped;
     xTriggerAsset* triggerAsset;
     xVec3 escapePos;
@@ -134,6 +136,7 @@ public:
     U32 VolumeOn() { return xEntIsEnabled(noEnterVolume); }
     void SetNoEnterVolume(zEntTrigger* volume) { noEnterVolume = volume; }
 
+    // GUESSED NAMES
     zEntTrigger* noEnterVolume;
     F32 waitTimer;
     F32 tauntTimer;
@@ -160,6 +163,7 @@ public:
     virtual void JumpInit(const xVec3& target, const xVec3&);
     virtual bool IsJumpComplete();
 
+    // GUESSED NAMES
     zNPCJump jump;
     F32 jumpHeight;
     xVec3 jumpPeak;
@@ -201,6 +205,7 @@ class zNPCMeleeShuffleAndTaunt : public zNPCMove
 public:
     enum
     {
+        // GUESSED NAMES
         SHUFFLE,
         TAUNT,
         WAIT,
@@ -218,6 +223,7 @@ public:
 
     void ShuffleToWeakSide();
 
+    // GUESSED NAMES
     S32 state;
     F32 stateTimer;
     S32 side;
@@ -235,6 +241,7 @@ public:
     void update(zNPCMelee* npc, F32 dt);
     void exit(zNPCMelee* npc);
 
+    // GUESSED NAMES
     F32 timer;
     bool done;
 };
@@ -252,6 +259,7 @@ public:
     virtual void setup();
     virtual bool DodgeTransitionAllowable() { return false; }
 
+    // GUESSED NAMES
     U32 shockwaveDone;
     U32 attackAnim;
     zNPCWidgetAttack widget;
@@ -262,6 +270,7 @@ class zNPCMeleeSwitchLever : public zNPCMove
 public:
     enum
     {
+        // GUESSED NAMES
         APPROACH,
         MOVE_TO_LEVER,
         PULL,
@@ -279,6 +288,7 @@ public:
     void GetLeverMoveToPos(xVec3* pos);
     void GetLeverFaceDir(xVec3* dir);
 
+    // GUESSED NAMES
     S32 state;
     xVec3 moveToPos;
     F32 grabSwitchTime;
@@ -297,6 +307,7 @@ public:
     virtual void NoEnterCollision(zEntTrigger* trigger);
     virtual F32 delay() { return 0.2f; }
 
+    // GUESSED NAMES
     U32 anim;
     S32 animPending;
 };
@@ -309,7 +320,7 @@ public:
     virtual void updateBehavior(F32 dt);
     virtual void NoEnterCollision(zEntTrigger* trigger);
 
-    xVec3 center;
+    xVec3 center; // GUESSED NAME
 };
 
 class zNPCMeleeWaitInArea : public move
@@ -320,7 +331,7 @@ public:
     virtual void updateBehavior(F32 dt);
     virtual bool CanBeInterruptedForIncidental() { return true; }
 
-    F32 waitTimer;
+    F32 waitTimer; // GUESSED NAME
 };
 
 class zNPCMeleeRunaway : public zNPCMove
@@ -333,6 +344,7 @@ public:
 
     void UpdateMoveDirection();
 
+    // GUESSED NAMES
     xVec3 moveDir;
     F32 runTimer;
     bool shuffleBack;
@@ -345,7 +357,7 @@ public:
     virtual void enterBehavior(const zNPCCommonBehavior* prev_behavior);
     virtual void updateBehavior(F32 dt);
 
-    F32 waitTimer;
+    F32 waitTimer; // GUESSED NAME
 };
 
 class zNPCMeleeProjectile : public move
@@ -388,17 +400,17 @@ public:
     static xVec3 rootOffset[2][2];
     static xQuat rootQuat[2][2];
 
-    S32 frameCount;
+    S32 frameCount; // GUESSED NAME
     S32 flags;
     S32 damageToDo;
-    S32 splashType;
-    U32 noSplash;
-    bool landed;
+    S32 splashType; // GUESSED NAME
+    U32 noSplash; // GUESSED NAME
+    bool landed; // GUESSED NAME
     F32 default_bound_offset;
-    F32 dustEmitRemaining;
-    F32 dustTime;
-    xVec3 dustPos;
-    xVec3 dustNormal;
+    F32 dustEmitRemaining; // GUESSED NAME
+    F32 dustTime; // GUESSED NAME
+    xVec3 dustPos; // GUESSED NAME
+    xVec3 dustNormal; // GUESSED NAME
     xVec3 initial_velocity;
     F32 bilinear[2];
     xVec3 vel;
@@ -413,14 +425,14 @@ public:
     xQuat blendFromOri;
     xQuat blendToOri;
     F32 blendFactor;
-    zShrapnelAsset* deathGrndUpFrag;
-    zShrapnelAsset* deathGrndDnFrag;
-    zShrapnelAsset* deathWallFrag;
+    zShrapnelAsset* deathGrndUpFrag; // GUESSED NAME
+    zShrapnelAsset* deathGrndDnFrag; // GUESSED NAME
+    zShrapnelAsset* deathWallFrag; // GUESSED NAME
     zShrapnelAsset* hitFrag;
     xFXRibbon* ribbon;
     U32 waistBone;
     DeathType deathType;
-    xBase* lastDamageFrom;
+    xBase* lastDamageFrom; // GUESSED NAME
     xMat4x3 rootToDraw;
 };
 
@@ -481,6 +493,7 @@ public:
     bool entered;
     xVec3 prevCenter;
     xEnt* throwTarget;
+    // GUESSED NAMES
     zPlayer* player;
     zCombatDamageInfo damageInfo;
     F32 carryTime;
@@ -493,7 +506,7 @@ public:
     virtual void setup();
     virtual void Shatter(xEnt* shatterer);
 
-    zShrapnelAsset* shatterShrapnel;
+    zShrapnelAsset* shatterShrapnel; // GUESSED NAME
 };
 
 class zNPCMeleeFrozenCarry : public zNPCMeleeFrozenBaseClass
@@ -524,6 +537,7 @@ public:
 
     U32 ThrowDone(xAnimTransition*, xAnimSingle*);
 
+    // GUESSED NAMES
     bool entered;
     bool grabAnimDone;
     xVec3 prevCenter;
@@ -578,6 +592,7 @@ public:
     virtual void setup();
     virtual void exitBehavior();
 
+    // GUESSED NAMES
     F32 thawTimer;
     F32 thawTime;
     F32 freezeAmount;
@@ -610,6 +625,7 @@ public:
     virtual S32 GetDeathType();
     virtual void SetDeathType(S32 type);
 
+    // GUESSED NAMES
     struct
     {
         U16 dying : 1;
@@ -644,7 +660,7 @@ public:
     U32 GetCustomAnimID(S32 index) { return customAnimIDs[index]; }
     void SetCustomAnim(U32 id, S32 index) { customAnimIDs[index] = id; }
 
-    U32 customAnimIDs[6];
+    U32 customAnimIDs[6]; // GUESSED NAME
 };
 
 class zNPCMeleeBlock : public zNPCMove
@@ -661,6 +677,7 @@ public:
 
     bool Unblockable(const zCombatDamageInfo& damageInfo);
 
+    // GUESSED NAMES
     bool blocked;
     F32 blockTime;
     bool unblockable;
@@ -682,6 +699,7 @@ public:
     void SetupBlockHit(const zCombatDamageInfo* damageInfo);
     bool Unblockable(const zCombatDamageInfo& damageInfo);
 
+    // GUESSED NAMES
     bool unblockable;
     S32 canBlock;
     xVec3 hitFrom;
@@ -704,6 +722,7 @@ public:
     zNPCCoverPoint* GetCoverPoint() { return coverPoint; }
     void SetCoverPoint(zNPCCoverPoint* point);
 
+    // GUESSED NAMES
     zNPCCoverPoint* coverPoint;
     bool atCover;
 };
@@ -733,6 +752,7 @@ public:
     F32 CalcRippleStrength(F32 damage);
     void ShieldFX(F32 dt);
 
+    // GUESSED NAMES
     bool damageAllowed;
     bool shieldDone;
     F32 shieldTime;
@@ -757,6 +777,7 @@ public:
     virtual bool damage(zCombatDamageInfo& damageInfo);
     virtual void setup();
 
+    // GUESSED NAMES
     zShrapnelAsset* hitShrapnel;
     xVec3 hitDir;
 };
@@ -769,7 +790,7 @@ public:
     virtual void updateBehavior(F32 dt);
     virtual void NoEnterCollision(zEntTrigger* trigger);
 
-    bool arrived;
+    bool arrived; // GUESSED NAME
 };
 
 class zNPCIncidentalPerformAction : public zNPCMove
@@ -783,7 +804,7 @@ public:
     virtual void exitBehavior();
     virtual void NoEnterCollision(zEntTrigger* trigger);
 
-    F32 actionTimer;
+    F32 actionTimer; // GUESSED NAME
 };
 
 class zNPCMeleeChooseAttack : public zBehaviorImplementation<zNPCCommon>
@@ -883,6 +904,7 @@ public:
     void SetIncidentalPartner(zNPCCommon* inPartner) { incidentalPartner = (zNPCMelee*)inPartner; }
     void SetIncidentalActionTimer(F32 inTime) { incidentalPerformActionState->actionTimer = inTime; }
 
+    // GUESSED NAMES
     zNPCMeleeDeath* deathState;
     zNPCMeleeIdle* idleState;
     zNPCMeleeCombatIdle* combatIdleState;

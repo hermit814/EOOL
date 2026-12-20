@@ -8,7 +8,7 @@ class zMeshCircle;
 class zMeshPosition;
 #if RT_FIRST_PLAYABLE
 class zMeshSweptCircle;
-#elif RAT
+#elif RAT && !ALLGAMES_SUPPORT
 class zSweptCircle;
 #else
 class zSweptCircle

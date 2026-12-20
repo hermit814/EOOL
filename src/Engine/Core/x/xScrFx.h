@@ -90,7 +90,7 @@ void xScrFxDrawSafeArea();
 void xScrFXGlareInit();
 void xScrFXGlareReset();
 void xScrFXGlareDisable(S32 id);
-S32 xScrFXGlareAdd(const xVec3* pos, F32 life, F32 intensity, F32 size, F32 r, F32 g, F32 b, F32 a, RwRaster* raster); // UNUSED
+S32 xScrFXGlareAdd(const xVec3* pos, F32 life, F32 intensity, F32 size, F32 r, F32 g, F32 b, F32 a, RwRaster* raster);
 void xScrFXGlareChange(S32 id, const xVec3* pos, F32 life, F32 intensity);
 bool xScrFXGlareActive(S32 id); // UNUSED
 void xScrFXGlareUpdate(F32 dt);
@@ -118,7 +118,6 @@ void xScrFxLensFlare_Add(const xVec3* pos, const xVec3* at, F32 intensity, U32 s
 void xScrFxLensFlare_Reset();
 void xScrFxLensFlare_Render(RwCamera* cam);
 
-// UNUSED: needed to match (code from RotU GC)
 inline cameraFX* xCameraFXShake(const xCameraFXShakeParams& shakeParams, const xVec3* epicenter, const xVec3* player)
 {
     return xCameraFXShake(shakeParams.maxTime, shakeParams.magnitude, shakeParams.cycleMax, shakeParams.rotateMagnitude, shakeParams.radius, epicenter, player, shakeParams.shakeY);

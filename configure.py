@@ -37,17 +37,31 @@ GAMES = {
     "ROTU": ("US", "MASTER"),   # The Incredibles: Rise of the Underminer
     "INCREDIBLES": ("US", "MASTER"),  # The Incredibles
 }
-# Each game's versions and the defines each adds
+# The flags that tell versions apart, for `#if IN2_SEP15`. Every version passes them all, 1 or 0.
+VERSION_FLAGS = [
+    "IN2_SEP15", "IN2_OCT21",
+    "IN_JUL19", "IN_SEP12", "IN_SEP13", "IN_SEP16", "IN_OCT05", "IN_RETAIL",
+    "PAL", "ENGLISH", "FRENCH", "GERMAN", "JAPANESE",
+]
+# Each game's versions and the version flags each sets
 VERSIONS = {
     "RAT": {
         "PROTO": [],  # Jan 18, 2006 prototype, ratsgc_d/r/md/m.elf
     },
     "ROTU": {
-        "US": ["-DPAL=0"],  # GC retail, USA (GIQE78)
-        "EU": ["-DPAL=1"],  # GC retail, Europe (GIQX78, same DOL as GIQY78)
+        "US": [],  # GC retail, USA (GIQE78)
+        "EU": ["IN2_SEP15"],  # GC retail, Europe (GIQX78, same DOL as GIQY78)
+        "JP": ["IN2_SEP15", "IN2_OCT21", "JAPANESE"],  # GC retail, Japan (GIQJ8P)
     },
     "INCREDIBLES": {
-        "US": [],  # GC retail, USA (GICE78)
+        "US": ["ENGLISH", "IN_RETAIL"],  # GC retail, USA (GICE78)
+        "FR": ["PAL", "FRENCH", "IN_RETAIL"],  # GC retail, France (GICF78)
+        "EU": ["PAL", "ENGLISH", "IN_SEP16", "IN_RETAIL"],  # GC retail, Europe, English (GICP78)
+        "DE": ["PAL", "GERMAN", "IN_RETAIL"],  # GC retail, Germany and the Netherlands (GICD78)
+        "JP": ["JAPANESE", "IN_OCT05", "IN_RETAIL"],  # GC retail, Japan (GICJG9)
+        "SEP13": ["JAPANESE", "IN_SEP13"],  # Sep 13, 2004 Japanese demo disc (GICJ78_20040913)
+        "SEP12": ["ENGLISH", "IN_SEP12"],  # Sep 12, 2004 prototype (GICE78_20040912)
+        "JUL19": ["ENGLISH", "IN_JUL19"],  # Jul 19, 2004 prototype (GICE78_20040719)
     },
 }
 CONFIGS = ["DEBUG", "RELEASE", "MASTERDEBUG", "MASTER"]
@@ -56,6 +70,9 @@ MODES = ["CONFIGURE", "PROGRESS"]
 # Each uses the game's target splits, with the library objects a predicate picks taken from another version's split.
 # With `libraries`, the other version's whole library list replaces the game's.
 # With it, the other version's game units the tree builds for this game also join the link (link_order, below).
+# An optional fourth field, `extra`, lists more such units by source path, ones the other version's MASTER links too.
+# An optional fifth field, a third version and unit path prefixes, takes those libraries from the third version's
+# split, its units in its own order in place of the other version's.
 #
 # RotU's unofficial builds are the same for each of its versions, each over its own MASTER split.
 UNOFFICIAL_ROTU = {
@@ -79,7 +96,90 @@ UNOFFICIAL_ROTU = {
         True,
     ),
 }
-UNOFFICIAL = {f"ROTU/{v}/{c}": build for v in VERSIONS["ROTU"] for c, build in UNOFFICIAL_ROTU.items()}
+# Incredibles' unofficial builds, each over its version's own MASTER split.
+# Its RenderWare (3.7.0.2 build 10), MSL, and Bink are the builds Rat links.
+# Its Dolphin SDK, from 2003, and its FMOD 3.73 are older than Rat's.
+UNOFFICIAL_INCREDIBLES = {
+    # Incredibles MASTERDEBUG: Rat MD's MSL and mslsupp.c, as RotU's
+    "MASTERDEBUG": UNOFFICIAL_ROTU["MASTERDEBUG"],
+    # Incredibles DEBUG: every library object from Rat D, as RotU's, except RenderWare and three units.
+    # Rat D has the only debug Dolphin SDK (Nov 2004) and FMOD 3.74, whose FMUSIC_GetNumSamples an assert calls.
+    # RenderWare is RELEASE's, release objects from Rat R with Incredibles' own nbtGen.c and baclump.c.
+    # Rat D's RenderWare is built with RWDEBUG, and it lacks RpWorldGetBBox and RpAtomicStreamRead/Write.
+    # So Incredibles' DEBUG game code is built without RWDEBUG (cflags_game).
+    # GX is Rat R's too (release_gx), since release RenderWare's GXEnd leaves debug GX's GXBegin state set.
+    # The runtime's runtime.c is Incredibles' own, with the _savegpr_14 that release RenderWare calls.
+    # OSFatal.c is the Sep 2004 builds' own, as in RELEASE.
+    # xDraw.cpp joins the link, as RELEASE's.
+    "DEBUG": (
+        "RAT/PROTO/DEBUG",
+        lambda name: not name.startswith("in/")
+        and name
+        not in (
+            "rwsdk/plugin/matfx/gcn/nbtGen.c",
+            "rwsdk/world/baclump.c",
+            "PowerPC_EABI_Support/Runtime/Src/runtime.c",
+            "dolphin/src/os/OSFatal.c",
+        ),
+        True,
+        ["Engine/Core/x/xDraw.cpp"],
+        ("RAT/PROTO/RELEASE", ("rwsdk/", "dolphin/src/gx/")),
+    ),
+    # Incredibles RELEASE: every library object from Rat R, as RotU's, except five units.
+    # Rat R has FMOD 3.74 too, and the Apr 2004 Dolphin SDK, whose OSAlloc.c has the heap checks R calls.
+    # RotU's two exceptions hold here. RenderWare's nbtGen.c and baclump.c are Incredibles' own objects.
+    # Rat R's copies lack CalcNBT and RpAtomicStreamRead/Write, and the RenderWare build is the same.
+    # OSFatal.c is the Sep 2004 builds' own, since their iSystem.cpp calls OSFatal and Rat R doesn't link it.
+    # xDraw.cpp joins the link, since Rat MASTER links it and Incredibles' MASTER only has its inline stubs.
+    "RELEASE": (
+        "RAT/PROTO/RELEASE",
+        lambda name: not name.startswith("in/")
+        and name
+        not in (
+            "dolphin/src/pad/Padclamp.c",
+            "PowerPC_EABI_Support/Runtime/Src/global_destructor_chain.c",
+            "rwsdk/plugin/matfx/gcn/nbtGen.c",
+            "rwsdk/world/baclump.c",
+            "dolphin/src/os/OSFatal.c",
+        ),
+        True,
+        ["Engine/Core/x/xDraw.cpp"],
+    ),
+}
+# The Jul 19 prototype links older libraries than the other versions.
+# Its MASTERDEBUG keeps its own s_rint.c, which Rat MD doesn't link.
+# Its DEBUG and RELEASE keep its own FMOD, an older build than Rat's, with the DTK, rint, and __cvt_ull_flt it calls.
+# They keep its own RenderWare matfx and skin plugins too, from the same RenderWare build as Rat's.
+# Rat R's copies lack RpMatFXGetGameCubePipeline, which only July's iModel.cpp calls.
+UNOFFICIAL_INCREDIBLES_JUL19 = {
+    "DEBUG": (
+        UNOFFICIAL_INCREDIBLES["DEBUG"][0],
+        lambda name: UNOFFICIAL_INCREDIBLES["DEBUG"][1](name)
+        and not name.startswith(("fmod/", "rwsdk/plugin/matfx/", "rwsdk/plugin/skin2/"))
+        and not name.endswith(("/dtk.c", "/s_rint.c")),
+        True,
+        UNOFFICIAL_INCREDIBLES["DEBUG"][3],
+        UNOFFICIAL_INCREDIBLES["DEBUG"][4],
+    ),
+    "MASTERDEBUG": (
+        UNOFFICIAL_INCREDIBLES["MASTERDEBUG"][0],
+        lambda name: UNOFFICIAL_INCREDIBLES["MASTERDEBUG"][1](name) and not name.endswith("/s_rint.c"),
+        False,
+    ),
+    "RELEASE": (
+        UNOFFICIAL_INCREDIBLES["RELEASE"][0],
+        lambda name: UNOFFICIAL_INCREDIBLES["RELEASE"][1](name)
+        and not name.startswith(("fmod/", "rwsdk/plugin/matfx/", "rwsdk/plugin/skin2/"))
+        and not name.endswith(("/dtk.c", "/s_rint.c", "/runtime.c")),
+        True,
+        UNOFFICIAL_INCREDIBLES["RELEASE"][3],
+    ),
+}
+UNOFFICIAL = {
+    **{f"ROTU/{v}/{c}": build for v in VERSIONS["ROTU"] for c, build in UNOFFICIAL_ROTU.items()},
+    **{f"INCREDIBLES/{v}/{c}": build for v in VERSIONS["INCREDIBLES"] for c, build in UNOFFICIAL_INCREDIBLES.items()},
+    **{f"INCREDIBLES/JUL19/{c}": build for c, build in UNOFFICIAL_INCREDIBLES_JUL19.items()},
+}
 
 ALL_VERSIONS = sorted({v for versions in VERSIONS.values() for v in versions})
 # The bare words name one list each
@@ -196,6 +296,18 @@ parser.add_argument(
     help="how to handle warnings",
 )
 parser.add_argument(
+    "--crash",
+    action="store_true",
+    help="build and link the Crash Bandicoot/GOOL module (src/Engine/Game/crash) with CRASH_SUPPORT=1 "
+    "(implies --non-matching)",
+)
+parser.add_argument(
+    "--allgames",
+    action="store_true",
+    help="Ratatouille prototype only: add Rise of the Underminer's and The Incredibles' players, NPCs, conditional "
+    "variables and asset types (src/Engine/Game/allgames, ALLGAMES_SUPPORT=1; implies --non-matching)",
+)
+parser.add_argument(
     "--no-progress",
     dest="progress",
     action="store_false",
@@ -272,7 +384,7 @@ config.objdiff_path = args.objdiff
 config.binutils_path = args.binutils
 config.compilers_path = args.compilers
 config.generate_map = args.map
-config.non_matching = args.non_matching
+config.non_matching = args.non_matching or args.crash or args.allgames  # a Crash or all-games build is modded
 config.sjiswrap_path = args.sjiswrap
 config.ninja_path = args.ninja
 config.progress = args.progress
@@ -298,13 +410,18 @@ config.check_sha_path = config_dir / "build.sha1"
 config.compile_only = COMPILE_ONLY
 config.link_only = not TARGET and not COMPILE_ONLY
 if config.link_only:
-    foreign, picks, libraries = UNOFFICIAL[config.version]
-    f_game, _, f_config = foreign.split("/")
-    config.foreign_libs = {
-        "config": Path("config") / foreign / "config.yml",
-        "elf": rat_elf(f_config) if f_game == "RAT" else None,
-        "objects": picks,
-    }
+    foreign, picks, libraries = UNOFFICIAL[config.version][:3]
+    swap, prefixes = UNOFFICIAL[config.version][4] if len(UNOFFICIAL[config.version]) > 4 else (None, ())
+    for version, objects in [
+        (foreign, lambda name: picks(name) and not name.startswith(prefixes)),
+        *([(swap, lambda name: picks(name) and name.startswith(prefixes))] if swap else []),
+    ]:
+        f_game, _, f_config = version.split("/")
+        config.foreign_libs.append({
+            "config": Path("config") / version / "config.yml",
+            "elf": rat_elf(f_config) if f_game == "RAT" else None,
+            "objects": objects,
+        })
 config.asflags = [
     "-mgekko",
     "--strip-local-absolute",
@@ -325,8 +442,8 @@ if args.map:
 
 # Use for any additional files that should cause a re-configure when modified
 config.reconfig_deps = []
-if config.foreign_libs:
-    config.reconfig_deps.append(config.foreign_libs["config"])  # project.py copies it at configure time
+for foreign in config.foreign_libs:
+    config.reconfig_deps.append(foreign["config"])  # project.py copies it at configure time
 
 # Optional numeric ID for decomp.me preset
 # Can be overridden in libraries or objects
@@ -437,8 +554,12 @@ sdk_char_signed = ["-char signed"]
 # SDK_REVISION is each library's build date (YYYYMMDD), read from its version string.
 # A library without one gets the date most libraries carry.
 # OS and GX are the Nov 10 2004 patch, except in RELEASE, which has the unpatched Apr 5 2004 ones.
+# A DEBUG build that links release GX (UNOFFICIAL's fifth field, Rat R's units) builds it as Rat R does.
+release_gx = (
+    config.link_only and len(UNOFFICIAL[config.version]) > 4 and "dolphin/src/gx/" in UNOFFICIAL[config.version][4][1]
+)
 sdk_dates = {
-    "gx": [20041110, 20040405, 20041110, 20041110][version_num],
+    "gx": [20041110, 20040405, 20041110, 20041110][1 if release_gx else version_num],
     "os": [20041110, 20040405, 20041110, 20041110][version_num],
     "vi": 20040407,
 }
@@ -646,17 +767,35 @@ cflags_rat_extra_list = [
     ["-DBUILDNUM=135"],
 ]
 # Each other game's own defines. RotU (GIQE78) takes Rat MASTER's BUILDNUM in every config, for the xTimestamp.cpp
-# that ROTU MASTER links. Incredibles links no xTimestamp.
-cflags_game_extra = {"RAT": cflags_rat_extra_list[version_num], "ROTU": ["-DBUILDNUM=135"], "INCREDIBLES": []}
+# that ROTU MASTER links. Incredibles passes 0, since only zMain.cpp's deadstripped assertion info reads it there.
+cflags_game_extra = {"RAT": cflags_rat_extra_list[version_num], "ROTU": ["-DBUILDNUM=135"], "INCREDIBLES": ["-DBUILDNUM=0"]}
 # Each game's Game subfolder (its HI root's name), searched before Game
 game_root = {"RAT": "rt", "ROTU": "in2", "INCREDIBLES": "in"}[GAME]
+# Incredibles' DEBUG links release RenderWare (UNOFFICIAL_INCREDIBLES), so its game code is built without RWDEBUG.
 cflags_game = [
     "-i src/Engine/Game/" + game_root if f == "-i src/Engine/Game/rt" else f
     for f in cflags_cfg_list[version_num]
-] + cflags_game_extra[GAME] + VERSIONS[GAME][VERSION]
+    if not (GAME == "INCREDIBLES" and f == "-DRWDEBUG")
+] + cflags_game_extra[GAME]
+# A DEBUG build that links release GX defines GX_RELEASE for its game code.
+# The GX headers then give it the release inlines, and GXSetVerifyLevel and GXSetVerifyCallback do nothing.
+if release_gx:
+    cflags_game.append("-DGX_RELEASE")
 # The game flags, each passed once, with the version's game at 1 and the others at 0.
 # A redefinition is an error where cpp_extensions is off.
 cflags_game += [f"-D{g}={int(g == GAME)}" for g in GAME_FLAGS]
+# Crash Bandicoot / GOOL support (src/Engine/Game/crash). Off by default, so matching builds don't change.
+if args.crash:
+    cflags_game.append("-DCRASH_SUPPORT=1")
+# Every game's players, NPCs and asset types in Ratatouille (src/Engine/Game/allgames). Off by default, like --crash.
+if args.allgames:
+    if GAME != "RAT":
+        parser.error("--allgames is for the Ratatouille prototype (rat)")
+    cflags_game.append("-DALLGAMES_SUPPORT=1")
+    # Rise of the Underminer's own headers (in2), after the game's own, so its ported units and the shared code
+    # that uses them find them
+    cflags_game.append("-i src/Engine/Game/in2")
+cflags_game += [f"-D{f}={int(f in VERSIONS[GAME][VERSION])}" for f in VERSION_FLAGS]
 
 config.linker_version = "GC/2.6"
 
@@ -678,7 +817,7 @@ def DolphinLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
     return {
         "lib": lib_name,
         "mw_version": "GC/1.2.5n",
-        "cflags": [*cflags_sdk, sdk_revision(lib_name)],
+        "cflags": [*(cflags_sdk_release if lib_name == "gx" and release_gx else cflags_sdk), sdk_revision(lib_name)],
         "progress_category": "sdk",
         "objects": objects,
     }
@@ -709,25 +848,40 @@ NonMatching = False               # Object does not match and should not be link
 Equivalent = config.non_matching  # Object should be linked when configured with --non-matching
 
 
-# Object is only matching for the named builds, each one of:
+# Every name a build goes by: its game, GAME/VERSION, and GAME/VERSION/CONFIG
+BUILD_NAMES = {
+    name
+    for game, versions in VERSIONS.items()
+    for version in versions
+    for name in [game, f"{game}/{version}", *(f"{game}/{version}/{cfg}" for cfg in CONFIGS)]
+}
+
+
+# Object matches in every build except the named ones, each one of:
 # - GAME, every build of the game
 # - GAME/VERSION, every config of the version
 # - GAME/VERSION/CONFIG
-def MatchingFor(*builds):
-    return config.version in builds or f"{GAME}/{VERSION}" in builds or GAME in builds
+# A game whose splits lack the unit isn't named.
+def MatchingExcept(*builds):
+    unknown = [build for build in builds if build not in BUILD_NAMES]
+    if unknown:
+        sys.exit(f"MatchingExcept: unknown build {', '.join(unknown)}")
+    return not {GAME, f"{GAME}/{VERSION}", config.version} & set(builds)
 
 
 # A game object, by its path below src/ in the tree, named as in this version's splits.
-# A file in a Game subfolder is named without its subfolder.
+# A file in a Game subfolder is named without its subfolder, under that subfolder's root (Game/in/zNPC.cpp is
+# in/Engine/Game/zNPC.cpp), so only its own game's splits have it and it can share a flat file's name.
 # Incredibles' splits keep HI's own paths, without Engine and with GAME (in/Core/x/xAnim.cpp, in/GAME/zNPC.cpp).
 # Keyword flags become compiler flags (sym="on" -> -sym on), and a None value leaves one out.
 def GameObject(completed: bool, path: str, **flags: Any) -> Object:
     parts = path.split("/")
+    root = game_root
     if parts[1] == "Game" and len(parts) == 4:
-        parts = [parts[0], parts[1], parts[3]]
+        root = parts.pop(2)
     if GAME == "INCREDIBLES":
         parts = ["GAME" if part == "Game" else part for part in parts[1:]]
-    return Object(completed, "/".join([game_root, *parts]), source=path,
+    return Object(completed, "/".join([root, *parts]), source=path,
                   extra_cflags=[f"-{flag} {value}" for flag, value in flags.items() if value is not None])
 
 
@@ -740,172 +894,246 @@ config.libs = [
         "cflags": cflags_game,
         "progress_category": "game",
         "objects": [
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/i2dQuadBuffer.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/gc/iAnim.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/iAnimSKB.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/iARAMTmp.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/gc/iAsync.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/iCutscene.cpp"),
+            GameObject(Matching, "Engine/Core/gc/i2dQuadBuffer.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/gc/iAnim.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iAnimSKB.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iARAMTmp.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/gc/iAsync.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iCutscene.cpp"),
             GameObject(Matching, "Engine/Core/gc/iDebug.cpp"),
             GameObject(Matching, "Engine/Core/gc/iDebugLink.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/gc/iDraw.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/iEnv.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/iFile.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/iFMV.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/gc/iFX.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/iLight.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/gc/iMath.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/gc/iMath3.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/gc/iMemMgr.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/iModel.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/gc/iMorph.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/iPad.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/iParMgr.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/isavegame.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/iScrFX.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/iSnd.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/iSystem.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/gc/iTime.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/iTRC.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/gc/iWater.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/gc/iDraw.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iEnv.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iException.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/gc/iFile.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iFMV.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iFX.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iLight.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iMath.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iMath3.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iMemMgr.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iModel.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iMorph.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iPad.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iParMgr.cpp"),
+            GameObject(Matching, "Engine/Core/gc/isavegame.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iScrFX.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iSnd.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iSystem.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iTime.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iTRC.cpp"),
+            GameObject(Matching, "Engine/Core/gc/iWater.cpp", sym="on"),
             GameObject(Matching, "Engine/Core/gc/screenshot.c", sym="off"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/gc/water/fxembm.c", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/gc/water/fxmain.c", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/gc/water/texcache.c", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/gc/water/texconv.c", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/gc/water/textures.c", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/containers.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/iCamera.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xAnim.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xBase.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xbinio.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xBound.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xCam.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xCamFollow.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xCamSupport.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xCamTransition.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xClimate.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xClumpColl.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xCM.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xCollide.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xCollideFast.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xCollideSphereBox.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xCollideSpherePolygon.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xCollideSpherePolygonUnprocessed.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xCollideSweptSphere.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xColor.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xCounter.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xCutscene.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xDebug.cpp"),
+            GameObject(Matching, "Engine/Core/gc/water/fxembm.c", sym="on"),
+            GameObject(Matching, "Engine/Core/gc/water/fxmain.c", sym="on"),
+            GameObject(Matching, "Engine/Core/gc/water/texcache.c", sym="on"),
+            GameObject(Matching, "Engine/Core/gc/water/texconv.c", sym="on"),
+            GameObject(Matching, "Engine/Core/gc/water/textures.c", sym="on"),
+            GameObject(Matching, "Engine/Core/x/containers.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/iCamera.cpp", sym="on" if GAME != "INCREDIBLES" else None),
+            GameObject(Matching, "Engine/Core/x/xAnim.cpp"),
+            GameObject(Matching, "Engine/Core/x/xBallPhysics.cpp"),
+            GameObject(Matching, "Engine/Core/x/xBase.cpp"),
+            GameObject(Matching, "Engine/Core/x/xBehaveGoalSimple.cpp"),
+            GameObject(Matching, "Engine/Core/x/xBehaveMgr.cpp"),
+            GameObject(Matching, "Engine/Core/x/xbinio.cpp"),
+            GameObject(Matching, "Engine/Core/x/xBound.cpp"),
+            GameObject(Matching, "Engine/Core/x/xCam.cpp"),
+            GameObject(Matching, "Engine/Core/x/xCamFollow.cpp"),
+            GameObject(Matching, "Engine/Core/x/xCamSupport.cpp"),
+            GameObject(Matching, "Engine/Core/x/xCamTransition.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xClimate.cpp"),
+            GameObject(Matching, "Engine/Core/x/xClumpColl.cpp"),
+            GameObject(Matching, "Engine/Core/x/xCM.cpp"),
+            GameObject(Matching, "Engine/Core/x/xCollide.cpp"),
+            GameObject(Matching, "Engine/Core/x/xCollideCache.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xCollideFast.cpp"),
+            GameObject(Matching, "Engine/Core/x/xCollideSphereBox.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xCollideSpherePolygon.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xCollideSpherePolygonUnprocessed.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xCollideSweptSphere.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xColor.cpp"),
+            GameObject(Matching, "Engine/Core/x/xCounter.cpp"),
+            GameObject(Matching, "Engine/Core/x/xCurveAsset.cpp"),
+            GameObject(Matching, "Engine/Core/x/xCutscene.cpp"),
+            GameObject(Matching, "Engine/Core/x/xDebug.cpp"),
             GameObject(Matching, "Engine/Core/x/xDebugGraph.cpp"),
             GameObject(Matching, "Engine/Core/x/xDebugLink.cpp", sym="on"),
             GameObject(Matching, "Engine/Core/x/xDebugTweak.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xDecal.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xDraw.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xEnt.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xEntBoulder.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xEntDrive.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xEntMotion.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xEnv.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xEvent.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xFactory.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xFFX.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xFilter.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xFMV.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xFog.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xFont.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xFunctionGenerator.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xFX.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xFXCameraTexture.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xFXHighDynamicRange.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xGrid.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xGroup.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xHierarchyBound.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xhipio.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xHud.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xHudFontMeter.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xHudImage.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xHudMeter.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xHudModel.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xHudText.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xHudUnitMeter.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xIM.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xIni.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xJaw.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xJSP.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xLaserBolt.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xLight.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xLightEffect.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xLightKit.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xLightVolume.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xMath.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xMath2.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xMath3.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xMemMgr.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xMemoryManager.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xMemoryManagerFixed.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xMemoryManagerGeneral.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xModel.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xModelBlur.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xModelBucket.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xModelWarp.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xMorph.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xMovePoint.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xNavigationMeshAsset.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xOneLiner.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xordarray.cpp"),
+            GameObject(Matching, "Engine/Core/x/xDecal.cpp"),
+            GameObject(Matching, "Engine/Core/x/xDraw.cpp"),
+            GameObject(Matching, "Engine/Core/x/xEnt.cpp"),
+            GameObject(Matching, "Engine/Core/x/xEntBoulder.cpp"),
+            GameObject(Matching, "Engine/Core/x/xEntDrive.cpp"),
+            GameObject(Matching, "Engine/Core/x/xEntMotion.cpp"),
+            GameObject(Matching, "Engine/Core/x/xEnv.cpp"),
+            GameObject(Matching, "Engine/Core/x/xEvent.cpp"),
+            GameObject(Matching, "Engine/Core/x/xFactory.cpp"),
+            GameObject(Matching, "Engine/Core/x/xFFX.cpp"),
+            GameObject(Matching, "Engine/Core/x/xFilter.cpp"),
+            GameObject(Matching, "Engine/Core/x/xFMV.cpp"),
+            GameObject(Matching, "Engine/Core/x/xFog.cpp"),
+            GameObject(Matching, "Engine/Core/x/xFont.cpp"),
+            GameObject(Matching, "Engine/Core/x/xFunctionGenerator.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xFX.cpp"),
+            GameObject(Matching, "Engine/Core/x/xFXCameraTexture.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xFXHighDynamicRange.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xGrid.cpp"),
+            GameObject(Matching, "Engine/Core/x/xGroup.cpp"),
+            GameObject(Matching, "Engine/Core/x/xHierarchyBound.cpp"),
+            GameObject(Matching, "Engine/Core/x/xhipio.cpp"),
+            GameObject(Matching, "Engine/Core/x/xHud.cpp"),
+            GameObject(Matching, "Engine/Core/x/xHudFontMeter.cpp"),
+            GameObject(Matching, "Engine/Core/x/xHudImage.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xHudMeter.cpp"),
+            GameObject(Matching, "Engine/Core/x/xHudModel.cpp"),
+            GameObject(Matching, "Engine/Core/x/xHudText.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xHudUnitMeter.cpp"),
+            GameObject(Matching, "Engine/Core/x/xIM.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xIni.cpp"),
+            GameObject(Matching, "Engine/Core/x/xJaw.cpp"),
+            GameObject(Matching, "Engine/Core/x/xJSP.cpp"),
+            GameObject(Matching, "Engine/Core/x/xLaserBolt.cpp", sym="on" if GAME != "INCREDIBLES" else None),
+            GameObject(Matching, "Engine/Core/x/xLight.cpp"),
+            GameObject(Matching, "Engine/Core/x/xLightEffect.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xLightKit.cpp"),
+            GameObject(Matching, "Engine/Core/x/xLightVolume.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xMath.cpp"),
+            GameObject(Matching, "Engine/Core/x/xMath2.cpp"),
+            GameObject(Matching, "Engine/Core/x/xMath3.cpp"),
+            GameObject(Matching, "Engine/Core/x/xMemMgr.cpp"),
+            GameObject(Matching, "Engine/Core/x/xMemoryManager.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xMemoryManagerFixed.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xMemoryManagerGeneral.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xModel.cpp"),
+            GameObject(Matching, "Engine/Core/x/xModelBlur.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xModelBucket.cpp"),
+            GameObject(Matching, "Engine/Core/x/xModelWarp.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xMorph.cpp"),
+            GameObject(Matching, "Engine/Core/x/xMovePoint.cpp"),
+            GameObject(Matching, "Engine/Core/x/xNavigationMeshAsset.cpp"),
+            GameObject(Matching, "Engine/Core/x/xOneLiner.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xOneLinerManager.cpp"),
+            GameObject(Matching, "Engine/Core/x/xOneLinerPlayer.cpp"),
+            GameObject(Matching, "Engine/Core/x/xordarray.cpp"),
             GameObject(Matching, "Engine/Core/x/xOutputMgr.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xPad.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xPar.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xParCmd.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xParEmitter.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xParEmitterType.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xParGroup.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xParMgr.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xParSys.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xParticleBatch.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xPartition.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xpkrsvc.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xProjectedTexture.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xPtankPool.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xQuickCull.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xRand.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xRegionSupport.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xRenderBuffer.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xRenderState.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xRMemData.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xRumbleEmitter.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xRumbleManager.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xsavegame.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xScene.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xScreenFade.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xScreenWarp.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xScrFx.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xScrPulseGlare.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xserializer.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xShadow.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xShadowSimple.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xSkyDome.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xSndMgr.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xSoundFX.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xSpacePartitionTree.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xSpline.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xSplineAsset.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xSpringy.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xstransvc.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xString.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xSubTitles.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xSurface.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xTextAsset.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xTextureManager.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xTimer.cpp"),
+            GameObject(Matching, "Engine/Core/x/xPad.cpp"),
+            GameObject(Matching, "Engine/Core/x/xPar.cpp"),
+            GameObject(Matching, "Engine/Core/x/xParCmd.cpp"),
+            GameObject(Matching, "Engine/Core/x/xParEmitter.cpp"),
+            GameObject(Matching, "Engine/Core/x/xParEmitterType.cpp"),
+            GameObject(Matching, "Engine/Core/x/xParGroup.cpp"),
+            GameObject(Matching, "Engine/Core/x/xParMgr.cpp"),
+            GameObject(Matching, "Engine/Core/x/xParSys.cpp"),
+            GameObject(Matching, "Engine/Core/x/xParticleBatch.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xPartition.cpp"),
+            GameObject(Matching, "Engine/Core/x/xpkrsvc.cpp"),
+            GameObject(Matching, "Engine/Core/x/xProjectedTexture.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xPtankPool.cpp"),
+            GameObject(Matching, "Engine/Core/x/xQuickCull.cpp"),
+            GameObject(Matching, "Engine/Core/x/xRand.cpp"),
+            GameObject(Matching, "Engine/Core/x/xRegionSupport.cpp"),
+            GameObject(Matching, "Engine/Core/x/xRenderBuffer.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xRenderState.cpp"),
+            GameObject(Matching, "Engine/Core/x/xRMemData.cpp"),
+            GameObject(Matching, "Engine/Core/x/xRumbleEmitter.cpp"),
+            GameObject(Matching, "Engine/Core/x/xRumbleManager.cpp"),
+            GameObject(Matching, "Engine/Core/x/xsavegame.cpp"),
+            GameObject(Matching, "Engine/Core/x/xScene.cpp"),
+            GameObject(Matching, "Engine/Core/x/xScreenFade.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xScreenWarp.cpp"),
+            GameObject(Matching, "Engine/Core/x/xScrFx.cpp"),
+            GameObject(Matching, "Engine/Core/x/xScrPulseGlare.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xserializer.cpp"),
+            GameObject(Matching, "Engine/Core/x/xShadow.cpp"),
+            GameObject(Matching, "Engine/Core/x/xShadowSimple.cpp"),
+            GameObject(Matching, "Engine/Core/x/xSkyDome.cpp"),
+            GameObject(Matching, "Engine/Core/x/xSndMgr.cpp"),
+            GameObject(Matching, "Engine/Core/x/xSoundFX.cpp"),
+            GameObject(Matching, "Engine/Core/x/xSpacePartitionTree.cpp"),
+            GameObject(Matching, "Engine/Core/x/xSpline.cpp"),
+            GameObject(Matching, "Engine/Core/x/xSplineAsset.cpp"),
+            GameObject(Matching, "Engine/Core/x/xSpringy.cpp", sym="on"),
+            GameObject(Matching, "Engine/Core/x/xstransvc.cpp"),
+            GameObject(Matching, "Engine/Core/x/xString.cpp"),
+            GameObject(Matching, "Engine/Core/x/xSubTitles.cpp"),
+            GameObject(Matching, "Engine/Core/x/xSurface.cpp"),
+            GameObject(Matching, "Engine/Core/x/xTextAsset.cpp"),
+            GameObject(Matching, "Engine/Core/x/xTextureManager.cpp"),
+            GameObject(Matching, "Engine/Core/x/xTimer.cpp"),
             GameObject(Matching, "Engine/Core/x/xTimestamp.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xTransient.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Core/x/xTRC.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xUpdateCull.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xutil.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xVec3.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Core/x/xVolume.cpp"),
+            GameObject(Matching, "Engine/Core/x/xTransient.cpp"),
+            GameObject(Matching, "Engine/Core/x/xTRC.cpp"),
+            GameObject(Matching, "Engine/Core/x/xUpdateCull.cpp"),
+            GameObject(Matching, "Engine/Core/x/xutil.cpp"),
+            GameObject(Matching, "Engine/Core/x/xVec3.cpp"),
+            GameObject(Matching, "Engine/Core/x/xVolume.cpp"),
+            GameObject(Matching, "Engine/Game/in/zBehavior.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zCamFP.cpp"),
+            GameObject(Matching, "Engine/Game/in/zCamSwing.cpp"),
+            GameObject(Matching, "Engine/Game/in/zCineFXIN.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zCombatLaser.cpp"),
+            GameObject(Matching, "Engine/Game/in/zDashCam.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zDashPlayer.cpp"),
+            GameObject(Matching, "Engine/Game/in/zDashTrack.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zDuplicator.cpp"),
+            GameObject(Matching, "Engine/Game/in/zElastiGirlPlayer.cpp"),
+            GameObject(Matching, "Engine/Game/in/zHudBossMeter.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zHudDashMeter.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zHudDiskIndicator.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zHudFamilyMeter.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zHudIncredimeter.cpp"),
+            GameObject(Matching, "Engine/Game/in/zHudTextureFlasher.cpp"),
+            GameObject(Matching, "Engine/Game/in/zIncrediBallCam.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zIncrediBallEffect.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zIncrediBallPlayer.cpp"),
+            GameObject(Matching, "Engine/Game/in/zInteraction.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zKaboomMinigame.cpp"),
+            GameObject(Matching, "Engine/Game/in/zMrIncrediblePlayer.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPC.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCArmor.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCBehavior.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCBehaviorFX.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCBossBombChopper.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zNPCBossOmnidroid.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCBossOmnidroid10.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zNPCBotLeap.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zNPCBotLob.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zNPCCar.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCCommon.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zNPCFlyShooter.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zNPCFriendly.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCHelibot.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zNPCInvisAware.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zNPCLobber.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCMelee.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCMeleeBot.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zNPCMeleeShielded.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCMgr.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCMine.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCNavigation.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCNavigationMesh.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCNavigationMeshDriven.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zNPCOracle.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCPlayers.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zNPCRobotBehavior.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zNPCSenses.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zNPCShooter.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCSmoke.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zNPCStreamer.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zNPCTank.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCTurret.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCVelocipod.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCWaterhose.cpp"),
+            GameObject(Matching, "Engine/Game/in/zNPCWeapon.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zRubbleSystem.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zshell.cpp"),
+            GameObject(Matching, "Engine/Game/in/zSlide.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zSlideTrack.cpp"),
+            GameObject(Matching, "Engine/Game/in/zTurret.cpp"),
+            GameObject(Matching, "Engine/Game/in/zUICustomBattleModeSelectPlayer.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zUICustomBattleModeSelectScene.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/in/zVioletPlayer.cpp"),
             GameObject(Matching, "Engine/Game/in2/zCineFXTableSceneB111.cpp", sym="on"),
             GameObject(Matching, "Engine/Game/in2/zCineFXTableSceneB211.cpp", sym="on"),
             GameObject(Matching, "Engine/Game/in2/zCineFXTableSceneB212.cpp", sym="on"),
@@ -1054,240 +1282,244 @@ config.libs = [
             GameObject(Matching, "Engine/Game/rt/zRemyPlayerActions.cpp", sym="on"),
             GameObject(Matching, "Engine/Game/rt/zSpringboard.cpp", sym="on"),
             GameObject(Matching, "Engine/Game/rt/zSweptCircle.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zActionLine.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zAnimCache.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zAnimCustom.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zAnimList.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zAssetTypes.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zAsync.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zActionLine.cpp", sym="on" if GAME != "RAT" else None),
+            GameObject(Matching, "Engine/Game/zAnimCache.cpp"),
+            GameObject(Matching, "Engine/Game/zAnimCustom.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zAnimList.cpp"),
+            GameObject(Matching, "Engine/Game/zAssetTypes.cpp"),
+            GameObject(Matching, "Engine/Game/zAsync.cpp", sym="on"),
             GameObject(Matching, "Engine/Game/zBase.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zBehavior.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zBomb.cpp", sym="on"),
-            GameObject(MatchingFor("ROTU"), "Engine/Game/zBulletMarkAsset.cpp", sym="on"),
-            GameObject(MatchingFor("ROTU"), "Engine/Game/zBulletTime.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCam.cpp", sym="on" if GAME == "RAT" else None),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCam2Player.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCameraCurve.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCameraFly.cpp", sym="on" if GAME == "RAT" else None),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCameraRBand.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCameraTweak.cpp", sym="on" if GAME == "RAT" else None),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCamMarker.cpp", sym="on" if GAME == "RAT" else None),
-            GameObject(MatchingFor("RAT"), "Engine/Game/zCamPlayer.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCamPool.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCamPreset.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCamSpline.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCamSplineCommonMix.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCamTargetSpline.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCheat.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCheckpoint.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCineFX.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCineFXShared.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCineFXTableSceneUT11.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCineFXTableTest.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCollGeom.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCombat.cpp", sym="on" if GAME == "RAT" else None),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCombatAttack.cpp", sym="on"),
-            GameObject(MatchingFor("ROTU"), "Engine/Game/zCombatCombo.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCombatEffects.cpp", sym="on" if GAME == "RAT" else None),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCombatSystem.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCombo.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCommonPlayer.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCommonPlayerActions.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zConditional.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zConfiguration.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zConversation.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zCutsceneMgr.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zDestructible.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zDispatcher.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zDust.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zEconomics.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zEGenerator.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zEnergyStream.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zEnt.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zEntButton.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zEntSimpleObj.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zEntTrigger.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zEnv.cpp"),
+            GameObject(MatchingExcept("INCREDIBLES"), "Engine/Game/zBehavior.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zBomb.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zBulletMarkAsset.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zBulletTime.cpp"),
+            GameObject(Matching, "Engine/Game/zCam.cpp", sym="on" if GAME == "RAT" else None),
+            GameObject(Matching, "Engine/Game/zCam2Player.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCameraCurve.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCameraFly.cpp", sym="on" if GAME == "RAT" else None),
+            GameObject(Matching, "Engine/Game/zCameraRBand.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCameraTweak.cpp", sym="on" if GAME == "RAT" else None),
+            GameObject(Matching, "Engine/Game/zCamMarker.cpp", sym="on" if GAME == "RAT" else None),
+            GameObject(Matching, "Engine/Game/zCamPlayer.cpp", sym="on" if GAME == "RAT" else None),
+            GameObject(Matching, "Engine/Game/zCamPool.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCamPreset.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCamSpline.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCamSplineCommonMix.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCamTargetSpline.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCheat.cpp"),
+            GameObject(Matching, "Engine/Game/zCheckpoint.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCineFX.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCineFXShared.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCineFXTableSceneUT11.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCineFXTableTest.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCollGeom.cpp"),
+            GameObject(Matching, "Engine/Game/zCombat.cpp", sym="on" if GAME == "RAT" else None),
+            GameObject(Matching, "Engine/Game/zCombatAttack.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCombatCombo.cpp"),
+            GameObject(Matching, "Engine/Game/zCombatEffects.cpp", sym="on" if GAME == "RAT" else None),
+            GameObject(Matching, "Engine/Game/zCombatSystem.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCombo.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCommonPlayer.cpp"),
+            GameObject(Matching, "Engine/Game/zCommonPlayerActions.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zConditional.cpp"),
+            GameObject(Matching, "Engine/Game/zConfiguration.cpp"),
+            GameObject(Matching, "Engine/Game/zConversation.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zCutsceneMgr.cpp"),
+            GameObject(Matching, "Engine/Game/zDestructible.cpp"),
+            GameObject(Matching, "Engine/Game/zDispatcher.cpp"),
+            GameObject(Matching, "Engine/Game/zDust.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zEconomics.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zEGenerator.cpp"),
+            GameObject(Matching, "Engine/Game/zEnergyStream.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zEnt.cpp"),
+            GameObject(Matching, "Engine/Game/zEntButton.cpp"),
+            GameObject(Matching, "Engine/Game/zEntHangable.cpp"),
+            GameObject(Matching, "Engine/Game/zEntSimpleObj.cpp"),
+            GameObject(Matching, "Engine/Game/zEntTrigger.cpp"),
+            GameObject(Matching, "Engine/Game/zEnv.cpp"),
             GameObject(Matching, "Engine/Game/zEvent.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zExplosion.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFire.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFlameEmitter.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFlameThrower.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFMV.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zForceFieldEffect.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFrostEffect.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFrozoneBlast.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFrozoneIce.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFX.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFXEnergySystem.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFXFireTrail.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFXGlint.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFXGoo.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFXLightDust.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFXPunchSnow.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFXPunchStars.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Game/zFXRibbonPool.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFXScreenDecal.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zFXShockwave.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zGame.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zGameExtras.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zGameState.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zGoo.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zGrapple.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zGrass.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zGrid.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zHangable.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zHitParameters.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zHud.cpp", sym="on" if GAME == "RAT" else None),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zIncrediSlam.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zInteraction.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Game/zJSPExtraData.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zLaserBeam.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zLightning.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zLightWeight.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zLoadingScreen.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zLOD.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zMain.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zMenu.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zMeshCollision.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zMeshNavigation.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zMeshPosition.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zMovePoint.cpp"),
-            GameObject(MatchingFor("ROTU"), "Engine/Game/zMrIncrediblePlayer.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zMusic.cpp"),
-            GameObject(MatchingFor("ROTU"), "Engine/Game/zNPCCombat.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNavigationMesh.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPC.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCAsset.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCBehavior.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCCommon.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCCommonBehavior.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCCoverPoint.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCCustomAV.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCDodgeList.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCFootsteps.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Game/zNPCGroup.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCLevelSpecific.cpp", sym="on"),
-            GameObject(MatchingFor("ROTU"), "Engine/Game/zNPCMelee.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCMgr.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCMove.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCNavigation.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCNavigationMesh.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCOneLiner.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCPerception.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCProjectileFrozen.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCProjectileGrub.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCProjectileGrubFX.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCProjectileMetalSheet.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCProjectileTrackingGrub.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCSquad.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zNPCTypes.cpp", sym="on" if GAME == "RAT" else None),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zOneLinerSystem.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zPad.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zParCmd.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zParEmitter.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zParSysSnowsplosion.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zParticleCustom.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zParticleFXCommon.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zParticleGenerator.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zParticleLocator.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zParticleSystemBurrowKickup.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zParticleSystemEarthDust.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zParticleSystemPop.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zParticleSystemPuffer.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zParticleSystemRain.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zParticleSystems.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zParticleSystemSnow.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zParticleSystemWaterfall.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zPendulum.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zPickup.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zPlatform.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zPlayer.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zPlayerAction.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zPlayerBase.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zPlayerConstrainer.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zPlayerContainer.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zPlayerInput.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zPlayerOneLinerData.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zPortal.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zProgressScript.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zReactiveAnimation.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Game/zReference.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zRenderState.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zReticle.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zRocket.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zRubbleGenerator.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zSaveLoad.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zScene.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zScreenWarp.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zScript.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zShowerSystem.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zShrapnel.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zShrapnelEmitter.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zSlideCamera.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zSmashRing.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zSmoke.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zSparkEmitter.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zSplash.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zSpotlight.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zSurface.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Game/zSymbol.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zTalkBox.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zTaskBox.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zTextBox.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zThrowableSystem.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Game/zTimeHandler.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zExplosion.cpp"),
+            GameObject(Matching, "Engine/Game/zFire.cpp"),
+            GameObject(Matching, "Engine/Game/zFlameEmitter.cpp"),
+            GameObject(Matching, "Engine/Game/zFlameThrower.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zFMV.cpp"),
+            GameObject(Matching, "Engine/Game/zForceFieldEffect.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zFrostEffect.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zFrozoneBlast.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zFrozoneIce.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zFX.cpp"),
+            GameObject(Matching, "Engine/Game/zFXEnergySystem.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zFXFireTrail.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zFXGlint.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zFXGoo.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zFXLightDust.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zFXPunchSnow.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zFXPunchStars.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zFXRibbonPool.cpp"),
+            GameObject(Matching, "Engine/Game/zFXScreenDecal.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zFXShockwave.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zGame.cpp"),
+            GameObject(Matching, "Engine/Game/zGameExtras.cpp"),
+            GameObject(Matching, "Engine/Game/zGameState.cpp"),
+            GameObject(Matching, "Engine/Game/zGoo.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zGrapple.cpp"),
+            GameObject(Matching, "Engine/Game/zGrass.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zGrid.cpp"),
+            GameObject(Matching, "Engine/Game/zHangable.cpp"),
+            GameObject(Matching, "Engine/Game/zHitParameters.cpp"),
+            GameObject(Matching, "Engine/Game/zHud.cpp", sym="on" if GAME == "RAT" else None),
+            GameObject(Matching, "Engine/Game/zIncrediSlam.cpp", sym="on"),
+            GameObject(MatchingExcept("INCREDIBLES"), "Engine/Game/zInteraction.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zJSPExtraData.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zLaserBeam.cpp"),
+            GameObject(Matching, "Engine/Game/zLight.cpp"),
+            GameObject(Matching, "Engine/Game/zLightEffect.cpp"),
+            GameObject(Matching, "Engine/Game/zLightning.cpp"),
+            GameObject(Matching, "Engine/Game/zLightWeight.cpp"),
+            GameObject(Matching, "Engine/Game/zLoadingScreen.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zLOD.cpp"),
+            GameObject(Matching, "Engine/Game/zMain.cpp"),
+            GameObject(Matching, "Engine/Game/zMenu.cpp"),
+            GameObject(Matching, "Engine/Game/zMeshCollision.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zMeshNavigation.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zMeshPosition.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zMovePoint.cpp"),
+            GameObject(MatchingExcept("INCREDIBLES"), "Engine/Game/zMrIncrediblePlayer.cpp"),
+            GameObject(Matching, "Engine/Game/zMusic.cpp"),
+            GameObject(Matching, "Engine/Game/zNPCCombat.cpp"),
+            GameObject(Matching, "Engine/Game/zNavigationMesh.cpp", sym="on"),
+            GameObject(MatchingExcept("INCREDIBLES"), "Engine/Game/zNPC.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zNPCAsset.cpp", sym="on"),
+            GameObject(MatchingExcept("INCREDIBLES"), "Engine/Game/zNPCBehavior.cpp", sym="on"),
+            GameObject(MatchingExcept("INCREDIBLES"), "Engine/Game/zNPCCommon.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zNPCCommonBehavior.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zNPCCoverPoint.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zNPCCustomAV.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zNPCDodgeList.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zNPCFootsteps.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zNPCGroup.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zNPCLevelSpecific.cpp", sym="on"),
+            GameObject(MatchingExcept("INCREDIBLES"), "Engine/Game/zNPCMelee.cpp", sym="on"),
+            GameObject(MatchingExcept("INCREDIBLES"), "Engine/Game/zNPCMgr.cpp"),
+            GameObject(Matching, "Engine/Game/zNPCMove.cpp", sym="on"),
+            GameObject(MatchingExcept("INCREDIBLES"), "Engine/Game/zNPCNavigation.cpp"),
+            GameObject(MatchingExcept("INCREDIBLES"), "Engine/Game/zNPCNavigationMesh.cpp"),
+            GameObject(Matching, "Engine/Game/zNPCOneLiner.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zNPCPerception.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zNPCProjectileFrozen.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zNPCProjectileGrub.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zNPCProjectileGrubFX.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zNPCProjectileMetalSheet.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zNPCProjectileTrackingGrub.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zNPCSquad.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zNPCTypes.cpp", sym="on" if GAME == "RAT" else None),
+            GameObject(Matching, "Engine/Game/zOneLinerSystem.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zPad.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zParCmd.cpp"),
+            GameObject(Matching, "Engine/Game/zParEmitter.cpp"),
+            GameObject(Matching, "Engine/Game/zParSysSnowsplosion.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zParticleCustom.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zParticleFXCommon.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zParticleGenerator.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zParticleLocator.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zParticleSystemBurrowKickup.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zParticleSystemEarthDust.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zParticleSystemPop.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zParticleSystemPuffer.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zParticleSystemRain.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zParticleSystems.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zParticleSystemSnow.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zParticleSystemWaterfall.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zPendulum.cpp"),
+            GameObject(Matching, "Engine/Game/zPickup.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zPlatform.cpp"),
+            GameObject(Matching, "Engine/Game/zPlayer.cpp"),
+            GameObject(Matching, "Engine/Game/zPlayerAction.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zPlayerBase.cpp"),
+            GameObject(Matching, "Engine/Game/zPlayerConstrainer.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zPlayerContainer.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zPlayerInput.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zPlayerOneLinerData.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zPortal.cpp"),
+            GameObject(Matching, "Engine/Game/zProgressScript.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zReactiveAnimation.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zReference.cpp"),
+            GameObject(Matching, "Engine/Game/zRenderState.cpp"),
+            GameObject(Matching, "Engine/Game/zReticle.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zRocket.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zRubbleGenerator.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zSaveLoad.cpp"),
+            GameObject(Matching, "Engine/Game/zScene.cpp"),
+            GameObject(Matching, "Engine/Game/zScreenWarp.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zScript.cpp"),
+            GameObject(Matching, "Engine/Game/zShowerSystem.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zShrapnel.cpp"),
+            GameObject(Matching, "Engine/Game/zShrapnelEmitter.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zSlideCamera.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zSmashRing.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zSmoke.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zSparkEmitter.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zSplash.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zSpotlight.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zSurface.cpp"),
+            GameObject(Matching, "Engine/Game/zSymbol.cpp"),
+            GameObject(Matching, "Engine/Game/zTalkBox.cpp"),
+            GameObject(Matching, "Engine/Game/zTaskBox.cpp"),
+            GameObject(Matching, "Engine/Game/zTextBox.cpp"),
+            GameObject(Matching, "Engine/Game/zThrowableSystem.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zTimeHandler.cpp", sym="on"),
             GameObject(Matching, "Engine/Game/zTimer.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zToss.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zTrainCar.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zTransient.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zTransientModel.cpp", sym="on"),
-            GameObject(MatchingFor("ROTU"), "Engine/Game/zTurretSmoke.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUberLaser.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUI.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUIBox.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUIController.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustom.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomArtworkManager.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomCheatsManager.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomCheckpoints.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomConditionallyDisabled.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomControllerManager.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomControlOverlay.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomImageSlideshow.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomJoinScreenManager.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomLevelManager.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomMissionCompleteManager.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomMissionSelect.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomOptionsManager.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomPauseScreenManager.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomPowerEffect.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomSaveLoad.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomSceneImage.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomScrollers.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomSecretsScreenControl.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomSoundMode.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomStatic.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomStatsScreen.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomSysMessage.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomUpgrade.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomVolume.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUICustomWireframe.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUIImage.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUIIncredibles.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUIMgr.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUIModel.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUIText.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUIUserString.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zUIUVs.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zVar.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zVent.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zVentType.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zVolume.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zWater.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zWaterhose.cpp"),
-            GameObject(MatchingFor("RAT", "ROTU", "INCREDIBLES"), "Engine/Game/zWireFrameAsset.cpp", sym="on"),
-            GameObject(MatchingFor("RAT", "ROTU"), "Engine/Game/zZipLine.cpp"),
+            GameObject(Matching, "Engine/Game/zToss.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zTrainCar.cpp"),
+            GameObject(Matching, "Engine/Game/zTrainPath.cpp"),
+            GameObject(Matching, "Engine/Game/zTransient.cpp"),
+            GameObject(Matching, "Engine/Game/zTransientModel.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zTurretSmoke.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUberLaser.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUI.cpp"),
+            GameObject(Matching, "Engine/Game/zUIBox.cpp"),
+            GameObject(Matching, "Engine/Game/zUIController.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustom.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomArtworkManager.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomCheatsManager.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomCheckpoints.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomConditionallyDisabled.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomControllerManager.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomControlOverlay.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomImageSlideshow.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomJoinScreenManager.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomLevelManager.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomMissionCompleteManager.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomMissionSelect.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomOptionsManager.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomPauseScreenManager.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomPowerEffect.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomSaveLoad.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomSceneImage.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomScrollers.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomSecretsScreenControl.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomSoundMode.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomStatic.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomStatsScreen.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomSysMessage.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomUpgrade.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomVolume.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUICustomWireframe.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUIImage.cpp"),
+            GameObject(Matching, "Engine/Game/zUIIncredibles.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zUIMgr.cpp"),
+            GameObject(Matching, "Engine/Game/zUIModel.cpp"),
+            GameObject(Matching, "Engine/Game/zUIText.cpp"),
+            GameObject(Matching, "Engine/Game/zUIUserString.cpp"),
+            GameObject(Matching, "Engine/Game/zUIUVs.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zVar.cpp"),
+            GameObject(Matching, "Engine/Game/zVent.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zVentType.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zVolume.cpp"),
+            GameObject(Matching, "Engine/Game/zWater.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zWaterhose.cpp"),
+            GameObject(Matching, "Engine/Game/zWireFrameAsset.cpp", sym="on"),
+            GameObject(Matching, "Engine/Game/zZipLine.cpp"),
         ],
     },
     {
@@ -1580,7 +1812,8 @@ config.libs = [
         "gx",
         [
             Object(Matching, "dolphin/src/gx/GXInit.c"),
-            Object(MatchingFor("RAT/PROTO/RELEASE", "RAT/PROTO/MASTERDEBUG", "RAT/PROTO/MASTER"), "dolphin/src/gx/GXFifo.c"),
+            # RotU's unofficial DEBUG and RELEASE link Rat's object here, so ROTU is named too.
+            Object(MatchingExcept("RAT/PROTO/DEBUG", "ROTU"), "dolphin/src/gx/GXFifo.c"),
             Object(Matching, "dolphin/src/gx/GXAttr.c"),
             Object(Matching, "dolphin/src/gx/GXMisc.c"),
             Object(Matching, "dolphin/src/gx/GXGeometry.c"),
@@ -1949,6 +2182,116 @@ if GAME != "RAT":
     )
     config.warn_missing_config = False
 
+# The Crash Bandicoot / GOOL module (--crash). Its units have no original in any DOL, so they aren't in the splits:
+# crash_link_order adds them to the DOL's link after the game's own units, and they link from source. They're named
+# <game>/Engine/Game/crash/<unit> and tracked in their own progress category, apart from the decompiled game code.
+CRASH_UNITS = [
+    "cGfx.cpp",
+    "cGool.cpp",
+    "cGoolHost.cpp",
+    "cMath.cpp",
+    "cNS.cpp",
+    "cPlatformEE.cpp",
+    "cSolid.cpp",
+    "zGoolCollide.cpp",
+    "zGoolEnv.cpp",
+    "zGoolEventBridge.cpp",
+    "zGoolObject.cpp",
+    "zGoolRender.cpp",
+    "zGoolShadow.cpp",
+    "zGoolSweep.cpp",
+    "zModelView.cpp",
+    "zDebugView.cpp",
+    "zAnimConvert.cpp",
+    "zRwClump.cpp",
+    "zRwCompat.cpp",
+    "zCrashAssets.cpp",
+    "zCrashEnv.cpp",
+]
+
+
+def crash_unit_name(unit: str) -> str:
+    game_dir = "GAME" if GAME == "INCREDIBLES" else "Engine/Game"
+    return f"{game_root}/{game_dir}/crash/{unit}"
+
+
+if args.crash:
+    config.libs[0]["objects"].extend(
+        Object(Matching, crash_unit_name(unit), source=f"Engine/Game/crash/{unit}", progress_category="crash")
+        for unit in CRASH_UNITS
+    )
+
+# The all-games module (--allgames): units like the Crash ones, with no original, linked from source after the game's
+# own. Each is a path under src/Engine/Game; Rise of the Underminer's and The Incredibles' ported units join this list
+# as they're ported (docs/allgames.md).
+ALLGAMES_UNITS = [
+    "allgames/zAllGames.cpp",
+    "allgames/zAllGamesCrashPlayer.cpp",  # Crash as a player (PLC1, with --crash; empty without)
+    # Rise of the Underminer's NPCs (docs/allgames.md): the IN2 melee NPC and NPC combat Ratatouille doesn't build,
+    # each NPC, and what they use (boss brain, freeze effect, boss meter)
+    "zNPCMelee.cpp",
+    "zNPCCombat.cpp",
+    "in2/zNPCBlurFX.cpp",
+    "in2/zNPCBomber.cpp",
+    "in2/zNPCBossUnderminerDrill.cpp",
+    "in2/zNPCBossUnderminerUM.cpp",
+    "in2/zNPCChicken.cpp",
+    "in2/zNPCChickenFX.cpp",
+    "in2/zNPCDriller.cpp",
+    "in2/zNPCDrillMovementDust.cpp",
+    "in2/zNPCEnforcer.cpp",
+    "in2/zNPCFireball.cpp",
+    "in2/zNPCGroundShooter.cpp",
+    "in2/zNPCProjectileExplodingGrub.cpp",
+    "in2/zNPCRat.cpp",
+    "in2/zNPCRobotTank.cpp",
+    "in2/zNPCScientist.cpp",
+    "in2/zFXBossBrain.cpp",
+    "in2/zFXFreezeNPC.cpp",
+    "in2/zUICustomGenericHUD.cpp",
+    "zTurretSmoke.cpp",  # the robot tank's turret smoke
+    "in2/zFreezableObject.cpp",  # Rise of the Underminer's freezable objects (stage 3)
+    "allgames/zAllGamesInteractions.cpp",  # its lifts and ice bridges (stage 3)
+    # Rise of the Underminer's players (docs/allgames.md, stage 3): its player layer and Mr. Incredible, Frozone, their
+    # actions, the helper AI and the HUD meters, all generated into allgames/in2 (namespace in2)
+    "allgames/in2/zIN2CommonPlayer.cpp",
+    "allgames/in2/zIN2CommonPlayerActions.cpp",
+    "allgames/in2/zIN2FXFrozoneDodge.cpp",
+    "allgames/in2/zIN2FXFrozoneSkis.cpp",
+    "allgames/in2/zIN2FXScreenCrack.cpp",
+    "allgames/in2/zIN2FrozonePlayer.cpp",
+    "allgames/in2/zIN2FrozonePlayerActions.cpp",
+    "allgames/in2/zIN2HelperAI.cpp",
+    "allgames/in2/zIN2HudExperiencePointMeter.cpp",
+    "allgames/in2/zIN2HudHealthMeter.cpp",
+    "allgames/in2/zIN2HudSuperMoveVials.cpp",
+    "allgames/in2/zIN2MrIncrediblePlayer.cpp",
+    "allgames/in2/zIN2MrIncrediblePlayerActions.cpp",
+    "allgames/in2/zIN2Player.cpp",
+    "allgames/in2/zIN2PlayerAction.cpp",
+    "allgames/in2/zIN2UICustomHUD.cpp",  # its two-player HUD, which they and the pickups fill
+    "zCombatCombo.cpp",  # Mr. Incredible's combo counter
+]
+
+# Units the game builds from shared source but doesn't link (they're not in its splits), which the all-games units
+# use; the link adds each one its target version's splits leave out (Ratatouille's DEBUG also leaves out zFXPunchSnow.cpp)
+ALLGAMES_SHARED_UNITS = [
+    "Engine/Core/x/xLaserBolt.cpp",  # Rise of the Underminer's NPCs' laser bolts
+    "Engine/Game/zFXPunchSnow.cpp",  # Frozone's punches
+]
+
+
+def allgames_unit_name(unit: str) -> str:
+    # its own folder, so a unit another game builds under the same name (zNPCMelee.cpp) stays apart
+    return f"{game_root}/allgames/{unit}"
+
+
+if args.allgames:
+    config.libs[0]["objects"].extend(
+        Object(Matching, allgames_unit_name(unit), source=f"Engine/Game/{unit}", progress_category="allgames")
+        for unit in ALLGAMES_UNITS
+    )
+
 
 def split_units(version: str) -> List[str]:
     """A target version's units in link order (its splits.txt)."""
@@ -1960,9 +2303,10 @@ def unofficial_link_order(module_id: int, objects: List[str]) -> List[str]:
     """An unofficial build's DOL link (UNOFFICIAL's `libraries`), in this order:
     - the game's own units
     - the other version's game units its game's MASTER doesn't link (its debug-only units), when the tree builds them
-      for this game from shared source, each after its predecessor there
+      for this game from shared source, and UNOFFICIAL's `extra` units, each after its predecessor there
     - the other version's libraries, with the game's own library units the predicate leaves to the game's split and
-      the other one lacks, each after its predecessor"""
+      the other one lacks, each after its predecessor, and UNOFFICIAL's fifth field's library in the third
+      version's order"""
     if module_id != 0:
         return objects
     foreign = UNOFFICIAL[config.version][0]
@@ -1971,18 +2315,32 @@ def unofficial_link_order(module_id: int, objects: List[str]) -> List[str]:
     f_units = split_units(foreign)
     f_master = set(split_units(f"{f_game}/{f_version}/MASTER"))
     shared = {obj.name for obj in config.libs[0]["objects"] if f"Game/{f_root}" not in obj.options["source"]}
+    extra = UNOFFICIAL[config.version][3] if len(UNOFFICIAL[config.version]) > 3 else []
+    extra = {obj.name for obj in config.libs[0]["objects"] if obj.options["source"] in extra}
+    # Each of this game's units under the other game's unit name, which GameObject gives it there
+    names = {}
+    for obj in config.libs[0]["objects"]:
+        parts = obj.options["source"].split("/")
+        if parts[1] == "Game" and len(parts) == 4:
+            parts.pop(2)
+        names[f_root + "/".join(parts)] = obj.name
     order = [name for name in objects if name.startswith(f"{game_root}/")]
     at = 0
     for name in f_units:
         if not name.startswith(f_root):
             continue
-        mine = f"{game_root}/{name[len(f_root):]}"
+        mine = names.get(name)
         if mine in order:
             at = order.index(mine) + 1
-        elif mine in shared and name not in f_master:
+        elif mine in shared and (name not in f_master or mine in extra):
             order.insert(at, mine)
             at += 1
     libs = [name for name in f_units if not name.startswith(f_root)]
+    swap, prefixes = UNOFFICIAL[config.version][4] if len(UNOFFICIAL[config.version]) > 4 else (None, ())
+    for prefix in prefixes:
+        block = [i for i, name in enumerate(libs) if name.startswith(prefix)]
+        assert block == list(range(block[0], block[-1] + 1)), f"{prefix} isn't one run in {foreign}'s link order"
+        libs[block[0] : block[-1] + 1] = [name for name in split_units(swap) if name.startswith(prefix)]
     at = 0
     for name in objects:
         if name.startswith(f"{game_root}/"):
@@ -2017,12 +2375,52 @@ def link_order_callback(module_id: int, objects: List[str]) -> List[str]:
 # config.link_order_callback = link_order_callback
 
 
+def crash_link_order(base, names=None):
+    """Wraps a link order callback (or none) to add the Crash units (or the given unit names) to the DOL, after the
+    game's last unit."""
+
+    def callback(module_id: int, objects: List[str]) -> List[str]:
+        if base is not None:
+            objects = base(module_id, objects)
+        if module_id != 0:
+            return objects
+        units = names if names is not None else [crash_unit_name(unit) for unit in CRASH_UNITS]
+        objects = [name for name in objects if name not in units]
+        at = max((i + 1 for i, name in enumerate(objects) if name.startswith(f"{game_root}/")), default=len(objects))
+        return objects[:at] + units + objects[at:]
+
+    return callback
+
+
+if args.crash:
+    config.link_order_callback = crash_link_order(config.link_order_callback)
+def allgames_shared_names() -> List[str]:
+    linked = set(split_units(config.version))
+    names = []
+    for path in ALLGAMES_SHARED_UNITS:
+        name = GameObject(Matching, path).name
+        if name not in linked:
+            names.append(name)
+    return names
+
+
+if args.allgames:
+    config.link_order_callback = crash_link_order(
+        config.link_order_callback,
+        allgames_shared_names() + [allgames_unit_name(unit) for unit in ALLGAMES_UNITS],
+    )
+
+
 # Optional extra categories for progress tracking
 # Adjust as desired for your project
 config.progress_categories = [
     ProgressCategory("game", "Game Code"),
     ProgressCategory("sdk", "SDK Code"),
 ]
+if args.crash:
+    config.progress_categories.append(ProgressCategory("crash", "Crash/GOOL Module"))
+if args.allgames:
+    config.progress_categories.append(ProgressCategory("allgames", "All-Games Module"))
 config.progress_each_module = args.verbose
 # Optional extra arguments to `objdiff-cli report generate`
 config.progress_report_args = [

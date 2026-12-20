@@ -33,9 +33,7 @@ void zProgressScript_Init(xBase* b, xProgressScriptAsset* sasset)
     } else {
         s->link = NULL;
     }
-
     s->events = (xProgressScriptEventAsset*)(s->sasset + 1);
-
     s->numFlagWords = (sasset->eventCount >> 5) + 1;
     s->flags = (U32*)xMEMALLOC_L(s->numFlagWords * sizeof(U32), 0, eMemMgrTag_Event, sasset->id, 73);
 
@@ -51,7 +49,6 @@ void zProgressScript_Reset(zProgressScript* s)
 
     s->percent = 0.0f;
     s->current = 0;
-
     for (S32 i = 0; i < s->numFlagWords; i++) {
         s->flags[i] = 0;
     }
@@ -86,14 +83,14 @@ void zProgressScript_WalkForward(zProgressScript* s, F32 percent)
             if (event->paramWidget) {
                 paramWidget = zSceneFindObject(event->paramWidget);
                 if (!paramWidget) {
-                    paramWidget = (xBase*)xSTFindAsset(event->paramWidget, NULL);
+                    paramWidget = (xBase*)xSTFindAsset(event->paramWidget);
                 }
             }
 
             S32 index = s->current >> 5;
             S32 bit = 1 << (s->current & 0x1f);
             if (!(event->flags & 0x1) || !(bit & s->flags[index])) {
-                zEntEvent(s, 0, b, event->paramEvent, event->param, paramWidget, event->paramWidget, FE_NO);
+                zEntEvent(s, 0, b, event->paramEvent, event->param, paramWidget, event->paramWidget);
                 s->flags[index] |= bit;
             }
         }
@@ -118,14 +115,14 @@ void zProgressScript_WalkBack(zProgressScript* s, F32 percent)
             if (event->paramWidget) {
                 paramWidget = zSceneFindObject(event->paramWidget);
                 if (!paramWidget) {
-                    paramWidget = (xBase*)xSTFindAsset(event->paramWidget, NULL);
+                    paramWidget = (xBase*)xSTFindAsset(event->paramWidget);
                 }
             }
 
             S32 index = (s->current - 1) >> 5;
             S32 bit = 1 << ((s->current - 1) & 0x1f);
             if (!(event->flags & 0x1) || !(bit & s->flags[index])) {
-                zEntEvent(s, 0, b, event->paramEvent, event->param, paramWidget, event->paramWidget, FE_NO);
+                zEntEvent(s, 0, b, event->paramEvent, event->param, paramWidget, event->paramWidget);
                 s->flags[index] |= bit;
             }
         }
@@ -172,7 +169,9 @@ void zProgressScript_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*,
 
     switch (toEvent) {
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
     case eEventScriptReset:
         zProgressScript_Reset(s);
         break;

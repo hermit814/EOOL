@@ -48,7 +48,6 @@ void zHUDCompassController::UpdateAll(F32 dt)
     for (S32 j = 0; j < systemCount; j++) {
         systemArray[j]->Update(dt);
     }
-
     for (S32 i = 0; i < objectCount; i++) {
         objectArray[i]->Update(dt);
     }
@@ -61,7 +60,6 @@ void zHUDCompassController::RenderAll()
     for (S32 j = 0; j < systemCount; j++) {
         systemArray[j]->Render();
     }
-
     for (S32 i = 0; i < objectCount; i++) {
         objectArray[i]->Render();
     }
@@ -79,7 +77,6 @@ void zHUDCompassController::InsertInObjectArray(zHUDCompassObject* inObj, S32 id
     if (objectArray == NULL) {
         objectArray = (zHUDCompassObject**)xMEMALLOC_L(objectCount * sizeof(zHUDCompassObject*), 0, eMemMgrTag_UI, 0, 99);
     }
-
     xASSERT_L(101, idx < objectCount);
     objectArray[idx] = inObj;
 }
@@ -96,7 +93,6 @@ void zHUDCompassController::InsertInSystemArray(zHUDCompassSystem* inSys, S32 id
     if (systemArray == NULL) {
         systemArray = (zHUDCompassSystem**)xMEMALLOC_L(systemCount * sizeof(zHUDCompassSystem*), 0, eMemMgrTag_UI, 0, 116);
     }
-
     xASSERT_L(118, idx < systemCount);
     systemArray[idx] = inSys;
 }
@@ -182,10 +178,8 @@ void zHUDCompassSystem::Render()
     }
 
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(compassTexture));
-    xIM2DRenderQuad(
-        FB_XRES * (compassCenterX - 0.75f * compassRadius), FB_YRES * (compassCenterY - compassRadius),
-        FB_XRES * (compassCenterX + 0.75f * compassRadius), FB_YRES * (compassCenterY + compassRadius),
-        1.0f, 1.0f, (U8)systemOpacity, 255, 255, 255);
+    xIM2DRenderQuad(FB_XRES * (compassCenterX - 0.75f * compassRadius),
+                    FB_YRES * (compassCenterY - compassRadius), FB_XRES * (compassCenterX + 0.75f * compassRadius), FB_YRES * (compassCenterY + compassRadius), 1.0f, 1.0f, (U8)systemOpacity, 255, 255, 255);
 }
 
 zHUDCompassObject::zHUDCompassObject(zHUDCompassObjectAsset* theAsset)
@@ -339,10 +333,8 @@ void zHUDCompassObject::Render()
     }
 
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(objectTexture));
-    xIM2DRenderQuad(
-        screenSpace.x * FB_XRES, screenSpace.y * FB_YRES,
-        FB_XRES * (screenSpace.x + screenSpace.w), FB_YRES * (screenSpace.y + screenSpace.h),
-        1.0f, 1.0f, (U8)compassSystem->GetBeadOpacity(), r, g, b);
+    xIM2DRenderQuad(screenSpace.x * FB_XRES, screenSpace.y * FB_YRES,
+                    FB_XRES * (screenSpace.x + screenSpace.w), FB_YRES * (screenSpace.y + screenSpace.h), 1.0f, 1.0f, (U8)compassSystem->GetBeadOpacity(), r, g, b);
 }
 
 void zHUDCompassObject::Update(F32 dt)

@@ -8,6 +8,7 @@
 #include "zParEmitter.h"
 #include "zPlayerContainer.h"
 
+// GUESSED NAMES
 #define DEFINE_CINFX_PAR_UPD_L(name, emitname, line)                                                                                                \
     static void zCinFX_Par_##name##_Upd(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit)                                                          \
     {                                                                                                                                               \
@@ -46,7 +47,6 @@ static void NCIN_upd_test(const zCutsceneMgr* csnmgr, NCINEntry* fxrec, S32 kill
     if (killit) {
         fxrec->flg_stat |= NCIN_FXF_DONE;
     }
-
     if (fxrec->flg_stat & NCIN_FXF_START) {
         PosInput* pi = &fxrec->basic;
         iprintf("NCIN: %8.4f Animate -\n"
@@ -65,8 +65,8 @@ static void NCIN_upd_test(const zCutsceneMgr* csnmgr, NCINEntry* fxrec, S32 kill
 static void NCIN_anim_test(const zCutsceneMgr* csnmgr, NCINEntry* fxrec, RpAtomic* model, RwMatrix* animMat,
                            U32 animIndex, U32 dataIndex, U32& visflags)
 {
-    iprintf("NCIN: %8.4f Animate - 0x%08X 0x%08X 0x%08X 0x%08X %3d %3d 0x%08X\n", csnmgr->csn->Time, csnmgr, fxrec,
-            model, animMat, animIndex, dataIndex, visflags);
+    iprintf("NCIN: %8.4f Animate - 0x%08X 0x%08X 0x%08X 0x%08X %3d %3d 0x%08X\n", csnmgr->csn->Time,
+            csnmgr, fxrec, model, animMat, animIndex, dataIndex, visflags);
 }
 
 static void NCIN_rend_test(const zCutsceneMgr* csnmgr, NCINEntry* fxrec)

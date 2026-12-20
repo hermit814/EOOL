@@ -40,10 +40,16 @@ struct zFlameEmitter::asset_type : xDynAsset
     xVec3 scale;
     F32 heat_random;
     F32 damage;
+#if RAT || ROTU
     F32 damageBoxHeightRatio;
+#endif
     F32 knockback;
+#if !IN_JUL19
     U32 soundID;
+#endif
+#if RAT || ROTU
     U32 driverID;
+#endif
 
     static const char* type_name() { return "game_object:flame_emitter"; }
 };
@@ -79,8 +85,10 @@ void zFlameEmitter::load(const asset_type& a)
 
     flames_size = 0;
     flags = 0;
+#if RAT || ROTU
     sound_group = xSndMgrGetSoundGroup(asset->soundID);
     sound_playing = XSNDMGR_INVALID_SND_HANDLE;
+#endif
 
     debug_init();
 }
@@ -140,8 +148,10 @@ void zFlameEmitter::update(F32 dt)
 {
     oscil += xrmod(dt * (2.0f * M_PI * tweak::oscil_rate));
 
+#if RAT || ROTU
     if (props.driver)
         xMat4x3ToWorld(&mat.pos, &props.driver->frame->mat, &driverOffset);
+#endif
 }
 
 void zFlameEmitter::render()
@@ -223,13 +233,14 @@ void zFlameEmitter::refresh_mat()
 {
     xMat3x3Euler(&mat, &asset->dir);
     mat.pos = asset->loc;
-    mat.pos.AddScale(mat.up, 0.5f * asset->scale.y);
+    xVEC3ADDSCALETO(mat.pos, mat.up, 0.5f * asset->scale.y);
 }
 
 void zFlameEmitter::refresh_properties()
 {
     props.damage = asset->damage;
     props.knockback = asset->knockback;
+#if RAT || ROTU
     props.heat_magnify = 1.0f;
     props.height = asset->scale.y;
 
@@ -239,13 +250,20 @@ void zFlameEmitter::refresh_properties()
     box.upper *= 0.5f;
     box.upper.y -= (1.0f - asset->damageBoxHeightRatio) * asset->scale.y;
     xBoundFromOBB(props.damageBound, box, &mat);
+#elif !IN_JUL19
+    props.sound_group = xSndMgrGetSoundGroup(asset->soundID);
+#endif
 }
 
 void zFlameEmitter::setup()
 {
+#if !IN_JUL19
     flames = NULL;
+#endif
     flames_size = 0;
+#if !IN_JUL19
     flames_allocated = -1;
+#endif
     reset();
 }
 
@@ -263,24 +281,37 @@ void zFlameEmitter::create_flames(S32 flags)
     xASSERT_L(313, flames_size == 0);
 
     F32 radius, width;
+#if IN_JUL19
+    U32 ux, uz;
+#else
     S32 ux, uz;
+#endif
 
     if (asset->scale.x < asset->scale.z) {
         width = range_limit(asset->scale.x, 1.0f, 5.0f);
         radius = 0.5f * width;
         ux = 1;
+#if IN_JUL19
+        uz = (U32)(asset->scale.z / width);
+#else
         uz = (S32)(asset->scale.z / width);
+#endif
         if (uz < 1) uz = 1;
     } else {
         width = range_limit(asset->scale.z, 1.0f, 5.0f);
         radius = 0.5f * width;
+#if IN_JUL19
+        ux = (U32)(asset->scale.x / width);
+#else
         ux = (S32)(asset->scale.x / width);
+#endif
         uz = 1;
         if (ux < 1) ux = 1;
     }
 
     flames_size = ux * uz;
 
+#if !IN_JUL19
 #if DEBUG || RELEASE
     if (flames)
         RwFree(flames);
@@ -298,12 +329,20 @@ void zFlameEmitter::create_flames(S32 flags)
 
     if (flames_size <= 0)
         return;
+#endif
 
+#if RAT || ROTU
     zFire::spawn_data sd = { flags | 0x10c, { 0.0f, 0.0f, 0.0f }, mat.up, radius, 0.0f, 0.0f, 0.0f, &props };
+#elif IN_JUL19
+    zFire::spawn_data sd = { flags | 0xc, { 0.0f, 0.0f, 0.0f }, mat.up, radius, 0.0f, 0.0f, 0.0f, NULL, &props };
+#else
+    zFire::spawn_data sd = { flags | 0x10c, { 0.0f, 0.0f, 0.0f }, mat.up, radius, 0.0f, 0.0f, 0.0f, NULL, &props };
+#endif
     sd.flags |= 0x80;
 
     if (asset->flags & asset_type::FLAG_GROUND)
         sd.flags |= 0x1;
+#if RAT || ROTU
     if (~asset->flags & asset_type::FLAG_DRAW_GROUND)
         sd.flags |= 0x800;
     if (~asset->flags & asset_type::FLAG_DRAW_SHORT)
@@ -318,51 +357,73 @@ void zFlameEmitter::create_flames(S32 flags)
             xFAIL_MSG_L(393, "Could not find drivenBy object for flame emitter.");
         }
     }
-
+#endif
     const xVec3& center = asset->loc;
     xVec3 dx = { mat.right.x * width, mat.right.y * width, mat.right.z * width };
     xVec3 dz = { mat.at.x * width, mat.at.y * width, mat.at.z * width };
     F32 hx = 0.5f * (ux - 1), hz = 0.5f * (uz - 1);
     const F32 rr = width * tweak::rand_offset;
     xVec3 corner = { center.x - dx.x * hx - dz.x * hz, center.y - dx.y * hx - dz.y * hz, center.z - dx.z * hx - dz.z * hz };
+#if IN_JUL19
+    zFire::handle* temp_flames = (zFire::handle*)RwMalloc(flames_size * sizeof(zFire::handle), rwMEMHINTDUR_NADURATION);
+    zFire::handle* flame = temp_flames;
+#else
     zFire::handle* flame = flames;
     zFire::handle* const end_flame = flames + flames_allocated;
+#endif
 
     for (U32 ix = 0; ix < ux; ix++) {
         xVec3 v = corner;
         for (U32 iz = 0; iz < uz; iz++) {
             sd.loc = v;
-            sd.loc.AddScale(mat.right, rr * (xurand() - 0.5f));
-            sd.loc.AddScale(mat.at, rr * (xurand() - 0.5f));
+            xVEC3ADDSCALETO(sd.loc, mat.right, rr * (xurand() - 0.5f));
+            xVEC3ADDSCALETO(sd.loc, mat.at, rr * (xurand() - 0.5f));
             *flame = zFire::emit(sd);
             if (flame->valid()) {
                 flame++;
+#if !IN_JUL19
                 if (flame == end_flame)
                     goto done;
+#endif
             }
             v += dz;
         }
         corner += dx;
     }
-
+#if IN_JUL19
+    flames_size = flame - temp_flames;
+    if (flames_size) {
+        flames = (zFire::handle*)xMEMALLOC(flames_size * sizeof(zFire::handle), 0, eMemMgrTag_Flame, 0);
+        memcpy(flames, temp_flames, flames_size * sizeof(zFire::handle));
+    }
+    RwFree(temp_flames);
+#else
 done:
     flames_size = flame - flames;
+#endif
+#if RAT || ROTU
     start_flames_sound();
+#endif
 }
 
 void zFlameEmitter::destroy_flames()
 {
     if (!zFire::enabled()) return;
 
+#if RAT || ROTU
     if (flames) {
+#endif
         zFire::handle* flame = flames;
         zFire::handle* end_flame = flame + flames_size;
         for (; flame != end_flame; flame++)
             zFire::destroy(*flame);
+#if RAT || ROTU
     }
+#endif
     flames_size = 0;
+#if RAT || ROTU
     end_flames_sound();
-
+#endif
 #if DEBUG
     xTransient::space_tree.debug_validate();
 #endif
@@ -373,10 +434,13 @@ void zFlameEmitter::dump_flames()
     if (flags & FLAG_ON) {
         flags &= ~FLAG_ON;
         flames_size = 0;
+#if RAT || ROTU
         end_flames_sound();
+#endif
     }
 }
 
+#if RAT || ROTU
 void zFlameEmitter::start_flames_sound()
 {
     if (!(flags & FLAG_ON))
@@ -391,6 +455,7 @@ void zFlameEmitter::end_flames_sound()
             if (xSndMgrIsPlaying(sound_playing))
                 xSndMgrStop(sound_playing);
 }
+#endif
 
 void zFlameEmitter::cb_dispatch(xBase*, xBase* to, U32 event, const F32* argf, xBase*, U32)
 {
@@ -450,8 +515,10 @@ void zFlameEmitter::debug_render()
         box.upper *= 0.5f;
         xDrawOBB(&box, &mat);
 
+#if RAT || ROTU
         xDrawSetColor(0, 150, 255, 100);
         xDrawOBB(&props.damageBound.box.box, props.damageBound.mat);
+#endif
     }
 }
 
@@ -505,13 +572,11 @@ void zFlameEmitter::on_change_visible(const tweak_info& info)
     else
         f->hide();
 }
-
 void zFlameEmitter::on_move(const tweak_info& info)
 {
     zFlameEmitter* f = (zFlameEmitter*)info.context;
     // BUG: casts the asset pointer itself, not the asset
     asset_type& a = (asset_type&)f->asset;
-
     a.dir.x = xrmod(a.dir.x);
     a.dir.y = xrmod(a.dir.y + M_PI) - M_PI;
     a.dir.z = xrmod(a.dir.z);
@@ -519,19 +584,16 @@ void zFlameEmitter::on_move(const tweak_info& info)
     f->destroy_flames();
     f->create_flames(0);
 }
-
 void zFlameEmitter::tweak_rtod(const tweak_info&, void* value)
 {
     F32& f = *(F32*)value;
     f = RAD2DEG(f);
 }
-
 void zFlameEmitter::tweak_dtor(const tweak_info&, void* value)
 {
     F32& f = *(F32*)value;
     f = DEG2RAD(f);
 }
-
 void zFlameEmitter::update_heat_stats()
 {
     char* s = debug->flame_heat;
@@ -549,13 +611,11 @@ void zFlameEmitter::update_heat_stats()
         s += 4;
     }
 }
-
 void zFlameEmitter::on_update_flame_heat(const tweak_info& info)
 {
     zFlameEmitter* f = (zFlameEmitter*)info.context;
     f->update_heat_stats();
 }
-
 void zFlameEmitter::on_refresh_props(const tweak_info& info)
 {
     zFlameEmitter* f = (zFlameEmitter*)info.context;

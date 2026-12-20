@@ -12,23 +12,33 @@
 
 #include <string.h>
 
+#if CRASH_SUPPORT
+#include "crash/zModelView.h"
+#endif
+
 xPad mPad[k_XPAD_MAX];
+xPad* gDebugPad;
+xPad* gPlayerPad;
 
 S32 xPadInit()
 {
     memset(mPad, 0, sizeof(mPad));
-
+#if RAT || ROTU
     for (S32 i = 0; i < k_XPAD_MAX; i++) {
         mPad[i].port = i;
         mPad[i].flags |= 0x3;
     }
 
     xTRCInit();
+#endif
 
     if (!iPadInit()) {
         return 0;
     }
 
+#if IN_JUL19
+    gPlayerPad = &mPad[0];
+#endif
     return 1;
 }
 
@@ -45,7 +55,21 @@ DECOMP_FORCEACTIVE(iDebugBreak)
 xPad* xPadEnable(S32 idx)
 {
     xPad* p = &mPad[idx];
+#if RAT || ROTU
     return iPadEnable(p, idx);
+#else
+    if (p->state != ePad_Disabled) {
+        return p;
+    }
+
+    if (idx != 0) {
+        return p;
+    }
+
+    p = iPadEnable(p, idx);
+    xPadRumbleEnable(idx, TRUE);
+    return p;
+#endif
 }
 
 void xPadRumbleEnable(S32 idx, S32 enable)
@@ -55,7 +79,6 @@ void xPadRumbleEnable(S32 idx, S32 enable)
     if (p->state != ePad_Enabled) {
         enable = FALSE;
     }
-
     if (enable) {
         if (p->flags & 0x4)
             p->flags |= 0x8;
@@ -85,6 +108,12 @@ S32 xPadUpdate(S32 idx, F32 time_passed)
 
     xASSERT_L(206, idx >= 0 && idx < k_XPAD_MAX);
 
+#if !RAT && !ROTU
+    if (idx != 0) {
+        return 0;
+    }
+#endif
+
     if (zScene_ScreenAdjustMode()) {
         xPadAnalogIsDigital(idx, FALSE);
     }
@@ -99,7 +128,6 @@ S32 xPadUpdate(S32 idx, F32 time_passed)
     }
 
     xPad* p = &mPad[idx];
-
     if (!iPadUpdate(p, &new_on)) {
         p->pressed = 0;
         p->released = 0;
@@ -131,6 +159,30 @@ S32 xPadUpdate(S32 idx, F32 time_passed)
                 }
             }
         }
+#if IN_JUL19
+        if (p->flags & 0x2) {
+            if (p->analog2.x > -50 && p->analog2.x < 50 && p->analog2.y > -50 && p->analog2.y < 50) {
+                p->ar2d_timer = 0.0f;
+            } else {
+                p->ar2d_timer -= time_passed;
+                if (p->ar2d_timer <= 0.0f) {
+                    p->ar2d_timer = 0.35f;
+                    if (p->analog2.x >= 50) {
+                        new_on |= k_XPAD_RIGHT;
+                    }
+                    else if (p->analog2.x <= -50) {
+                        new_on |= k_XPAD_LEFT;
+                    }
+                    if (p->analog2.y >= 50) {
+                        new_on |= k_XPAD_DOWN;
+                    }
+                    else if (p->analog2.y <= -50) {
+                        new_on |= k_XPAD_UP;
+                    }
+                }
+            }
+        }
+#endif
     }
 
 #if DEBUG || RELEASE
@@ -187,6 +239,10 @@ void xPadUpdateAllPads(F32 time_passed)
 
     for (S32 j = 0; j < k_XPAD_MAX; j++)
         xPadUpdate(j, time_passed);
+
+#if CRASH_SUPPORT
+    zModelView_PadUpdate(time_passed); // the built-in model viewer (it may take a controller)
+#endif
 }
 
 void SubMapAll(S32* neuon, xPad* xp)
@@ -251,8 +307,13 @@ void xPadKill()
 
 void xPadAnalogIsDigital(S32 idx, S32 enable)
 {
-    xPad* pad = &mPad[idx];
+#if !RAT && !ROTU
+    if (idx != 0) {
+        return;
+    }
+#endif
 
+    xPad* pad = &mPad[idx];
     if (enable)
         pad->flags |= 0x10;
     else
@@ -260,10 +321,8 @@ void xPadAnalogIsDigital(S32 idx, S32 enable)
 
     if (pad->al2d_timer >= 0.35f)
         pad->al2d_timer = 0.35f;
-
     if (pad->ar2d_timer >= 0.35f)
         pad->ar2d_timer = 0.35f;
-
     if (pad->d_timer >= 0.35f)
         pad->d_timer = 0.35f;
 }

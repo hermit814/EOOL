@@ -40,6 +40,7 @@ struct DynNPCInfo
     U32 hash_npcAssetType;
 };
 
+// GUESSED NAME
 #define _NPC_VALIDATOR(line, name, namestr, T)                                                    \
 static S32 Valid##name(const xDynAsset* dynAsset, U32 dynAssetSize)                               \
 {                                                                                                 \
@@ -49,6 +50,7 @@ static S32 Valid##name(const xDynAsset* dynAsset, U32 dynAssetSize)             
     return dynAsset->version == T::VERSION;                                                       \
 }
 
+// GUESSED NAMES
 #define NPC_VALIDATOR(name, T) _NPC_VALIDATOR(__LINE__, name, #name, T)
 #define NPC_VALIDATOR_L(line, name, T) _NPC_VALIDATOR(line, name, #name, T)
 
@@ -68,6 +70,34 @@ NPC_VALIDATOR(Scientist, zNPCAssetScientist)
 NPC_VALIDATOR(BossUnderminerDrill, zNPCAssetBossUnderminerDrill)
 NPC_VALIDATOR(BossUnderminerUM, zNPCAssetBossUnderminerUM)
 #endif
+#if RAT && ALLGAMES_SUPPORT
+// ADDED (evilengine, --allgames): Rise of the Underminer's NPCs (placed here, after its own validators, so its build's
+// lines don't move; the lines given are the ones they have in its build)
+#include "zNPCAssetBomber.h"
+#include "zNPCAssetBossUnderminerDrill.h"
+#include "zNPCAssetBossUnderminerUM.h"
+#include "zNPCAssetChicken.h"
+#include "zNPCAssetDriller.h"
+#include "zNPCAssetEnforcer.h"
+#include "zNPCAssetGroundShooter.h"
+#include "zNPCAssetMelee.h"
+#include "zNPCAssetRat.h"
+#include "zNPCAssetRobotTank.h"
+#include "zNPCAssetScientist.h"
+#include "allgames/zAllGames.h"
+NPC_VALIDATOR_L(59, Chicken, zNPCAssetChicken)
+NPC_VALIDATOR_L(60, Rat, zNPCAssetRat)
+NPC_VALIDATOR_L(61, Humanoid, zNPCAssetMelee)
+NPC_VALIDATOR_L(62, Driller, zNPCAssetDriller)
+NPC_VALIDATOR_L(63, Enforcer, zNPCAssetEnforcer)
+NPC_VALIDATOR_L(64, Shooter, zNPCAssetGroundShooter)
+NPC_VALIDATOR_L(65, RobotTank, zNPCAssetRobotTank)
+NPC_VALIDATOR_L(66, Bomber, zNPCAssetBomber)
+NPC_VALIDATOR_L(67, Scientist, zNPCAssetScientist)
+NPC_VALIDATOR_L(68, BossUnderminerDrill, zNPCAssetBossUnderminerDrill)
+NPC_VALIDATOR_L(69, BossUnderminerUM, zNPCAssetBossUnderminerUM)
+#endif
+#line 73
 
 static S32 ValidTest(const xDynAsset* dynAsset, U32); // UNUSED
 static S32 ValidTurret(const xDynAsset*, U32); // UNUSED
@@ -79,7 +109,9 @@ static DynNPCInfo g_DynNPCInfo[] = {
 #if RAT
     { NPC_TYPE_THIEF, "Enemy:IN2:Thief", ValidThief, MakeNPCGeneric, 0 },
     { NPC_TYPE_CHEF, "Enemy:IN2:Chef", ValidChef, MakeNPCGeneric, 0 },
-#else
+#endif
+#if !RAT || ALLGAMES_SUPPORT
+#line 85
     { NPC_TYPE_HUMANOID, "Enemy:IN2:Humanoid", ValidHumanoid, MakeNPCGeneric, 0 },
     { NPC_TYPE_RAT, "Enemy:IN2:Rat", ValidRat, MakeNPCGeneric, 0 },
     { NPC_TYPE_CHICKEN, "Enemy:IN2:Chicken", ValidChicken, MakeNPCGeneric, 0 },
@@ -92,6 +124,7 @@ static DynNPCInfo g_DynNPCInfo[] = {
     { NPC_TYPE_BOSSUNDERMINERDRILL, "Enemy:IN2:BossUnderminerDrill", ValidBossUnderminerDrill, MakeNPCGeneric, 0 },
     { NPC_TYPE_BOSSUNDERMINERUM, "Enemy:IN2:BossUnderminerUM", ValidBossUnderminerUM, MakeNPCGeneric, 0 },
 #endif
+#line 97
     { NPC_TYPE_UNKNOWN, NULL, NULL, NULL, 0 },
 };
 
@@ -143,11 +176,15 @@ S32 zNPCAsset_CountNPCs(S32* typeCount)
             DynNPCInfo* npcinf = npcinf_next++;
             if (npcinf->hash_npcAssetType != dynAsset->type)
                 continue;
-
             if (typeCount) {
                 typeCount[npcinf->npcType]++;
             }
+#if ALLGAMES_SUPPORT
+            zAllGames_Trace("allgames: counted %s 0x%08X as type %d\n", npcinf->nam_npcAssetType, dynAsset->id,
+                            npcinf->npcType); // ADDED (evilengine, --allgames)
+#endif
 
+#line 151
             isOurs = TRUE;
             break;
         }
@@ -226,6 +263,5 @@ bool zNPCAsset_IsNPC(const xDynAsset& asset)
             }
         }
     }
-
     return false;
 }

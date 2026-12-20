@@ -12,10 +12,10 @@ extern S32 xent_nqcrejects;
 #endif
 
 #if RAT
-#define NUM_SEPERATION_AXES 13
+#define NUM_SEPERATION_AXES 13 // GUESSED NAME
 #endif
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xBoundMakeSphere(xBound& b, const xVec3& center, F32 radius)
 {
     b.type = k_XBOUNDTYPE_SPHERE;
@@ -33,7 +33,6 @@ void xBoundUpdate(xBound* b)
         xBoxCenter(&b->box.center, &b->box.box);
         xMat4x3ToWorld(&b->box.center, b->mat, &b->box.center);
     }
-
     if (b->type != k_XBOUNDTYPE_NONE) {
         xQuickCullForBound(&b->qcd, b);
 #if DEBUG
@@ -77,9 +76,13 @@ void xBoundGetCylinder(xCylinder& o, const xBound& bound)
         o.r = bound.sph.r;
         break;
     case k_XBOUNDTYPE_BOX: {
-        xVec3 diff;
         o.center = bound.box.center;
+#if RAT || ROTU
+        xVec3 diff;
         diff.Sub(bound.box.box.upper, bound.box.center);
+#else
+        xVec3 diff = bound.box.box.upper - bound.box.center;
+#endif
         o.h = diff.y;
         diff.y = 0.0f;
         o.r = diff.length();
@@ -87,7 +90,11 @@ void xBoundGetCylinder(xCylinder& o, const xBound& bound)
     }
     case k_XBOUNDTYPE_OBB: {
         const xMat4x3& mat = *bound.mat;
+#if RAT || ROTU
         xVec3 v; v.ScaleDiff(bound.box.box.upper, bound.box.box.lower, 0.5f);
+#else
+        xVec3 v = (bound.box.box.upper - bound.box.box.lower) * 0.5f;
+#endif
         F32 r2 = v.x * v.x * mat.right.length2() + v.z * v.z * mat.at.length2();
         o.r = xsqrt(r2);
         o.center = mat.pos;
@@ -110,11 +117,19 @@ void xBoundGetSphere(xSphere& o, const xBound& bound)
         break;
     case k_XBOUNDTYPE_BOX:
         o.center = bound.box.center;
+#if RAT || ROTU
         o.r = bound.box.box.upper.Distance(bound.box.center);
+#else
+        o.r = (bound.box.box.upper - bound.box.center).length();
+#endif
         break;
     case k_XBOUNDTYPE_OBB: {
         const xMat4x3& mat = *bound.mat;
+#if RAT || ROTU
         xVec3 v; v.ScaleDiff(bound.box.box.upper, bound.box.box.lower, 0.5f);
+#else
+        xVec3 v = (bound.box.box.upper - bound.box.box.lower) * 0.5f;
+#endif
         F32 r2 = v.x * v.x * mat.right.length2() + v.y * v.y * mat.up.length2() + v.z * v.z * mat.at.length2();
         o.r = xsqrt(r2);
         o.center = bound.box.center;
@@ -126,7 +141,7 @@ void xBoundGetSphere(xSphere& o, const xBound& bound)
 }
 
 #if RAT
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xBoundGetSphere2(xSphere& o, const xBound& bound)
 {
     switch (bound.type) {
@@ -247,16 +262,13 @@ static void xBoundOBBIsectRay(const xBox* b, const xMat4x3* m, const xRay3* r, x
     xVec3NormalizeMacro(&mnormal.up, &m->up, &scale.y);
     xVec3NormalizeMacro(&mnormal.at, &m->at, &scale.z);
     mnormal.pos = m->pos;
-
     sbox.upper.x = b->upper.x * scale.x, sbox.upper.y = b->upper.y * scale.y, sbox.upper.z = b->upper.z * scale.z;
     sbox.lower.x = b->lower.x * scale.x, sbox.lower.y = b->lower.y * scale.y, sbox.lower.z = b->lower.z * scale.z;
-
     xMat4x3ToLocal(&xfr.origin, &mnormal, &r->origin);
     xMat3x3Tolocal(&xfr.dir, &mnormal, &r->dir);
     xfr.min_t = r->min_t;
     xfr.max_t = r->max_t;
     xfr.flags = r->flags;
-
     iBoxIsectRay(&sbox, &xfr, isect);
 }
 
@@ -268,6 +280,7 @@ void xRayHitsBound(const xRay3* r, const xBound* b, xCollis* c)
 
     xIsect isect = { 0 };
 
+#if RAT || ROTU
     switch (b->type) {
     case k_XBOUNDTYPE_SPHERE:
         iSphereIsectRay(&b->sph, r, &isect);
@@ -283,12 +296,23 @@ void xRayHitsBound(const xRay3* r, const xBound* b, xCollis* c)
     default:
         DBprintf(DBML_DBG, "xRayHitsBound: unsupported bound type %d\n", b->type);
     }
+#else
+    if (b->type == k_XBOUNDTYPE_SPHERE) {
+        iSphereIsectRay(&b->sph, r, &isect);
+    } else if (b->type == k_XBOUNDTYPE_OBB) {
+        xBoundOBBIsectRay(&b->box.box, b->mat, r, &isect);
+    } else if (b->type == k_XBOUNDTYPE_BOX) {
+        iBoxIsectRay(&b->box.box, r, &isect);
+    }
+#endif
 
     if (isect.penned <= 0.0f) {
         c->flags |= k_HIT_IT;
+#if RAT || ROTU
         if (isect.contained <= 0.0f) {
             c->flags |= 0x10;
         }
+#endif
         c->dist = isect.dist;
     } else {
         c->flags &= ~k_HIT_IT;
@@ -309,11 +333,12 @@ void xSphereHitsBound(const xSphere* o, const xBound* b, xCollis* c)
         xSphereHitsBox(o, &b->box.box, c);
         break;
     default:
-        DBprintf(DBML_DBG, "xBoundHitsBound: unsupported collision type - sphere bound vs %d\n", b->type);
+        DBprintf(DBML_DBG, "xBoundHitsBound: unsupported collision type - sphere bound vs %d\n",
+                 b->type);
     }
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xSphereHitsBound(const xSphere* o, const xQCData* q, const xBound* b, xCollis* c)
 {
     xASSERT(q != 0);
@@ -326,7 +351,6 @@ void xSphereHitsBound(const xSphere* o, const xQCData* q, const xBound* b, xColl
         c->flags &= ~k_HIT_IT;
     }
 }
-
 void xVecHitsBound(const xVec3* v, const xBound* b, xCollis* c)
 {
     xASSERT_L(500, v);
@@ -402,9 +426,44 @@ bool xBoundHitsBound(const xBound& a, const xBound& b)
     case k_XBOUNDTYPE_OBB | (k_XBOUNDTYPE_BOX << k_XBOUNDTYPE_SHIFT):
         return xOBBHitsOBB(a.box.box, *a.mat, b.box.box, g_I3);
     default:
-        DBprintf(DBML_DBG, "xBoundHitsBound: unsupported collision type - bound %d vs bound %d\n", a.type, b.type);
+        DBprintf(DBML_DBG, "xBoundHitsBound: unsupported collision type - bound %d vs bound %d\n",
+                 a.type, b.type);
         return false;
     }
+}
+
+bool xRayHitsBound(const xRay3& r, const xBound& b)
+{
+    xIsect isect;
+    isect.penned = HUGE;
+
+    switch (b.type) {
+    case k_XBOUNDTYPE_SPHERE:
+        iSphereIsectRay(&b.sph, &r, &isect);
+        break;
+    case k_XBOUNDTYPE_BOX:
+#if IN_JUL19
+        // BUG: OBB test, not box test
+        xBoundOBBIsectRay(&b.box.box, b.mat, &r, &isect);
+#else
+        iBoxIsectRay(&b.box.box, &r, &isect);
+#endif
+        break;
+    case k_XBOUNDTYPE_OBB:
+#if IN_JUL19
+        // BUG: box test, not OBB test
+        iBoxIsectRay(&b.box.box, &r, &isect);
+#else
+        xBoundOBBIsectRay(&b.box.box, b.mat, &r, &isect);
+#endif
+        break;
+    case k_XBOUNDTYPE_CYLINDER:
+        break;
+    default:
+        DBprintf(DBML_DBG, "xRayHitsBound: unsupported bound type %d\n", b.type);
+    }
+
+    return isect.penned <= 0.0f;
 }
 
 bool xSphereHitsBound(const xVec3& c, F32 r, const xBound& b)
@@ -417,12 +476,13 @@ bool xSphereHitsBound(const xVec3& c, F32 r, const xBound& b)
     case k_XBOUNDTYPE_OBB:
         return xSphereHitsOBB(c, r, b.box.box, *b.mat);
     default:
-        DBprintf(DBML_DBG, "xSphereHitsBound: unsupported collision type - sphere bound vs %d\n", b.type);
+        DBprintf(DBML_DBG, "xSphereHitsBound: unsupported collision type - sphere bound vs %d\n",
+                 b.type);
         return false;
     }
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 bool xVecHitsBound(const xVec3& v, const xBound& b)
 {
     switch (b.type) {
@@ -451,7 +511,6 @@ bool xOBBHitsBound(const xBox& box, const xMat4x3& mat, const xBound& b)
         return false;
     }
 }
-
 void xBoundGetCenter(const xBound* b, xVec3* center)
 {
     switch (b->type) {
@@ -503,7 +562,6 @@ bool xOBBHitsTriangle(const xBox& box, const xMat4x3& mat, const xVec3* vertices
 
     for (S32 i = 0; i < NUM_SEPERATION_AXES; i++) {
         xVec3& s = seperationAxes[i];
-
         F32 boxDist = dist.x * xabs(mat.right.dot(s)) + dist.y * xabs(mat.up.dot(s)) + dist.z * xabs(mat.at.dot(s));
         F32 centerDotS = center.dot(s);
         F32 minBoxPos = centerDotS - boxDist;
@@ -519,7 +577,6 @@ bool xOBBHitsTriangle(const xBox& box, const xMat4x3& mat, const xVec3* vertices
             return false;
         }
     }
-
     return true;
 }
 #endif

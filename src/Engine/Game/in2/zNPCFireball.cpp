@@ -6,7 +6,6 @@
 #include "xDecal.h"
 #include "xEnt.h"
 #include "xGlobals.h"
-#include "xMath3.h"
 #include "xModel.h"
 #include "xScene.h"
 #include "xstransvc.h"
@@ -28,18 +27,20 @@
 
 #include <string.h>
 
-#define MAX_FIREBALLS 40
+#define MAX_FIREBALLS 40 // GUESSED NAME
 
 namespace {
 
-enum DecalType
+enum DecalType // GUESSED NAME
 {
     DECAL_TYPE_NONE,
+    // GUESSED NAMES
     DECAL_TYPE_DAMAGEABLE,
     DECAL_TYPE_ENV,
     DECAL_TYPE_ENT
 };
 
+// GUESSED NAMES
 struct FireballParams
 {
     U32 modelID;
@@ -104,7 +105,7 @@ void RayCast(xCollis& coll, const xEnt* ignore, const xVec3& origin, const xVec3
         playerColl.mptr = NULL;
 
         for (S32 i = 0; i < CURPLAYERS.size(); i++) {
-            const xSphere* spheres[5];
+            const xSphere* spheres[zPlayer::MAX_EXTRA_SPHERES];
             S32 count = CURPLAYERS[i]->GetCollisionSpheres(spheres);
             for (S32 j = 0; j < count; j++) {
                 xBound bound;
@@ -152,6 +153,7 @@ public:
     void PostRender2d() const {}
 
 private:
+    // GUESSED NAMES
     bool strong;
     xVec3 dir;
     xModelInstance* model;
@@ -168,7 +170,7 @@ void zNPCFireball::SceneSetup()
 {
     for (S32 i = 0; i < ARRAY_LENGTH(fireballParams); i++) {
         fireballParams[i].model = xModelFindAtomic(fireballParams[i].modelID);
-        fireballParams[i].texture = (RwTexture*)xSTFindAsset(fireballParams[i].textureID, NULL);
+        fireballParams[i].texture = (RwTexture*)xSTFindAsset(fireballParams[i].textureID);
     }
 
     decalResponseCurve.reset(sizeof(xDecal::animix) / sizeof(F32), decalCurve, ARRAY_LENGTH(decalCurve));

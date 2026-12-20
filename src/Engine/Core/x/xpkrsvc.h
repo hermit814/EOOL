@@ -87,13 +87,14 @@ struct PKRReadFuncs
 };
 
 // st_PACKER_ATOC_NODE::infoflag
+// GUESSED NAMES
 #define PKR_INFO_SOURCE_FILE 0x1
 #define PKR_INFO_SOURCE_VIRTUAL 0x2
 #define PKR_INFO_READ_TRANSFORM 0x4
 #define PKR_INFO_WRITE_TRANSFORM 0x8
 
 // st_PACKER_ATOC_NODE::loadflag
-#define PKR_LDASS_ACTIVE 0x10000
+#define PKR_LDASS_ACTIVE 0x10000 // GUESSED NAME
 #define PKR_LDASS_READY 0x80000
 #define PKR_LDASS_ISDUP 0x100000
 #define PKR_LDASS_ISNIL 0x200000
@@ -179,8 +180,16 @@ inline en_pkrfindmyass PKRFindMyAsset(st_PACKER_READ_DATA*, PKRAssetTOCInfo*, co
 PKRAssetType* PKR_type2typeref(U32 type, PKRAssetType* typelist);
 void PKR_alloc_chkidx();
 
+#if RAT || ROTU
 void* PKR_getmem(U32 id, S32 amount, U32 aid, S32 align, U32 memtag);
 void* PKR_getmem(U32 id, S32 amount, U32 aid, S32 align, U32 memtag, S32 isTemp, char** memtru);
+#define PKR_getmem_ex(id, amount, aid, align, memtag, isTemp, memtru) PKR_getmem(id, amount, aid, align, memtag, isTemp, memtru) // ALIAS (evilengine)
+#else
+void* PKR_getmem(U32 id, S32 amount, U32 aid, S32 align);
+void* PKR_getmem(U32 id, S32 amount, U32 aid, S32 align, S32 isTemp, char** memtru);
+#define PKR_getmem(id, amount, aid, align, memtag) PKR_getmem(id, amount, aid, align) // ALIAS (evilengine)
+#define PKR_getmem_ex(id, amount, aid, align, memtag, isTemp, memtru) (PKR_getmem)(id, amount, aid, align, isTemp, memtru) // ALIAS (evilengine)
+#endif
 void PKR_relmem(U32 id, S32 blksize, void* memptr, U32 aid, S32 isTemp);
 
 struct st_PACKER_LTOC_NODE;

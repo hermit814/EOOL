@@ -35,12 +35,10 @@ struct zEntAnimData
     {
         anim = ptr;
     }
-
     void ClearAnim()
     {
         anim = NULL;
     }
-
     void ClearTime()
     {
         animTime = 0.0f;
@@ -60,6 +58,11 @@ void zEntEventAll(U32 toEvent); // UNUSED
 void zEntEventAllOfType(U32 toEvent, U32 type);
 xModelInstance* zEntRecurseModelInfo(void* info, xEnt* ent);
 void zEntParseModelInfo(xEnt* ent, U32 assetID);
+#if ALLGAMES_SUPPORT && CRASH_SUPPORT
+// ADDED (evilengine, --allgames --crash): while set, an entity whose model isn't found gets this one instead
+extern RpAtomic* gZEntFallbackModel;
+#endif
+#line 61
 void zEntAnimEventCore(xModelInstance* model, xAnimTable* atbl, U32 animEvent, const F32* animParam, xEnt*);
 void zEntAnimEvent(zEnt* ent, U32 animEvent, const F32* animParam);
 xAnimTable* xEnt_AnimTable_AutoEventSmall(); // UNUSED
@@ -74,8 +77,8 @@ F32 zParamGetFloat(xModelAssetParam* param, U32 size, const char* tok, F32 def);
 F32 zParamGetFloat(xModelAssetParam* param, U32 size, char* tok, F32 def);
 S32 zParamGetFloatList(xModelAssetParam* param, U32 size, const char* tok, S32 count, F32* def, F32* result); // UNUSED
 S32 zParamGetFloatList(xModelAssetParam* param, U32 size, char* tok, S32 count, F32* def, F32* result); // UNUSED
-S32 zParamGetVector(xModelAssetParam* param, U32 size, const char* tok, xVec3 def, xVec3* result); // UNUSED
-S32 zParamGetVector(xModelAssetParam* param, U32 size, char* tok, xVec3 def, xVec3* result); // UNUSED
+S32 zParamGetVector(xModelAssetParam* param, U32 size, const char* tok, xVec3 def, xVec3* result);
+S32 zParamGetVector(xModelAssetParam* param, U32 size, char* tok, xVec3 def, xVec3* result);
 void zEntGetShadowParams(xEnt* ent, xVec3* center, xVec3* radius, F32* strength, xEntShadow::radius_enum rtype);
 void zEntGetShadowParams(xEnt* ent, xVec3* center, F32* radius, F32* strength, xEntShadow::radius_enum rtype);
 void zEntSetOrientation(const xMat4x3& mat, RwMatrix* modelmat, bool use_world_up);
@@ -86,3 +89,4 @@ void zEventDebugModeCB();
 #endif
 
 #endif
+#line 87

@@ -14,7 +14,7 @@ F32 xVec3Normalize(xVec3* o, const xVec3* v)
     return len;
 }
 
-// UNUSED: needed to match (code from TSSM GC, BFBB GC)
+// UNUSED (code from TSSM GC, BFBB GC)
 F32 xVec3NormalizeFast(xVec3* o, const xVec3* v)
 {
     F32 len;
@@ -31,6 +31,13 @@ void xVec3Copy(register xVec3* o, register const xVec3* v)
         psq_st vxy, 0(o), 0, 0
         psq_st vz, 8(o), 1, 0
     }
+}
+
+asm F32 xVec3Dot(register F32 ax, register F32 ay, register F32 az, register F32 bx, register F32 by, register F32 bz)
+{
+    fmuls f1, ax, bx
+    fmadds f1, ay, by, f1
+    fmadds f1, az, bz, f1
 }
 
 asm F32 xVec3Dot(register const xVec3* vec1, register const xVec3* vec2)

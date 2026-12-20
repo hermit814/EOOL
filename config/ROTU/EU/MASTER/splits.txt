@@ -763,7 +763,7 @@ in2/Engine/Game/zBulletTime.cpp:
 in2/Engine/Game/zCam.cpp:
 	.text       start:0x8008F37C end:0x80090840
 	.rodata     start:0x802CD650 end:0x802CD660
-	.bss        start:0x8038A6C0 end:0x8038A878 align:16
+	.bss        start:0x8038A6C0 end:0x8038A878
 	.sdata      start:0x803E9EF0 end:0x803E9F00
 	.sbss       start:0x803ED4B0 end:0x803ED4D0
 	.sdata2     start:0x803F14C0 end:0x803F14E8
@@ -1762,7 +1762,7 @@ in2/Engine/Game/zPickup.cpp:
 	.text       start:0x801325CC end:0x801325CC
 	.rodata     start:0x802D3748 end:0x802D3778
 	.bss        start:0x803B0330 end:0x803B03C8
-	.sdata      start:0x803EAD90 end:0x803EADC0
+	.sdata      start:0x803EAD90 end:0x803EADC0 align:16
 	.sbss       start:0x803EE760 end:0x803EE7E8
 	.sdata2     start:0x803F2EC0 end:0x803F2F40
 	.sbss2      start:0x803F7128 end:0x803F7130

@@ -22,8 +22,10 @@ struct ztextbox : xBase
 
         U32 text;
         basic_rect<F32> bounds;
+#if RAT || ROTU
         bool yAsBottom;
         bool autoCenterOnScreen;
+#endif
         U32 font;
         struct
         {

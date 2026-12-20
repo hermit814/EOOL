@@ -16,6 +16,9 @@ class zBulletMarkAssetMgr
 {
 public:
     void init();
+#if !RAT && !ROTU
+    zBulletMarkAsset* get(U32 id);
+#endif
     void add(zBulletMarkAsset* asset);
 
 private:

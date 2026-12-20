@@ -16,12 +16,13 @@
 
 bool xFXCameraTexture::create(S32 w, S32 h, bool need_zwrite, S32 bpp, S32 zbpp)
 {
+#if !IN_JUL19
     iAsyncLockRWSentry rw_sentry;
+#endif
 
     cam = 0;
     raster = bgraster = zraster = 0;
     world = 0;
-
     memset(&bgcolor, 0, sizeof(bgcolor));
 
     this->w = w;
@@ -35,17 +36,13 @@ bool xFXCameraTexture::create(S32 w, S32 h, bool need_zwrite, S32 bpp, S32 zbpp)
     bbox.inf.x = bbox.inf.y = bbox.inf.z = -100000.0f;
     world = RpWorldCreate(&bbox);
     if (!world) { destroy(); return false; }
-
     RpWorldAddCamera(world, cam);
     RwCameraSetFrame(cam, RwFrameCreate());
-
     RwV2d vw = { 1.0f, 1.0f };
     RwCameraSetViewWindow(cam, &vw);
-
     RwCameraSetProjection(cam, rwPERSPECTIVE);
     RwCameraSetNearClipPlane(cam, 0.3f);
     RwCameraSetFarClipPlane(cam, 10000.0f);
-
     if (!RwCameraGetFrame(cam)) { destroy(); return false; }
 
     RwUInt32 rasterFlags;
@@ -57,7 +54,6 @@ bool xFXCameraTexture::create(S32 w, S32 h, bool need_zwrite, S32 bpp, S32 zbpp)
     if (!RwCameraSetRaster(cam, raster)) {
         destroy(); return false;
     }
-
     texture = RwTextureCreate(raster);
     if (!texture) {
         destroy(); return false;
@@ -79,30 +75,27 @@ bool xFXCameraTexture::create(S32 w, S32 h, bool need_zwrite, S32 bpp, S32 zbpp)
 
 void xFXCameraTexture::destroy()
 {
+#if RAT || ROTU
     _rwFrameSyncDirty();
+#endif
 
     if (texture)
         RwTextureDestroy(texture);
     else if (raster)
         RwRasterDestroy(raster);
-
     if (zraster)
         RwRasterDestroy(zraster);
-
     if (cam) {
         RwFrame* tmpframe = RwCameraGetFrame(cam);
         if (tmpframe) {
             RwCameraSetFrame(cam, NULL);
             RwFrameDestroy(tmpframe);
         }
-
         RpWorldRemoveCamera(world, cam);
         RwCameraDestroy(cam);
     }
-
     if (world)
         RpWorldDestroy(world);
-
     cam = 0;
     raster = 0;
     world = 0;
@@ -114,7 +107,6 @@ void xFXCameraTexture::begin_render(S32 clear_flags, U32 fbmsk_write, U32, F32 n
 
     oldworld = globals.currWorld;
     xLightKit_Enable(NULL, oldworld);
-
     globals.currWorld = world;
 
     oldcam = RwCameraGetCurrentCamera();
@@ -123,13 +115,11 @@ void xFXCameraTexture::begin_render(S32 clear_flags, U32 fbmsk_write, U32, F32 n
     }
 
     old_near_plane = old_far_plane = 0.0f;
-
     if (near_plane > 0.0f) {
         if (oldcam)
             old_near_plane = RwCameraGetNearClipPlane(oldcam);
         RwCameraSetNearClipPlane(cam, near_plane);
     }
-
     if (far_plane > 0.0f) {
         if (oldcam)
             old_far_plane = RwCameraGetFarClipPlane(oldcam);
@@ -139,14 +129,17 @@ void xFXCameraTexture::begin_render(S32 clear_flags, U32 fbmsk_write, U32, F32 n
     if (fbmsk_write != iDrawGetFBMSK()) {
         iDrawSetFBMSK(fbmsk_write);
     }
-
+#if RAT || ROTU
     cam->frameBuffer->width--;
     cam->frameBuffer->height--;
+#endif
 
     RwCameraClear(cam, (RwRGBA*)&bgcolor, clear_flags);
 
+#if RAT || ROTU
     cam->frameBuffer->width++;
     cam->frameBuffer->height++;
+#endif
 
     RwFrameGetLTM(RwCameraGetFrame(cam))->flags |= rwMATRIXTYPEORTHONORMAL;
 
@@ -159,7 +152,6 @@ void xFXCameraTexture::begin_render(S32 clear_flags, U32 fbmsk_write, U32, F32 n
 void xFXCameraTexture::end_render()
 {
     xLightKit_Enable(NULL, world);
-
     globals.currWorld = oldworld;
 
     RwCameraEndUpdate(cam);
@@ -167,30 +159,30 @@ void xFXCameraTexture::end_render()
     if (oldcam) {
         if (old_near_plane > 0.0f)
             RwCameraSetNearClipPlane(oldcam, old_near_plane);
-
         if (old_far_plane > 0.0f)
             RwCameraSetFarClipPlane(oldcam, old_far_plane);
-
         RwCameraBeginUpdateWrapper(oldcam);
     }
 }
 
 void xFXCameraTexture::render_background()
 {
+#if RAT || ROTU
     zRenderState(eRenderStateFill);
+#else
+    zRenderState(SDRS_Fill);
+    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)TRUE);
+#endif
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void*)bgraster);
 
     RwIm2DVertex* vert = (RwIm2DVertex*)xMEMPUSHTEMP_L(sizeof(RwIm2DVertex) * 6, 0, 276);
-
     set_vert(vert[0], 0, 0, 0, 0);
     set_vert(vert[1], 0, h, 0, 1);
     set_vert(vert[2], w, 0, 1, 0);
     vert[3] = vert[2];
     vert[4] = vert[1];
     set_vert(vert[5], w, h, 1, 1);
-
     RwIm2DRenderPrimitive(rwPRIMTYPETRILIST, vert, 6);
-
     xMEMPOPTEMP(vert);
 }
 
@@ -272,15 +264,10 @@ inline bool clip_rect(S32& x, S32& y, S32& w, S32& h, S32 wclip, S32 hclip)
     if (w <= 0 || x >= wclip || x + w <= 0 ||
         h <= 0 || y >= hclip || y + h <= 0)
         return false;
-
     if (x < 0) { w += x; x = 0; }
-
     if (x + w > wclip) w = wclip - x;
-
     if (y < 0) { h += y; y = 0; }
-
     if (y + h > hclip) h = hclip - y;
-
     return true;
 }
 
@@ -296,24 +283,18 @@ bool xFXFastRaster::clip_rect(xFRect& dst_rect, RwRaster* dst_raster)
     S32 y = dst_y;
     S32 w = dst_w;
     S32 h = dst_h;
-
     if (!::clip_rect(x, y, w, h, width, height)) {
         return false;
     }
-
     if (x != dst_x)
         dst_rect.x = 1/16.0f * x;
-
     if (w != dst_w)
         dst_rect.w = 1/16.0f * w;
-
     if (y != dst_y)
         dst_rect.y = 1/16.0f * y;
-
     if (h != dst_h) {
         dst_rect.h = 1/16.0f * h;
     }
-
     return true;
 }
 
@@ -321,22 +302,16 @@ bool xFXFastRaster::clip_rect(xFRect& dst_rect, RwRaster* dst_raster, xFRect& sr
 {
     F32 oldx = dst_rect.x, oldw = dst_rect.w;
     F32 oldy = dst_rect.y, oldh = dst_rect.h;
-
     if (!clip_rect(dst_rect, dst_raster))
         return false;
-
     if (dst_rect.x != oldx)
         src_rect.x += src_rect.w / oldw * (dst_rect.x - oldx);
-
     if (dst_rect.w != oldw)
         src_rect.w += src_rect.w / oldw * (dst_rect.w - oldw);
-
     if (dst_rect.y != oldy)
         src_rect.y += src_rect.h / oldh * (dst_rect.y - oldy);
-
     if (dst_rect.h != oldh)
         src_rect.h += src_rect.h / oldh * (dst_rect.h - oldh);
-
     return true;
 }
 
@@ -355,7 +330,6 @@ void xFXFastRaster::set_source(RwRaster*, tcc_type, tfx_type, filter_type)
 void xFXFastRaster::set_destination(RwRaster* dst, U32 fbmsk)
 {
     xASSERT_L(2142, dst != 0);
-
     this->dst = dst;
     this->fbmsk = fbmsk;
 }

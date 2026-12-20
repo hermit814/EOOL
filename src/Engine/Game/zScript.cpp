@@ -12,8 +12,15 @@
 #include "zHashes.h"
 #include "zPlayer.h"
 #include "zScene.h"
-#if !RAT
+#if ROTU
 #include "xString.h"
+#endif
+
+#if !RAT && !ROTU && !IN_JUL19
+namespace
+{
+    bool gSceneReset = false;
+} // namespace
 #endif
 
 void zScriptInit(void* b, void* tasset)
@@ -38,14 +45,12 @@ void zScriptInit(xBase* b, xScriptAsset* tasset)
         S32 asdf = 0;
     }
 #endif
-
     if (t->linkCount) {
         t->link = (xLinkAsset*)(t->tasset + 1);
         t->link = (xLinkAsset*)((xScriptEventAsset*)t->link + tasset->eventCount);
     } else {
         t->link = NULL;
     }
-
     zScriptReset(t);
 }
 
@@ -92,6 +97,7 @@ void zScriptEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, 
         break;
     case eEventRun:
         t->state = 1;
+#if !IN_JUL19
         if (t->time == 0.0f) {
             zScriptExecuteEvents(t, 0.0f, 0.000000001f);
 
@@ -99,9 +105,16 @@ void zScriptEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, 
                 t->time = 0.000000001f;
             }
         }
+#endif
         break;
     case eEventStop:
+#if RAT || ROTU
         if (t->state == 1 || t->state == 2) {
+#elif IN_JUL19
+        if (t->state == 1 || t->state == 3) {
+#else
+        if (t->state == 1) {
+#endif
             t->state = 0;
         }
         break;
@@ -113,7 +126,9 @@ void zScriptEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, 
         break;
     case eEventExpired:
         zScriptReset(t);
+#if RAT || ROTU
         xBaseEnable(t);
+#endif
         if (t->tasset->loop) {
             t->state = 1;
         }
@@ -121,15 +136,30 @@ void zScriptEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, 
     case eEventScriptReset:
         zScriptReset(t);
         break;
+#if IN_JUL19
+    case UNUSED_eEventWaitForInput:
+        if (t->state == 1) {
+            t->state = 3;
+        }
+        break;
+#endif
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         zScriptReset(t);
         break;
+#if !RAT && !ROTU && !IN_JUL19
+    case eEventSceneReset:
+        gSceneReset = true;
+        break;
+#endif
     case eEventSetScaleFactor:
         if (toParam) {
             t->scaleFactor = toParam[0];
         }
         break;
+#if RAT || ROTU
     case eEventPause:
         if (t->state == 1) {
             t->state = 2;
@@ -140,6 +170,7 @@ void zScriptEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, 
             t->state = 1;
         }
         break;
+#endif
     }
 }
 
@@ -147,6 +178,35 @@ static bool zScriptExecuteEvents(zScript* t, F32 start, F32 end)
 {
     xASSERT_L(234, t);
     xASSERT_L(235, t->tasset);
+
+#if IN_JUL19
+    S32 i;
+    S32 eventCount = t->tasset->eventCount;
+    xScriptEventAsset* currentScript = t->current;
+
+    for (i = 0; i < eventCount; i++) {
+        if (currentScript->time >= start) {
+            if (currentScript->time < end) {
+                if (currentScript->paramEvent != eEventScriptNoop) {
+                    xBase* b = zSceneFindObject(currentScript->widget);
+                    if (b) {
+                        xBase* paramWidget = NULL;
+                        if (currentScript->paramWidget) {
+                            paramWidget = zSceneFindObject(currentScript->paramWidget);
+                            if (!paramWidget) {
+                                paramWidget = (xBase*)xSTFindAsset(currentScript->paramWidget);
+                            }
+                        }
+                        if (b != t) {
+                            zEntEvent(t, 0, b, currentScript->paramEvent, currentScript->param, paramWidget, currentScript->paramWidget);
+                        } else {
+                            zScriptEventCB(t, t, currentScript->paramEvent, currentScript->param, paramWidget, currentScript->paramWidget);
+                            return true;
+                        }
+#else
+#if !RAT && !ROTU
+    gSceneReset = false;
+#endif
 
     xScriptEventAsset* endEvent = (xScriptEventAsset*)(t->tasset + 1);
     endEvent += t->tasset->eventCount;
@@ -173,6 +233,7 @@ static bool zScriptExecuteEvents(zScript* t, F32 start, F32 end)
         lastAbsTime = t->current->time;
         if (t->current->time >= start) {
             if (t->current->time < end) {
+#if RAT || ROTU
                 if (t->current->paramEvent != eEventScriptNoop && t->current->enabled) {
                     U32 widget;
 #if RAT
@@ -187,6 +248,10 @@ static bool zScriptExecuteEvents(zScript* t, F32 start, F32 end)
                     }
 
                     xBase* b = zSceneFindObject(widget);
+#else
+                if (t->current->paramEvent != eEventScriptNoop) {
+                    xBase* b = zSceneFindObject(t->current->widget);
+#endif
                     if (b) {
                         xBase* paramWidget = NULL;
                         if (t->current->paramWidget) {
@@ -195,7 +260,6 @@ static bool zScriptExecuteEvents(zScript* t, F32 start, F32 end)
                                 paramWidget = (xBase*)xSTFindAsset(t->current->paramWidget);
                             }
                         }
-
                         if (b != t) {
                             zEntEvent(t, b, t->current->paramEvent, t->current->param, paramWidget, t->current->paramWidget);
                         } else {
@@ -204,16 +268,25 @@ static bool zScriptExecuteEvents(zScript* t, F32 start, F32 end)
                             zEntEvent(t, t, curr->paramEvent, curr->param, paramWidget, curr->paramWidget);
                             return true;
                         }
+#endif
                     }
                 }
-
+#if RAT || ROTU
                 if (t->state == 0) {
                     return true;
                 }
+#elif !IN_JUL19
+                if (gSceneReset) {
+                    return true;
+                }
+#endif
             } else {
                 return false;
             }
         }
+#if IN_JUL19
+        currentScript++;
+#endif
     }
 
     zEntEvent(t, eEventExpired);
@@ -229,6 +302,7 @@ void zScriptUpdate(xBase* to, xScene* sc, F32 dt)
     xASSERT_L(343, t->baseType == eBaseTypeScript);
 
 #if DEBUG || RELEASE
+#if RAT || ROTU
     S32 i = -1; xTRCPadGetPadPort(i, TRC_PadActive);
     xPad* padToCheck = &mPad[i];
 
@@ -236,12 +310,12 @@ void zScriptUpdate(xBase* to, xScene* sc, F32 dt)
     xTEMPTWEAKS_BEGIN(prefix)
         xAUTOTWEAK_VAR(prefix, script_accel, 1.0f, 1000000000.0f, NULL, NULL, 0, true);
     xTEMPTWEAKS_END
-
     if (globals.settings.AccelScripts && (padToCheck->on & k_XPAD_L1)) {
         if (to == globals.sceneCur->baseList[eBaseTypeScript])
             xprintf("{g=0}AccelScripts = %.2f{~:g}\n", script_accel);
         dt *= script_accel;
     }
+#endif
 #endif
 
     if (t->state == 1) {
@@ -250,4 +324,11 @@ void zScriptUpdate(xBase* to, xScene* sc, F32 dt)
             t->time += dt / t->scaleFactor;
         }
     }
+#if IN_JUL19
+    else if (t->state == 3) {
+        if (globals.pad0 && (globals.pad0->on & k_XPAD_L1)) {
+            t->state = 1;
+        }
+    }
+#endif
 }

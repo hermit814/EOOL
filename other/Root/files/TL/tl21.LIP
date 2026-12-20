@@ -1,0 +1,6624 @@
+
+Packer Library Information
+---------------------------
+Library Version        : 1
+
+General Package Information
+---------------------------
+Package File    : C:\RatsFPAutobuild\rt\BUILD_GC\TL\tl21.HIP
+Created         : Tue Jan 17 01:50:14 2006
+Modified        : Tue Jan 17 01:50:14 2006
+Package Version : HIPA
+Sub-Version     : 2
+Compatible      : 1
+Client Version  : 10.15 (655375)
+# of Layers     : 17
+# of Assets     : 324
+Package Settings:
+                   GameTime               Disabled
+                   Statistics Tracking    Enabled
+                   Extra Info             Available
+                   Layered Sorting        Enabled
+
+Type Totals
+-----------
+Following types are defined using indicated byte totals
+
+processing
+..........
++++++++++++++++++
+  Type:  Count #DataBytes  #Pad(Raw)    #Loaded    #Dumped   #Ignored
+  ----:  ----- ----------  ---------    -------    -------   --------
+  TRWT:      0          0          0          0          0          0
+  RANM:      0          0          0          0          0          0
+  TPIK:      0          0          0          0          0          0
+  CSN :      0          0          0          0          0          0
+  CSNM:      0          0          0          0          0          0
+  CTOC:      0          0          0          0          0          0
+  BSP :      0          0          0          0          0          0
+  JSP :      0          0          0          0          0          0
+  TXD :      0          0          0          0          0          0
+  ANIM:      0          0          0          0          0          0
+  ATBL:     21       6284        216       6500          0          0
+  MINF:     23       1748         92       1840          0          0
+  MODL:      0          0          0          0          0          0
+  RWTX:      0          0          0          0          0          0
+  TEX :      0          0          0          0          0          0
+  PNG :      0          0          0          0          0          0
+  BMP :      0          0          0          0          0          0
+  TXT :      0          0          0          0          0          0
+  ENV :      1         92          4         96          0          0
+  GRUP:      2         88          8         96          0          0
+  SDF :      0          0          0          0          0          0
+  PORT:      0          0          0          0          0          0
+  TRIG:     12       2464          0       2464          0          0
+  DPAT:      1        136          8        144          0          0
+  NPC :      0          0          0          0          0          0
+  VIL :      0          0          0          0          0          0
+  VILP:      0          0          0          0          0          0
+  PKUP:      0          0          0          0          0          0
+  PLYR:      1         84         12         96          0          0
+  CAM :      1        136          8        144          0          0
+  CCRV:      0          0          0          0          0          0
+  DOOR:      0          0          0          0          0          0
+  TIMR:      0          0          0          0          0          0
+  TEXT:      0          0          0          0          0          0
+  PICK:      0          0          0          0          0          0
+  PLAT:      1        264          8        272          0          0
+  PEND:      0          0          0          0          0          0
+  MVPT:      0          0          0          0          0          0
+  MRKR:      4         48         16         64          0          0
+  SFX :      0          0          0          0          0          0
+  SND :      0          0          0          0          0          0
+  SNDS:      0          0          0          0          0          0
+  CSSS:      0          0          0          0          0          0
+  MPHT:      0          0          0          0          0          0
+  SPLN:     17       1836         68       1904          0          0
+  SIMP:    132      12496        528      13024          0          0
+  TRCK:      0          0          0          0          0          0
+  SLID:      0          0          0          0          0          0
+  SNDI:      0          0          0          0          0          0
+  CNTR:      1         12          4         16          0          0
+  HANG:      0          0          0          0          0          0
+  BUTN:      0          0          0          0          0          0
+  SURF:      2        880         16        896          0          0
+  DSTR:      0          0          0          0          0          0
+  BOUL:      0          0          0          0          0          0
+  MAPR:      0          0          0          0          0          0
+  GUST:      0          0          0          0          0          0
+  VOLU:      0          0          0          0          0          0
+  COND:      0          0          0          0          0          0
+  UI  :      0          0          0          0          0          0
+  UIFT:      0          0          0          0          0          0
+  PRJT:      0          0          0          0          0          0
+  LOBM:      0          0          0          0          0          0
+  FOG :      0          0          0          0          0          0
+  PARS:      3        284         36        320          0          0
+  PARE:      4        336         48        384          0          0
+  EGEN:      0          0          0          0          0          0
+  ALST:      0          0          0          0          0          0
+  LODT:      0          0          0          0          0          0
+  SHDW:      0          0          0          0          0          0
+  DYNA:     58       2968        408       3376          0          0
+  COLL:      0          0          0          0          0          0
+  PARP:      3        936         24        960          0          0
+  LKIT:      1        500         12        512          0          0
+  PIPT:      0          0          0          0          0          0
+  DSCO:      0          0          0          0          0          0
+  JAW :      0          0          0          0          0          0
+  SHRP:      0          0          0          0          0          0
+  FLY :      0          0          0          0          0          0
+  RAW :      0          0          0          0          0          0
+  ZLIN:      0          0          0          0          0          0
+  ARNA:      0          0          0          0          0          0
+  DUPC:      0          0          0          0          0          0
+  NGMS:      0          0          0          0          0          0
+  DTRK:      0          0          0          0          0          0
+  GRSM:      0          0          0          0          0          0
+  CRDT:      0          0          0          0          0          0
+  ONEL:      0          0          0          0          0          0
+  SGRP:     16        768          0        768          0          0
+  NPCS:      0          0          0          0          0          0
+  SDFX:     17        832          0        832          0          0
+  UIM :      0          0          0          0          0          0
+  DEST:      0          0          0          0          0          0
+  SSET:      0          0          0          0          0          0
+  SCRP:      3        380         20        400          0          0
+  PGRS:      0          0          0          0          0          0
+  TEXS:      0          0          0          0          0          0
+  SPLP:      0          0          0          0          0          0
+  SUBT:      0          0          0          0          0          0
+  WIRE:      0          0          0          0          0          0
+  BINK:      0          0          0          0          0          0
+
+  Sums:    324      33572       1536      35108          0          0
+
+
+Supported Package Types:
+------------------------
+	TRWT::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RANM::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TPIK::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CSN ::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSNM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CTOC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	JSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXD ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ANIM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ATBL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MINF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MODL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	RWTX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	TEX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PNG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BMP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXT ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ENV ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	GRUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDF ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PORT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRIG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DPAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPC ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VIL ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VILP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PKUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLYR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CAM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CCRV::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DOOR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TIMR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PICK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PEND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MVPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MRKR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SFX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SND ::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SNDS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSSS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MPHT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SPLN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SIMP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRCK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SLID::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SNDI::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CNTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	HANG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BUTN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SURF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BOUL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MAPR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GUST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VOLU::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UI  ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIFT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PRJT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LOBM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FOG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARE::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	EGEN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ALST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LODT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHDW::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DYNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COLL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LKIT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PIPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSCO::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	JAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FLY ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ZLIN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ARNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DUPC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NGMS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DTRK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GRSM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CRDT::Flags00000000
+	{
+		Default Align: 4
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ONEL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SGRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPCS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDFX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DEST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SSET::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SCRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PGRS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXS::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SPLP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SUBT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	WIRE::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BINK::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+
+Layer Information
+-----------------
+Following layers are defined (ordering is load order)
+
+
+Layer #1 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #2 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #3 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #4 is Type 2    (TEXTURE_STRM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #5 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #6 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #7 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #8 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #9 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #10 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #11 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #12 is Type 5    (ANIMATION)
+Referenced Assets:
+	0x60A0CA83  (ATBL)  springboard_3x3_bind.ATBL         (         292)
+	0xC775602C  (ATBL)  springboard_3x4_bind.ATBL         (         292)
+	0x0819DE1D  (ATBL)  springboard_4x4_bind.ATBL         (         292)
+	0x788338F8  (ATBL)  springboard_1x2_bind.ATBL         (         292)
+	0xB927B6E9  (ATBL)  springboard_2x2_bind.ATBL         (         292)
+	0x1FFC4C92  (ATBL)  springboard_2x3_bind.ATBL         (         292)
+	0x724C9530  (ATBL)  springboard_bind.ATBL             (         292)
+	0x76C1F337  (ATBL)  treepalm_bind.ATBL                (         416)
+	0x486F075B  (ATBL)  pole_bind.ATBL                    (         320)
+	0x673342B2  (ATBL)  springboard_red_1x2_bind.ATBL     (         292)
+	0xA7D7C0A3  (ATBL)  springboard_red_2x2_bind.ATBL     (         292)
+	0x0EAC564C  (ATBL)  springboard_red_2x3_bind.ATBL     (         292)
+	0x4F50D43D  (ATBL)  springboard_red_3x3_bind.ATBL     (         292)
+	0xB62569E6  (ATBL)  springboard_red_3x4_bind.ATBL     (         292)
+	0xF6C9E7D7  (ATBL)  springboard_red_4x4_bind.ATBL     (         292)
+	0xA0C85B28  (ATBL)  springboard_yellow_3x3_bind.ATB   (         292)
+	0x079CF0D1  (ATBL)  springboard_yellow_3x4_bind.ATB   (         292)
+	0x48416EC2  (ATBL)  springboard_yellow_4x4_bind.ATB   (         292)
+	0xB8AAC99D  (ATBL)  springboard_yellow_1x2_bind.ATB   (         292)
+	0xF94F478E  (ATBL)  springboard_yellow_2x2_bind.ATB   (         292)
+	0x6023DD37  (ATBL)  springboard_yellow_2x3_bind.ATB   (         292)
+	------------------------------------
+	Size (base/forLoad)...:         6500 / 6528
+	Size Expected (TOC)...:         8192
+	Amt Asset Data........:         6284
+	Amt Pad (total).......:          216
+	Amt Pad (used)........:          216
+	Amt Read Filler.......:           28
+	====================================
+
+Layer #13 is Type 0    (DEFAULT)
+Referenced Assets:
+	0xC84AC490  (PLYR)  PLAYER_START                      (          84)
+	0xDE6BF53C  (TRIG)  HIGH_CAM_TWEAK_TRIG_01            (         208)
+	0xF5A7369A  (TRIG)  TUNNEL_CAM_TWEAK_TRIG_01          (         208)
+	0xD7C75625  (TRIG)  DEATH_TRIG_01                     (         176)
+	0xF5A7369B  (TRIG)  TUNNEL_CAM_TWEAK_TRIG_02          (         208)
+	0xDE6BF53D  (TRIG)  HIGH_CAM_TWEAK_TRIG_02            (         208)
+	0xDE6BF53E  (TRIG)  HIGH_CAM_TWEAK_TRIG_03            (         208)
+	0xDE6BF53F  (TRIG)  HIGH_CAM_TWEAK_TRIG_04            (         208)
+	0xDE6BF540  (TRIG)  HIGH_CAM_TWEAK_TRIG_05            (         208)
+	0xDE6BF541  (TRIG)  HIGH_CAM_TWEAK_TRIG_06            (         208)
+	0xDE6BF542  (TRIG)  HIGH_CAM_TWEAK_TRIG_07            (         208)
+	0xDE6BF543  (TRIG)  HIGH_CAM_TWEAK_TRIG_08            (         208)
+	0xDE6BF544  (TRIG)  HIGH_CAM_TWEAK_TRIG_09            (         208)
+	0x87E718B1  (CAM )  STARTCAM                          (         136)
+	0x9A1F667A  (SPLN)  TROPE_CURVE_01                    (         108)
+	0x9A1F667B  (SPLN)  TROPE_CURVE_02                    (         108)
+	0x9A1F667C  (SPLN)  TROPE_CURVE_03                    (         108)
+	0x9A1F667D  (SPLN)  TROPE_CURVE_04                    (         108)
+	0x9A1F667E  (SPLN)  TROPE_CURVE_05                    (         108)
+	0x9A1F667F  (SPLN)  TROPE_CURVE_06                    (         108)
+	0x9A1F6680  (SPLN)  TROPE_CURVE_07                    (         108)
+	0x9A1F6681  (SPLN)  TROPE_CURVE_08                    (         108)
+	0x9A1F6682  (SPLN)  TROPE_CURVE_09                    (         108)
+	0x9A1F66FD  (SPLN)  TROPE_CURVE_11                    (         108)
+	0x9A1F66FE  (SPLN)  TROPE_CURVE_12                    (         108)
+	0x9A1F66FF  (SPLN)  TROPE_CURVE_13                    (         108)
+	0x9A1F6700  (SPLN)  TROPE_CURVE_14                    (         108)
+	0x9A1F6701  (SPLN)  TROPE_CURVE_15                    (         108)
+	0x9A1F6702  (SPLN)  TROPE_CURVE_16                    (         108)
+	0x9A1F6703  (SPLN)  TROPE_CURVE_17                    (         108)
+	0x9A1F6704  (SPLN)  TROPE_CURVE_18                    (         108)
+	0xD324E1F0  (ENV )  ENVIRONMENT_WIDGET                (          92)
+	0xA93222EE  (MRKR)  LAUNCH_MARKER_01                  (          12)
+	0x8DE81FAD  (MRKR)  ROPE_MARKER_01                    (          12)
+	0xA93222EF  (MRKR)  LAUNCH_MARKER_02                  (          12)
+	0x8DE81FAE  (MRKR)  ROPE_MARKER_02                    (          12)
+	0x72738258  (GRUP)  CORE_T01_SPEED_TIMER_FLASH_GROU   (          44)
+	0x691B5C02  (GRUP)  CORE_T01_SPEED_TIMER_VISIBLE_GR   (          44)
+	0xD25195C4  (CNTR)  CHEESE_COUNTER_01                 (          12)
+	0x1F045183  (SDFX)  BELL_01_SFX                       (          32)
+	0x2DECDA5B  (SDFX)  STEAM_START_01_SFX                (          32)
+	0x38A71066  (SDFX)  STEAM_01_SFX                      (          32)
+	0x22842407  (SDFX)  MUSIC_SFX                         (          64)
+	0x4A34C6B7  (SDFX)  STEAM_02_SFX                      (          32)
+	0x3F7A90AC  (SDFX)  STEAM_START_02_SFX                (          32)
+	0x5BC27D08  (SDFX)  STEAM_03_SFX                      (          64)
+	0x6D503359  (SDFX)  STEAM_04_SFX                      (          64)
+	0x7EDDE9AA  (SDFX)  STEAM_05_SFX                      (          64)
+	0xBB5B179D  (SDFX)  WIND_LOW_01_SFX                   (          64)
+	0x0D78EC05  (SDFX)  WIND_HIGH_01_SFX                  (          64)
+	0x1F06A256  (SDFX)  WIND_HIGH_02_SFX                  (          64)
+	0xCCE8CDEE  (SDFX)  WIND_LOW_02_SFX                   (          64)
+	0x309458A7  (SDFX)  WIND_HIGH_03_SFX                  (          64)
+	0xB841FFAA  (SDFX)  BOUNCE_01_SFX                     (          32)
+	0x111D6AE5  (SDFX)  POLE_FLING_01_SFX                 (          32)
+	0x317AF0F6  (SDFX)  POLE_PULL_01_SFX                  (          32)
+	0xAD0A1F90  (PLAT)  SKYDOME_MECH_01                   (         264)
+	0xA1131B0B  (SIMP)  SIMP_01                           (          92)
+	0xEF7DF280  (SIMP)  POLE_SIMP_01                      (          92)
+	0xE232577B  (SIMP)  LAUNCH_SIMP_01                    (          92)
+	0xEF7DF281  (SIMP)  POLE_SIMP_02                      (          92)
+	0xEF7DF282  (SIMP)  POLE_SIMP_03                      (          92)
+	0x7F0FE131  (SIMP)  CLIMB_SIMP_01                     (          92)
+	0x7F0FE132  (SIMP)  CLIMB_SIMP_02                     (          92)
+	0xE232577C  (SIMP)  LAUNCH_SIMP_02                    (          92)
+	0xEF7DF283  (SIMP)  POLE_SIMP_04                      (          92)
+	0xEF7DF284  (SIMP)  POLE_SIMP_05                      (          92)
+	0xEF7DF285  (SIMP)  POLE_SIMP_06                      (          92)
+	0x7F0FE133  (SIMP)  CLIMB_SIMP_03                     (          92)
+	0x7F0FE134  (SIMP)  CLIMB_SIMP_04                     (          92)
+	0x7F0FE135  (SIMP)  CLIMB_SIMP_05                     (          92)
+	0x7F0FE136  (SIMP)  CLIMB_SIMP_06                     (          92)
+	0xCD57C0F2  (SIMP)  TROPE_ANCHOR_SIMP_01              (          92)
+	0xCD57C0F3  (SIMP)  TROPE_ANCHOR_SIMP_02              (          92)
+	0xCD57C0F4  (SIMP)  TROPE_ANCHOR_SIMP_03              (          92)
+	0xCD57C0F5  (SIMP)  TROPE_ANCHOR_SIMP_04              (          92)
+	0xCD57C0F6  (SIMP)  TROPE_ANCHOR_SIMP_05              (          92)
+	0xCD57C0F7  (SIMP)  TROPE_ANCHOR_SIMP_06              (          92)
+	0xCD57C0F8  (SIMP)  TROPE_ANCHOR_SIMP_07              (          92)
+	0xCD57C0F9  (SIMP)  TROPE_ANCHOR_SIMP_08              (          92)
+	0xCD57C0FA  (SIMP)  TROPE_ANCHOR_SIMP_09              (          92)
+	0xCD57C174  (SIMP)  TROPE_ANCHOR_SIMP_10              (          92)
+	0xCD57C175  (SIMP)  TROPE_ANCHOR_SIMP_11              (          92)
+	0xCD57C176  (SIMP)  TROPE_ANCHOR_SIMP_12              (          92)
+	0xCD57C177  (SIMP)  TROPE_ANCHOR_SIMP_13              (          92)
+	0xCD57C178  (SIMP)  TROPE_ANCHOR_SIMP_14              (          92)
+	0xCD57C179  (SIMP)  TROPE_ANCHOR_SIMP_15              (          92)
+	0xCD57C17A  (SIMP)  TROPE_ANCHOR_SIMP_16              (          92)
+	0xCD57C17C  (SIMP)  TROPE_ANCHOR_SIMP_18              (          92)
+	0xC82B9A26  (SIMP)  POLESWING_ANCHOR_SIMP_01          (          92)
+	0xC82B9A27  (SIMP)  POLESWING_ANCHOR_SIMP_02          (          92)
+	0xC82B9A28  (SIMP)  POLESWING_ANCHOR_SIMP_03          (          92)
+	0xC82B9A29  (SIMP)  POLESWING_ANCHOR_SIMP_04          (          92)
+	0xC82B9A2A  (SIMP)  POLESWING_ANCHOR_SIMP_05          (          92)
+	0xC82B9A2B  (SIMP)  POLESWING_ANCHOR_SIMP_06          (          92)
+	0x51425CE3  (SIMP)  ROPECLIMB_ANCHOR_SIMP_07          (          92)
+	0x51425CE4  (SIMP)  ROPECLIMB_ANCHOR_SIMP_08          (          92)
+	0x59556ED3  (SIMP)  CHEESE_SIMP_01                    (         156)
+	0x59556ED4  (SIMP)  CHEESE_SIMP_02                    (         156)
+	0x59556ED5  (SIMP)  CHEESE_SIMP_03                    (         156)
+	0x59556ED6  (SIMP)  CHEESE_SIMP_04                    (         156)
+	0x59556ED7  (SIMP)  CHEESE_SIMP_05                    (         156)
+	0xB056FBDC  (SIMP)  CHEESE_BIG_SIMP_01                (         124)
+	0xCD57C1F7  (SIMP)  TROPE_ANCHOR_SIMP_20              (          92)
+	0xCD57C17D  (SIMP)  TROPE_ANCHOR_SIMP_19              (          92)
+	0xCD57C1F8  (SIMP)  TROPE_ANCHOR_SIMP_21              (          92)
+	0xCD57C1F9  (SIMP)  TROPE_ANCHOR_SIMP_22              (          92)
+	0xCD57C1FA  (SIMP)  TROPE_ANCHOR_SIMP_23              (          92)
+	0xCD57C1FB  (SIMP)  TROPE_ANCHOR_SIMP_24              (          92)
+	0x7F0FE137  (SIMP)  CLIMB_SIMP_07                     (          92)
+	0x7F0FE138  (SIMP)  CLIMB_SIMP_08                     (          92)
+	0x39B4B1F5  (SIMP)  chimney_covered_tall_rd00         (          92)
+	0x39B4B1F6  (SIMP)  chimney_covered_tall_rd01         (          92)
+	0x18C6965E  (SIMP)  chimney_orange_cap_rd00           (          92)
+	0x18C6965F  (SIMP)  chimney_orange_cap_rd01           (          92)
+	0x18C69660  (SIMP)  chimney_orange_cap_rd02           (          92)
+	0x18C69661  (SIMP)  chimney_orange_cap_rd03           (          92)
+	0x18C69662  (SIMP)  chimney_orange_cap_rd04           (          92)
+	0x18C69663  (SIMP)  chimney_orange_cap_rd05           (          92)
+	0x18C69664  (SIMP)  chimney_orange_cap_rd06           (          92)
+	0x18C69665  (SIMP)  chimney_orange_cap_rd07           (          92)
+	0x18C69666  (SIMP)  chimney_orange_cap_rd08           (          92)
+	0x4E1D77F9  (SIMP)  chimney_peeling_rd00              (          92)
+	0x4E1D77FB  (SIMP)  chimney_peeling_rd02              (          92)
+	0x4E1D77FC  (SIMP)  chimney_peeling_rd03              (          92)
+	0x4E1D77FD  (SIMP)  chimney_peeling_rd04              (          92)
+	0x4E1D77FE  (SIMP)  chimney_peeling_rd05              (          92)
+	0x4E1D77FF  (SIMP)  chimney_peeling_rd06              (          92)
+	0x4E1D7800  (SIMP)  chimney_peeling_rd07              (          92)
+	0x4E1D7801  (SIMP)  chimney_peeling_rd08              (          92)
+	0xF914651E  (SIMP)  chimney_peeling_rd010             (          92)
+	0xF914651F  (SIMP)  chimney_peeling_rd011             (          92)
+	0xF9146520  (SIMP)  chimney_peeling_rd012             (          92)
+	0xF9146521  (SIMP)  chimney_peeling_rd013             (          92)
+	0xF9146522  (SIMP)  chimney_peeling_rd014             (          92)
+	0xF9146523  (SIMP)  chimney_peeling_rd015             (          92)
+	0xF9146524  (SIMP)  chimney_peeling_rd016             (          92)
+	0xF9146525  (SIMP)  chimney_peeling_rd017             (          92)
+	0xF9146526  (SIMP)  chimney_peeling_rd018             (          92)
+	0xF9146527  (SIMP)  chimney_peeling_rd019             (          92)
+	0xF91465A1  (SIMP)  chimney_peeling_rd020             (          92)
+	0xF91465A2  (SIMP)  chimney_peeling_rd021             (          92)
+	0xF91465A3  (SIMP)  chimney_peeling_rd022             (          92)
+	0xF91465A4  (SIMP)  chimney_peeling_rd023             (          92)
+	0xF91465A5  (SIMP)  chimney_peeling_rd024             (          92)
+	0xF91465A6  (SIMP)  chimney_peeling_rd025             (          92)
+	0xF91465A7  (SIMP)  chimney_peeling_rd026             (          92)
+	0xF91465A8  (SIMP)  chimney_peeling_rd027             (          92)
+	0x4E8AEDEB  (SIMP)  chimney_tube_rd00                 (          92)
+	0x4E8AEDEC  (SIMP)  chimney_tube_rd01                 (          92)
+	0x4E8AEDED  (SIMP)  chimney_tube_rd02                 (          92)
+	0x4E8AEDEE  (SIMP)  chimney_tube_rd03                 (          92)
+	0x4E8AEDEF  (SIMP)  chimney_tube_rd04                 (          92)
+	0x2C192A9C  (SIMP)  antenna_double_rd00               (          92)
+	0x2C192A9D  (SIMP)  antenna_double_rd01               (          92)
+	0x2C192A9E  (SIMP)  antenna_double_rd02               (          92)
+	0x37CC44A9  (SIMP)  vent_half_cylinder_rd00           (          92)
+	0x37CC44AA  (SIMP)  vent_half_cylinder_rd01           (          92)
+	0x37CC44AB  (SIMP)  vent_half_cylinder_rd02           (          92)
+	0x37CC44AC  (SIMP)  vent_half_cylinder_rd03           (          92)
+	0x5622C698  (SIMP)  vent_rect_rd_00                   (          92)
+	0x5622C699  (SIMP)  vent_rect_rd_01                   (          92)
+	0x5622C69A  (SIMP)  vent_rect_rd_02                   (          92)
+	0x5622C69B  (SIMP)  vent_rect_rd_03                   (          92)
+	0x5622C69C  (SIMP)  vent_rect_rd_04                   (          92)
+	0x5622C69D  (SIMP)  vent_rect_rd_05                   (          92)
+	0x5622C69E  (SIMP)  vent_rect_rd_06                   (          92)
+	0x5622C69F  (SIMP)  vent_rect_rd_07                   (          92)
+	0x5622C6A0  (SIMP)  vent_rect_rd_08                   (          92)
+	0x5622C6A1  (SIMP)  vent_rect_rd_09                   (          92)
+	0x13CBA07B  (SIMP)  vent_rect_rd_010                  (          92)
+	0x13CBA07C  (SIMP)  vent_rect_rd_011                  (          92)
+	0x97406BE8  (SIMP)  wall_rung_rd00                    (          92)
+	0x97406BEA  (SIMP)  wall_rung_rd02                    (          92)
+	0x97406BEC  (SIMP)  wall_rung_rd04                    (          92)
+	0x97406BED  (SIMP)  wall_rung_rd05                    (          92)
+	0x191CB215  (SIMP)  wine_bottle_rd00                  (          92)
+	0x191CB216  (SIMP)  wine_bottle_rd01                  (          92)
+	0x191CB217  (SIMP)  wine_bottle_rd02                  (          92)
+	0x191CB218  (SIMP)  wine_bottle_rd03                  (          92)
+	0x1E9F5108  (SIMP)  can_open_rd00                     (          92)
+	0x1E9F5109  (SIMP)  can_open_rd01                     (          92)
+	0x1E9F510A  (SIMP)  can_open_rd02                     (          92)
+	0x1E9F510B  (SIMP)  can_open_rd03                     (          92)
+	0x1E9F510C  (SIMP)  can_open_rd04                     (          92)
+	0x1E9F510D  (SIMP)  can_open_rd05                     (          92)
+	0x51EF3CDD  (SIMP)  can_rd00                          (          92)
+	0x51EF3CDE  (SIMP)  can_rd01                          (          92)
+	0x51EF3CDF  (SIMP)  can_rd02                          (          92)
+	0x261EF06F  (SURF)  LEDGEGRAB_SURFACE                 (         440)
+	0xAEF13D4C  (SURF)  CLIMB_SURF                        (         440)
+	0x1F3CAB9F  (DPAT)  SCENE_PREP_DISP_01                (         136)
+	0x31380E9D  (PARP)  GEN_VENT_DAMAGE_PARTICLE_EMIT_P   (         312)
+	0xC143691E  (PARP)  GEN_VENT_IDLE_PARTICLE_EMIT_PRO   (         312)
+	0x2FB03708  (PARP)  GEN_VENT_WARN_PARTICLE_EMIT_PRO   (         312)
+	0xAE5F9B91  (PARE)  GEN_VENT_DAMAGE_PARTICLE_EMIT_0   (          84)
+	0x78BA08CC  (PARE)  GEN_VENT_IDLE_PARTICLE_EMIT_01    (          84)
+	0xF0887CBA  (PARE)  GEN_VENT_WARN_PARTICLE_EMIT_01    (          84)
+	0xAE5F9B92  (PARE)  GEN_VENT_DAMAGE_PARTICLE_EMIT_0   (          84)
+	0x13A0D69B  (PARS)  GEN_VENT_DAMAGE_PARTICLE_SYS_01   (         116)
+	0xA9B12984  (PARS)  GEN_VENT_IDLE_PARTICLE_SYS_01     (          84)
+	0x29A1267E  (PARS)  GEN_VENT_WARN_PARTICLE_SYS_01     (          84)
+	0x09946CF3  (LKIT)  pl_lightkit                       (         500)
+	0x13F9C3BD  (SCRP)  BELL_SFX_SCRIPT                   (         268)
+	0xFD620010  (SCRP)  POLE_PULL_01_SFX_SCRIPT           (          56)
+	0xA91B7D55  (SCRP)  POLE_FLING_01_SFX_SCRIPT          (          56)
+	0x5CC559BD  (DYNA)  CARRY_01                          (         112)
+	0x5CC559BE  (DYNA)  CARRY_02                          (         112)
+	0xC3C72D88  (DYNA)  GEN_USE_PROPERTY_01               (          32)
+	0x2B396FE8  (DYNA)  ROPE_CLIMB_01                     (          36)
+	0x2B396FE9  (DYNA)  ROPE_CLIMB_02                     (          36)
+	0x550E0038  (DYNA)  POLE_01                           (          24)
+	0x550E0039  (DYNA)  POLE_02                           (          24)
+	0x550E003A  (DYNA)  POLE_03                           (          24)
+	0x550E003B  (DYNA)  POLE_04                           (          24)
+	0x550E003C  (DYNA)  POLE_05                           (          24)
+	0x550E003D  (DYNA)  POLE_06                           (          24)
+	0xB56EA9F2  (DYNA)  PUSH_01                           (          32)
+	0xB56EA9F3  (DYNA)  PUSH_02                           (          32)
+	0x7C6935D7  (DYNA)  SPRINGBOARD_01                    (          52)
+	0x7C6935D8  (DYNA)  SPRINGBOARD_02                    (          52)
+	0x7C6935D9  (DYNA)  SPRINGBOARD_03                    (          52)
+	0x7C6935DA  (DYNA)  SPRINGBOARD_04                    (          52)
+	0x7C6935DB  (DYNA)  SPRINGBOARD_05                    (          52)
+	0x7C6935DC  (DYNA)  SPRINGBOARD_06                    (          52)
+	0x7C6935DD  (DYNA)  SPRINGBOARD_07                    (          52)
+	0x7C6935DE  (DYNA)  SPRINGBOARD_08                    (          52)
+	0x7C6935DF  (DYNA)  SPRINGBOARD_09                    (          52)
+	0x7C693659  (DYNA)  SPRINGBOARD_10                    (          52)
+	0x7C69365A  (DYNA)  SPRINGBOARD_11                    (          52)
+	0x7C69365B  (DYNA)  SPRINGBOARD_12                    (          52)
+	0x7C69365C  (DYNA)  SPRINGBOARD_13                    (          52)
+	0x7C69365D  (DYNA)  SPRINGBOARD_14                    (          52)
+	0x7C69365E  (DYNA)  SPRINGBOARD_15                    (          52)
+	0x7C69365F  (DYNA)  SPRINGBOARD_16                    (          52)
+	0x320D14CA  (DYNA)  TROPE_01                          (          28)
+	0x320D14CB  (DYNA)  TROPE_02                          (          28)
+	0x320D14CC  (DYNA)  TROPE_03                          (          28)
+	0x320D14CD  (DYNA)  TROPE_04                          (          28)
+	0x320D14CE  (DYNA)  TROPE_05                          (          28)
+	0x320D14CF  (DYNA)  TROPE_06                          (          28)
+	0x320D14D0  (DYNA)  TROPE_07                          (          28)
+	0x320D14D1  (DYNA)  TROPE_08                          (          28)
+	0x320D14D2  (DYNA)  TROPE_09                          (          28)
+	0x320D154D  (DYNA)  TROPE_11                          (          28)
+	0x320D154E  (DYNA)  TROPE_12                          (          28)
+	0x320D154F  (DYNA)  TROPE_13                          (          28)
+	0x320D1550  (DYNA)  TROPE_14                          (          28)
+	0x320D1551  (DYNA)  TROPE_15                          (          28)
+	0x320D1552  (DYNA)  TROPE_16                          (          28)
+	0x320D1553  (DYNA)  TROPE_17                          (          28)
+	0x320D1554  (DYNA)  TROPE_18                          (          28)
+	0x8F4FD10C  (DYNA)  CAM_TWEAK_01                      (          40)
+	0x8F4FD10D  (DYNA)  CAM_TWEAK_02                      (          40)
+	0x93F0F131  (DYNA)  START_CAM_TWEAK_01                (          40)
+	0x7C8CA778  (DYNA)  R01_TIGHTROPE_01_VENT_01          (         220)
+	0x7C8CA779  (DYNA)  R01_TIGHTROPE_01_VENT_02          (         220)
+	0x7C8CA77A  (DYNA)  R01_TIGHTROPE_01_VENT_03          (          92)
+	0x7C8CA77B  (DYNA)  R01_TIGHTROPE_01_VENT_04          (          92)
+	0x7C8CA77C  (DYNA)  R01_TIGHTROPE_01_VENT_05          (          92)
+	0x16FAF0D3  (DYNA)  GEN_VENT_TYPE_01                  (          40)
+	0x16FAF0D4  (DYNA)  GEN_VENT_TYPE_02                  (          40)
+	0x0568AE91  (DYNA)  LAUNCH_01                         (         104)
+	0x0568AE92  (DYNA)  LAUNCH_02                         (         104)
+	0x4D3234A0  (MINF)  cylinder_1x1x1.MINF               (          76)
+	0x720BDA29  (MINF)  cube_1x1x1.MINF                   (          76)
+	0x62399282  (MINF)  springboard_3x3_bind.MINF         (          76)
+	0xC90E282B  (MINF)  springboard_3x4_bind.MINF         (          76)
+	0x09B2A61C  (MINF)  springboard_4x4_bind.MINF         (          76)
+	0x7A1C00F7  (MINF)  springboard_1x2_bind.MINF         (          76)
+	0xBAC07EE8  (MINF)  springboard_2x2_bind.MINF         (          76)
+	0x21951491  (MINF)  springboard_2x3_bind.MINF         (          76)
+	0x73E55D2F  (MINF)  springboard_bind.MINF             (          76)
+	0x785ABB36  (MINF)  treepalm_bind.MINF                (          76)
+	0x4A07CF5A  (MINF)  pole_bind.MINF                    (          76)
+	0x68CC0AB1  (MINF)  springboard_red_1x2_bind.MINF     (          76)
+	0xA97088A2  (MINF)  springboard_red_2x2_bind.MINF     (          76)
+	0x10451E4B  (MINF)  springboard_red_2x3_bind.MINF     (          76)
+	0x50E99C3C  (MINF)  springboard_red_3x3_bind.MINF     (          76)
+	0xB7BE31E5  (MINF)  springboard_red_3x4_bind.MINF     (          76)
+	0xF862AFD6  (MINF)  springboard_red_4x4_bind.MINF     (          76)
+	0xA2612327  (MINF)  springboard_yellow_3x3_bind.MIN   (          76)
+	0x0935B8D0  (MINF)  springboard_yellow_3x4_bind.MIN   (          76)
+	0x49DA36C1  (MINF)  springboard_yellow_4x4_bind.MIN   (          76)
+	0xBA43919C  (MINF)  springboard_yellow_1x2_bind.MIN   (          76)
+	0xFAE80F8D  (MINF)  springboard_yellow_2x2_bind.MIN   (          76)
+	0x61BCA536  (MINF)  springboard_yellow_2x3_bind.MIN   (          76)
+	0xDF35F650  (SGRP)  BELL_01_SGRP                      (          48)
+	0xFD7DA479  (SGRP)  STEAM_01_SGRP                     (          48)
+	0xF901EFEC  (SGRP)  STEAM_02_SGRP                     (          48)
+	0x8033FCD8  (SGRP)  STEAM_START_01_SGRP               (          48)
+	0x7BB8484B  (SGRP)  STEAM_START_02_SGRP               (          48)
+	0xA99EAFDC  (SGRP)  MUSIC_SGRP                        (          48)
+	0xF4863B5F  (SGRP)  STEAM_03_SGRP                     (          48)
+	0xF00A86D2  (SGRP)  STEAM_04_SGRP                     (          48)
+	0xDF9D559E  (SGRP)  WIND_LOW_01_SGRP                  (          48)
+	0xE4E106D6  (SGRP)  WIND_HIGH_01_SGRP                 (          48)
+	0x1168F5B9  (SGRP)  POLE_PULL_SGRP                    (          48)
+	0xC20DF376  (SGRP)  POLE_FLING_01_SGRP                (          48)
+	0xBD923EE9  (SGRP)  POLE_FLING_02_SGRP                (          48)
+	0x49C61445  (SGRP)  BOUNCE_01_SGRP                    (          48)
+	0x843E7C49  (SGRP)  Tree_Grab                         (          48)
+	0xC2972E88  (SGRP)  Tree_Launch                       (          48)
+	------------------------------------
+	Size (base/forLoad)...:        28608 / 28608
+	Size Expected (TOC)...:        28672
+	Amt Asset Data........:        27288
+	Amt Pad (total).......:         1320
+	Amt Pad (used)........:         1320
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #14 is Type 9    (CUTSCENE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #15 is Type 7    (SRAM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #16 is Type 8    (SNDTOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #17 is Type 10   (CUTSCENETOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Asset Details
+-------------
+AID: 0x0568AE91  (LAUNCH_01)
+{
+	    Type:        DYNA
+	    Size:         104
+	  Offset:       56912
+	    Plus:           8
+	   Check:  0x4290B09C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0568AE92  (LAUNCH_02)
+{
+	    Type:        DYNA
+	    Size:         104
+	  Offset:       57024
+	    Plus:           8
+	   Check:  0x6DC9868B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x079CF0D1  (springboard_yellow_3x4_bind.ATB)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       29600
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x0819DE1D  (springboard_4x4_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       25216
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x0935B8D0  (springboard_yellow_3x4_bind.MIN)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       58576
+	    Plus:           4
+	   Check:  0x73A648E6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x09946CF3  (pl_lightkit)
+{
+	    Type:        LKIT
+	    Size:         500
+	  Offset:       52848
+	    Plus:          12
+	   Check:  0xC9AAA01A
+	Filename:  \\Job\rats\CG\Levels\Test_Levels\plain_room\lights\pl_lightkit.lkt
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; READ_TRANSFORM; 
+}
+
+AID: 0x09B2A61C  (springboard_4x4_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       57456
+	    Plus:           4
+	   Check:  0x78B917E7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0D78EC05  (WIND_HIGH_01_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       36496
+	    Plus:           0
+	   Check:  0x2B1222DD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0EAC564C  (springboard_red_2x3_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       28080
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x10451E4B  (springboard_red_2x3_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       58176
+	    Plus:           4
+	   Check:  0x17F9D0D8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x111D6AE5  (POLE_FLING_01_SFX)
+{
+	    Type:        SDFX
+	    Size:          32
+	  Offset:       36784
+	    Plus:           0
+	   Check:  0x1788500D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1168F5B9  (POLE_PULL_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       59456
+	    Plus:           0
+	   Check:  0x792AF72F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x13A0D69B  (GEN_VENT_DAMAGE_PARTICLE_SYS_01)
+{
+	    Type:        PARS
+	    Size:         116
+	  Offset:       52528
+	    Plus:          12
+	   Check:  0xDC11A856
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x13CBA07B  (vent_rect_rd_010)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       48320
+	    Plus:           4
+	   Check:  0xE39DDE63
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x13CBA07C  (vent_rect_rd_011)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       48416
+	    Plus:           4
+	   Check:  0xB6543804
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x13F9C3BD  (BELL_SFX_SCRIPT)
+{
+	    Type:        SCRP
+	    Size:         268
+	  Offset:       53360
+	    Plus:           4
+	   Check:  0xB989C843
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x16FAF0D3  (GEN_VENT_TYPE_01)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       56816
+	    Plus:           8
+	   Check:  0x787713E3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x16FAF0D4  (GEN_VENT_TYPE_02)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       56864
+	    Plus:           8
+	   Check:  0x0644A478
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x18C6965E  (chimney_orange_cap_rd00)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42848
+	    Plus:           4
+	   Check:  0x0DEAD06A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x18C6965F  (chimney_orange_cap_rd01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42944
+	    Plus:           4
+	   Check:  0x0719A97F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x18C69660  (chimney_orange_cap_rd02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43040
+	    Plus:           4
+	   Check:  0x2BD152D2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x18C69661  (chimney_orange_cap_rd03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43136
+	    Plus:           4
+	   Check:  0x45324227
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x18C69662  (chimney_orange_cap_rd04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43232
+	    Plus:           4
+	   Check:  0x6E5F1BE6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x18C69663  (chimney_orange_cap_rd05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43328
+	    Plus:           4
+	   Check:  0xAD66FABE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x18C69664  (chimney_orange_cap_rd06)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43424
+	    Plus:           4
+	   Check:  0x746651FC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x18C69665  (chimney_orange_cap_rd07)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43520
+	    Plus:           4
+	   Check:  0x01DB5AC5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x18C69666  (chimney_orange_cap_rd08)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43616
+	    Plus:           4
+	   Check:  0x14E73D76
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x191CB215  (wine_bottle_rd00)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       48896
+	    Plus:           4
+	   Check:  0x5FC84CF6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x191CB216  (wine_bottle_rd01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       48992
+	    Plus:           4
+	   Check:  0x7048B0B8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x191CB217  (wine_bottle_rd02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       49088
+	    Plus:           4
+	   Check:  0xA4A67EE0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x191CB218  (wine_bottle_rd03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       49184
+	    Plus:           4
+	   Check:  0xE798A13F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1E9F5108  (can_open_rd00)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       49280
+	    Plus:           4
+	   Check:  0x37081C22
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1E9F5109  (can_open_rd01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       49376
+	    Plus:           4
+	   Check:  0x051652EA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1E9F510A  (can_open_rd02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       49472
+	    Plus:           4
+	   Check:  0xE966FD2E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1E9F510B  (can_open_rd03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       49568
+	    Plus:           4
+	   Check:  0xFC36AAC4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1E9F510C  (can_open_rd04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       49664
+	    Plus:           4
+	   Check:  0x6B17DDE2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1E9F510D  (can_open_rd05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       49760
+	    Plus:           4
+	   Check:  0x08C47C01
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1F045183  (BELL_01_SFX)
+{
+	    Type:        SDFX
+	    Size:          32
+	  Offset:       36016
+	    Plus:           0
+	   Check:  0xDAD6B03E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1F06A256  (WIND_HIGH_02_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       36560
+	    Plus:           0
+	   Check:  0x42BA7A78
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1F3CAB9F  (SCENE_PREP_DISP_01)
+{
+	    Type:        DPAT
+	    Size:         136
+	  Offset:       51040
+	    Plus:           8
+	   Check:  0xC3570F1E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1FFC4C92  (springboard_2x3_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       26128
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x21951491  (springboard_2x3_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       57696
+	    Plus:           4
+	   Check:  0x6E979F84
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x22842407  (MUSIC_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       36112
+	    Plus:           0
+	   Check:  0xDD7415BB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x261EF06F  (LEDGEGRAB_SURFACE)
+{
+	    Type:        SURF
+	    Size:         440
+	  Offset:       50144
+	    Plus:           8
+	   Check:  0xC9C63939
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x29A1267E  (GEN_VENT_WARN_PARTICLE_SYS_01)
+{
+	    Type:        PARS
+	    Size:          84
+	  Offset:       52752
+	    Plus:          12
+	   Check:  0x813F8CE4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2B396FE8  (ROPE_CLIMB_01)
+{
+	    Type:        DYNA
+	    Size:          36
+	  Offset:       54016
+	    Plus:          12
+	   Check:  0x2D377F0C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2B396FE9  (ROPE_CLIMB_02)
+{
+	    Type:        DYNA
+	    Size:          36
+	  Offset:       54064
+	    Plus:          12
+	   Check:  0x78B83F6D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2C192A9C  (antenna_double_rd00)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46688
+	    Plus:           4
+	   Check:  0x0F1ED6DB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2C192A9D  (antenna_double_rd01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46784
+	    Plus:           4
+	   Check:  0x494D785E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2C192A9E  (antenna_double_rd02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46880
+	    Plus:           4
+	   Check:  0x1EB669F7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2DECDA5B  (STEAM_START_01_SFX)
+{
+	    Type:        SDFX
+	    Size:          32
+	  Offset:       36048
+	    Plus:           0
+	   Check:  0xADD05961
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2FB03708  (GEN_VENT_WARN_PARTICLE_EMIT_PRO)
+{
+	    Type:        PARP
+	    Size:         312
+	  Offset:       51824
+	    Plus:           8
+	   Check:  0x97F8AC6E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x309458A7  (WIND_HIGH_03_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       36688
+	    Plus:           0
+	   Check:  0xEAEAC364
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x31380E9D  (GEN_VENT_DAMAGE_PARTICLE_EMIT_P)
+{
+	    Type:        PARP
+	    Size:         312
+	  Offset:       51184
+	    Plus:           8
+	   Check:  0x2414A1BE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x317AF0F6  (POLE_PULL_01_SFX)
+{
+	    Type:        SDFX
+	    Size:          32
+	  Offset:       36816
+	    Plus:           0
+	   Check:  0x0BF93C71
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D14CA  (TROPE_01)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55392
+	    Plus:           4
+	   Check:  0xA3A09144
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D14CB  (TROPE_02)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55424
+	    Plus:           4
+	   Check:  0x9C2C6F97
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D14CC  (TROPE_03)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55456
+	    Plus:           4
+	   Check:  0x228A97AE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D14CD  (TROPE_04)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55488
+	    Plus:           4
+	   Check:  0x1D06697D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D14CE  (TROPE_05)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55520
+	    Plus:           4
+	   Check:  0x5D936A08
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D14CF  (TROPE_06)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55552
+	    Plus:           4
+	   Check:  0x621F94DB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D14D0  (TROPE_07)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55584
+	    Plus:           4
+	   Check:  0x4225CA02
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D14D1  (TROPE_08)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55616
+	    Plus:           4
+	   Check:  0x7DA934D1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D14D2  (TROPE_09)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55648
+	    Plus:           4
+	   Check:  0x3D3C37A4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D154D  (TROPE_11)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55680
+	    Plus:           4
+	   Check:  0x4F34C57A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D154E  (TROPE_12)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55712
+	    Plus:           4
+	   Check:  0x0FA1C60F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D154F  (TROPE_13)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55744
+	    Plus:           4
+	   Check:  0x302D38DC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D1550  (TROPE_14)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55776
+	    Plus:           4
+	   Check:  0x9087C662
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D1551  (TROPE_15)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55808
+	    Plus:           4
+	   Check:  0xAF0B38B1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D1552  (TROPE_16)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55840
+	    Plus:           4
+	   Check:  0xEF9E3BC4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D1553  (TROPE_17)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55872
+	    Plus:           4
+	   Check:  0xD012C517
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x320D1554  (TROPE_18)
+{
+	    Type:        DYNA
+	    Size:          28
+	  Offset:       55904
+	    Plus:           4
+	   Check:  0x6EB43D2E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x37CC44A9  (vent_half_cylinder_rd00)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46976
+	    Plus:           4
+	   Check:  0xF7885F53
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x37CC44AA  (vent_half_cylinder_rd01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47072
+	    Plus:           4
+	   Check:  0xB6E9C9A5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x37CC44AB  (vent_half_cylinder_rd02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47168
+	    Plus:           4
+	   Check:  0xAA148220
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x37CC44AC  (vent_half_cylinder_rd03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47264
+	    Plus:           4
+	   Check:  0x083D8F7D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x38A71066  (STEAM_01_SFX)
+{
+	    Type:        SDFX
+	    Size:          32
+	  Offset:       36080
+	    Plus:           0
+	   Check:  0x0061195F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x39B4B1F5  (chimney_covered_tall_rd00)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42656
+	    Plus:           4
+	   Check:  0x2905D2B9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x39B4B1F6  (chimney_covered_tall_rd01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42752
+	    Plus:           4
+	   Check:  0xD002C8F2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3F7A90AC  (STEAM_START_02_SFX)
+{
+	    Type:        SDFX
+	    Size:          32
+	  Offset:       36208
+	    Plus:           0
+	   Check:  0x2A286676
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x48416EC2  (springboard_yellow_4x4_bind.ATB)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       29904
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x486F075B  (pole_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         320
+	  Offset:       27152
+	    Plus:           0
+	   Check:  0x604497BA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x49C61445  (BOUNCE_01_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       59600
+	    Plus:           0
+	   Check:  0xA4D82F3B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x49DA36C1  (springboard_yellow_4x4_bind.MIN)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       58656
+	    Plus:           4
+	   Check:  0x81FAA4AD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4A07CF5A  (pole_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       57936
+	    Plus:           4
+	   Check:  0xE26D2672
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4A34C6B7  (STEAM_02_SFX)
+{
+	    Type:        SDFX
+	    Size:          32
+	  Offset:       36176
+	    Plus:           0
+	   Check:  0x2C87468B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4D3234A0  (cylinder_1x1x1.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       57136
+	    Plus:           4
+	   Check:  0xFF922FDF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4E1D77F9  (chimney_peeling_rd00)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43712
+	    Plus:           4
+	   Check:  0x4556581C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4E1D77FB  (chimney_peeling_rd02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43808
+	    Plus:           4
+	   Check:  0xB9598270
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4E1D77FC  (chimney_peeling_rd03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       43904
+	    Plus:           4
+	   Check:  0x7D0C4E30
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4E1D77FD  (chimney_peeling_rd04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44000
+	    Plus:           4
+	   Check:  0xE1B4DED5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4E1D77FE  (chimney_peeling_rd05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44096
+	    Plus:           4
+	   Check:  0xF989960B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4E1D77FF  (chimney_peeling_rd06)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44192
+	    Plus:           4
+	   Check:  0x4C69A15F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4E1D7800  (chimney_peeling_rd07)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44288
+	    Plus:           4
+	   Check:  0x93BC6D20
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4E1D7801  (chimney_peeling_rd08)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44384
+	    Plus:           4
+	   Check:  0xBC9674A6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4E8AEDEB  (chimney_tube_rd00)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46208
+	    Plus:           4
+	   Check:  0x055A67DB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4E8AEDEC  (chimney_tube_rd01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46304
+	    Plus:           4
+	   Check:  0xA0FAF50A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4E8AEDED  (chimney_tube_rd02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46400
+	    Plus:           4
+	   Check:  0x295104B2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4E8AEDEE  (chimney_tube_rd03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46496
+	    Plus:           4
+	   Check:  0x31DF9F1A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4E8AEDEF  (chimney_tube_rd04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46592
+	    Plus:           4
+	   Check:  0x7F0AB3EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4F50D43D  (springboard_red_3x3_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       28384
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x50E99C3C  (springboard_red_3x3_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       58256
+	    Plus:           4
+	   Check:  0xD390C3E8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x51425CE3  (ROPECLIMB_ANCHOR_SIMP_07)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40768
+	    Plus:           4
+	   Check:  0x2BAE17C7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x51425CE4  (ROPECLIMB_ANCHOR_SIMP_08)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40864
+	    Plus:           4
+	   Check:  0x07B10D8A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x51EF3CDD  (can_rd00)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       49856
+	    Plus:           4
+	   Check:  0xABE21C91
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x51EF3CDE  (can_rd01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       49952
+	    Plus:           4
+	   Check:  0x53BD0D97
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x51EF3CDF  (can_rd02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       50048
+	    Plus:           4
+	   Check:  0x395B7CF9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x550E0038  (POLE_01)
+{
+	    Type:        DYNA
+	    Size:          24
+	  Offset:       54112
+	    Plus:           8
+	   Check:  0xCCEE667E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x550E0039  (POLE_02)
+{
+	    Type:        DYNA
+	    Size:          24
+	  Offset:       54144
+	    Plus:           8
+	   Check:  0x405ACCBF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x550E003A  (POLE_03)
+{
+	    Type:        DYNA
+	    Size:          24
+	  Offset:       54176
+	    Plus:           8
+	   Check:  0xD1462E4B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x550E003B  (POLE_04)
+{
+	    Type:        DYNA
+	    Size:          24
+	  Offset:       54208
+	    Plus:           8
+	   Check:  0x5DF2848A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x550E003C  (POLE_05)
+{
+	    Type:        DYNA
+	    Size:          24
+	  Offset:       54240
+	    Plus:           8
+	   Check:  0xF7BEF614
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x550E003D  (POLE_06)
+{
+	    Type:        DYNA
+	    Size:          24
+	  Offset:       54272
+	    Plus:           8
+	   Check:  0x7B0A5CD5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5622C698  (vent_rect_rd_00)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47360
+	    Plus:           4
+	   Check:  0x6A198F32
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5622C699  (vent_rect_rd_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47456
+	    Plus:           4
+	   Check:  0xBB2D4C01
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5622C69A  (vent_rect_rd_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47552
+	    Plus:           4
+	   Check:  0x952D6F93
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5622C69B  (vent_rect_rd_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47648
+	    Plus:           4
+	   Check:  0x755A8492
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5622C69C  (vent_rect_rd_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47744
+	    Plus:           4
+	   Check:  0x21E967D1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5622C69D  (vent_rect_rd_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47840
+	    Plus:           4
+	   Check:  0xFF9576BE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5622C69E  (vent_rect_rd_06)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       47936
+	    Plus:           4
+	   Check:  0x8FB7FB7E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5622C69F  (vent_rect_rd_07)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       48032
+	    Plus:           4
+	   Check:  0x98BD0834
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5622C6A0  (vent_rect_rd_08)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       48128
+	    Plus:           4
+	   Check:  0x5B93FA6A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5622C6A1  (vent_rect_rd_09)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       48224
+	    Plus:           4
+	   Check:  0x6CE36FBF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x59556ED3  (CHEESE_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:         156
+	  Offset:       40960
+	    Plus:           4
+	   Check:  0x669C31CE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x59556ED4  (CHEESE_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:         156
+	  Offset:       41120
+	    Plus:           4
+	   Check:  0xCD82A102
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x59556ED5  (CHEESE_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:         156
+	  Offset:       41280
+	    Plus:           4
+	   Check:  0xD156CDBB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x59556ED6  (CHEESE_SIMP_04)
+{
+	    Type:        SIMP
+	    Size:         156
+	  Offset:       41440
+	    Plus:           4
+	   Check:  0x7A53A395
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x59556ED7  (CHEESE_SIMP_05)
+{
+	    Type:        SIMP
+	    Size:         156
+	  Offset:       41600
+	    Plus:           4
+	   Check:  0xA035E468
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5BC27D08  (STEAM_03_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       36240
+	    Plus:           0
+	   Check:  0xE3687DD1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5CC559BD  (CARRY_01)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       53760
+	    Plus:           0
+	   Check:  0x912E1629
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5CC559BE  (CARRY_02)
+{
+	    Type:        DYNA
+	    Size:         112
+	  Offset:       53872
+	    Plus:           0
+	   Check:  0x8482E35A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6023DD37  (springboard_yellow_2x3_bind.ATB)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       30816
+	    Plus:           0
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x60A0CA83  (springboard_3x3_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       24608
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x61BCA536  (springboard_yellow_2x3_bind.MIN)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       58896
+	    Plus:           4
+	   Check:  0xC2A11E2C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x62399282  (springboard_3x3_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       57296
+	    Plus:           4
+	   Check:  0x835FD390
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x673342B2  (springboard_red_1x2_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       27472
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x68CC0AB1  (springboard_red_1x2_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       58016
+	    Plus:           4
+	   Check:  0x061CA6F4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x691B5C02  (CORE_T01_SPEED_TIMER_VISIBLE_GR)
+{
+	    Type:        GRUP
+	    Size:          44
+	  Offset:       35952
+	    Plus:           4
+	   Check:  0xADB80483
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6D503359  (STEAM_04_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       36304
+	    Plus:           0
+	   Check:  0x4430ED22
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x720BDA29  (cube_1x1x1.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       57216
+	    Plus:           4
+	   Check:  0x0AA2D0F1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x724C9530  (springboard_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       26432
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x72738258  (CORE_T01_SPEED_TIMER_FLASH_GROU)
+{
+	    Type:        GRUP
+	    Size:          44
+	  Offset:       35904
+	    Plus:           4
+	   Check:  0xED7A1B3A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x73E55D2F  (springboard_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       57776
+	    Plus:           4
+	   Check:  0x15690CAB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x76C1F337  (treepalm_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         416
+	  Offset:       26736
+	    Plus:           0
+	   Check:  0x1F98B121
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x785ABB36  (treepalm_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       57856
+	    Plus:           4
+	   Check:  0x6AE75C2E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x788338F8  (springboard_1x2_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       25520
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x78BA08CC  (GEN_VENT_IDLE_PARTICLE_EMIT_01)
+{
+	    Type:        PARE
+	    Size:          84
+	  Offset:       52240
+	    Plus:          12
+	   Check:  0x06A0B06C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7A1C00F7  (springboard_1x2_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       57536
+	    Plus:           4
+	   Check:  0x0E49E635
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7BB8484B  (STEAM_START_02_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       59168
+	    Plus:           0
+	   Check:  0x564C1AFB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C6935D7  (SPRINGBOARD_01)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       54368
+	    Plus:          12
+	   Check:  0xB01C99B1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C6935D8  (SPRINGBOARD_02)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       54432
+	    Plus:          12
+	   Check:  0x7045B459
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C6935D9  (SPRINGBOARD_03)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       54496
+	    Plus:          12
+	   Check:  0x7E2A65BE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C6935DA  (SPRINGBOARD_04)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       54560
+	    Plus:          12
+	   Check:  0xFA129E2D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C6935DB  (SPRINGBOARD_05)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       54624
+	    Plus:          12
+	   Check:  0xCFBE2161
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C6935DC  (SPRINGBOARD_06)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       54688
+	    Plus:          12
+	   Check:  0x9260C562
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C6935DD  (SPRINGBOARD_07)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       54752
+	    Plus:          12
+	   Check:  0x2F7DF68E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C6935DE  (SPRINGBOARD_08)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       54816
+	    Plus:          12
+	   Check:  0x69CF2935
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C6935DF  (SPRINGBOARD_09)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       54880
+	    Plus:          12
+	   Check:  0x197407AD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C693659  (SPRINGBOARD_10)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       54944
+	    Plus:          12
+	   Check:  0xCB2197E3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C69365A  (SPRINGBOARD_11)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       55008
+	    Plus:          12
+	   Check:  0xD9092DDB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C69365B  (SPRINGBOARD_12)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       55072
+	    Plus:          12
+	   Check:  0xC45F0C46
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C69365C  (SPRINGBOARD_13)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       55136
+	    Plus:          12
+	   Check:  0xF3DAE1FC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C69365D  (SPRINGBOARD_14)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       55200
+	    Plus:          12
+	   Check:  0xCB60E071
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C69365E  (SPRINGBOARD_15)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       55264
+	    Plus:          12
+	   Check:  0xBE6B02EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C69365F  (SPRINGBOARD_16)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       55328
+	    Plus:          12
+	   Check:  0x3227A4D6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C8CA778  (R01_TIGHTROPE_01_VENT_01)
+{
+	    Type:        DYNA
+	    Size:         220
+	  Offset:       56080
+	    Plus:           4
+	   Check:  0x7D094746
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C8CA779  (R01_TIGHTROPE_01_VENT_02)
+{
+	    Type:        DYNA
+	    Size:         220
+	  Offset:       56304
+	    Plus:           4
+	   Check:  0x3C64E75D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C8CA77A  (R01_TIGHTROPE_01_VENT_03)
+{
+	    Type:        DYNA
+	    Size:          92
+	  Offset:       56528
+	    Plus:           4
+	   Check:  0x440F0CAF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C8CA77B  (R01_TIGHTROPE_01_VENT_04)
+{
+	    Type:        DYNA
+	    Size:          92
+	  Offset:       56624
+	    Plus:           4
+	   Check:  0x33D404B4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7C8CA77C  (R01_TIGHTROPE_01_VENT_05)
+{
+	    Type:        DYNA
+	    Size:          92
+	  Offset:       56720
+	    Plus:           4
+	   Check:  0xC4261797
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7EDDE9AA  (STEAM_05_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       36368
+	    Plus:           0
+	   Check:  0xC3383DD3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7F0FE131  (CLIMB_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37600
+	    Plus:           4
+	   Check:  0xD6BE5CD8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7F0FE132  (CLIMB_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37696
+	    Plus:           4
+	   Check:  0x7CF557F7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7F0FE133  (CLIMB_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38176
+	    Plus:           4
+	   Check:  0xF4F378D4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7F0FE134  (CLIMB_SIMP_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38272
+	    Plus:           4
+	   Check:  0x2D5E1E33
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7F0FE135  (CLIMB_SIMP_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38368
+	    Plus:           4
+	   Check:  0x85CB93C9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7F0FE136  (CLIMB_SIMP_06)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38464
+	    Plus:           4
+	   Check:  0x0074CB9F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7F0FE137  (CLIMB_SIMP_07)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42464
+	    Plus:           4
+	   Check:  0xC06C4E47
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7F0FE138  (CLIMB_SIMP_08)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42560
+	    Plus:           4
+	   Check:  0xC5B11650
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8033FCD8  (STEAM_START_01_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       59120
+	    Plus:           0
+	   Check:  0xDE624710
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x843E7C49  (Tree_Grab)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       59648
+	    Plus:           0
+	   Check:  0x69962C02
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x87E718B1  (STARTCAM)
+{
+	    Type:        CAM 
+	    Size:         136
+	  Offset:       33696
+	    Plus:           8
+	   Check:  0xBDFD4F91
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8DE81FAD  (ROPE_MARKER_01)
+{
+	    Type:        MRKR
+	    Size:          12
+	  Offset:       35856
+	    Plus:           4
+	   Check:  0xD02B21BA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8DE81FAE  (ROPE_MARKER_02)
+{
+	    Type:        MRKR
+	    Size:          12
+	  Offset:       35888
+	    Plus:           4
+	   Check:  0x2049CD08
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8F4FD10C  (CAM_TWEAK_01)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       55936
+	    Plus:           8
+	   Check:  0x369C833C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8F4FD10D  (CAM_TWEAK_02)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       55984
+	    Plus:           8
+	   Check:  0x981EE9D5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x93F0F131  (START_CAM_TWEAK_01)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       56032
+	    Plus:           8
+	   Check:  0x1D82057D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x97406BE8  (wall_rung_rd00)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       48512
+	    Plus:           4
+	   Check:  0xDBAF1946
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x97406BEA  (wall_rung_rd02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       48608
+	    Plus:           4
+	   Check:  0x8FDC1409
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x97406BEC  (wall_rung_rd04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       48704
+	    Plus:           4
+	   Check:  0x8EEF1710
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x97406BED  (wall_rung_rd05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       48800
+	    Plus:           4
+	   Check:  0x746141DB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F667A  (TROPE_CURVE_01)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       33840
+	    Plus:           4
+	   Check:  0x66EA4525
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F667B  (TROPE_CURVE_02)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       33952
+	    Plus:           4
+	   Check:  0xFADBCB7B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F667C  (TROPE_CURVE_03)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       34064
+	    Plus:           4
+	   Check:  0x7BB800D1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F667D  (TROPE_CURVE_04)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       34176
+	    Plus:           4
+	   Check:  0xA6055528
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F667E  (TROPE_CURVE_05)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       34288
+	    Plus:           4
+	   Check:  0x0B1CBAC1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F667F  (TROPE_CURVE_06)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       34400
+	    Plus:           4
+	   Check:  0xB913034B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F6680  (TROPE_CURVE_07)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       34512
+	    Plus:           4
+	   Check:  0x92ED7810
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F6681  (TROPE_CURVE_08)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       34624
+	    Plus:           4
+	   Check:  0x2290B20E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F6682  (TROPE_CURVE_09)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       34736
+	    Plus:           4
+	   Check:  0xB3412230
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F66FD  (TROPE_CURVE_11)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       34848
+	    Plus:           4
+	   Check:  0x034F4B70
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F66FE  (TROPE_CURVE_12)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       34960
+	    Plus:           4
+	   Check:  0x75E2834D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F66FF  (TROPE_CURVE_13)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       35072
+	    Plus:           4
+	   Check:  0x153E65A7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F6700  (TROPE_CURVE_14)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       35184
+	    Plus:           4
+	   Check:  0x59B5815C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F6701  (TROPE_CURVE_15)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       35296
+	    Plus:           4
+	   Check:  0x370C0724
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F6702  (TROPE_CURVE_16)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       35408
+	    Plus:           4
+	   Check:  0x62A061A8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F6703  (TROPE_CURVE_17)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       35520
+	    Plus:           4
+	   Check:  0xA188F65C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9A1F6704  (TROPE_CURVE_18)
+{
+	    Type:        SPLN
+	    Size:         108
+	  Offset:       35632
+	    Plus:           4
+	   Check:  0xDC77599F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA0C85B28  (springboard_yellow_3x3_bind.ATB)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       29296
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xA1131B0B  (SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37120
+	    Plus:           4
+	   Check:  0xE27E34B8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA2612327  (springboard_yellow_3x3_bind.MIN)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       58496
+	    Plus:           4
+	   Check:  0x2D343A53
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA7D7C0A3  (springboard_red_2x2_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       27776
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xA91B7D55  (POLE_FLING_01_SFX_SCRIPT)
+{
+	    Type:        SCRP
+	    Size:          56
+	  Offset:       53696
+	    Plus:           8
+	   Check:  0xE746ABF7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA93222EE  (LAUNCH_MARKER_01)
+{
+	    Type:        MRKR
+	    Size:          12
+	  Offset:       35840
+	    Plus:           4
+	   Check:  0xF0E2BA89
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA93222EF  (LAUNCH_MARKER_02)
+{
+	    Type:        MRKR
+	    Size:          12
+	  Offset:       35872
+	    Plus:           4
+	   Check:  0xE5B5BB72
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA97088A2  (springboard_red_2x2_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       58096
+	    Plus:           4
+	   Check:  0xF8D05D8D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA99EAFDC  (MUSIC_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       59216
+	    Plus:           0
+	   Check:  0x3BF9A390
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA9B12984  (GEN_VENT_IDLE_PARTICLE_SYS_01)
+{
+	    Type:        PARS
+	    Size:          84
+	  Offset:       52656
+	    Plus:          12
+	   Check:  0x2011D436
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xAD0A1F90  (SKYDOME_MECH_01)
+{
+	    Type:        PLAT
+	    Size:         264
+	  Offset:       36848
+	    Plus:           8
+	   Check:  0x324A3A98
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xAE5F9B91  (GEN_VENT_DAMAGE_PARTICLE_EMIT_0)
+{
+	    Type:        PARE
+	    Size:          84
+	  Offset:       52144
+	    Plus:          12
+	   Check:  0x745E14D7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xAE5F9B92  (GEN_VENT_DAMAGE_PARTICLE_EMIT_0)
+{
+	    Type:        PARE
+	    Size:          84
+	  Offset:       52432
+	    Plus:          12
+	   Check:  0xBD4BE548
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xAEF13D4C  (CLIMB_SURF)
+{
+	    Type:        SURF
+	    Size:         440
+	  Offset:       50592
+	    Plus:           8
+	   Check:  0x4B9B4936
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB056FBDC  (CHEESE_BIG_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:         124
+	  Offset:       41760
+	    Plus:           4
+	   Check:  0x05CD6C66
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB56EA9F2  (PUSH_01)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       54304
+	    Plus:           0
+	   Check:  0xB617A8D1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB56EA9F3  (PUSH_02)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       54336
+	    Plus:           0
+	   Check:  0x899440B4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB62569E6  (springboard_red_3x4_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       28688
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xB7BE31E5  (springboard_red_3x4_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       58336
+	    Plus:           4
+	   Check:  0x4116A8C3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB841FFAA  (BOUNCE_01_SFX)
+{
+	    Type:        SDFX
+	    Size:          32
+	  Offset:       36752
+	    Plus:           0
+	   Check:  0x11F039F8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB8AAC99D  (springboard_yellow_1x2_bind.ATB)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       30208
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xB927B6E9  (springboard_2x2_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       25824
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xBA43919C  (springboard_yellow_1x2_bind.MIN)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       58736
+	    Plus:           4
+	   Check:  0xBAC4C93C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBAC07EE8  (springboard_2x2_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       57616
+	    Plus:           4
+	   Check:  0x77262428
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBB5B179D  (WIND_LOW_01_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       36432
+	    Plus:           0
+	   Check:  0xBBEDAC74
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBD923EE9  (POLE_FLING_02_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       59552
+	    Plus:           0
+	   Check:  0x107CEA76
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC143691E  (GEN_VENT_IDLE_PARTICLE_EMIT_PRO)
+{
+	    Type:        PARP
+	    Size:         312
+	  Offset:       51504
+	    Plus:           8
+	   Check:  0x6BBEC4D9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC20DF376  (POLE_FLING_01_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       59504
+	    Plus:           0
+	   Check:  0xAC74736E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC2972E88  (Tree_Launch)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       59696
+	    Plus:           0
+	   Check:  0x61161A95
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC3C72D88  (GEN_USE_PROPERTY_01)
+{
+	    Type:        DYNA
+	    Size:          32
+	  Offset:       53984
+	    Plus:           0
+	   Check:  0x79599754
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC775602C  (springboard_3x4_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       24912
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xC82B9A26  (POLESWING_ANCHOR_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40192
+	    Plus:           4
+	   Check:  0x29F4C4B7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC82B9A27  (POLESWING_ANCHOR_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40288
+	    Plus:           4
+	   Check:  0x4E79570B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC82B9A28  (POLESWING_ANCHOR_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40384
+	    Plus:           4
+	   Check:  0x52A893E8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC82B9A29  (POLESWING_ANCHOR_SIMP_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40480
+	    Plus:           4
+	   Check:  0xB5EE5B2B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC82B9A2A  (POLESWING_ANCHOR_SIMP_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40576
+	    Plus:           4
+	   Check:  0x11F13D5B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC82B9A2B  (POLESWING_ANCHOR_SIMP_06)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40672
+	    Plus:           4
+	   Check:  0xA7C6CEBE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC84AC490  (PLAYER_START)
+{
+	    Type:        PLYR
+	    Size:          84
+	  Offset:       31136
+	    Plus:          12
+	   Check:  0x92E6EF8A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC90E282B  (springboard_3x4_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       57376
+	    Plus:           4
+	   Check:  0x0A88FE0A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCCE8CDEE  (WIND_LOW_02_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       36624
+	    Plus:           0
+	   Check:  0x6F182DA9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C0F2  (TROPE_ANCHOR_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38560
+	    Plus:           4
+	   Check:  0x7FEE2E86
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C0F3  (TROPE_ANCHOR_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38656
+	    Plus:           4
+	   Check:  0x45C18619
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C0F4  (TROPE_ANCHOR_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38752
+	    Plus:           4
+	   Check:  0xCF258B60
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C0F5  (TROPE_ANCHOR_SIMP_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38848
+	    Plus:           4
+	   Check:  0xB5E9EFD9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C0F6  (TROPE_ANCHOR_SIMP_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38944
+	    Plus:           4
+	   Check:  0x9375B649
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C0F7  (TROPE_ANCHOR_SIMP_06)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39040
+	    Plus:           4
+	   Check:  0x1A6EA77C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C0F8  (TROPE_ANCHOR_SIMP_07)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39136
+	    Plus:           4
+	   Check:  0x2B28F5DE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C0F9  (TROPE_ANCHOR_SIMP_08)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39232
+	    Plus:           4
+	   Check:  0x2DB2DBCA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C0FA  (TROPE_ANCHOR_SIMP_09)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39328
+	    Plus:           4
+	   Check:  0x1171571A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C174  (TROPE_ANCHOR_SIMP_10)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39424
+	    Plus:           4
+	   Check:  0x8F7F3417
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C175  (TROPE_ANCHOR_SIMP_11)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39520
+	    Plus:           4
+	   Check:  0x4FC00D1B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C176  (TROPE_ANCHOR_SIMP_12)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39616
+	    Plus:           4
+	   Check:  0xDE0CF39B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C177  (TROPE_ANCHOR_SIMP_13)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39712
+	    Plus:           4
+	   Check:  0x8AF26105
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C178  (TROPE_ANCHOR_SIMP_14)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39808
+	    Plus:           4
+	   Check:  0x9963A48C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C179  (TROPE_ANCHOR_SIMP_15)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       39904
+	    Plus:           4
+	   Check:  0x020E25C3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C17A  (TROPE_ANCHOR_SIMP_16)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40000
+	    Plus:           4
+	   Check:  0xA9651204
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C17C  (TROPE_ANCHOR_SIMP_18)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       40096
+	    Plus:           4
+	   Check:  0xD321E646
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C17D  (TROPE_ANCHOR_SIMP_19)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       41984
+	    Plus:           4
+	   Check:  0xE790C75F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C1F7  (TROPE_ANCHOR_SIMP_20)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       41888
+	    Plus:           4
+	   Check:  0x911E9FB5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C1F8  (TROPE_ANCHOR_SIMP_21)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42080
+	    Plus:           4
+	   Check:  0x48E1407C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C1F9  (TROPE_ANCHOR_SIMP_22)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42176
+	    Plus:           4
+	   Check:  0x245625F7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C1FA  (TROPE_ANCHOR_SIMP_23)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42272
+	    Plus:           4
+	   Check:  0x879952DE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD57C1FB  (TROPE_ANCHOR_SIMP_24)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       42368
+	    Plus:           4
+	   Check:  0xF73C10A6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD25195C4  (CHEESE_COUNTER_01)
+{
+	    Type:        CNTR
+	    Size:          12
+	  Offset:       36000
+	    Plus:           4
+	   Check:  0xCDBEA622
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD324E1F0  (ENVIRONMENT_WIDGET)
+{
+	    Type:        ENV 
+	    Size:          92
+	  Offset:       35744
+	    Plus:           4
+	   Check:  0x1DDD0D24
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD7C75625  (DEATH_TRIG_01)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       31648
+	    Plus:           0
+	   Check:  0xF7C56793
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDE6BF53C  (HIGH_CAM_TWEAK_TRIG_01)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       31232
+	    Plus:           0
+	   Check:  0x36A66B1E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDE6BF53D  (HIGH_CAM_TWEAK_TRIG_02)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       32032
+	    Plus:           0
+	   Check:  0x0B30B335
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDE6BF53E  (HIGH_CAM_TWEAK_TRIG_03)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       32240
+	    Plus:           0
+	   Check:  0x527D6E96
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDE6BF53F  (HIGH_CAM_TWEAK_TRIG_04)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       32448
+	    Plus:           0
+	   Check:  0x4DB440E8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDE6BF540  (HIGH_CAM_TWEAK_TRIG_05)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       32656
+	    Plus:           0
+	   Check:  0xF7065CC7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDE6BF541  (HIGH_CAM_TWEAK_TRIG_06)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       32864
+	    Plus:           0
+	   Check:  0x0BC9A389
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDE6BF542  (HIGH_CAM_TWEAK_TRIG_07)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       33072
+	    Plus:           0
+	   Check:  0xE3F67843
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDE6BF543  (HIGH_CAM_TWEAK_TRIG_08)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       33280
+	    Plus:           0
+	   Check:  0x3F05D340
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDE6BF544  (HIGH_CAM_TWEAK_TRIG_09)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       33488
+	    Plus:           0
+	   Check:  0x908EF2EF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDF35F650  (BELL_01_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       58976
+	    Plus:           0
+	   Check:  0xC69DE90F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDF9D559E  (WIND_LOW_01_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       59360
+	    Plus:           0
+	   Check:  0x27432D9B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE232577B  (LAUNCH_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37312
+	    Plus:           4
+	   Check:  0x91872067
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE232577C  (LAUNCH_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37792
+	    Plus:           4
+	   Check:  0x754B35FF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE4E106D6  (WIND_HIGH_01_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       59408
+	    Plus:           0
+	   Check:  0xA352AB4A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEF7DF280  (POLE_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37216
+	    Plus:           4
+	   Check:  0xED045AA7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEF7DF281  (POLE_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37408
+	    Plus:           4
+	   Check:  0x2608C499
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEF7DF282  (POLE_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37504
+	    Plus:           4
+	   Check:  0x7F42CA1E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEF7DF283  (POLE_SIMP_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37888
+	    Plus:           4
+	   Check:  0x33C1ABC2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEF7DF284  (POLE_SIMP_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37984
+	    Plus:           4
+	   Check:  0x931416C8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEF7DF285  (POLE_SIMP_06)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       38080
+	    Plus:           4
+	   Check:  0xA396AC89
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF00A86D2  (STEAM_04_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       59312
+	    Plus:           0
+	   Check:  0xF88671AE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF0887CBA  (GEN_VENT_WARN_PARTICLE_EMIT_01)
+{
+	    Type:        PARE
+	    Size:          84
+	  Offset:       52336
+	    Plus:          12
+	   Check:  0xF94C6D48
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF4863B5F  (STEAM_03_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       59264
+	    Plus:           0
+	   Check:  0x1853EFCB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF5A7369A  (TUNNEL_CAM_TWEAK_TRIG_01)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       31440
+	    Plus:           0
+	   Check:  0x6E0BF0C4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF5A7369B  (TUNNEL_CAM_TWEAK_TRIG_02)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       31824
+	    Plus:           0
+	   Check:  0xB9B97A2B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF6C9E7D7  (springboard_red_4x4_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       28992
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xF862AFD6  (springboard_red_4x4_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       58416
+	    Plus:           4
+	   Check:  0x7CD97367
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF901EFEC  (STEAM_02_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       59072
+	    Plus:           0
+	   Check:  0x147182F2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF914651E  (chimney_peeling_rd010)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44480
+	    Plus:           4
+	   Check:  0xF3DE626F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF914651F  (chimney_peeling_rd011)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44576
+	    Plus:           4
+	   Check:  0x308C779F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF9146520  (chimney_peeling_rd012)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44672
+	    Plus:           4
+	   Check:  0x48E3D9EA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF9146521  (chimney_peeling_rd013)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44768
+	    Plus:           4
+	   Check:  0xD999E31B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF9146522  (chimney_peeling_rd014)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44864
+	    Plus:           4
+	   Check:  0xEA0D2C8E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF9146523  (chimney_peeling_rd015)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       44960
+	    Plus:           4
+	   Check:  0xAB57C8A4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF9146524  (chimney_peeling_rd016)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45056
+	    Plus:           4
+	   Check:  0x97500653
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF9146525  (chimney_peeling_rd017)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45152
+	    Plus:           4
+	   Check:  0x814D9A52
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF9146526  (chimney_peeling_rd018)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45248
+	    Plus:           4
+	   Check:  0xAC78B9A6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF9146527  (chimney_peeling_rd019)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45344
+	    Plus:           4
+	   Check:  0x58B3BF09
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF91465A1  (chimney_peeling_rd020)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45440
+	    Plus:           4
+	   Check:  0x53FEB9CF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF91465A2  (chimney_peeling_rd021)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45536
+	    Plus:           4
+	   Check:  0xBBD60523
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF91465A3  (chimney_peeling_rd022)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45632
+	    Plus:           4
+	   Check:  0xBE47E904
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF91465A4  (chimney_peeling_rd023)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45728
+	    Plus:           4
+	   Check:  0x7283BAC1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF91465A5  (chimney_peeling_rd024)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45824
+	    Plus:           4
+	   Check:  0x3AC2F2A4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF91465A6  (chimney_peeling_rd025)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       45920
+	    Plus:           4
+	   Check:  0x62075692
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF91465A7  (chimney_peeling_rd026)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46016
+	    Plus:           4
+	   Check:  0x189FF425
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF91465A8  (chimney_peeling_rd027)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       46112
+	    Plus:           4
+	   Check:  0xCAB48B28
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF94F478E  (springboard_yellow_2x2_bind.ATB)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       30512
+	    Plus:          12
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xFAE80F8D  (springboard_yellow_2x2_bind.MIN)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       58816
+	    Plus:           4
+	   Check:  0xCF0717F2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFD620010  (POLE_PULL_01_SFX_SCRIPT)
+{
+	    Type:        SCRP
+	    Size:          56
+	  Offset:       53632
+	    Plus:           8
+	   Check:  0x20EDD062
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFD7DA479  (STEAM_01_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       59024
+	    Plus:           0
+	   Check:  0x9DBC174B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+
+Layer Alignment
+---------------
+Index   Type   SectorSize   Aligned?  HIPPosition
+-----   ----   ----------   --------  -----------
+0          1           32        N/A          N/A
+1          1           32        N/A          N/A
+2          1           32        N/A          N/A
+3          2           32        N/A          N/A
+4          3           32        N/A          N/A
+5          3           32        N/A          N/A
+6          3           32        N/A          N/A
+7         11           32        N/A          N/A
+8          4           32        N/A          N/A
+9          4           32        N/A          N/A
+10         4           32        N/A          N/A
+11         5           32        Yes        24608
+12         0           32        Yes        31136
+13         9           32        N/A          N/A
+14         7           32        N/A          N/A
+15         8           32        N/A          N/A
+16        10           32        N/A          N/A
+
+Asset Alignment
+---------------
+AssetID    Name                                Requested   Aligned?
+-------    ----                                ---------   --------
+0x0568AE91 LAUNCH_01                                  16        Yes
+0x0568AE92 LAUNCH_02                                  16        Yes
+0x079CF0D1 springboard_yellow_3x4_bind.ATB            16        Yes
+0x0819DE1D springboard_4x4_bind.ATBL                  16        Yes
+0x0935B8D0 springboard_yellow_3x4_bind.MIN            16        Yes
+0x09946CF3 pl_lightkit                                16        Yes
+0x09B2A61C springboard_4x4_bind.MINF                  16        Yes
+0x0D78EC05 WIND_HIGH_01_SFX                           16        Yes
+0x0EAC564C springboard_red_2x3_bind.ATBL              16        Yes
+0x10451E4B springboard_red_2x3_bind.MINF              16        Yes
+0x111D6AE5 POLE_FLING_01_SFX                          16        Yes
+0x1168F5B9 POLE_PULL_SGRP                             16        Yes
+0x13A0D69B GEN_VENT_DAMAGE_PARTICLE_SYS_01            16        Yes
+0x13CBA07B vent_rect_rd_010                           16        Yes
+0x13CBA07C vent_rect_rd_011                           16        Yes
+0x13F9C3BD BELL_SFX_SCRIPT                            16        Yes
+0x16FAF0D3 GEN_VENT_TYPE_01                           16        Yes
+0x16FAF0D4 GEN_VENT_TYPE_02                           16        Yes
+0x18C6965E chimney_orange_cap_rd00                    16        Yes
+0x18C6965F chimney_orange_cap_rd01                    16        Yes
+0x18C69660 chimney_orange_cap_rd02                    16        Yes
+0x18C69661 chimney_orange_cap_rd03                    16        Yes
+0x18C69662 chimney_orange_cap_rd04                    16        Yes
+0x18C69663 chimney_orange_cap_rd05                    16        Yes
+0x18C69664 chimney_orange_cap_rd06                    16        Yes
+0x18C69665 chimney_orange_cap_rd07                    16        Yes
+0x18C69666 chimney_orange_cap_rd08                    16        Yes
+0x191CB215 wine_bottle_rd00                           16        Yes
+0x191CB216 wine_bottle_rd01                           16        Yes
+0x191CB217 wine_bottle_rd02                           16        Yes
+0x191CB218 wine_bottle_rd03                           16        Yes
+0x1E9F5108 can_open_rd00                              16        Yes
+0x1E9F5109 can_open_rd01                              16        Yes
+0x1E9F510A can_open_rd02                              16        Yes
+0x1E9F510B can_open_rd03                              16        Yes
+0x1E9F510C can_open_rd04                              16        Yes
+0x1E9F510D can_open_rd05                              16        Yes
+0x1F045183 BELL_01_SFX                                16        Yes
+0x1F06A256 WIND_HIGH_02_SFX                           16        Yes
+0x1F3CAB9F SCENE_PREP_DISP_01                         16        Yes
+0x1FFC4C92 springboard_2x3_bind.ATBL                  16        Yes
+0x21951491 springboard_2x3_bind.MINF                  16        Yes
+0x22842407 MUSIC_SFX                                  16        Yes
+0x261EF06F LEDGEGRAB_SURFACE                          16        Yes
+0x29A1267E GEN_VENT_WARN_PARTICLE_SYS_01              16        Yes
+0x2B396FE8 ROPE_CLIMB_01                              16        Yes
+0x2B396FE9 ROPE_CLIMB_02                              16        Yes
+0x2C192A9C antenna_double_rd00                        16        Yes
+0x2C192A9D antenna_double_rd01                        16        Yes
+0x2C192A9E antenna_double_rd02                        16        Yes
+0x2DECDA5B STEAM_START_01_SFX                         16        Yes
+0x2FB03708 GEN_VENT_WARN_PARTICLE_EMIT_PRO            16        Yes
+0x309458A7 WIND_HIGH_03_SFX                           16        Yes
+0x31380E9D GEN_VENT_DAMAGE_PARTICLE_EMIT_P            16        Yes
+0x317AF0F6 POLE_PULL_01_SFX                           16        Yes
+0x320D14CA TROPE_01                                   16        Yes
+0x320D14CB TROPE_02                                   16        Yes
+0x320D14CC TROPE_03                                   16        Yes
+0x320D14CD TROPE_04                                   16        Yes
+0x320D14CE TROPE_05                                   16        Yes
+0x320D14CF TROPE_06                                   16        Yes
+0x320D14D0 TROPE_07                                   16        Yes
+0x320D14D1 TROPE_08                                   16        Yes
+0x320D14D2 TROPE_09                                   16        Yes
+0x320D154D TROPE_11                                   16        Yes
+0x320D154E TROPE_12                                   16        Yes
+0x320D154F TROPE_13                                   16        Yes
+0x320D1550 TROPE_14                                   16        Yes
+0x320D1551 TROPE_15                                   16        Yes
+0x320D1552 TROPE_16                                   16        Yes
+0x320D1553 TROPE_17                                   16        Yes
+0x320D1554 TROPE_18                                   16        Yes
+0x37CC44A9 vent_half_cylinder_rd00                    16        Yes
+0x37CC44AA vent_half_cylinder_rd01                    16        Yes
+0x37CC44AB vent_half_cylinder_rd02                    16        Yes
+0x37CC44AC vent_half_cylinder_rd03                    16        Yes
+0x38A71066 STEAM_01_SFX                               16        Yes
+0x39B4B1F5 chimney_covered_tall_rd00                  16        Yes
+0x39B4B1F6 chimney_covered_tall_rd01                  16        Yes
+0x3F7A90AC STEAM_START_02_SFX                         16        Yes
+0x48416EC2 springboard_yellow_4x4_bind.ATB            16        Yes
+0x486F075B pole_bind.ATBL                             16        Yes
+0x49C61445 BOUNCE_01_SGRP                             16        Yes
+0x49DA36C1 springboard_yellow_4x4_bind.MIN            16        Yes
+0x4A07CF5A pole_bind.MINF                             16        Yes
+0x4A34C6B7 STEAM_02_SFX                               16        Yes
+0x4D3234A0 cylinder_1x1x1.MINF                        16        Yes
+0x4E1D77F9 chimney_peeling_rd00                       16        Yes
+0x4E1D77FB chimney_peeling_rd02                       16        Yes
+0x4E1D77FC chimney_peeling_rd03                       16        Yes
+0x4E1D77FD chimney_peeling_rd04                       16        Yes
+0x4E1D77FE chimney_peeling_rd05                       16        Yes
+0x4E1D77FF chimney_peeling_rd06                       16        Yes
+0x4E1D7800 chimney_peeling_rd07                       16        Yes
+0x4E1D7801 chimney_peeling_rd08                       16        Yes
+0x4E8AEDEB chimney_tube_rd00                          16        Yes
+0x4E8AEDEC chimney_tube_rd01                          16        Yes
+0x4E8AEDED chimney_tube_rd02                          16        Yes
+0x4E8AEDEE chimney_tube_rd03                          16        Yes
+0x4E8AEDEF chimney_tube_rd04                          16        Yes
+0x4F50D43D springboard_red_3x3_bind.ATBL              16        Yes
+0x50E99C3C springboard_red_3x3_bind.MINF              16        Yes
+0x51425CE3 ROPECLIMB_ANCHOR_SIMP_07                   16        Yes
+0x51425CE4 ROPECLIMB_ANCHOR_SIMP_08                   16        Yes
+0x51EF3CDD can_rd00                                   16        Yes
+0x51EF3CDE can_rd01                                   16        Yes
+0x51EF3CDF can_rd02                                   16        Yes
+0x550E0038 POLE_01                                    16        Yes
+0x550E0039 POLE_02                                    16        Yes
+0x550E003A POLE_03                                    16        Yes
+0x550E003B POLE_04                                    16        Yes
+0x550E003C POLE_05                                    16        Yes
+0x550E003D POLE_06                                    16        Yes
+0x5622C698 vent_rect_rd_00                            16        Yes
+0x5622C699 vent_rect_rd_01                            16        Yes
+0x5622C69A vent_rect_rd_02                            16        Yes
+0x5622C69B vent_rect_rd_03                            16        Yes
+0x5622C69C vent_rect_rd_04                            16        Yes
+0x5622C69D vent_rect_rd_05                            16        Yes
+0x5622C69E vent_rect_rd_06                            16        Yes
+0x5622C69F vent_rect_rd_07                            16        Yes
+0x5622C6A0 vent_rect_rd_08                            16        Yes
+0x5622C6A1 vent_rect_rd_09                            16        Yes
+0x59556ED3 CHEESE_SIMP_01                             16        Yes
+0x59556ED4 CHEESE_SIMP_02                             16        Yes
+0x59556ED5 CHEESE_SIMP_03                             16        Yes
+0x59556ED6 CHEESE_SIMP_04                             16        Yes
+0x59556ED7 CHEESE_SIMP_05                             16        Yes
+0x5BC27D08 STEAM_03_SFX                               16        Yes
+0x5CC559BD CARRY_01                                   16        Yes
+0x5CC559BE CARRY_02                                   16        Yes
+0x6023DD37 springboard_yellow_2x3_bind.ATB            16        Yes
+0x60A0CA83 springboard_3x3_bind.ATBL                  16        Yes
+0x61BCA536 springboard_yellow_2x3_bind.MIN            16        Yes
+0x62399282 springboard_3x3_bind.MINF                  16        Yes
+0x673342B2 springboard_red_1x2_bind.ATBL              16        Yes
+0x68CC0AB1 springboard_red_1x2_bind.MINF              16        Yes
+0x691B5C02 CORE_T01_SPEED_TIMER_VISIBLE_GR            16        Yes
+0x6D503359 STEAM_04_SFX                               16        Yes
+0x720BDA29 cube_1x1x1.MINF                            16        Yes
+0x724C9530 springboard_bind.ATBL                      16        Yes
+0x72738258 CORE_T01_SPEED_TIMER_FLASH_GROU            16        Yes
+0x73E55D2F springboard_bind.MINF                      16        Yes
+0x76C1F337 treepalm_bind.ATBL                         16        Yes
+0x785ABB36 treepalm_bind.MINF                         16        Yes
+0x788338F8 springboard_1x2_bind.ATBL                  16        Yes
+0x78BA08CC GEN_VENT_IDLE_PARTICLE_EMIT_01             16        Yes
+0x7A1C00F7 springboard_1x2_bind.MINF                  16        Yes
+0x7BB8484B STEAM_START_02_SGRP                        16        Yes
+0x7C6935D7 SPRINGBOARD_01                             16        Yes
+0x7C6935D8 SPRINGBOARD_02                             16        Yes
+0x7C6935D9 SPRINGBOARD_03                             16        Yes
+0x7C6935DA SPRINGBOARD_04                             16        Yes
+0x7C6935DB SPRINGBOARD_05                             16        Yes
+0x7C6935DC SPRINGBOARD_06                             16        Yes
+0x7C6935DD SPRINGBOARD_07                             16        Yes
+0x7C6935DE SPRINGBOARD_08                             16        Yes
+0x7C6935DF SPRINGBOARD_09                             16        Yes
+0x7C693659 SPRINGBOARD_10                             16        Yes
+0x7C69365A SPRINGBOARD_11                             16        Yes
+0x7C69365B SPRINGBOARD_12                             16        Yes
+0x7C69365C SPRINGBOARD_13                             16        Yes
+0x7C69365D SPRINGBOARD_14                             16        Yes
+0x7C69365E SPRINGBOARD_15                             16        Yes
+0x7C69365F SPRINGBOARD_16                             16        Yes
+0x7C8CA778 R01_TIGHTROPE_01_VENT_01                   16        Yes
+0x7C8CA779 R01_TIGHTROPE_01_VENT_02                   16        Yes
+0x7C8CA77A R01_TIGHTROPE_01_VENT_03                   16        Yes
+0x7C8CA77B R01_TIGHTROPE_01_VENT_04                   16        Yes
+0x7C8CA77C R01_TIGHTROPE_01_VENT_05                   16        Yes
+0x7EDDE9AA STEAM_05_SFX                               16        Yes
+0x7F0FE131 CLIMB_SIMP_01                              16        Yes
+0x7F0FE132 CLIMB_SIMP_02                              16        Yes
+0x7F0FE133 CLIMB_SIMP_03                              16        Yes
+0x7F0FE134 CLIMB_SIMP_04                              16        Yes
+0x7F0FE135 CLIMB_SIMP_05                              16        Yes
+0x7F0FE136 CLIMB_SIMP_06                              16        Yes
+0x7F0FE137 CLIMB_SIMP_07                              16        Yes
+0x7F0FE138 CLIMB_SIMP_08                              16        Yes
+0x8033FCD8 STEAM_START_01_SGRP                        16        Yes
+0x843E7C49 Tree_Grab                                  16        Yes
+0x87E718B1 STARTCAM                                   16        Yes
+0x8DE81FAD ROPE_MARKER_01                             16        Yes
+0x8DE81FAE ROPE_MARKER_02                             16        Yes
+0x8F4FD10C CAM_TWEAK_01                               16        Yes
+0x8F4FD10D CAM_TWEAK_02                               16        Yes
+0x93F0F131 START_CAM_TWEAK_01                         16        Yes
+0x97406BE8 wall_rung_rd00                             16        Yes
+0x97406BEA wall_rung_rd02                             16        Yes
+0x97406BEC wall_rung_rd04                             16        Yes
+0x97406BED wall_rung_rd05                             16        Yes
+0x9A1F667A TROPE_CURVE_01                             16        Yes
+0x9A1F667B TROPE_CURVE_02                             16        Yes
+0x9A1F667C TROPE_CURVE_03                             16        Yes
+0x9A1F667D TROPE_CURVE_04                             16        Yes
+0x9A1F667E TROPE_CURVE_05                             16        Yes
+0x9A1F667F TROPE_CURVE_06                             16        Yes
+0x9A1F6680 TROPE_CURVE_07                             16        Yes
+0x9A1F6681 TROPE_CURVE_08                             16        Yes
+0x9A1F6682 TROPE_CURVE_09                             16        Yes
+0x9A1F66FD TROPE_CURVE_11                             16        Yes
+0x9A1F66FE TROPE_CURVE_12                             16        Yes
+0x9A1F66FF TROPE_CURVE_13                             16        Yes
+0x9A1F6700 TROPE_CURVE_14                             16        Yes
+0x9A1F6701 TROPE_CURVE_15                             16        Yes
+0x9A1F6702 TROPE_CURVE_16                             16        Yes
+0x9A1F6703 TROPE_CURVE_17                             16        Yes
+0x9A1F6704 TROPE_CURVE_18                             16        Yes
+0xA0C85B28 springboard_yellow_3x3_bind.ATB            16        Yes
+0xA1131B0B SIMP_01                                    16        Yes
+0xA2612327 springboard_yellow_3x3_bind.MIN            16        Yes
+0xA7D7C0A3 springboard_red_2x2_bind.ATBL              16        Yes
+0xA91B7D55 POLE_FLING_01_SFX_SCRIPT                   16        Yes
+0xA93222EE LAUNCH_MARKER_01                           16        Yes
+0xA93222EF LAUNCH_MARKER_02                           16        Yes
+0xA97088A2 springboard_red_2x2_bind.MINF              16        Yes
+0xA99EAFDC MUSIC_SGRP                                 16        Yes
+0xA9B12984 GEN_VENT_IDLE_PARTICLE_SYS_01              16        Yes
+0xAD0A1F90 SKYDOME_MECH_01                            16        Yes
+0xAE5F9B91 GEN_VENT_DAMAGE_PARTICLE_EMIT_0            16        Yes
+0xAE5F9B92 GEN_VENT_DAMAGE_PARTICLE_EMIT_0            16        Yes
+0xAEF13D4C CLIMB_SURF                                 16        Yes
+0xB056FBDC CHEESE_BIG_SIMP_01                         16        Yes
+0xB56EA9F2 PUSH_01                                    16        Yes
+0xB56EA9F3 PUSH_02                                    16        Yes
+0xB62569E6 springboard_red_3x4_bind.ATBL              16        Yes
+0xB7BE31E5 springboard_red_3x4_bind.MINF              16        Yes
+0xB841FFAA BOUNCE_01_SFX                              16        Yes
+0xB8AAC99D springboard_yellow_1x2_bind.ATB            16        Yes
+0xB927B6E9 springboard_2x2_bind.ATBL                  16        Yes
+0xBA43919C springboard_yellow_1x2_bind.MIN            16        Yes
+0xBAC07EE8 springboard_2x2_bind.MINF                  16        Yes
+0xBB5B179D WIND_LOW_01_SFX                            16        Yes
+0xBD923EE9 POLE_FLING_02_SGRP                         16        Yes
+0xC143691E GEN_VENT_IDLE_PARTICLE_EMIT_PRO            16        Yes
+0xC20DF376 POLE_FLING_01_SGRP                         16        Yes
+0xC2972E88 Tree_Launch                                16        Yes
+0xC3C72D88 GEN_USE_PROPERTY_01                        16        Yes
+0xC775602C springboard_3x4_bind.ATBL                  16        Yes
+0xC82B9A26 POLESWING_ANCHOR_SIMP_01                   16        Yes
+0xC82B9A27 POLESWING_ANCHOR_SIMP_02                   16        Yes
+0xC82B9A28 POLESWING_ANCHOR_SIMP_03                   16        Yes
+0xC82B9A29 POLESWING_ANCHOR_SIMP_04                   16        Yes
+0xC82B9A2A POLESWING_ANCHOR_SIMP_05                   16        Yes
+0xC82B9A2B POLESWING_ANCHOR_SIMP_06                   16        Yes
+0xC84AC490 PLAYER_START                               16        Yes
+0xC90E282B springboard_3x4_bind.MINF                  16        Yes
+0xCCE8CDEE WIND_LOW_02_SFX                            16        Yes
+0xCD57C0F2 TROPE_ANCHOR_SIMP_01                       16        Yes
+0xCD57C0F3 TROPE_ANCHOR_SIMP_02                       16        Yes
+0xCD57C0F4 TROPE_ANCHOR_SIMP_03                       16        Yes
+0xCD57C0F5 TROPE_ANCHOR_SIMP_04                       16        Yes
+0xCD57C0F6 TROPE_ANCHOR_SIMP_05                       16        Yes
+0xCD57C0F7 TROPE_ANCHOR_SIMP_06                       16        Yes
+0xCD57C0F8 TROPE_ANCHOR_SIMP_07                       16        Yes
+0xCD57C0F9 TROPE_ANCHOR_SIMP_08                       16        Yes
+0xCD57C0FA TROPE_ANCHOR_SIMP_09                       16        Yes
+0xCD57C174 TROPE_ANCHOR_SIMP_10                       16        Yes
+0xCD57C175 TROPE_ANCHOR_SIMP_11                       16        Yes
+0xCD57C176 TROPE_ANCHOR_SIMP_12                       16        Yes
+0xCD57C177 TROPE_ANCHOR_SIMP_13                       16        Yes
+0xCD57C178 TROPE_ANCHOR_SIMP_14                       16        Yes
+0xCD57C179 TROPE_ANCHOR_SIMP_15                       16        Yes
+0xCD57C17A TROPE_ANCHOR_SIMP_16                       16        Yes
+0xCD57C17C TROPE_ANCHOR_SIMP_18                       16        Yes
+0xCD57C17D TROPE_ANCHOR_SIMP_19                       16        Yes
+0xCD57C1F7 TROPE_ANCHOR_SIMP_20                       16        Yes
+0xCD57C1F8 TROPE_ANCHOR_SIMP_21                       16        Yes
+0xCD57C1F9 TROPE_ANCHOR_SIMP_22                       16        Yes
+0xCD57C1FA TROPE_ANCHOR_SIMP_23                       16        Yes
+0xCD57C1FB TROPE_ANCHOR_SIMP_24                       16        Yes
+0xD25195C4 CHEESE_COUNTER_01                          16        Yes
+0xD324E1F0 ENVIRONMENT_WIDGET                         16        Yes
+0xD7C75625 DEATH_TRIG_01                              16        Yes
+0xDE6BF53C HIGH_CAM_TWEAK_TRIG_01                     16        Yes
+0xDE6BF53D HIGH_CAM_TWEAK_TRIG_02                     16        Yes
+0xDE6BF53E HIGH_CAM_TWEAK_TRIG_03                     16        Yes
+0xDE6BF53F HIGH_CAM_TWEAK_TRIG_04                     16        Yes
+0xDE6BF540 HIGH_CAM_TWEAK_TRIG_05                     16        Yes
+0xDE6BF541 HIGH_CAM_TWEAK_TRIG_06                     16        Yes
+0xDE6BF542 HIGH_CAM_TWEAK_TRIG_07                     16        Yes
+0xDE6BF543 HIGH_CAM_TWEAK_TRIG_08                     16        Yes
+0xDE6BF544 HIGH_CAM_TWEAK_TRIG_09                     16        Yes
+0xDF35F650 BELL_01_SGRP                               16        Yes
+0xDF9D559E WIND_LOW_01_SGRP                           16        Yes
+0xE232577B LAUNCH_SIMP_01                             16        Yes
+0xE232577C LAUNCH_SIMP_02                             16        Yes
+0xE4E106D6 WIND_HIGH_01_SGRP                          16        Yes
+0xEF7DF280 POLE_SIMP_01                               16        Yes
+0xEF7DF281 POLE_SIMP_02                               16        Yes
+0xEF7DF282 POLE_SIMP_03                               16        Yes
+0xEF7DF283 POLE_SIMP_04                               16        Yes
+0xEF7DF284 POLE_SIMP_05                               16        Yes
+0xEF7DF285 POLE_SIMP_06                               16        Yes
+0xF00A86D2 STEAM_04_SGRP                              16        Yes
+0xF0887CBA GEN_VENT_WARN_PARTICLE_EMIT_01             16        Yes
+0xF4863B5F STEAM_03_SGRP                              16        Yes
+0xF5A7369A TUNNEL_CAM_TWEAK_TRIG_01                   16        Yes
+0xF5A7369B TUNNEL_CAM_TWEAK_TRIG_02                   16        Yes
+0xF6C9E7D7 springboard_red_4x4_bind.ATBL              16        Yes
+0xF862AFD6 springboard_red_4x4_bind.MINF              16        Yes
+0xF901EFEC STEAM_02_SGRP                              16        Yes
+0xF914651E chimney_peeling_rd010                      16        Yes
+0xF914651F chimney_peeling_rd011                      16        Yes
+0xF9146520 chimney_peeling_rd012                      16        Yes
+0xF9146521 chimney_peeling_rd013                      16        Yes
+0xF9146522 chimney_peeling_rd014                      16        Yes
+0xF9146523 chimney_peeling_rd015                      16        Yes
+0xF9146524 chimney_peeling_rd016                      16        Yes
+0xF9146525 chimney_peeling_rd017                      16        Yes
+0xF9146526 chimney_peeling_rd018                      16        Yes
+0xF9146527 chimney_peeling_rd019                      16        Yes
+0xF91465A1 chimney_peeling_rd020                      16        Yes
+0xF91465A2 chimney_peeling_rd021                      16        Yes
+0xF91465A3 chimney_peeling_rd022                      16        Yes
+0xF91465A4 chimney_peeling_rd023                      16        Yes
+0xF91465A5 chimney_peeling_rd024                      16        Yes
+0xF91465A6 chimney_peeling_rd025                      16        Yes
+0xF91465A7 chimney_peeling_rd026                      16        Yes
+0xF91465A8 chimney_peeling_rd027                      16        Yes
+0xF94F478E springboard_yellow_2x2_bind.ATB            16        Yes
+0xFAE80F8D springboard_yellow_2x2_bind.MIN            16        Yes
+0xFD620010 POLE_PULL_01_SFX_SCRIPT                    16        Yes
+0xFD7DA479 STEAM_01_SGRP                              16        Yes
+
+Checksum Validation
+-------------------
+AssetID     Name                             Packed      UnPacked    Status  
+-------     ----                             ------      --------    ------  
+0x0568AE91  LAUNCH_01                        0x4290B09C  0x4290B09C  ok      
+0x0568AE92  LAUNCH_02                        0x6DC9868B  0x6DC9868B  ok      
+0x079CF0D1  springboard_yellow_3x4_bind.ATB  0x62EF64EB  0x62EF64EB  ok      
+0x0819DE1D  springboard_4x4_bind.ATBL        0x62EF64EB  0x62EF64EB  ok      
+0x0935B8D0  springboard_yellow_3x4_bind.MIN  0x73A648E6  0x73A648E6  ok      
+0x09946CF3  pl_lightkit                      0xC9AAA01A  0xC9AAA01A  ok      
+0x09B2A61C  springboard_4x4_bind.MINF        0x78B917E7  0x78B917E7  ok      
+0x0D78EC05  WIND_HIGH_01_SFX                 0x2B1222DD  0x2B1222DD  ok      
+0x0EAC564C  springboard_red_2x3_bind.ATBL    0x62EF64EB  0x62EF64EB  ok      
+0x10451E4B  springboard_red_2x3_bind.MINF    0x17F9D0D8  0x17F9D0D8  ok      
+0x111D6AE5  POLE_FLING_01_SFX                0x1788500D  0x1788500D  ok      
+0x1168F5B9  POLE_PULL_SGRP                   0x792AF72F  0x792AF72F  ok      
+0x13A0D69B  GEN_VENT_DAMAGE_PARTICLE_SYS_01  0xDC11A856  0xDC11A856  ok      
+0x13CBA07B  vent_rect_rd_010                 0xE39DDE63  0xE39DDE63  ok      
+0x13CBA07C  vent_rect_rd_011                 0xB6543804  0xB6543804  ok      
+0x13F9C3BD  BELL_SFX_SCRIPT                  0xB989C843  0xB989C843  ok      
+0x16FAF0D3  GEN_VENT_TYPE_01                 0x787713E3  0x787713E3  ok      
+0x16FAF0D4  GEN_VENT_TYPE_02                 0x0644A478  0x0644A478  ok      
+0x18C6965E  chimney_orange_cap_rd00          0x0DEAD06A  0x0DEAD06A  ok      
+0x18C6965F  chimney_orange_cap_rd01          0x0719A97F  0x0719A97F  ok      
+0x18C69660  chimney_orange_cap_rd02          0x2BD152D2  0x2BD152D2  ok      
+0x18C69661  chimney_orange_cap_rd03          0x45324227  0x45324227  ok      
+0x18C69662  chimney_orange_cap_rd04          0x6E5F1BE6  0x6E5F1BE6  ok      
+0x18C69663  chimney_orange_cap_rd05          0xAD66FABE  0xAD66FABE  ok      
+0x18C69664  chimney_orange_cap_rd06          0x746651FC  0x746651FC  ok      
+0x18C69665  chimney_orange_cap_rd07          0x01DB5AC5  0x01DB5AC5  ok      
+0x18C69666  chimney_orange_cap_rd08          0x14E73D76  0x14E73D76  ok      
+0x191CB215  wine_bottle_rd00                 0x5FC84CF6  0x5FC84CF6  ok      
+0x191CB216  wine_bottle_rd01                 0x7048B0B8  0x7048B0B8  ok      
+0x191CB217  wine_bottle_rd02                 0xA4A67EE0  0xA4A67EE0  ok      
+0x191CB218  wine_bottle_rd03                 0xE798A13F  0xE798A13F  ok      
+0x1E9F5108  can_open_rd00                    0x37081C22  0x37081C22  ok      
+0x1E9F5109  can_open_rd01                    0x051652EA  0x051652EA  ok      
+0x1E9F510A  can_open_rd02                    0xE966FD2E  0xE966FD2E  ok      
+0x1E9F510B  can_open_rd03                    0xFC36AAC4  0xFC36AAC4  ok      
+0x1E9F510C  can_open_rd04                    0x6B17DDE2  0x6B17DDE2  ok      
+0x1E9F510D  can_open_rd05                    0x08C47C01  0x08C47C01  ok      
+0x1F045183  BELL_01_SFX                      0xDAD6B03E  0xDAD6B03E  ok      
+0x1F06A256  WIND_HIGH_02_SFX                 0x42BA7A78  0x42BA7A78  ok      
+0x1F3CAB9F  SCENE_PREP_DISP_01               0xC3570F1E  0xC3570F1E  ok      
+0x1FFC4C92  springboard_2x3_bind.ATBL        0x62EF64EB  0x62EF64EB  ok      
+0x21951491  springboard_2x3_bind.MINF        0x6E979F84  0x6E979F84  ok      
+0x22842407  MUSIC_SFX                        0xDD7415BB  0xDD7415BB  ok      
+0x261EF06F  LEDGEGRAB_SURFACE                0xC9C63939  0xC9C63939  ok      
+0x29A1267E  GEN_VENT_WARN_PARTICLE_SYS_01    0x813F8CE4  0x813F8CE4  ok      
+0x2B396FE8  ROPE_CLIMB_01                    0x2D377F0C  0x2D377F0C  ok      
+0x2B396FE9  ROPE_CLIMB_02                    0x78B83F6D  0x78B83F6D  ok      
+0x2C192A9C  antenna_double_rd00              0x0F1ED6DB  0x0F1ED6DB  ok      
+0x2C192A9D  antenna_double_rd01              0x494D785E  0x494D785E  ok      
+0x2C192A9E  antenna_double_rd02              0x1EB669F7  0x1EB669F7  ok      
+0x2DECDA5B  STEAM_START_01_SFX               0xADD05961  0xADD05961  ok      
+0x2FB03708  GEN_VENT_WARN_PARTICLE_EMIT_PRO  0x97F8AC6E  0x97F8AC6E  ok      
+0x309458A7  WIND_HIGH_03_SFX                 0xEAEAC364  0xEAEAC364  ok      
+0x31380E9D  GEN_VENT_DAMAGE_PARTICLE_EMIT_P  0x2414A1BE  0x2414A1BE  ok      
+0x317AF0F6  POLE_PULL_01_SFX                 0x0BF93C71  0x0BF93C71  ok      
+0x320D14CA  TROPE_01                         0xA3A09144  0xA3A09144  ok      
+0x320D14CB  TROPE_02                         0x9C2C6F97  0x9C2C6F97  ok      
+0x320D14CC  TROPE_03                         0x228A97AE  0x228A97AE  ok      
+0x320D14CD  TROPE_04                         0x1D06697D  0x1D06697D  ok      
+0x320D14CE  TROPE_05                         0x5D936A08  0x5D936A08  ok      
+0x320D14CF  TROPE_06                         0x621F94DB  0x621F94DB  ok      
+0x320D14D0  TROPE_07                         0x4225CA02  0x4225CA02  ok      
+0x320D14D1  TROPE_08                         0x7DA934D1  0x7DA934D1  ok      
+0x320D14D2  TROPE_09                         0x3D3C37A4  0x3D3C37A4  ok      
+0x320D154D  TROPE_11                         0x4F34C57A  0x4F34C57A  ok      
+0x320D154E  TROPE_12                         0x0FA1C60F  0x0FA1C60F  ok      
+0x320D154F  TROPE_13                         0x302D38DC  0x302D38DC  ok      
+0x320D1550  TROPE_14                         0x9087C662  0x9087C662  ok      
+0x320D1551  TROPE_15                         0xAF0B38B1  0xAF0B38B1  ok      
+0x320D1552  TROPE_16                         0xEF9E3BC4  0xEF9E3BC4  ok      
+0x320D1553  TROPE_17                         0xD012C517  0xD012C517  ok      
+0x320D1554  TROPE_18                         0x6EB43D2E  0x6EB43D2E  ok      
+0x37CC44A9  vent_half_cylinder_rd00          0xF7885F53  0xF7885F53  ok      
+0x37CC44AA  vent_half_cylinder_rd01          0xB6E9C9A5  0xB6E9C9A5  ok      
+0x37CC44AB  vent_half_cylinder_rd02          0xAA148220  0xAA148220  ok      
+0x37CC44AC  vent_half_cylinder_rd03          0x083D8F7D  0x083D8F7D  ok      
+0x38A71066  STEAM_01_SFX                     0x0061195F  0x0061195F  ok      
+0x39B4B1F5  chimney_covered_tall_rd00        0x2905D2B9  0x2905D2B9  ok      
+0x39B4B1F6  chimney_covered_tall_rd01        0xD002C8F2  0xD002C8F2  ok      
+0x3F7A90AC  STEAM_START_02_SFX               0x2A286676  0x2A286676  ok      
+0x48416EC2  springboard_yellow_4x4_bind.ATB  0x62EF64EB  0x62EF64EB  ok      
+0x486F075B  pole_bind.ATBL                   0x604497BA  0x604497BA  ok      
+0x49C61445  BOUNCE_01_SGRP                   0xA4D82F3B  0xA4D82F3B  ok      
+0x49DA36C1  springboard_yellow_4x4_bind.MIN  0x81FAA4AD  0x81FAA4AD  ok      
+0x4A07CF5A  pole_bind.MINF                   0xE26D2672  0xE26D2672  ok      
+0x4A34C6B7  STEAM_02_SFX                     0x2C87468B  0x2C87468B  ok      
+0x4D3234A0  cylinder_1x1x1.MINF              0xFF922FDF  0xFF922FDF  ok      
+0x4E1D77F9  chimney_peeling_rd00             0x4556581C  0x4556581C  ok      
+0x4E1D77FB  chimney_peeling_rd02             0xB9598270  0xB9598270  ok      
+0x4E1D77FC  chimney_peeling_rd03             0x7D0C4E30  0x7D0C4E30  ok      
+0x4E1D77FD  chimney_peeling_rd04             0xE1B4DED5  0xE1B4DED5  ok      
+0x4E1D77FE  chimney_peeling_rd05             0xF989960B  0xF989960B  ok      
+0x4E1D77FF  chimney_peeling_rd06             0x4C69A15F  0x4C69A15F  ok      
+0x4E1D7800  chimney_peeling_rd07             0x93BC6D20  0x93BC6D20  ok      
+0x4E1D7801  chimney_peeling_rd08             0xBC9674A6  0xBC9674A6  ok      
+0x4E8AEDEB  chimney_tube_rd00                0x055A67DB  0x055A67DB  ok      
+0x4E8AEDEC  chimney_tube_rd01                0xA0FAF50A  0xA0FAF50A  ok      
+0x4E8AEDED  chimney_tube_rd02                0x295104B2  0x295104B2  ok      
+0x4E8AEDEE  chimney_tube_rd03                0x31DF9F1A  0x31DF9F1A  ok      
+0x4E8AEDEF  chimney_tube_rd04                0x7F0AB3EB  0x7F0AB3EB  ok      
+0x4F50D43D  springboard_red_3x3_bind.ATBL    0x62EF64EB  0x62EF64EB  ok      
+0x50E99C3C  springboard_red_3x3_bind.MINF    0xD390C3E8  0xD390C3E8  ok      
+0x51425CE3  ROPECLIMB_ANCHOR_SIMP_07         0x2BAE17C7  0x2BAE17C7  ok      
+0x51425CE4  ROPECLIMB_ANCHOR_SIMP_08         0x07B10D8A  0x07B10D8A  ok      
+0x51EF3CDD  can_rd00                         0xABE21C91  0xABE21C91  ok      
+0x51EF3CDE  can_rd01                         0x53BD0D97  0x53BD0D97  ok      
+0x51EF3CDF  can_rd02                         0x395B7CF9  0x395B7CF9  ok      
+0x550E0038  POLE_01                          0xCCEE667E  0xCCEE667E  ok      
+0x550E0039  POLE_02                          0x405ACCBF  0x405ACCBF  ok      
+0x550E003A  POLE_03                          0xD1462E4B  0xD1462E4B  ok      
+0x550E003B  POLE_04                          0x5DF2848A  0x5DF2848A  ok      
+0x550E003C  POLE_05                          0xF7BEF614  0xF7BEF614  ok      
+0x550E003D  POLE_06                          0x7B0A5CD5  0x7B0A5CD5  ok      
+0x5622C698  vent_rect_rd_00                  0x6A198F32  0x6A198F32  ok      
+0x5622C699  vent_rect_rd_01                  0xBB2D4C01  0xBB2D4C01  ok      
+0x5622C69A  vent_rect_rd_02                  0x952D6F93  0x952D6F93  ok      
+0x5622C69B  vent_rect_rd_03                  0x755A8492  0x755A8492  ok      
+0x5622C69C  vent_rect_rd_04                  0x21E967D1  0x21E967D1  ok      
+0x5622C69D  vent_rect_rd_05                  0xFF9576BE  0xFF9576BE  ok      
+0x5622C69E  vent_rect_rd_06                  0x8FB7FB7E  0x8FB7FB7E  ok      
+0x5622C69F  vent_rect_rd_07                  0x98BD0834  0x98BD0834  ok      
+0x5622C6A0  vent_rect_rd_08                  0x5B93FA6A  0x5B93FA6A  ok      
+0x5622C6A1  vent_rect_rd_09                  0x6CE36FBF  0x6CE36FBF  ok      
+0x59556ED3  CHEESE_SIMP_01                   0x669C31CE  0x669C31CE  ok      
+0x59556ED4  CHEESE_SIMP_02                   0xCD82A102  0xCD82A102  ok      
+0x59556ED5  CHEESE_SIMP_03                   0xD156CDBB  0xD156CDBB  ok      
+0x59556ED6  CHEESE_SIMP_04                   0x7A53A395  0x7A53A395  ok      
+0x59556ED7  CHEESE_SIMP_05                   0xA035E468  0xA035E468  ok      
+0x5BC27D08  STEAM_03_SFX                     0xE3687DD1  0xE3687DD1  ok      
+0x5CC559BD  CARRY_01                         0x912E1629  0x912E1629  ok      
+0x5CC559BE  CARRY_02                         0x8482E35A  0x8482E35A  ok      
+0x6023DD37  springboard_yellow_2x3_bind.ATB  0x62EF64EB  0x62EF64EB  ok      
+0x60A0CA83  springboard_3x3_bind.ATBL        0x62EF64EB  0x62EF64EB  ok      
+0x61BCA536  springboard_yellow_2x3_bind.MIN  0xC2A11E2C  0xC2A11E2C  ok      
+0x62399282  springboard_3x3_bind.MINF        0x835FD390  0x835FD390  ok      
+0x673342B2  springboard_red_1x2_bind.ATBL    0x62EF64EB  0x62EF64EB  ok      
+0x68CC0AB1  springboard_red_1x2_bind.MINF    0x061CA6F4  0x061CA6F4  ok      
+0x691B5C02  CORE_T01_SPEED_TIMER_VISIBLE_GR  0xADB80483  0xADB80483  ok      
+0x6D503359  STEAM_04_SFX                     0x4430ED22  0x4430ED22  ok      
+0x720BDA29  cube_1x1x1.MINF                  0x0AA2D0F1  0x0AA2D0F1  ok      
+0x724C9530  springboard_bind.ATBL            0x62EF64EB  0x62EF64EB  ok      
+0x72738258  CORE_T01_SPEED_TIMER_FLASH_GROU  0xED7A1B3A  0xED7A1B3A  ok      
+0x73E55D2F  springboard_bind.MINF            0x15690CAB  0x15690CAB  ok      
+0x76C1F337  treepalm_bind.ATBL               0x1F98B121  0x1F98B121  ok      
+0x785ABB36  treepalm_bind.MINF               0x6AE75C2E  0x6AE75C2E  ok      
+0x788338F8  springboard_1x2_bind.ATBL        0x62EF64EB  0x62EF64EB  ok      
+0x78BA08CC  GEN_VENT_IDLE_PARTICLE_EMIT_01   0x06A0B06C  0x06A0B06C  ok      
+0x7A1C00F7  springboard_1x2_bind.MINF        0x0E49E635  0x0E49E635  ok      
+0x7BB8484B  STEAM_START_02_SGRP              0x564C1AFB  0x564C1AFB  ok      
+0x7C6935D7  SPRINGBOARD_01                   0xB01C99B1  0xB01C99B1  ok      
+0x7C6935D8  SPRINGBOARD_02                   0x7045B459  0x7045B459  ok      
+0x7C6935D9  SPRINGBOARD_03                   0x7E2A65BE  0x7E2A65BE  ok      
+0x7C6935DA  SPRINGBOARD_04                   0xFA129E2D  0xFA129E2D  ok      
+0x7C6935DB  SPRINGBOARD_05                   0xCFBE2161  0xCFBE2161  ok      
+0x7C6935DC  SPRINGBOARD_06                   0x9260C562  0x9260C562  ok      
+0x7C6935DD  SPRINGBOARD_07                   0x2F7DF68E  0x2F7DF68E  ok      
+0x7C6935DE  SPRINGBOARD_08                   0x69CF2935  0x69CF2935  ok      
+0x7C6935DF  SPRINGBOARD_09                   0x197407AD  0x197407AD  ok      
+0x7C693659  SPRINGBOARD_10                   0xCB2197E3  0xCB2197E3  ok      
+0x7C69365A  SPRINGBOARD_11                   0xD9092DDB  0xD9092DDB  ok      
+0x7C69365B  SPRINGBOARD_12                   0xC45F0C46  0xC45F0C46  ok      
+0x7C69365C  SPRINGBOARD_13                   0xF3DAE1FC  0xF3DAE1FC  ok      
+0x7C69365D  SPRINGBOARD_14                   0xCB60E071  0xCB60E071  ok      
+0x7C69365E  SPRINGBOARD_15                   0xBE6B02EB  0xBE6B02EB  ok      
+0x7C69365F  SPRINGBOARD_16                   0x3227A4D6  0x3227A4D6  ok      
+0x7C8CA778  R01_TIGHTROPE_01_VENT_01         0x7D094746  0x7D094746  ok      
+0x7C8CA779  R01_TIGHTROPE_01_VENT_02         0x3C64E75D  0x3C64E75D  ok      
+0x7C8CA77A  R01_TIGHTROPE_01_VENT_03         0x440F0CAF  0x440F0CAF  ok      
+0x7C8CA77B  R01_TIGHTROPE_01_VENT_04         0x33D404B4  0x33D404B4  ok      
+0x7C8CA77C  R01_TIGHTROPE_01_VENT_05         0xC4261797  0xC4261797  ok      
+0x7EDDE9AA  STEAM_05_SFX                     0xC3383DD3  0xC3383DD3  ok      
+0x7F0FE131  CLIMB_SIMP_01                    0xD6BE5CD8  0xD6BE5CD8  ok      
+0x7F0FE132  CLIMB_SIMP_02                    0x7CF557F7  0x7CF557F7  ok      
+0x7F0FE133  CLIMB_SIMP_03                    0xF4F378D4  0xF4F378D4  ok      
+0x7F0FE134  CLIMB_SIMP_04                    0x2D5E1E33  0x2D5E1E33  ok      
+0x7F0FE135  CLIMB_SIMP_05                    0x85CB93C9  0x85CB93C9  ok      
+0x7F0FE136  CLIMB_SIMP_06                    0x0074CB9F  0x0074CB9F  ok      
+0x7F0FE137  CLIMB_SIMP_07                    0xC06C4E47  0xC06C4E47  ok      
+0x7F0FE138  CLIMB_SIMP_08                    0xC5B11650  0xC5B11650  ok      
+0x8033FCD8  STEAM_START_01_SGRP              0xDE624710  0xDE624710  ok      
+0x843E7C49  Tree_Grab                        0x69962C02  0x69962C02  ok      
+0x87E718B1  STARTCAM                         0xBDFD4F91  0xBDFD4F91  ok      
+0x8DE81FAD  ROPE_MARKER_01                   0xD02B21BA  0xD02B21BA  ok      
+0x8DE81FAE  ROPE_MARKER_02                   0x2049CD08  0x2049CD08  ok      
+0x8F4FD10C  CAM_TWEAK_01                     0x369C833C  0x369C833C  ok      
+0x8F4FD10D  CAM_TWEAK_02                     0x981EE9D5  0x981EE9D5  ok      
+0x93F0F131  START_CAM_TWEAK_01               0x1D82057D  0x1D82057D  ok      
+0x97406BE8  wall_rung_rd00                   0xDBAF1946  0xDBAF1946  ok      
+0x97406BEA  wall_rung_rd02                   0x8FDC1409  0x8FDC1409  ok      
+0x97406BEC  wall_rung_rd04                   0x8EEF1710  0x8EEF1710  ok      
+0x97406BED  wall_rung_rd05                   0x746141DB  0x746141DB  ok      
+0x9A1F667A  TROPE_CURVE_01                   0x66EA4525  0x66EA4525  ok      
+0x9A1F667B  TROPE_CURVE_02                   0xFADBCB7B  0xFADBCB7B  ok      
+0x9A1F667C  TROPE_CURVE_03                   0x7BB800D1  0x7BB800D1  ok      
+0x9A1F667D  TROPE_CURVE_04                   0xA6055528  0xA6055528  ok      
+0x9A1F667E  TROPE_CURVE_05                   0x0B1CBAC1  0x0B1CBAC1  ok      
+0x9A1F667F  TROPE_CURVE_06                   0xB913034B  0xB913034B  ok      
+0x9A1F6680  TROPE_CURVE_07                   0x92ED7810  0x92ED7810  ok      
+0x9A1F6681  TROPE_CURVE_08                   0x2290B20E  0x2290B20E  ok      
+0x9A1F6682  TROPE_CURVE_09                   0xB3412230  0xB3412230  ok      
+0x9A1F66FD  TROPE_CURVE_11                   0x034F4B70  0x034F4B70  ok      
+0x9A1F66FE  TROPE_CURVE_12                   0x75E2834D  0x75E2834D  ok      
+0x9A1F66FF  TROPE_CURVE_13                   0x153E65A7  0x153E65A7  ok      
+0x9A1F6700  TROPE_CURVE_14                   0x59B5815C  0x59B5815C  ok      
+0x9A1F6701  TROPE_CURVE_15                   0x370C0724  0x370C0724  ok      
+0x9A1F6702  TROPE_CURVE_16                   0x62A061A8  0x62A061A8  ok      
+0x9A1F6703  TROPE_CURVE_17                   0xA188F65C  0xA188F65C  ok      
+0x9A1F6704  TROPE_CURVE_18                   0xDC77599F  0xDC77599F  ok      
+0xA0C85B28  springboard_yellow_3x3_bind.ATB  0x62EF64EB  0x62EF64EB  ok      
+0xA1131B0B  SIMP_01                          0xE27E34B8  0xE27E34B8  ok      
+0xA2612327  springboard_yellow_3x3_bind.MIN  0x2D343A53  0x2D343A53  ok      
+0xA7D7C0A3  springboard_red_2x2_bind.ATBL    0x62EF64EB  0x62EF64EB  ok      
+0xA91B7D55  POLE_FLING_01_SFX_SCRIPT         0xE746ABF7  0xE746ABF7  ok      
+0xA93222EE  LAUNCH_MARKER_01                 0xF0E2BA89  0xF0E2BA89  ok      
+0xA93222EF  LAUNCH_MARKER_02                 0xE5B5BB72  0xE5B5BB72  ok      
+0xA97088A2  springboard_red_2x2_bind.MINF    0xF8D05D8D  0xF8D05D8D  ok      
+0xA99EAFDC  MUSIC_SGRP                       0x3BF9A390  0x3BF9A390  ok      
+0xA9B12984  GEN_VENT_IDLE_PARTICLE_SYS_01    0x2011D436  0x2011D436  ok      
+0xAD0A1F90  SKYDOME_MECH_01                  0x324A3A98  0x324A3A98  ok      
+0xAE5F9B91  GEN_VENT_DAMAGE_PARTICLE_EMIT_0  0x745E14D7  0x745E14D7  ok      
+0xAE5F9B92  GEN_VENT_DAMAGE_PARTICLE_EMIT_0  0xBD4BE548  0xBD4BE548  ok      
+0xAEF13D4C  CLIMB_SURF                       0x4B9B4936  0x4B9B4936  ok      
+0xB056FBDC  CHEESE_BIG_SIMP_01               0x05CD6C66  0x05CD6C66  ok      
+0xB56EA9F2  PUSH_01                          0xB617A8D1  0xB617A8D1  ok      
+0xB56EA9F3  PUSH_02                          0x899440B4  0x899440B4  ok      
+0xB62569E6  springboard_red_3x4_bind.ATBL    0x62EF64EB  0x62EF64EB  ok      
+0xB7BE31E5  springboard_red_3x4_bind.MINF    0x4116A8C3  0x4116A8C3  ok      
+0xB841FFAA  BOUNCE_01_SFX                    0x11F039F8  0x11F039F8  ok      
+0xB8AAC99D  springboard_yellow_1x2_bind.ATB  0x62EF64EB  0x62EF64EB  ok      
+0xB927B6E9  springboard_2x2_bind.ATBL        0x62EF64EB  0x62EF64EB  ok      
+0xBA43919C  springboard_yellow_1x2_bind.MIN  0xBAC4C93C  0xBAC4C93C  ok      
+0xBAC07EE8  springboard_2x2_bind.MINF        0x77262428  0x77262428  ok      
+0xBB5B179D  WIND_LOW_01_SFX                  0xBBEDAC74  0xBBEDAC74  ok      
+0xBD923EE9  POLE_FLING_02_SGRP               0x107CEA76  0x107CEA76  ok      
+0xC143691E  GEN_VENT_IDLE_PARTICLE_EMIT_PRO  0x6BBEC4D9  0x6BBEC4D9  ok      
+0xC20DF376  POLE_FLING_01_SGRP               0xAC74736E  0xAC74736E  ok      
+0xC2972E88  Tree_Launch                      0x61161A95  0x61161A95  ok      
+0xC3C72D88  GEN_USE_PROPERTY_01              0x79599754  0x79599754  ok      
+0xC775602C  springboard_3x4_bind.ATBL        0x62EF64EB  0x62EF64EB  ok      
+0xC82B9A26  POLESWING_ANCHOR_SIMP_01         0x29F4C4B7  0x29F4C4B7  ok      
+0xC82B9A27  POLESWING_ANCHOR_SIMP_02         0x4E79570B  0x4E79570B  ok      
+0xC82B9A28  POLESWING_ANCHOR_SIMP_03         0x52A893E8  0x52A893E8  ok      
+0xC82B9A29  POLESWING_ANCHOR_SIMP_04         0xB5EE5B2B  0xB5EE5B2B  ok      
+0xC82B9A2A  POLESWING_ANCHOR_SIMP_05         0x11F13D5B  0x11F13D5B  ok      
+0xC82B9A2B  POLESWING_ANCHOR_SIMP_06         0xA7C6CEBE  0xA7C6CEBE  ok      
+0xC84AC490  PLAYER_START                     0x92E6EF8A  0x92E6EF8A  ok      
+0xC90E282B  springboard_3x4_bind.MINF        0x0A88FE0A  0x0A88FE0A  ok      
+0xCCE8CDEE  WIND_LOW_02_SFX                  0x6F182DA9  0x6F182DA9  ok      
+0xCD57C0F2  TROPE_ANCHOR_SIMP_01             0x7FEE2E86  0x7FEE2E86  ok      
+0xCD57C0F3  TROPE_ANCHOR_SIMP_02             0x45C18619  0x45C18619  ok      
+0xCD57C0F4  TROPE_ANCHOR_SIMP_03             0xCF258B60  0xCF258B60  ok      
+0xCD57C0F5  TROPE_ANCHOR_SIMP_04             0xB5E9EFD9  0xB5E9EFD9  ok      
+0xCD57C0F6  TROPE_ANCHOR_SIMP_05             0x9375B649  0x9375B649  ok      
+0xCD57C0F7  TROPE_ANCHOR_SIMP_06             0x1A6EA77C  0x1A6EA77C  ok      
+0xCD57C0F8  TROPE_ANCHOR_SIMP_07             0x2B28F5DE  0x2B28F5DE  ok      
+0xCD57C0F9  TROPE_ANCHOR_SIMP_08             0x2DB2DBCA  0x2DB2DBCA  ok      
+0xCD57C0FA  TROPE_ANCHOR_SIMP_09             0x1171571A  0x1171571A  ok      
+0xCD57C174  TROPE_ANCHOR_SIMP_10             0x8F7F3417  0x8F7F3417  ok      
+0xCD57C175  TROPE_ANCHOR_SIMP_11             0x4FC00D1B  0x4FC00D1B  ok      
+0xCD57C176  TROPE_ANCHOR_SIMP_12             0xDE0CF39B  0xDE0CF39B  ok      
+0xCD57C177  TROPE_ANCHOR_SIMP_13             0x8AF26105  0x8AF26105  ok      
+0xCD57C178  TROPE_ANCHOR_SIMP_14             0x9963A48C  0x9963A48C  ok      
+0xCD57C179  TROPE_ANCHOR_SIMP_15             0x020E25C3  0x020E25C3  ok      
+0xCD57C17A  TROPE_ANCHOR_SIMP_16             0xA9651204  0xA9651204  ok      
+0xCD57C17C  TROPE_ANCHOR_SIMP_18             0xD321E646  0xD321E646  ok      
+0xCD57C17D  TROPE_ANCHOR_SIMP_19             0xE790C75F  0xE790C75F  ok      
+0xCD57C1F7  TROPE_ANCHOR_SIMP_20             0x911E9FB5  0x911E9FB5  ok      
+0xCD57C1F8  TROPE_ANCHOR_SIMP_21             0x48E1407C  0x48E1407C  ok      
+0xCD57C1F9  TROPE_ANCHOR_SIMP_22             0x245625F7  0x245625F7  ok      
+0xCD57C1FA  TROPE_ANCHOR_SIMP_23             0x879952DE  0x879952DE  ok      
+0xCD57C1FB  TROPE_ANCHOR_SIMP_24             0xF73C10A6  0xF73C10A6  ok      
+0xD25195C4  CHEESE_COUNTER_01                0xCDBEA622  0xCDBEA622  ok      
+0xD324E1F0  ENVIRONMENT_WIDGET               0x1DDD0D24  0x1DDD0D24  ok      
+0xD7C75625  DEATH_TRIG_01                    0xF7C56793  0xF7C56793  ok      
+0xDE6BF53C  HIGH_CAM_TWEAK_TRIG_01           0x36A66B1E  0x36A66B1E  ok      
+0xDE6BF53D  HIGH_CAM_TWEAK_TRIG_02           0x0B30B335  0x0B30B335  ok      
+0xDE6BF53E  HIGH_CAM_TWEAK_TRIG_03           0x527D6E96  0x527D6E96  ok      
+0xDE6BF53F  HIGH_CAM_TWEAK_TRIG_04           0x4DB440E8  0x4DB440E8  ok      
+0xDE6BF540  HIGH_CAM_TWEAK_TRIG_05           0xF7065CC7  0xF7065CC7  ok      
+0xDE6BF541  HIGH_CAM_TWEAK_TRIG_06           0x0BC9A389  0x0BC9A389  ok      
+0xDE6BF542  HIGH_CAM_TWEAK_TRIG_07           0xE3F67843  0xE3F67843  ok      
+0xDE6BF543  HIGH_CAM_TWEAK_TRIG_08           0x3F05D340  0x3F05D340  ok      
+0xDE6BF544  HIGH_CAM_TWEAK_TRIG_09           0x908EF2EF  0x908EF2EF  ok      
+0xDF35F650  BELL_01_SGRP                     0xC69DE90F  0xC69DE90F  ok      
+0xDF9D559E  WIND_LOW_01_SGRP                 0x27432D9B  0x27432D9B  ok      
+0xE232577B  LAUNCH_SIMP_01                   0x91872067  0x91872067  ok      
+0xE232577C  LAUNCH_SIMP_02                   0x754B35FF  0x754B35FF  ok      
+0xE4E106D6  WIND_HIGH_01_SGRP                0xA352AB4A  0xA352AB4A  ok      
+0xEF7DF280  POLE_SIMP_01                     0xED045AA7  0xED045AA7  ok      
+0xEF7DF281  POLE_SIMP_02                     0x2608C499  0x2608C499  ok      
+0xEF7DF282  POLE_SIMP_03                     0x7F42CA1E  0x7F42CA1E  ok      
+0xEF7DF283  POLE_SIMP_04                     0x33C1ABC2  0x33C1ABC2  ok      
+0xEF7DF284  POLE_SIMP_05                     0x931416C8  0x931416C8  ok      
+0xEF7DF285  POLE_SIMP_06                     0xA396AC89  0xA396AC89  ok      
+0xF00A86D2  STEAM_04_SGRP                    0xF88671AE  0xF88671AE  ok      
+0xF0887CBA  GEN_VENT_WARN_PARTICLE_EMIT_01   0xF94C6D48  0xF94C6D48  ok      
+0xF4863B5F  STEAM_03_SGRP                    0x1853EFCB  0x1853EFCB  ok      
+0xF5A7369A  TUNNEL_CAM_TWEAK_TRIG_01         0x6E0BF0C4  0x6E0BF0C4  ok      
+0xF5A7369B  TUNNEL_CAM_TWEAK_TRIG_02         0xB9B97A2B  0xB9B97A2B  ok      
+0xF6C9E7D7  springboard_red_4x4_bind.ATBL    0x62EF64EB  0x62EF64EB  ok      
+0xF862AFD6  springboard_red_4x4_bind.MINF    0x7CD97367  0x7CD97367  ok      
+0xF901EFEC  STEAM_02_SGRP                    0x147182F2  0x147182F2  ok      
+0xF914651E  chimney_peeling_rd010            0xF3DE626F  0xF3DE626F  ok      
+0xF914651F  chimney_peeling_rd011            0x308C779F  0x308C779F  ok      
+0xF9146520  chimney_peeling_rd012            0x48E3D9EA  0x48E3D9EA  ok      
+0xF9146521  chimney_peeling_rd013            0xD999E31B  0xD999E31B  ok      
+0xF9146522  chimney_peeling_rd014            0xEA0D2C8E  0xEA0D2C8E  ok      
+0xF9146523  chimney_peeling_rd015            0xAB57C8A4  0xAB57C8A4  ok      
+0xF9146524  chimney_peeling_rd016            0x97500653  0x97500653  ok      
+0xF9146525  chimney_peeling_rd017            0x814D9A52  0x814D9A52  ok      
+0xF9146526  chimney_peeling_rd018            0xAC78B9A6  0xAC78B9A6  ok      
+0xF9146527  chimney_peeling_rd019            0x58B3BF09  0x58B3BF09  ok      
+0xF91465A1  chimney_peeling_rd020            0x53FEB9CF  0x53FEB9CF  ok      
+0xF91465A2  chimney_peeling_rd021            0xBBD60523  0xBBD60523  ok      
+0xF91465A3  chimney_peeling_rd022            0xBE47E904  0xBE47E904  ok      
+0xF91465A4  chimney_peeling_rd023            0x7283BAC1  0x7283BAC1  ok      
+0xF91465A5  chimney_peeling_rd024            0x3AC2F2A4  0x3AC2F2A4  ok      
+0xF91465A6  chimney_peeling_rd025            0x62075692  0x62075692  ok      
+0xF91465A7  chimney_peeling_rd026            0x189FF425  0x189FF425  ok      
+0xF91465A8  chimney_peeling_rd027            0xCAB48B28  0xCAB48B28  ok      
+0xF94F478E  springboard_yellow_2x2_bind.ATB  0x62EF64EB  0x62EF64EB  ok      
+0xFAE80F8D  springboard_yellow_2x2_bind.MIN  0xCF0717F2  0xCF0717F2  ok      
+0xFD620010  POLE_PULL_01_SFX_SCRIPT          0x20EDD062  0x20EDD062  ok      
+0xFD7DA479  STEAM_01_SGRP                    0x9DBC174B  0x9DBC174B  ok      
+
+
+------MISSING FROM LODSPEC------
+
+
+------MISSING FROM PIPESPEC------
+
+
+------UNUSED MODELS------
+steps_oneand_quarter_meter_high
+steps_oneand_quarter_meter_high_b
+steps_oneand_threequarter_meter_high
+steps_oneand_threequarter_meter_high_b
+steps_quarter_meter_high
+steps_quarter_meter_high_b
+steps_threequarter_meter_high
+steps_threequarter_meter_high_b
+steps_two_meter_high
+steps_two_meter_high_b
+steps_half_meter_high
+steps_half_meter_high_b
+steps_one_meter_high
+steps_one_meter_high_b
+steps_oneand_half_meter_high
+steps_oneand_half_meter_high_b
+ramp_2x16xp4_30
+ramp_2x16xp5_30
+ramp_4x4xp4_30
+ramp_4x4xp5_30
+ramp_4x8xp4_30
+ramp_4x8xp5_30
+ramp_4x16xp4_30
+ramp_4x16xp5_30
+ramp_2x4xp4_30
+ramp_2x4xp5_30
+ramp_2x8xp4_30
+ramp_2x8xp5_30
+platform_2x4xp5
+platform_2x8xp4
+platform_2x8xp5
+platform_2x16xp4
+platform_2x16xp5
+platform_4x4xp4
+platform_4x4xp5
+platform_4x8xp5
+platform_4x16xp5
+pipe_2x1x1
+pipe_4x4L
+pipe_4x4sramp
+pipe_4x4t
+Pipe_4x4x4
+pipe_4x4x10
+platform_2x2xp4
+platform_2x2xp5
+platform_2x4xp4
+cylinder_1x1x1
+cylinder_1x1x2
+cylinder_2x2x2
+cylinder_2x2x4
+cylinder_3x3x3
+cylinder_4x4x4
+cylinder_8x8x8
+cylinder_20x20x20
+cube_1x1x1
+cube_2x2x2
+cube_3x3x3
+balance_beam_two_meters_high
+swing_pole
+chef_2
+chef_3
+chef_1
+gasflame_small_ld
+knife
+olive_oil
+olive_oil_bottle
+flat_spring_2x2x1
+flat_spring_2x4x4
+gasflame_large_ld
+door_size
+cube_5x5x5
+springboard_3x3_bind
+springboard_3x4_bind
+springboard_4x4_bind
+springboard_1x2_bind
+springboard_2x2_bind
+springboard_2x3_bind
+springboard_bind
+treepalm_bind
+springboard_red_1x2_bind
+springboard_red_2x2_bind
+springboard_red_2x3_bind
+springboard_red_3x3_bind
+springboard_red_3x4_bind
+springboard_red_4x4_bind
+springboard_yellow_3x3_bind
+springboard_yellow_3x4_bind
+springboard_yellow_4x4_bind
+springboard_yellow_1x2_bind
+springboard_yellow_2x2_bind
+springboard_yellow_2x3_bind
+box_movable_rd
+
+
+------PERSISTENT DATA------
+
+
+#### End of HIP Log Report ####

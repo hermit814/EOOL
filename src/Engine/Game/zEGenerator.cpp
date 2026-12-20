@@ -16,7 +16,11 @@
 #include "zGlobals.h"
 #include "zLightning.h"
 #include "zScene.h"
+#if RAT || ROTU
 #include "zShrapnel.h"
+#else
+#include "zShrapnelAsset.h"
+#endif
 
 #include <string.h>
 
@@ -118,12 +122,11 @@ void zEGenerator_Reset(zEGenerator* egen, xScene*)
         zEGenerator_TurnOff(egen);
     }
 
-    if (zasset->moreFlags & 0x4) {
+    if (zasset->moreFlags & k_MORE_FLAGS_COLL_OFF) {
         egen->chkby = k_XENT_COLLTYPE_NONE;
     } else {
         egen->chkby = k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_PC;
     }
-
     egen->bupdate(egen, &((xMat4x3*)egen->model->Mat)->pos);
 }
 
@@ -230,7 +233,6 @@ void zEGenerator_TurnOn(zEGenerator* egen)
             }
         }
     }
-
     DBprintf(DBML_DBG, "zEGenerator_TurnOn: no dest links available!\n");
 
     xDrawSphere(&egen->dst_pos, 2.0f);
@@ -339,7 +341,9 @@ void zEGeneratorEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBas
         break;
 
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         zEGenerator_Reset(egen, globals.sceneCur);
         break;
 
@@ -367,7 +371,7 @@ void zEGeneratorEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBas
         break;
 
     case eEventCollisionReset:
-        if (egen->asset->moreFlags & 0x4) {
+        if (egen->asset->moreFlags & k_MORE_FLAGS_COLL_OFF) {
             egen->chkby = k_XENT_COLLTYPE_NONE;
         } else {
             egen->chkby = k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_PC;
@@ -378,7 +382,6 @@ void zEGeneratorEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBas
     case eEventCameraCollideOn:
         zCollGeom_CamEnable(egen);
         break;
-
     case eEventCameraCollideOff:
         zCollGeom_CamDisable(egen);
         break;
@@ -387,7 +390,11 @@ void zEGeneratorEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBas
     {
         zShrapnelAsset* shrap = (zShrapnelAsset*)toParamWidget;
         if (shrap && shrap->initCB) {
+#if RAT || ROTU
             shrap->initCB(shrap, egen->model, NULL, NULL, NULL);
+#else
+            shrap->initCB(shrap, egen->model, NULL, NULL);
+#endif
         }
         break;
     }

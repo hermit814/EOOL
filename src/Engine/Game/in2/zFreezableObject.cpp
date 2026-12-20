@@ -5,7 +5,6 @@
 #include "xCollide.h"
 #include "xEvent.h"
 #include "xGlobals.h"
-#include "xMath3.h"
 #include "xModel.h"
 #include "xRand.h"
 #include "xRumbleEmitter.h"
@@ -116,7 +115,7 @@ void zFreezableObject::Init(zFreezableObjectAsset* asset)
 
 void zFreezableObject::SceneEnter()
 {
-    sIceShrap = (zShrapnelAsset*)xSTFindAsset(HASH_ice_shatter, NULL);
+    sIceShrap = (zShrapnelAsset*)xSTFindAsset(HASH_ice_shatter);
     sSndRollerRun = xSndMgrGetSoundGroup(HASH_FREEZABLE_OBJ_RUN_SGRP);
     sSndIceShatter = xSndMgrGetSoundGroup(HASH_ICE_SHATTER_SGRP);
 
@@ -127,13 +126,13 @@ void zFreezableObject::SceneEnter()
 
 void zFreezableObject::Setup()
 {
-    RpAtomic* iceAtomic = (RpAtomic*)xSTFindAsset(HASH_fx_tower_ice, NULL);
+    RpAtomic* iceAtomic = (RpAtomic*)xSTFindAsset(HASH_fx_tower_ice);
     mIceModel = iceAtomic ? xModelInstanceAlloc(iceAtomic, NULL, 0) : NULL;
     // BUG: writes through mIceModel before the NULL check
     mIceModel->modelID = HASH_fx_tower_ice;
 
     if (mAsset->shrapnelID) {
-        mShrapnel = (zShrapnelAsset*)xSTFindAsset(mAsset->shrapnelID, NULL);
+        mShrapnel = (zShrapnelAsset*)xSTFindAsset(mAsset->shrapnelID);
     } else {
         mShrapnel = NULL;
     }
@@ -185,7 +184,7 @@ void zFreezableObject::On()
     mRotation = 0.0f;
     mSparkTimer = 0.0f;
     mSparkDelay = 0.0f;
-    mRollSound = xSndMgrPlay(sSndRollerRun, 0, NULL, NULL, this, NULL, NULL);
+    mRollSound = xSndMgrPlay(sSndRollerRun, 0, NULL, NULL, this);
 
     if (!mActive) {
         xEntShow(this);
@@ -275,7 +274,7 @@ void zFreezableObject::Update(F32 dt)
     }
 
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
-        const xSphere* spheres[5];
+        const xSphere* spheres[zPlayer::MAX_EXTRA_SPHERES];
         S32 count = CURPLAYERS[i]->GetCollisionSpheres(spheres);
         xVec3* pos = (xVec3*)&model->Mat->pos;
 
@@ -288,7 +287,7 @@ void zFreezableObject::Update(F32 dt)
                 knockback.Scale(10.0f);
                 knockback.y = 7.0f;
                 CURPLAYERS[i]->Damage(zCombatDamageInfo(this, 5, zHS_KNOCKBACK, zHT_GENERAL, knockback,
-                                                               xVec3::m_Null, xVec3::m_Null, 0));
+                                                               xVec3::m_Null, xVec3::m_Null));
                 break;
             }
         }
@@ -371,7 +370,7 @@ void zFreezableObject::EmitIceShrapnel(bool alwaysPlaySound)
     }
 
     if (alwaysPlaySound || mTimeToFreeze / mAsset->timeToFreeze < 0.5f) {
-        xSndMgrPlay(sSndIceShatter, 0, NULL, NULL, this, NULL, NULL);
+        xSndMgrPlay(sSndIceShatter, 0, NULL, NULL, this);
     }
 }
 
@@ -382,7 +381,7 @@ void zFreezableObject::Render(xEnt* ent)
 
 void zFreezableObject::Render()
 {
-    if (mActive && model && !xModelSphereCull(iModelWorldBoundSphere(model->Data, model->Mat, NULL))) {
+    if (mActive && model && !xModelSphereCull(iModelWorldBoundSphere(model->Data, model->Mat))) {
         xEntRender(this);
 
         if (mIceModel && mTimeToFreeze < mAsset->timeToFreeze && !mThawing) {

@@ -6,7 +6,7 @@
 #include "zCommonPlayer.h"
 #include "zGlobals.h"
 #include "zScene.h"
-#if ROTU
+#if ROTU || ALLGAMES_SUPPORT
 #include "zCheat.h"
 #include "zConfiguration.h"
 #include "zHashes.h"
@@ -36,7 +36,7 @@ zEconomics::zEconomics()
 void zEconomics::ParseINI(xIniFile* ini)
 {
     char normal[64], below[64], above[64], low[64], high[64], upgrade[64], bonus[64];
-#if ROTU
+#if ROTU || ALLGAMES_SUPPORT
     char healthReward[64];
 #endif
 
@@ -48,28 +48,26 @@ void zEconomics::ParseINI(xIniFile* ini)
         NPCCombo[i].normal = xIniGetInt(ini, normal, 0);
         NPCCombo[i].below = xIniGetInt(ini, below, 0);
         NPCCombo[i].above = xIniGetInt(ini, above, 0);
-#if ROTU
+#if ROTU || ALLGAMES_SUPPORT
         NPCCombo[i].healthReward = 0;
 #endif
     }
 
     for (S32 level = 0; level < MAX_LEVELS; level++) {
         const char* levelName = GetLevelName(level);
-
         for (S32 npc = 1; npc < eNPCTypeCount; npc++) {
             const char* NPCName = GetNPCName(npc);
-
             sprintf(normal, "%s.%s.Normal", NPCName, levelName);
             sprintf(below, "%s.%s.Below", NPCName, levelName);
             sprintf(above, "%s.%s.Above", NPCName, levelName);
-#if ROTU
+#if ROTU || ALLGAMES_SUPPORT
             sprintf(healthReward, "%s.%s.HealthReward", NPCName, levelName);
 #endif
 
             NPCAwardXP[npc][level].normal = xIniGetInt(ini, normal, 0);
             NPCAwardXP[npc][level].below = xIniGetInt(ini, below, 0);
             NPCAwardXP[npc][level].above = xIniGetInt(ini, above, 0);
-#if ROTU
+#if ROTU || ALLGAMES_SUPPORT
             NPCAwardXP[npc][level].healthReward = xIniGetInt(ini, healthReward, 5);
 #endif
         }
@@ -124,7 +122,6 @@ S32 zEconomics::GetUpgradesEarned(S32 expPoints)
         if (upgrades[i] == 0 || points + upgrades[i] > expPoints)
 #endif
             break;
-
         points += upgrades[i];
         earnedUpgrades++;
     }
@@ -132,7 +129,7 @@ S32 zEconomics::GetUpgradesEarned(S32 expPoints)
     return earnedUpgrades;
 }
 
-#if ROTU
+#if ROTU || ALLGAMES_SUPPORT // ADDED (evilengine, --allgames): Rise of the Underminer's code uses these
 void zEconomics::GivePlayerXPFromNPC(S32 NPCtype, xEnt* owner, xEnt* killer)
 {
     S32 level, currentExp, expPoints, low, high;
@@ -212,6 +209,7 @@ void zEconomics::GivePlayersHealthFromNPC(S32 NPCtype, xEnt* owner)
 {
     struct
     {
+        // GUESSED NAMES
         S32 available;
         zPlayer* player;
         S32 health;
@@ -224,6 +222,12 @@ void zEconomics::GivePlayersHealthFromNPC(S32 NPCtype, xEnt* owner)
             hitPoints = combat->currentHitPoints;
             health = 0;
             available = player->Get_defeated() ? 0 : combat->maximumHitPoints - combat->currentHitPoints;
+#if RAT && ALLGAMES_SUPPORT
+            if (index >= CURPLAYERS.size()) {
+                available = 0; // ADDED (evilengine, --allgames): one player here; CURPLAYERS[1] is that one again
+            }
+#endif
+#line 225
         }
 
         S32 AccumulateHealth(S32 amount)
@@ -255,7 +259,13 @@ void zEconomics::GivePlayersHealthFromNPC(S32 NPCtype, xEnt* owner)
     remaining -= players[0].AccumulateHealth(health >> 2);
     remaining -= players[1].AccumulateHealth(health >> 2);
 
+#if RAT && ALLGAMES_SUPPORT
+    for (S32 i = 0; i < 2; i++) { // ADDED (evilengine, --allgames): Ratatouille's PLAYER_COUNT counts its player kinds
+#else
+#line 256
     for (S32 i = 0; i < PLAYER_COUNT; i++) {
+#endif
+#line 257
         S32 diff = players[1 - i].hitPoints - players[i].hitPoints;
         if (diff > 0) {
             remaining -= players[i].AccumulateHealth(MIN(diff, remaining));
@@ -271,6 +281,7 @@ void zEconomics::GivePlayersHealthFromNPC(S32 NPCtype, xEnt* owner)
     players[1].SendHealthToPlayer(owner);
 }
 #endif
+#line 272
 
 S32 zEconomics::GetLevelCompletionBonus()
 {
@@ -279,35 +290,40 @@ S32 zEconomics::GetLevelCompletionBonus()
     return missionCompleteBonus[level];
 }
 
-#if RAT
 void zEconomics::GiveLevelCompletionBonus()
 {
+#if RAT
     return;
+#endif
 
     S32 level = GetLevelNumber();
     S32 expBonus = missionCompleteBonus[level];
+    S32 expBonusToGive;
+#if RAT
     xASSERT(CURPLAYERS.size() == 1);
-    S32 expBonusToGive = expBonus;
     S32 currentExp = ((zCommonPlayer*)CURPLAYERS[0])->GetExperiencePoints();
+#else
+    S32 currentExp = ((zCommonPlayer*)CURPLAYERS.GetMrI())->GetExperiencePoints();
+#endif
     if (currentExp + expBonus > lastUpgradeValue) {
         expBonusToGive = lastUpgradeValue - currentExp;
+    } else {
+        expBonusToGive = expBonus;
     }
+#if RAT
     ((zCommonPlayer*)CURPLAYERS[0])->GiveExperiencePoints(expBonusToGive);
-}
 #else
-void zEconomics::GiveLevelCompletionBonus()
-{
-    S32 level = GetLevelNumber(), expBonus = missionCompleteBonus[level];
-
-    S32 currentExp = ((zCommonPlayer*)CURPLAYERS.GetMrI())->GetExperiencePoints();
-    ((zCommonPlayer*)CURPLAYERS.GetMrI())->GiveExperiencePoints(
-        currentExp + expBonus > lastUpgradeValue ? lastUpgradeValue - currentExp : expBonus);
+    ((zCommonPlayer*)CURPLAYERS.GetMrI())->GiveExperiencePoints(expBonusToGive);
 
     currentExp = ((zCommonPlayer*)CURPLAYERS.GetFrozone())->GetExperiencePoints();
-    ((zCommonPlayer*)CURPLAYERS.GetFrozone())->GiveExperiencePoints(
-        currentExp + expBonus > lastUpgradeValue ? lastUpgradeValue - currentExp : expBonus);
-}
+    if (currentExp + expBonus > lastUpgradeValue) {
+        expBonusToGive = lastUpgradeValue - currentExp;
+    } else {
+        expBonusToGive = expBonus;
+    }
+    ((zCommonPlayer*)CURPLAYERS.GetFrozone())->GiveExperiencePoints(expBonusToGive);
 #endif
+}
 
 void zEconomics::GiveComboPoints(S32 enemyKilledCombo, zPlayer* player, xVec3)
 {

@@ -9,6 +9,9 @@
 struct tweak_info;
 struct xDynAsset;
 struct xEnt;
+#if !RAT && !ROTU
+struct zScene;
+#endif
 
 class zSparkEmitter : public xBase
 {
@@ -44,16 +47,26 @@ private:
     xEnt* track_entity;
     xVec3 emit_dir;
     F32 time_until_emit;
+#if IN_JUL19
+    bool is_on : 1;
+    bool should_look_for_track : 1;
+#else
     bool is_on;
     bool is_active;
     bool should_look_for_track;
+#endif
+#if RAT || ROTU
     xSndGroupHandle sparkSound;
     S32 mSparkSystemId;
     S32 mGlintSystemId;
     F32 last_dt;
+#endif
 };
 
 void zSparkSceneEnter();
 void zSparkSceneExit();
+#if !RAT && !ROTU
+void zSparkUpdate(zScene* scene, F32 dt);
+#endif
 
 #endif

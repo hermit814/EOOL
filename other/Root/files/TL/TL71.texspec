@@ -1,0 +1,241 @@
+
+## This is a sample texture specification file
+## Lines starting with ## are comments
+## Blank lines are ignored
+## Lines starting with # (just one) are texture specification lines
+##   You have to specify values for 
+##   maxX, maxY, minX, minY : Resolution limits
+##                maxLevels : Maximum number of mipmap layers
+##                  tilable : 0 for clamped textures, 1 for tiled textures
+##                palettize : 0 for 32 bit textures,
+##                            1 for images that should be reduced to 8 bit (256 colors)
+##			      2 for images that should be reduced to 4 bit (16 colors)	
+##			      3 for images that should be reduced to 8 bit (256 colors) and
+##			          turned into a pink and black checkerboard pattern
+##                   dither : 0 for no dithering, 
+##                            1 for Floyd-Steinberg (spelling?) dithering
+##                        k : This value specifies how far away the texture
+##                            should be before it starts drawing the 
+##                            highest resolution MipMap.  A value of -2 will
+##                            make the high res texture appear at about
+##                            6 meters (what ever that means), and a value
+##                            of -5 will make the high res texture appear
+##                            really far away.  A good value is -4.
+##                        L : This value says what angle at which this
+##                            texture is typically going to be seen.
+##                            0 means perpindicular to line of sight (most
+##                            things).  3 means parallel to line of sight
+##                            (floors and cielings).
+## 
+## Someone else could probably explain the K and L values better.
+## If this file is causing problems let me know (Phil x165)
+## Someone else could probably explain the K and L values better.
+## Someone else could probably explain the K and L values better.
+
+## ===== BEGIN
+
+##Test Primatives
+
+##level specific
+
+# maxX=512 maxY=512 minX=256 minY=256 maxLevels=2 tilable=0 palettize=1 dither=1 k=-4.0 L=0 noDownSample=1
+lightmap_sewer.tif
+
+# maxX=64 maxY=64 minX=32 minY=32 maxLevels=2 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+light_wall_dd.tif
+
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+temp_door.tif
+temp_blue.tif
+tree_oak_rr.BMP
+tree_green_rr.BMP
+shrubs_rr.BMP
+dirt_rr.BM
+multi_objects_rr.BMP
+plant_leafy_rr.BMP
+plant_palm_rr.BMP
+temp_texure.tif
+
+# maxX=128 maxY=128 minX=32 minY=32 maxLevels=3 tilable=2 palettize=1 dither=0 k=-4.0 L=0
+temp_texture_rr.tif
+temp_color_rr.tif
+
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+a 
+orange_square_sk.tif
+green_square_sk.tif
+
+# maxX=128 maxY=128 minX=32 minY=32 maxLevels=3 tilable=2 palettize=2 dither=0 k=-4.0 L=0
+mountains_background_ni.tif
+
+# maxX=256 maxY=256 minX=128 minY=128 maxLevels=2 tilable=1 palettize=1 dither=0 k=-4.0 L=0
+brick_wall_dark_sw_lm.tif
+
+# maxX=128 maxY=128 minX=64 minY=64 maxLevels=2 tilable=1 palettize=1 dither=0 k=-4.0 L=0
+arch_brickwall_dark.tif
+arch_brickwall_dark_sw.tif
+arch_brickwall_dark_sw_lm.tif
+basic_metal_sw.tif
+basic_metal_sw_lm.tif
+basic_metal.tif
+brick_wall_dark.tif
+brick_wall_dark_sw.tif
+cardboard_box.tif
+cardboard_box_lm.tif
+cardboard_box_wet.tif
+crate_one.tif
+girder_bent_aone.tif
+leaf_grouping_one.tif
+leaf_individual.tif
+light_bulb_rd.tif
+metal_center_disk_sw.tif
+metal_center_disk_sw_lm.tif
+metal_center_disk.tif
+metal_floor_grateing_sw.tif
+metal_floor_grateing_sw_lm.tif
+metal_floor_grateing.tif
+metal_rusted.tif
+metal_rusted_lm.tif
+metal_rusted_end.tif
+metal_rusted_ends.tif
+metal_stairwell_sw.tif
+metal_stairwell_sw_lm.tif
+metal_stairwell.tif
+oil_bottle.tif
+pipe_elbow.tif
+sewer_door.tif
+sewer_door_lower.tif
+sewer_door_upper.tif
+steamer_trunk.tif
+stone_floor.tif
+stone_floor_sw.tif
+stone_floor_sw_lm.tif
+stone_floor_dark.tif
+wine_bottle.tif 
+barrel.tiff
+chain_link.tif
+dark_water.tif
+newspaper.tif
+metal_pipe_middle.tif
+metal_pipe_middle_lm.tif
+decal_wall_stains_rd.tif
+temp_yellow_pl.tif
+basic_metal.tif
+blankets.tif
+blankets2.tif
+car_tire.tif
+metal_pipe_middle.tif
+metal_rivited.tif
+metal_rivited_lm.tif
+metal_rusted.tif
+pallet.tif
+steamer_turnk.tif
+tuna_can.tif
+drawer_house.tif
+caned_food1.tif
+barel1.tif
+barel_top.tif
+bike_tire.tif
+book1.tif
+light_beams.tif
+light_HDR.tif
+can_tomato_kd
+kitchen_metal_kd
+pallet.tif
+decal_wall_stain_b_rd
+can_closed_kd
+tree_painting.tif
+pallet_kd.tif
+decal_dirt_rd.tif
+whisk_kd.tif
+inside_window.tif
+vfx_waterfall_mt.tif
+vfx_waterfall_mist_mt.tif
+stone_floor_water_lines.tif
+stone_floor_water_lines_sw.tif
+stone_floor_water_lines_sw_lm.tif
+decal_wall_stains_rd.tif
+decal_dirt_rd.tif
+decal_concrete_spots_rd.tif
+stone_floor_mid.tif
+stone_floor_mid_sw.tif
+stone_floor_mid_sw_lm.tif
+edge_grit_sewer_sw.tif
+edge_grit_sewer.tif
+white_HDR_sewer.tif
+shadow_sewer.tif
+vfx_steam_dirty_kd.tif
+
+##Test Primatives
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+1x1_cylinder.tif
+1x1_square.tif
+1x2_cylinder.tif
+1x2_square.tif
+2x2_cylinder.tif
+2x2_square.tif
+2x2xp4_plat.tif
+2x4_cylinder.tif
+2x4_square.tif
+2x4xp4_plat.tif
+2x4xp4_ramp.tif
+2x8xp4_plat.tif
+2x8xp4_ramp.tif
+2x16xp4_plat.tif
+2x16xp4_ramp.tif
+3x3_cylinder.tif
+3x3_square.tif
+3x3_tube.tif
+4x4_cylinder.tif
+4x4_square.tif
+4x4_tube.tif
+4x4L_pipe.tif
+4x4Sramp_pipe.tif
+4x4T_pipe.tif
+4x4x4_pipe.tif
+4x4x10_pipe.tif
+4x4xp4_plat.tif
+4x4xp4_ramp.tif
+4x8xp4_plat.tif
+4x8xp4_ramp.tif
+4x16xp4_plat.tif
+4x16xp4_ramp.tif
+8x8x8_square.tif
+8x8x8_cylinder.tif
+20x20x20_cylinder.tif
+2x4xp5_plat.tif
+4x4xp5_plat.tif
+2x2xp5_plat.tif
+2x16xp5_plat.tif
+4x16xp5_plat.tif
+2x8xp5_plat.tif
+4x8xp5_plat.tif
+4x8xp5_ramp.tif
+2x8xp5_ramp.tif
+2x1_pipe.tif
+4x4xp5_ramp.tif
+2x4xp5_ramp.tif
+2x16xp5_ramp.tif
+4x16xp5_ramp.tif
+
+# maxX=256 maxY=256 minX=256 minY=256 maxLevels=0 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+skydome_pink_blue_ni.tif
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

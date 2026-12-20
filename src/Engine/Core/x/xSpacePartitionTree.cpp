@@ -76,7 +76,6 @@ void xSpacePartitionTree2D::create(F32 minx, F32 miny, F32 maxx, F32 maxy, F32 m
     else
         max_depth = (S32)(ilogdepth * xlog(min_width / cell_size[0]));
     if (max_depth > MAX_DEPTH) max_depth = MAX_DEPTH;
-
     F32* cs = cell_size + 1, *end_cs = cs + max_depth;
     F32* ics = cell_isize + 1;
     F32* cf = cell_frac + 1;
@@ -88,7 +87,6 @@ void xSpacePartitionTree2D::create(F32 minx, F32 miny, F32 maxx, F32 maxy, F32 m
 
     node_buffer_size = max_entries * 4;
     node_buffer = xMEMNEW(eMemMgrTag_EnvSpatial) entry_node[node_buffer_size];
-
     entry_buffer_size = max_entries;
     entry_buffer = xMEMNEW(eMemMgrTag_EnvSpatial) entry_data[entry_buffer_size];
 
@@ -117,7 +115,6 @@ void xSpacePartitionTree2D::clear()
     entry_data* fe = entry_buffer, *end_fe = fe + entry_buffer_size - 1;
     for (; fe != end_fe; ++fe) fe->next_free_entry = fe + 1;
     end_fe->next_free_entry = NULL;
-
 #if DEBUG || RELEASE
     fe = entry_buffer;
     end_fe = fe + entry_buffer_size;
@@ -139,10 +136,8 @@ void xSpacePartitionTree2D::clear()
     for (; fc != end_fc; fc = fc->next_free_cell)
         fc->next_free_cell = fc + 4;
     end_fc->next_free_cell = NULL;
-
     free_cells_size = cell_buffer_size - grid_size;
     safety_free_cells_size = (max_depth + 1) * 4;
-
 #if DEBUG || RELEASE
     total_cells_used = 0;
 #endif
@@ -157,7 +152,6 @@ void xSpacePartitionTree2D::create_cell(cell& c, U16 parent, S32 cid)
     c.children = INVALID_INDEX;
     c.entries = INVALID_INDEX;
     c.cid = cid;
-
     if (parent == INVALID_INDEX) {
         c.level = max_depth;
         c.xcode = c.ycode = 0;
@@ -196,7 +190,6 @@ namespace {
 struct cb_fp_wrapper
 {
     cb_fp_wrapper(xSpacePartitionTree2D::intersect_callback cb, void* context) : cb(cb), context(context) {}
-
     bool operator()(xSpacePartitionTree2D::entry_data* e) const
     {
         return cb(e, context);
@@ -214,7 +207,6 @@ struct cb_accum_wrapper
         maxResults = max_results;
 #endif
     }
-
     bool operator()(xSpacePartitionTree2D::entry_data* e)
     {
         if (results < end_results) {
@@ -241,21 +233,20 @@ struct cb_accum_wrapper
 
 } // namespace
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xSpacePartitionTree2D::intersect_point(F32 x, F32 y, intersect_callback cb, void* context)
 {
     cb_fp_wrapper fp_wrapper(cb, context);
     intersect_point(x, y, fp_wrapper);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 S32 xSpacePartitionTree2D::intersect_point(entry_data** results, S32 max_results, F32 x, F32 y)
 {
     cb_accum_wrapper accum_wrapper(results, max_results);
     intersect_point(x, y, accum_wrapper);
     return accum_wrapper.results - results;
 }
-
 void xSpacePartitionTree2D::intersect_rect(F32 x0, F32 y0, F32 x1, F32 y1, intersect_callback cb, void* context)
 {
     cb_fp_wrapper fp_wrapper(cb, context);
@@ -277,7 +268,6 @@ void xSpacePartitionTree2D::insert_internal(entry_data* e, F32 x0, F32 y0, F32 x
     x1 = scale * (x1 - origin.x);
     y1 = scale * (y1 - origin.y);
     width = scale * width;
-
     xASSERT_MSG_L(319, (x1 >= 0.0f) && ((int)x0 < grid_size_x), "Out of this world!");
     xASSERT_MSG_L(320, (y1 >= 0.0f) && ((int)y0 < grid_size_y), "Out of this world!");
     xASSERT_MSG_L(321, width <= 1.0f, "Object too damned big");
@@ -388,7 +378,6 @@ void xSpacePartitionTree2D::erase_internal(entry_data* e)
         cell* c = cell_list + *owner;
 
         xASSERT_L(476, c->entries != INVALID_INDEX);
-
         entry_node* prev = NULL, *n = node_list + c->entries;
         U16 key = e - entry_list;
         for (;;) {
@@ -440,7 +429,7 @@ S32 xSpacePartitionTree2D::get_cell_bound(const cell* c, F32& x, F32& y, F32& r)
     x = 0.0f; y = 0.0f;
     r = cell_size[0];
     for (; c->parent != INVALID_INDEX; c = cell_list + c->parent, ++depth) {
-        S32 ix = (U32)c->cid & 1, iy = c->cid / 2;
+        S32 ix = (U32)c->cid & 1, iy = c->cid / 2; // FAKEMATCH: cast
         x += ix; y += iy;
         x *= 0.5f; y *= 0.5f;
         r *= 0.5f;
@@ -452,7 +441,7 @@ S32 xSpacePartitionTree2D::get_cell_bound(const cell* c, F32& x, F32& y, F32& r)
     y += origin.y + gy * cell_size[0];
     return depth;
 }
-
+// GUESSED NAME
 #define CLIP_MIN(v0, u0, v1, u1)                \
 do {                                            \
     if ((v1) >= 0.0f) {                         \
@@ -469,7 +458,7 @@ do {                                            \
         return false;                           \
     }                                           \
 } while (0)
-
+// GUESSED NAME
 #define CLIP_MAX(v0, u0, v1, u1, c)                                                               \
 do {                                                                                              \
     F32 _c = (c);                                                                                 \
@@ -487,7 +476,6 @@ do {                                                                            
         return false;                                                                             \
     }                                                                                             \
 } while (0)
-
 bool xSpacePartitionTree2D::clip_line(F32& x0, F32& y0, F32& x1, F32& y1) const
 {
     CLIP_MIN(x0, y0, x1, y1);
@@ -496,7 +484,7 @@ bool xSpacePartitionTree2D::clip_line(F32& x0, F32& y0, F32& x1, F32& y1) const
     CLIP_MAX(y0, x0, y1, x1, grid_size_y);
     return true;
 }
-
+// GUESSED NAME
 #define SET_INFINITE(v, sign)                   \
 do {                                            \
     (v) = 1e9f;                                 \
@@ -506,14 +494,12 @@ do {                                            \
         if ((v) < 0.0f) (v) = -(v);             \
     }                                           \
 } while (0)
-
 bool xSpacePartitionTree2D::intersect_line_setup(F32 x0, F32 y0, F32 x1, F32 y1, S32& ix, S32& iy, S32& dix, S32& diy, S32& end_ix, S32& end_iy, S32& a, F32& tx0, F32& ty0, F32& tx1, F32& ty1, F32& dtx, F32& dty)
 {
     x0 = cell_isize[0] * (x0 - origin.x);
     y0 = cell_isize[0] * (y0 - origin.y);
     x1 = cell_isize[0] * (x1 - origin.x);
     y1 = cell_isize[0] * (y1 - origin.y);
-
     if (!clip_line(x0, y0, x1, y1))
         return false;
 
@@ -541,7 +527,6 @@ bool xSpacePartitionTree2D::intersect_line_setup(F32 x0, F32 y0, F32 x1, F32 y1,
 
     dtx = xabs(idx);
     dty = xabs(idy);
-
     if (dx >= 0.0f) { tx0 = idx * (ix - x0); tx1 = tx0 + idx; }
     else { tx1 = idx * (ix - x0); tx0 = tx1 + idx; }
     if (dy >= 0.0f) { ty0 = idy * (iy - y0); ty1 = ty0 + idy; }
@@ -556,7 +541,6 @@ struct cb_test_intersect
     S32& count;
 
     cb_test_intersect(S32& count) : count(count) {}
-
     bool operator()(xSpacePartitionTree2D::entry_data*) const
     {
         ++count;
@@ -569,21 +553,18 @@ void xSpacePartitionTree2D::debug_update(F32)
 #if RAT || ROTU
     S32 count = 0;
     cb_test_intersect cb(count);
-
     if (tweak::cast_player_point > 0) {
         for (S32 i = 0; i < tweak::cast_player_point; ++i) {
             const xVec3& player_loc = xEntGetFrame(CURPLAYERS[0])->pos;
             intersect_point(player_loc.x, player_loc.z, cb);
         }
     }
-
     if (tweak::cast_player_sphere > 0) {
         for (S32 i = 0; i < tweak::cast_player_sphere; ++i) {
             const xSphere& player_bound = CURPLAYERS[0]->bound.sph;
             intersect_circle(player_bound.center.x, player_bound.center.z, player_bound.r, cb);
         }
     }
-
     if (tweak::cast_player_line > 0) {
         for (S32 i = 0; i < tweak::cast_player_line; ++i) {
             const xVec3& player_loc = xEntGetFrame(CURPLAYERS[0])->pos;
@@ -596,7 +577,6 @@ void xSpacePartitionTree2D::debug_update(F32)
         }
     }
 #endif
-
     if (tweak::validate)
         debug_validate();
 }
@@ -674,7 +654,6 @@ void xSpacePartitionTree2D::debug_validate_cell(const cell* c) const
             xASSERT_L(803, e->owner[j] != INVALID_INDEX);
         for (S32 j = e->owner_size; j < MAX_OWNERS; ++j)
             xASSERT_L(805, e->owner[j] == INVALID_INDEX);
-
         U16* owner = e->owner;
         U16* end_owner = owner + e->owner_size;
         for (; owner != end_owner; ++owner) {

@@ -7,6 +7,9 @@
 #include "zEvent.h"
 #include "zPlayer.h"
 #include "zSlideCamera.h"
+#if !RAT && !ROTU
+#include "zMain.h"
+#endif
 
 zSlideCam* rbCam;
 bool zRBAND_CAMERA_ACTIVE;
@@ -42,7 +45,11 @@ void zCameraRBandAsset_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase
 
         if (!zRBAND_CAMERA_ACTIVE) {
             zRBAND_CAMERA_ACTIVE = true;
+#if RAT || ROTU
             rbCam->target = xEntGetFrame(CURPLAYERS[0]);
+#else
+            rbCam->target = xEntGetFrame(ZPLAYER);
+#endif
             rbCam->setCurrTgtPos(rbCam->target->pos, rbCam->target->up);
             rbCam->setPrevTgtPos(rbCam->target->pos, rbCam->target->up);
             rbCam->cam_pos = rbCam->curr_tgt_pos;

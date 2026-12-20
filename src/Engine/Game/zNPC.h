@@ -6,11 +6,15 @@
 #include "xMath3.h"
 #if RAT
 #include "zNPCAssetIN2.h"
+#if ALLGAMES_SUPPORT
+#include "zNPCAsset.h" // ADDED (evilengine, --allgames): zNPCAsset for Rise of the Underminer's NPCs
+#endif
 #else
 #include "xEnt.h"
 #include "zAnimFx.h"
 #include "zNPCAsset.h"
 #endif
+#line 14
 
 #if !RAT
 #define zNPCAssetIN2 zNPCAsset // ALIAS (evilengine)
@@ -90,7 +94,6 @@ public:
     }
 
     zNPCBaseIN2* get_data() { return npc_data; }
-
     zNPCBaseIN2* surrender_data()
     {
         zNPCBaseIN2* old_data = npc_data;
@@ -115,7 +118,6 @@ public:
     {
         return npc_asset;
     }
-
     S32 get_npc_asset_size() const
     {
         return npc_asset_size;
@@ -128,7 +130,6 @@ public:
         xVec3Copy(&last_pos, &orientation.pos);
         xMat3x3GetEuler(&orientation, &last_orientation);
     }
-
     bool CanAttack() { return canAttack; }
     bool CanDetect() { return canDetect; }
     bool CanChase() { return canChase; }
@@ -242,5 +243,11 @@ inline void zNPCInstance::set_data(zNPCBaseIN2* data)
 #endif
 
 }
+
+#if RAT && ALLGAMES_SUPPORT
+// ADDED (evilengine, --allgames): Rise of the Underminer's NPC code expects zNPCBaseIN2 whole here, as it is there
+#include "zNPCBaseIN2.h"
+#endif
+#line 244
 
 #endif

@@ -18,7 +18,9 @@ public:
     virtual void Reset();
     virtual bool PreRender();
 #if DEBUG || RELEASE
+#if RAT || ROTU
     virtual void AddTweaks(const char* baseName);
+#endif
 #endif
 
 private:

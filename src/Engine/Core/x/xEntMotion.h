@@ -6,13 +6,22 @@
 #include "xEntMotionAsset.h"
 #include "xMath3.h"
 
-class xNurbs;
 struct xEnt;
 struct xEntFrame;
 struct xMovePoint;
 struct xScene;
 struct xSpline3;
+#if RAT || ROTU
+class xNurbs;
+#else
+namespace x
+{
+    class NURBS;
+}
+#define xNurbs x::NURBS // ALIAS (evilengine)
+#endif
 
+// GUESSED NAMES
 enum xEntMechState
 {
     k_XENTMECHSTATE_SLIDE_FORTH,
@@ -101,7 +110,9 @@ struct xEntMechData
     F32 scale_speed;
     F32 current_scale;
     F32* entity_rotation_angle;
+#if RAT || ROTU
     xMat3x3 delta_rotation;
+#endif
 };
 
 struct xEntPenData
@@ -150,12 +161,10 @@ inline U32 xEntMotionIsStopped(const xEntMotion* motion)
 {
     return (motion->ent_motion_flags & k_XENTMOTION_STOPPED) != 0;
 }
-
 inline void xEntMotionStop(xEntMotion* motion)
 {
     motion->ent_motion_flags |= k_XENTMOTION_STOPPED;
 }
-
 inline void xEntMotionRun(xEntMotion* motion)
 {
     motion->ent_motion_flags &= (U16)~k_XENTMOTION_STOPPED;
@@ -165,32 +174,26 @@ inline U32 xEntERIsExtending(const xEntMotion* motion)
 {
     return motion->t < motion->er.et;
 }
-
 inline U32 xEntERIsExtended(const xEntMotion* motion)
 {
     return motion->t >= motion->er.et && motion->t < motion->er.brt;
 }
-
 inline U32 xEntERIsRetracting(const xEntMotion* motion)
 {
     return motion->t >= motion->er.brt && motion->t < motion->er.ert;
 }
-
 inline U32 xEntERIsRetracted(const xEntMotion* motion)
 {
     return motion->t >= motion->er.ert;
 }
-
 inline F32 xEntMPGetSpeed(const xEntMotion* motion)
 {
     return motion->mp.speed_data.speed;
 }
-
 inline F32 xEntSplineGetSpeed(const xEntMotion* motion)
 {
     return motion->spl.speed_data.speed;
 }
-
 inline F32 xEntMotionGetSpeed(const xEntMotion* motion)
 {
     xASSERT_FMT_L(298, motion->type == k_XENTMOTIONTYPE_MP || motion->type == k_XENTMOTIONTYPE_SPLINE,
@@ -212,12 +215,10 @@ inline void xEntSpeedDataSet(xEntSpeedData* speed_data, F32 new_speed, F32 time)
     speed_data->dest_speed = MAX(0.0f, new_speed);
     speed_data->acceleration = (new_speed - speed_data->speed) / time;
 }
-
 inline void xEntSplineAccelerate(xEntMotion* motion, F32 new_speed, F32 time)
 {
     xEntSpeedDataSet(&motion->spl.speed_data, new_speed, time);
 }
-
 inline void xEntMPAccelerate(xEntMotion* motion, F32 new_speed, F32 time)
 {
     xEntSpeedDataSet(&motion->mp.speed_data, new_speed, time);
@@ -246,13 +247,11 @@ inline void xEntSplineReverse(xEntMotion* motion)
     motion->spl.speed_data.speed = -motion->spl.speed_data.speed;
     motion->spl.arrived = false;
 }
-
 inline void xEntSplineSetSpeed(xEntMotion* motion, F32 speed)
 {
     if (speed * motion->spl.speed_data.speed < 0.0f) {
         motion->spl.arrived = false;
     }
-
     motion->spl.speed_data.speed = speed;
 }
 

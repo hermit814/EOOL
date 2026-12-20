@@ -7,7 +7,7 @@
 #include <stdio.h>
 
 #define XST_OPTS_HIP (1<<0)
-#define XST_OPTS_HOP (2<<0)
+#define XST_OPTS_HOP (2<<0) // GUESSED NAME
 #define XST_OPTS_LOCAL (3<<0)
 #define XST_OPTS_MASKHH (3<<0)
 
@@ -16,7 +16,7 @@ S32 xSTStartup(PKRAssetType* handlers);
 S32 xSTShutdown();
 S32 xSTPreLoadScene(U32 sid, void* userdata, S32 flg_hiphop, S32 fileflags, const char* filename);
 S32 xSTQueueSceneAssets(U32 sid, S32 flg_hiphop);
-void xSTUnLoadScene(U32 sid, S32 flg_hiphop); // UNUSED
+void xSTUnLoadScene(U32 sid, S32 flg_hiphop);
 void xSTUnLoadSceneMany(U32 sceneID, S32 type);
 F32 xSTLoadStep(U32);
 void xSTDisconnect(U32 sid, S32 flg_hiphop);

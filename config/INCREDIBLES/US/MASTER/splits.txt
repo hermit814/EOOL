@@ -1436,7 +1436,7 @@ in/GAME/zTurret.cpp:
 	.text       start:0x801667C4 end:0x80168248
 	.ctors      start:0x802D1684 end:0x802D1688
 	.rodata     start:0x802E5AF0 end:0x802E5B40
-	.bss        start:0x803921D0 end:0x80392290
+	.bss        start:0x803921D0 end:0x80392290 align:16
 	.sdata      start:0x803CD540 end:0x803CD568
 	.sbss       start:0x803D0468 end:0x803D0498
 	.sdata2     start:0x803D5728 end:0x803D57A0
@@ -1885,7 +1885,7 @@ in/GAME/zPickup.cpp:
 	.text       start:0x801B2DD8 end:0x801B2E28
 	.text       start:0x801B2E28 end:0x801B2E54
 	.rodata     start:0x802E7D80 end:0x802E7DB0
-	.sdata      start:0x803CD9C0 end:0x803CD9F0
+	.sdata      start:0x803CD9C0 end:0x803CD9F0 align:16
 	.sbss       start:0x803D0C80 end:0x803D0CA0
 	.sdata2     start:0x803D6638 end:0x803D6688
 

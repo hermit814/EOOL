@@ -48,7 +48,7 @@ void zCameraFly_Update(xBase* to, xScene* sc, F32)
     xASSERT_L(68, sc);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zCameraFly_Reset(zCameraFly* fly)
 {
     xASSERT(fly);
@@ -205,7 +205,6 @@ xCam* zCamFlyThrough::get_next()
         return this;
     }
 }
-
 void zCamFlyThrough::SetFlyData(void* data, U32 size, zCameraFly* fly, xCam* previous)
 {
     xASSERT_L(314, previous);
@@ -219,12 +218,11 @@ void zCamFlyThrough::SetFlyData(void* data, U32 size, zCameraFly* fly, xCam* pre
 void zCamFlyThrough::StartFly(zCameraFly* fly)
 {
     if (sFlyCam.started() || sFlyCam.mCamFly) {
-        xASSERT_FMT_L(
-            327, sFlyCam.mCamFly == 0, "Trying to start fly-through %s when %s is already running", xSTAssetName(fly->id), xSTAssetName(sFlyCam.mCamFly->id));
+        xASSERT_FMT_L(327, sFlyCam.mCamFly == 0,
+                      "Trying to start fly-through %s when %s is already running", xSTAssetName(fly->id), xSTAssetName(sFlyCam.mCamFly->id));
         xASSERT_FMT_L(328, !sFlyCam.started(), "Trying to start fly-through %s before previous fly-through finished shutting down", xSTAssetName(fly->id));
         return;
     }
-
     PKRAssetTOCInfo ainfo;
     if (xSTGetAssetInfo(fly->casset->flyID, &ainfo)) {
         sFlyCam.create();

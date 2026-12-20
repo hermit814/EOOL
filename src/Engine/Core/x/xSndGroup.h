@@ -13,7 +13,11 @@ struct xSndGroupHeader : xBaseAsset
     U8 uFlags;
     U8 eSoundCategory;
     U8 ePlayRule;
+#if IN_JUL19
+    U8 uInfoPad0;
+#else
     U8 uLastSelected;
+#endif
     F32 fInnerRadius;
     F32 fOuterRadius;
     const char* pszGroupName;

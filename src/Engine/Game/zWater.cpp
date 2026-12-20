@@ -239,11 +239,15 @@ void zWaterBody::cb_dispatch(xBase*, xBase* to, U32 event, const F32*, xBase*, U
 
     switch (event) {
     case eEventVisible:
+#if RAT || ROTU
     case eEventVisibilityCullOff:
+#endif
         e.show();
         break;
     case eEventInvisible:
+#if RAT || ROTU
     case eEventVisibilityCullOn:
+#endif
         e.hide();
         break;
     }

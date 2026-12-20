@@ -14,15 +14,22 @@
 #include "xRand.h"
 #include "xScene.h"
 #include "xSndMgr.h"
-#include "xSpacePartitionTree.h"
 #include "zBase.h"
 #include "zEvent.h"
 #include "zHashes.h"
 #include "zParticleCustom.h"
 #include "zScene.h"
+#if RAT || ROTU
+#include "xSpacePartitionTree.h"
+#else
+#include "zParticleFXCommon.h"
+
+#include "decomp.h"
+#endif
 
 #include <stdio.h>
 
+#if RAT || ROTU
 namespace
 {
 zSparkEmitterAsset default_spark_asset;
@@ -32,10 +39,11 @@ void zSparkEmitterAsset::SetDefaults()
 {
     *this = default_spark_asset;
 }
+#endif
 
 #if DEBUG || RELEASE
+#if RAT || ROTU
 const char* defaultTweakPrefix = "FX|Spark Emitters";
-
 void zSparkEmitterAsset::AddTweaks(const char* prefix)
 {
     xAUTOTWEAK_VAR(prefix, update_distance, 0.0f, 100000.0f, NULL, NULL, 0, true);
@@ -64,9 +72,11 @@ void zSparkEmitterAsset::AddTweaks(const char* prefix)
     xAUTOTWEAK_VAR(prefix, soundAsset, 0, 0, NULL, NULL, 1, true);
 }
 #endif
+#endif
 
 void zSparkSceneEnter()
 {
+#if RAT || ROTU
     default_spark_asset.update_distance = 0.0f;
     default_spark_asset.texture = 0;
     default_spark_asset.flags = zSparkEmitterAsset::FLAG_INITIALLY_ON;
@@ -98,15 +108,28 @@ void zSparkSceneEnter()
     default_spark_asset.light.down = 0.5f;
 
     default_spark_asset.soundAsset = 0;
+#endif
 }
 
 void zSparkSceneExit()
 {
 }
 
+#if !RAT && !ROTU
+void zSparkUpdate(zScene* scene, F32 dt)
+{
+    S32 num_emitters = scene->baseCount[eBaseTypeSparkEmitter];
+    for (S32 i = 0; i < num_emitters; i++)
+        // BUG: steps by sizeof(xBase), not sizeof(zSparkEmitter)
+        ((zSparkEmitter*)&scene->baseList[eBaseTypeSparkEmitter][i])->Update(dt);
+}
+#endif
+
 void zSparkEmitter::Load(xBase& data, xDynAsset& asset, size_t asset_size)
 {
+#if RAT || ROTU
     xDynAssetValidate_L(102, asset, asset_size, zSparkEmitterAsset, "Effect:spark_emitter");
+#endif
 
     ((zSparkEmitter&)data).Load((zSparkEmitterAsset*)&asset);
 }
@@ -129,18 +152,23 @@ void zSparkEmitter::Load(zSparkEmitterAsset* asset)
     F32 cpitch = icos(asset->pitch);
     emit_dir.assign(cpitch * isin(asset->yaw), isin(asset->pitch), cpitch * icos(asset->yaw));
 
+#if RAT || ROTU
     mSparkSystemId = mGlintSystemId = -1;
+#endif
 
     Reset();
 
 #if DEBUG || RELEASE
+#if RAT || ROTU
     char buffer[256];
     sprintf(buffer, "%s|%s", defaultTweakPrefix, xSceneID2Name(xglobals->sceneCur, id));
     static tweak_callback tweakCallback = tweak_callback::create_expand(AddTweaks);
     xTWEAK_BRANCH(buffer, &tweakCallback, this, 0x2);
 #endif
+#endif
 }
 
+#if RAT || ROTU
 void zSparkEmitter::EmitOnce(const xVec3& pos, const xVec3& dir)
 {
     time_until_emit = 0.0f;
@@ -154,7 +182,6 @@ void zSparkEmitter::EmitOnce(xEnt* ent)
     time_until_emit = 0.0f;
 
     xASSERT_L(160, ent);
-
     xVec3 cur_pos, cur_dir;
     xMat4x3ToWorld(&cur_pos, (xMat4x3*)ent->model->Mat, &asset->position);
     xMat3x3RMulVec(&cur_dir, (xMat3x3*)ent->model->Mat, &emit_dir);
@@ -163,9 +190,13 @@ void zSparkEmitter::EmitOnce(xEnt* ent)
     if (successfulEmit)
         zEntEvent(this, eEventEmitted);
 }
+#elif !IN_JUL19
+DECOMP_FORCEFLOAT(0.0f)
+#endif
 
 void zSparkEmitter::Update(F32 dt)
 {
+#if RAT || ROTU
     last_dt = dt;
 
     if (mSparkSystemId == -1 && mGlintSystemId == -1) {
@@ -174,6 +205,7 @@ void zSparkEmitter::Update(F32 dt)
         zParticleCustomCreateSparkSystem(mSparkSystemId, sparkTexID, xSceneID2Name(xglobals->sceneCur, asset->id));
         zParticleCustomCreateGlintSystem(mGlintSystemId, glintTexID, xSceneID2Name(xglobals->sceneCur, asset->id));
     }
+#endif
 
     if (should_look_for_track == true) {
         track_entity = (xEnt*)zSceneFindObject(asset->attach_obj_id);
@@ -192,11 +224,20 @@ void zSparkEmitter::Update(F32 dt)
     if (time_until_emit < -0.0333f) time_until_emit = -0.0333f;
 
     if (time_until_emit <= 0.0f) {
+#if RAT || ROTU
         bool successfulEmit;
+#else
+        F32 num_sparks = asset->num_sparks;
+#endif
 
         if (!track_entity) {
+#if RAT || ROTU
             successfulEmit = EmitSparks(*asset, asset->position, emit_dir, dt, mSparkSystemId, mGlintSystemId, sparkSound);
-
+#else
+            zParticleFXCommon_EmitSparks(num_sparks, asset->position, emit_dir, asset->velocity_min,
+                                         asset->velocity_rand, -4.0f, asset->dir_vary, asset->lifetime_min,
+                                         asset->lifetime_rand);
+#endif
 #if DEBUG || RELEASE
             mLastDir = emit_dir;
 #endif
@@ -206,13 +247,18 @@ void zSparkEmitter::Update(F32 dt)
             xMat4x3ToWorld(&cur_pos, (xMat4x3*)track_entity->model->Mat, &asset->position);
             xMat3x3RMulVec(&cur_dir, (xMat3x3*)track_entity->model->Mat, &emit_dir);
 
+#if RAT || ROTU
             successfulEmit = EmitSparks(*asset, cur_pos, cur_dir, dt, mSparkSystemId, mGlintSystemId, sparkSound);
-
+#else
+            zParticleFXCommon_EmitSparks(num_sparks, cur_pos, cur_dir, asset->velocity_min, asset->velocity_rand,
+                                         -4.0f, asset->dir_vary, asset->lifetime_min, asset->lifetime_rand);
+#endif
 #if DEBUG || RELEASE
             mLastDir = cur_dir;
 #endif
         }
 
+#if RAT || ROTU
         if (successfulEmit) {
             if (!is_active) {
                 is_active = true;
@@ -226,6 +272,16 @@ void zSparkEmitter::Update(F32 dt)
         }
 
         time_until_emit += asset->period + asset->period_rand * xurand();
+#elif IN_JUL19
+        time_until_emit += asset->period * (0.7f + 0.3f * xurand());
+#else
+        if (is_active) {
+            is_on = false;
+            is_active = false;
+        } else {
+            time_until_emit += asset->period * (0.7f + 0.3f * xurand());
+        }
+#endif
     }
 
 #if DEBUG || RELEASE
@@ -236,6 +292,7 @@ void zSparkEmitter::Update(F32 dt)
 #endif
 }
 
+#if RAT || ROTU
 bool zSparkEmitter::EmitSparksLine(const zSparkEmitterAsset& emitData, const xVec3& startpos, const xVec3& endpos,
                                    const xVec3& dir, F32 begindt, F32 enddt, S32 sparkSystemId, S32 glintSystemId,
                                    xSndGroupHandle sound)
@@ -249,8 +306,8 @@ bool zSparkEmitter::EmitSparksLine(const zSparkEmitterAsset& emitData, const xVe
         xVec3 emitPos, linevec;
         linevec.Sub(endpos, startpos);
         emitPos.AddScale(startpos, linevec, fraction);
-        retValue &= EmitSparks(emitOneData, emitPos, dir, begindt - fraction * (begindt - enddt), sparkSystemId,
-                               glintSystemId, sound);
+        retValue &= EmitSparks(emitOneData, emitPos, dir, begindt - fraction * (begindt - enddt),
+                               sparkSystemId, glintSystemId, sound);
     }
     return retValue;
 }
@@ -273,7 +330,6 @@ bool zSparkEmitter::EmitSparks(const zSparkEmitterAsset& emitData, const xVec3& 
     F32* lenVelList = (F32*)xMEMPUSHTEMP_L(num_particles * sizeof(F32), 0, 302);
 
     F32 cosangle = icos(emitData.dir_vary);
-
     xMat3x3 dirMat;
     xMat3x3LookVec(&dirMat, &dir);
 
@@ -298,13 +354,11 @@ bool zSparkEmitter::EmitSparks(const zSparkEmitterAsset& emitData, const xVec3& 
         lenPtr++;
     }
 
-    zParticleCustomEmitSpark(locList, dirList, num_particles, emitData.lifetime_min, emitData.lifetime_rand,
-                             emitData.size_min, emitData.size_rand, dt, emitData.gravity, sparkSystemId);
+    zParticleCustomEmitSpark(locList, dirList, num_particles, emitData.lifetime_min,
+                             emitData.lifetime_rand, emitData.size_min, emitData.size_rand, dt, emitData.gravity, sparkSystemId);
 
     zParticleCustomEmitGlint(locList, dirList, lenVelList, num_particles, emitData.lifetime_min,
-                             emitData.lifetime_rand, emitData.size_min, emitData.size_rand,
-                             emitData.glint.length_min, emitData.glint.length_rand, emitData.glint.length_max,
-                             emitData.glint.length_rand, dt, emitData.gravity, glintSystemId);
+                             emitData.lifetime_rand, emitData.size_min, emitData.size_rand, emitData.glint.length_min, emitData.glint.length_rand, emitData.glint.length_max, emitData.glint.length_rand, dt, emitData.gravity, glintSystemId);
 
     xMEMPOPTEMP(lenVelList);
     xMEMPOPTEMP(dirList);
@@ -320,6 +374,7 @@ bool zSparkEmitter::EmitSparks(const zSparkEmitterAsset& emitData, const xVec3& 
         xSndMgrPlay(sound, 0, &pos);
     return true;
 }
+#endif
 
 void zSparkEmitter::Reset()
 {
@@ -330,20 +385,27 @@ void zSparkEmitter::Reset()
         should_look_for_track = false;
     }
 
+#if RAT || ROTU
     is_on = asset->flags & zSparkEmitterAsset::FLAG_INITIALLY_ON;
 
     time_until_emit = asset->period + asset->period_rand * xurand();
+#else
+    is_on = asset->initially_on;
+
+    time_until_emit = asset->period * (0.7f + 0.3f * xurand());
+#endif
 
     if (time_until_emit < 0.01f) time_until_emit = 0.01f; else if (time_until_emit > 1000.0f) time_until_emit = 1000.0f;
 
+#if RAT || ROTU
     sparkSound = xSndMgrGetSoundGroup(asset->soundAsset);
 
     zSparkEmitterAsset* a = asset;
 
     F32 cpitch = icos(a->pitch);
     emit_dir.assign(cpitch * isin(a->yaw), isin(a->pitch), cpitch * icos(a->yaw));
+#endif
 }
-
 void zSparkEmitter::Event(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget,
                           U32 toParamWidgetID)
 {
@@ -360,17 +422,24 @@ void zSparkEmitter::Event(xBase*, U32 toEvent, const F32*, xBase*, U32)
             break;
 
         is_on = true;
+#if RAT || ROTU
         is_active = false;
 
         time_until_emit = asset->period + asset->period_rand * xurand();
+#else
+        time_until_emit = asset->period * (0.7f + 0.3f * xurand());
+#endif
         break;
 
     case eEventOff:
         is_on = false;
+#if RAT || ROTU
         if (is_active)
             zEntEvent(this, eEventEffectTurnedOff);
+#endif
         break;
 
+#if RAT || ROTU
     case eEventEmit:
         if (track_entity)
             EmitOnce(track_entity);
@@ -381,10 +450,12 @@ void zSparkEmitter::Event(xBase*, U32 toEvent, const F32*, xBase*, U32)
     case eEventDebugReset:
         Reset();
         break;
+#endif
     }
 }
 
 #if DEBUG || RELEASE
+#if RAT || ROTU
 void zSparkEmitter::updateEmitDir(const tweak_info& info)
 {
     zSparkEmitter* s = (zSparkEmitter*)info.context;
@@ -414,4 +485,5 @@ void zSparkEmitter::AddTweaks(const char* prefix)
     xAUTOTWEAK_MEMBER(prefix, asset->, pitch, -90.0f, 90.0f, &cb_update_dir, this, 0, true);
     asset->AddTweaks(prefix);
 }
+#endif
 #endif

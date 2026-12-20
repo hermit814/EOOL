@@ -1,14 +1,14 @@
 # EvilEngine
 
-[![Build Status]][actions] [![Shared engine]][treemap] [![Rat-only code]][treemap] [![RotU-only code]][treemap]
-[![Incredibles-only code]][treemap]
+[![Build Status]][actions] [![Shared engine]][treemap] [![Incredibles-specific]][treemap]
+[![RotU-specific]][treemap] [![Rat-specific]][treemap]
 
 [Build Status]: https://github.com/seilc/evilengine/actions/workflows/build.yml/badge.svg
 [actions]: https://github.com/seilc/evilengine/actions/workflows/build.yml
 [Shared engine]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fevilengine%2Fshared-engine.json
-[Rat-only code]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fevilengine%2Frat-only-code.json
-[RotU-only code]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fevilengine%2Frotu-only-code.json
-[Incredibles-only code]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fevilengine%2Fincredibles-only-code.json
+[Incredibles-specific]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fevilengine%2Fincredibles-specific.json
+[RotU-specific]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fevilengine%2Frotu-specific.json
+[Rat-specific]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fevilengine%2Frat-specific.json
 [treemap]: https://seilc.github.io/evilengine/treemap.png
 
 A decompilation of [EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' game engine for the
@@ -34,12 +34,25 @@ don't show them.
 | Game | Versions | Configs |
 | --- | --- | --- |
 | Ratatouille ([rat]) | `proto` (Jan 18, 2006) | `DEBUG`, `RELEASE`, `MASTERDEBUG`, `MASTER` |
-| The Incredibles: Rise of the Underminer ([rotu]) | `us` (GIQE78), `eu` (GIQX78/GIQY78) | `DEBUG`, `RELEASE`, `MASTERDEBUG`, `MASTER` (retail) |
-| The Incredibles ([incredibles]) | `us` (GICE78) | `MASTER` (retail) |
+| The Incredibles: Rise of the Underminer ([rotu]) | `us` (GIQE78), `eu` (GIQX78/GIQY78), `jp` (GIQJ8P) | `DEBUG`, `RELEASE`, `MASTERDEBUG`, `MASTER` (retail) |
+| The Incredibles ([incredibles]) | 8 versions, in the table below | `MASTER` |
 
 [rat]: https://github.com/seilc/rat
 [rotu]: https://github.com/seilc/rotu
 [incredibles]: https://github.com/seilc/incredibles
+
+The versions of The Incredibles:
+
+| Version | Disc ID | What it is |
+| --- | --- | --- |
+| `us` | GICE78 | Retail, USA |
+| `fr` | GICF78<br>GICJ78 | Retail, France<br>Prototype (Sep 20, 2004) |
+| `eu` | GICP78 | Retail, Europe |
+| `de` | GICD78<br>GICH78 | Retail, Germany<br>Retail, Netherlands |
+| `jp` | GICJG9 | Retail, Japan |
+| `sep13` | GICJ78 | Japanese demo disc (Sep 13, 2004) |
+| `sep12` | GICE78 | Prototype, USA (Sep 12, 2004) |
+| `jul19` | GICE78 | Prototype, USA (Jul 19, 2004) |
 
 Only retail `MASTER` builds of Rise of the Underminer are known to exist. Its `DEBUG`, `RELEASE`, and
 `MASTERDEBUG` builds are unofficial, with no original to compare against. They use Ratatouille's compiler settings,
@@ -64,6 +77,11 @@ code is decompiled.
   - `sb04` - The SpongeBob SquarePants Movie
   - `SB` - SpongeBob SquarePants: Battle for Bikini Bottom
   - `SD2` - Scooby-Doo! Night of 100 Frights
+- `src/Engine/Game/crash` - optional support for Crash Bandicoot (PS1) levels and GOOL objects, off unless configured
+  with `--crash`. See [docs/crash_gool.md](docs/crash_gool.md).
+- `src/Engine/Game/allgames` - optional: Rise of the Underminer's and The Incredibles' players, NPCs, conditional
+  variables and asset types in the Ratatouille prototype build, off unless configured with `rat --allgames`. See
+  [docs/allgames.md](docs/allgames.md).
 - `src/<sdk>` - the SDKs and libraries (dolphin, rwsdk, PowerPC_EABI_Support, bink, fmod, revolution).
 - `config/<GAME>/<VERSION>/<CONFIG>/` - the configuration for each build that has an original to match.
 
@@ -140,7 +158,18 @@ sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
     - US: `orig/GIQE78`
     - Europe: `orig/GIQX78`. The English/French disc (GIQX78) and the French/German disc (GIQY78) have the same
       executable (`sys/main.dol`, a DOL file), so either one goes here.
-  - The Incredibles: `orig/GICE78` (US)
+    - Japan: `orig/GIQJ8P`
+  - The Incredibles:
+    - US: `orig/GICE78`
+    - France: `orig/GICF78`. The French disc (GICF78) and the Sep 20, 2004 prototype (GICJ78) have the same
+      `sys/main.dol`, so either one goes here.
+    - Europe: `orig/GICP78`
+    - Germany: `orig/GICD78`. The German disc (GICD78) and the Dutch disc (GICH78) have the same `sys/main.dol`, so
+      either one goes here.
+    - Japan: `orig/GICJG9`
+    - Japanese demo disc (Sep 13, 2004): `orig/GICJ78_20040913`
+    - Prototype (Sep 12, 2004): `orig/GICE78_20040912`
+    - Prototype (Jul 19, 2004): `orig/GICE78_20040719`
 - To save space, the only necessary files are the following. Any others can be deleted.
   - Ratatouille:
     - `files/ratsgc_d.elf`
@@ -156,12 +185,14 @@ sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
 - Configure:
 
   ```sh
-  python configure.py rat debug    # Ratatouille prototype, DEBUG
-  python configure.py rat master   # Ratatouille prototype, MASTER
-  python configure.py rotu         # Rise of the Underminer US, MASTER
-  python configure.py rotu eu      # Rise of the Underminer Europe, MASTER
-  python configure.py rotu debug   # Rise of the Underminer US, DEBUG
-  python configure.py incredibles  # The Incredibles US, MASTER
+  python configure.py rat debug       # Ratatouille prototype, DEBUG
+  python configure.py rat master      # Ratatouille prototype, MASTER
+  python configure.py rotu            # Rise of the Underminer US, MASTER
+  python configure.py rotu eu         # Rise of the Underminer Europe, MASTER
+  python configure.py rotu jp         # Rise of the Underminer Japan, MASTER
+  python configure.py rotu debug      # Rise of the Underminer US, DEBUG
+  python configure.py incredibles     # The Incredibles US, MASTER
+  python configure.py incredibles fr  # The Incredibles France, MASTER
   ```
 
   The arguments are the game, version, and config, in any order. Leave out the version or config to get the game's
@@ -216,13 +247,39 @@ on instead of showing the overlay. Ratatouille needs both ports only if you set 
 
 ## Code style
 
-The game code is formatted by hand, not with clang-format, and some of it looks inconsistent on purpose. The `DEBUG`
-builds record which source line each piece of code came from, and the layout follows that where it can. For example,
-an `if` without braces on one line, or two statements on one line, usually means the original source had them that
-way. Assert conditions are spelled exactly as the original assert messages show them (`0==xSTFindAsset(...)`).
+The game code is formatted by hand, not with clang-format. Ratatouille's `DEBUG` build records which source line each
+piece of code came from, and the layout follows it wherever it can. Some code looks inconsistent because of that, on
+purpose:
 
-Please don't run an auto-formatter over the C/C++ source. New code uses 4-space indents, puts function braces on their
-own line, and keeps control-statement braces on the same line.
+- **Two statements on one line.** The original had them on one line.
+  ```cpp
+  if (m->asset->bezIndex != 1) return; if (m->spl) return;
+  ```
+- **No blank line where you'd expect one.** The original had none there, between statements or between functions.
+  ```cpp
+      xMovePoint* previousOption;
+      xASSERT_L(218, m);
+  ```
+  ```cpp
+  }
+  void xMat3x3RotY(xMat3x3* m, F32 t)
+  ```
+- **Very long lines.** A statement the original kept on one line stays on one line.
+  ```cpp
+  AramMgr[segIndex].pAramAddress = AramMgr[blockIndex].pAramAddress + AramMgr[blockIndex].uAllocByteCount;
+  ```
+- **Wrapped calls.** A call breaks across lines where the original's line numbers leave room for it.
+  ```cpp
+  pre_render_buckets<ptank_pool__color_mat>(buckets[PGT_COLOR_MAT],
+                                            buckets[PGT_COLOR_MAT] + buckets_size[PGT_COLOR_MAT], dt);
+  ```
+- **Assert conditions** are spelled exactly as the original assert messages show them.
+  ```cpp
+  xASSERT_FMT_L(142, 0==xSTFindAsset(assetID, NULL), "movie assets should NOT be in memory %X", assetID);
+  ```
+
+Please don't run an auto-formatter over the C/C++ source. New code that has no line information to follow uses 4-space
+indents, puts function braces on their own line, and keeps control-statement braces on the same line.
 
 ## Diffing
 

@@ -52,7 +52,7 @@ struct xSB
     char* disp;
 };
 
-#define MAX_DEBUG_MODES 68
+#define MAX_DEBUG_MODES 68 // GUESSED NAME
 
 struct DebugModeData
 {
@@ -175,7 +175,6 @@ static S32 mapVirtualIDToRealID(S32 virtualID)
 void xDebugValidateFailed()
 {
     static S32 break_enabled = FALSE;
-
 #if DEBUG || RELEASE
     if (break_enabled)
         iDebugBreak();
@@ -217,11 +216,9 @@ void xSBRender(xSB* sb)
     if (!RwCameraGetCurrentCamera()) {
         return;
     }
-
     xtextbox::log_layout_stats(false);
     static xtextbox tb = xtextbox::create(
-        xfont::create(2, NSCREENX(12.0f), NSCREENY(12.0f), NSCREENX(2.0f), g_GRAY80),
-        screen_bounds, 0, NSCREENY(2.0f), 0.0f, 0.0f, 0.0f);
+        xfont::create(2, NSCREENX(12.0f), NSCREENY(12.0f), NSCREENX(2.0f), g_GRAY80), screen_bounds, 0, NSCREENY(2.0f));
 #if DEBUG || RELEASE
     if (xDebugModeGet() == 8) {
         tb.font.width = NSCREENX(7.0f);
@@ -317,13 +314,13 @@ void DBprintf(en_VERBOSE_MSGLEVEL msglvl, const char* fmt, ...)
     if (g_STFU || !DBChkMsgLvl(msglvl)) {
         return;
     }
-
     if (msglvl == DBML_TIME) {
         iTime tym = iTimeGet();
         if (tym < g_lasttym) elap = tym + (0xFFFFFFFF - g_lasttym);
         else elap = tym - g_lasttym;
         g_lasttym = tym;
-        sprintf(g_lprbuf, "{Game: %fs xTime: %.5f Elap: %.5f} ", iTimeGetGame(), iTimeDiffSec(tym), iTimeDiffSec(elap));
+        sprintf(g_lprbuf, "{Game: %fs xTime: %.5f Elap: %.5f} ", iTimeGetGame(), iTimeDiffSec(tym),
+                iTimeDiffSec(elap));
         skipptr = g_lprbuf + strlen(g_lprbuf);
     }
     else if (g_prepend_msglevel) {
@@ -425,12 +422,10 @@ void xDebugReportAssertion(const char* sfile, S32 line, const char* func, const 
     } else {
         result = iFileOpen("Assert.log", IFILE_READ | IFILE_HOST_IO | IFILE_APPEND, &file);
     }
-
     if (result != 0) {
         iprintf("cannot open assert.log!\n");
         return;
     }
-
     iFileSeek(&file, 0, 2);
 
     platform = "GCN";
@@ -457,10 +452,10 @@ void xDebug_assert2(const char* fmt, ...)
     char buf2[512];
     char pretty_buf[640];
 
-    sprintf(buf1, "%s(%d) : ASSERTION FAILED (%s) in %s\n", _assert2file, _assert2line, _assert2expr, _assert2func);
+    sprintf(buf1, "%s(%d) : ASSERTION FAILED (%s) in %s\n", _assert2file, _assert2line,
+            _assert2expr, _assert2func);
     sprintf(pretty_buf,
-            "{c=ff00aa00}%s{~:c}({c=ff00aa00}%d{~:c}) : ASSERTION FAILED ({c=ffaaaa00}%s{~:c}) in {c=ff00aa00}%s{~:c}\n",
-            _assert2file, _assert2line, _assert2expr, _assert2func);
+            "{c=ff00aa00}%s{~:c}({c=ff00aa00}%d{~:c}) : ASSERTION FAILED ({c=ffaaaa00}%s{~:c}) in {c=ff00aa00}%s{~:c}\n", _assert2file, _assert2line, _assert2expr, _assert2func);
 
     va_start(argp, fmt);
     vsprintf(buf2, fmt, argp);
@@ -526,9 +521,11 @@ U32 xDebugBoing()
         }
     } while (!SkipButtonPressedAnyPad());
 
+#if RAT || ROTU
     if (zPad::GetDebugPad()->Pressed(k_XPAD_B)) {
         return 1;
     }
+#endif
     return 0;
 }
 #endif
@@ -682,7 +679,6 @@ char* xDebugGetNextDumpFile()
         }
         sDumpFileValid = true;
     }
-
     return sDumpFile;
 }
 
@@ -796,9 +792,8 @@ DECOMP_FORCEACTIVE("raw")
 
 static RwCamera* RenderTile(RwCamera* camera, S32 tx, S32 ty, void*)
 {
-    iprintf("RenderTile %d,%d (%d,%d - %d,%d)\n", tx, ty, tx * gMassiveDump.tile_width, ty * gMassiveDump.tile_height,
-            tx * gMassiveDump.tile_width + gMassiveDump.tile_width - 1,
-            ty * gMassiveDump.tile_height + gMassiveDump.tile_height - 1);
+    iprintf("RenderTile %d,%d (%d,%d - %d,%d)\n", tx, ty, tx * gMassiveDump.tile_width,
+            ty * gMassiveDump.tile_height, tx * gMassiveDump.tile_width + gMassiveDump.tile_width - 1, ty * gMassiveDump.tile_height + gMassiveDump.tile_height - 1);
 
     gMassiveDump.cur_x_tile = tx;
     gMassiveDump.cur_y_tile = ty;
@@ -831,9 +826,8 @@ static RwCamera* RenderTile(RwCamera* camera, S32 tx, S32 ty, void*)
 
 static RwImage* SaveTile(RwImage* image, S32 tx, S32 ty, void* pData)
 {
-    iprintf("SaveTile   %d,%d (%d,%d - %d,%d)\n", tx, ty, tx * gMassiveDump.tile_width, ty * gMassiveDump.tile_height,
-            tx * gMassiveDump.tile_width + gMassiveDump.tile_width - 1,
-            ty * gMassiveDump.tile_height + gMassiveDump.tile_height - 1);
+    iprintf("SaveTile   %d,%d (%d,%d - %d,%d)\n", tx, ty, tx * gMassiveDump.tile_width,
+            ty * gMassiveDump.tile_height, tx * gMassiveDump.tile_width + gMassiveDump.tile_width - 1, ty * gMassiveDump.tile_height + gMassiveDump.tile_height - 1);
 
     if (tx == 0) {
         S32 y = gMassiveDump.height - ty * gMassiveDump.tile_height;
@@ -845,8 +839,8 @@ static RwImage* SaveTile(RwImage* image, S32 tx, S32 ty, void* pData)
     }
 
     U8* pixels = RwImageGetPixels(image);
-    xDebugWriteBMPTile((xFile*)pData, gMassiveDump.width, gMassiveDump.height, tx * gMassiveDump.tile_width,
-                       ty * gMassiveDump.tile_height, pixels);
+    xDebugWriteBMPTile((xFile*)pData, gMassiveDump.width, gMassiveDump.height,
+                       tx * gMassiveDump.tile_width, ty * gMassiveDump.tile_height, pixels);
 
     if (gMassiveDump.width == (tx + 1) * gMassiveDump.tile_width) {
         xDebugBufferedWriteFlush((xFile*)pData);
@@ -877,7 +871,8 @@ static void xDebugTakeMassiveDump(RwCamera* camera)
     gMassiveDump.tile_height = 0.9999f + gMassiveDump.height / ny;
 
     iprintf("Taking a massive dump -- %d x %d pixels (%d x %d tiles)\n", gMassiveDump.width, gMassiveDump.height, nx, ny);
-    iprintf("Selected tile size of %d x %d pixels\n", gMassiveDump.tile_width, gMassiveDump.tile_height);
+    iprintf("Selected tile size of %d x %d pixels\n", gMassiveDump.tile_width,
+            gMassiveDump.tile_height);
 
     sMassiveBufferMax = gMassiveDump.width * gMassiveDump.tile_height * 3;
     iprintf("Massive buffer:  %d KB\n", (sMassiveBufferMax + 512) >> 10);
@@ -890,7 +885,6 @@ static void xDebugTakeMassiveDump(RwCamera* camera)
     if (!xDebugCreateBMP(file, gMassiveDump.width, gMassiveDump.height, &fileObject)) {
         return;
     }
-
     RtTileRender(camera, gMassiveDump.width, gMassiveDump.height, gMassiveDump.tile_width,
                  gMassiveDump.tile_height, RenderTile, SaveTile, &fileObject);
 
@@ -926,7 +920,6 @@ static void NextNameScreenShotCallback(const tweak_info&, void* value)
     const char** str = (const char**)value;
     const char* f = xDebugGetNextDumpFile();
     const char* it = f + strlen(f) - 1;
-
     while (it > f) {
         if (*it == ':' || *it == '\\' || *it == '/') {
             it++;
@@ -937,7 +930,9 @@ static void NextNameScreenShotCallback(const tweak_info&, void* value)
     *str = it;
 }
 
+#if RAT || ROTU
 static S32 envmode;
+#endif
 #endif
 
 void xDebugModeService()
@@ -1004,7 +999,7 @@ void xDebugModeService()
     } else if (gScreenDump == exSD_MASSIVE_RESET) {
         gScreenDump = exSD_NONE;
     }
-
+#if RAT || ROTU
     if (zPad::GetDebugPad()->Active()) {
         if (xglobals->PlaybackMode <= 2) {
             if (zPad::GetDebugPad()->Pressed(k_XPAD_START)) {
@@ -1013,7 +1008,6 @@ void xDebugModeService()
         } else {
             xprintf_display = 0;
         }
-
         if (xglobals->PlaybackMode == 2) {
             xprintf("frame %d\n", gSceneFrameCount);
         }
@@ -1023,7 +1017,6 @@ void xDebugModeService()
         }
         xSBReset(&screenSB);
 
-#if RAT || ROTU
         if (xglobals->sceneCur) {
             if (CURPLAYERS[0]->model && CURPLAYERS[0]->model->Mat) {
                 char str[8];
@@ -1044,7 +1037,6 @@ void xDebugModeService()
                 }
             }
         }
-#endif
 
         static S32 delay_switch = 0;
         if (zPad::GetDebugPad()->Pressed(k_XPAD_L1) && zPad::GetDebugPad()->Pressed(k_XPAD_R1)) {
@@ -1108,7 +1100,6 @@ void xDebugModeService()
             S32 ntex = xSTAssetCountByType('RWTX');
             RwTexture* tex;
             S32 i;
-
             if (zPad::GetDebugPad()->Pressed(k_XPAD_LEFT))
                 matno--;
             if (zPad::GetDebugPad()->Pressed(k_XPAD_RIGHT))
@@ -1141,8 +1132,8 @@ void xDebugModeService()
                     xSTGetAssetInfoByType('RWTX', i, &xinfo);
                     tex = (RwTexture*)xinfo.mempos;
                     if (tex && (tex->raster->width > 128 || tex->raster->height > 128 || tex->raster->depth > 8)) {
-                        xprintf("%03d: %-24s %3dx%3dx%2d\n", i, tex->name, tex->raster->width, tex->raster->height,
-                                tex->raster->depth);
+                        xprintf("%03d: %-24s %3dx%3dx%2d\n", i, tex->name, tex->raster->width,
+                                tex->raster->height, tex->raster->depth);
                     }
                 }
             } else {
@@ -1178,8 +1169,8 @@ void xDebugModeService()
                     }
 
                     if (mat->texture && xprintf_display == 1) {
-                        xprintf("material %3d of %3d:  %8s  %3dx%3d, %2d bpp\n", matno, nmat, mat->texture->name,
-                                mat->texture->raster->width, mat->texture->raster->height, mat->texture->raster->depth);
+                        xprintf("material %3d of %3d:  %8s  %3dx%3d, %2d bpp\n", matno, nmat,
+                                mat->texture->name, mat->texture->raster->width, mat->texture->raster->height, mat->texture->raster->depth);
 
                         F32 x, y, dx, dy, size, recipCamZ;
 
@@ -1196,8 +1187,8 @@ void xDebugModeService()
                         Im2DRenderQuad(x, y, x + dx, y + dy, RwIm2DGetNearScreenZ(), recipCamZ, 0.0f);
 
                         if (tex) {
-                            xprintf("texture  %3d of %3d:  %s\n%3dx%3d %2d bpp\n", texno, ntex, tex->name,
-                                    tex->raster->width, tex->raster->height, tex->raster->depth);
+                            xprintf("texture  %3d of %3d:  %s\n%3dx%3d %2d bpp\n", texno, ntex,
+                                    tex->name, tex->raster->width, tex->raster->height, tex->raster->depth);
 
                             RwRenderStateSet(rwRENDERSTATETEXTURERASTER, tex->raster);
 
@@ -1208,7 +1199,6 @@ void xDebugModeService()
                         xRenderStateZModesSet(TRUE, TRUE);
                         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
                     }
-
                     xprintf("coeff:  %.3f\n", coeff);
                     switch (RpMatFXMaterialGetEffects(mat)) {
                     case rpMATFXEFFECTENVMAP:
@@ -1236,7 +1226,6 @@ void xDebugModeService()
                     xSTGetAssetInfoByType('RWTX', texno, &xinfo);
 
                     F32 x, y, dx, dy, size, recipCamZ;
-
                     tex = (RwTexture*)xinfo.mempos;
                     recipCamZ = 1.0f / RwCameraGetNearClipPlane(xglobals->screen->icam);
 
@@ -1250,8 +1239,8 @@ void xDebugModeService()
 
                     if (tex) {
                         const char* name = tex->name[0] ? tex->name : xSTAssetName(xinfo.aid);
-                        xprintf("texture  %3d of %3d:  %8s  %3dx%3d, %2d bpp\n", texno, ntex, name, tex->raster->width,
-                                tex->raster->height, tex->raster->depth);
+                        xprintf("texture  %3d of %3d:  %8s  %3dx%3d, %2d bpp\n", texno, ntex, name,
+                                tex->raster->width, tex->raster->height, tex->raster->depth);
 
                         RwRasterLock(tex->raster, 0, rwRASTERLOCKWRITE | rwRASTERLOCKREAD | rwRASTERLOCKRAW);
                         xprintf("cpPixels:  %08X\n", tex->raster->cpPixels);
@@ -1275,6 +1264,7 @@ void xDebugModeService()
     }
 #endif
 #endif
+#endif
 }
 
 #if DEBUG || RELEASE
@@ -1286,6 +1276,7 @@ U32 XDG_XMAX = 620;
 U32 XDG_YHEIGHT = 400;
 F32 XDG_XSCALE;
 
+// GUESSED NAMES
 #define XDG_MAX_GRAPHS 6
 #define XDG_MAX_VALUES 101
 
@@ -1336,7 +1327,6 @@ void xDebugGraphSetup(XDG* gp, F32 scale, xColor graphcolor, F32 tickmin, F32 ti
     if (tickstep == 0.0f) {
         tickmax = tickmin;
     }
-
     xASSERT_L(2294, (tickmax == tickmin) || (tickmax > tickmin && tickstep > 0) || (tickmax < tickmin && tickstep < 0));
 
     gp->tickmin = tickmin;
@@ -1404,8 +1394,8 @@ void xDebugGraphInit()
     xColorInit(dg_color[5], 0, 0x80, 0x80, 0xFF);
 
     for (i = 0; i < XDG_MAX_GRAPHS; i++) {
-        xDebugGraphSetup(&dg[i], FB_YRES / 16.0f / (OS_TIMER_CLOCK * (1.0f / VBLANKS_PER_SEC)), dg_color[i], 0.0f,
-                         3.1f * (OS_TIMER_CLOCK * (1.0f / VBLANKS_PER_SEC)), OS_TIMER_CLOCK * (1.0f / VBLANKS_PER_SEC), gray);
+        xDebugGraphSetup(&dg[i], FB_YRES / 16.0f / (OS_TIMER_CLOCK * (1.0f / VBLANKS_PER_SEC)),
+                         dg_color[i], 0.0f, 3.1f * (OS_TIMER_CLOCK * (1.0f / VBLANKS_PER_SEC)), OS_TIMER_CLOCK * (1.0f / VBLANKS_PER_SEC), gray);
     }
 
     gDG.flags = 0x4;
@@ -1496,8 +1486,8 @@ void xDebugGraphService()
     S64* ptr;
     F32 x, y, angle, mag, scale;
     U32 stack, val, stack_it, n;
-
     if (xDebugModeGet() == 9) {
+#if RAT || ROTU
         if (zPad::GetDebugPad()->Pressed(k_XPAD_R2)) g_xgdb_usage = !g_xgdb_usage;
 
         if (zPad::GetDebugPad()->Pressed(k_XPAD_L2)) {
@@ -1542,6 +1532,7 @@ void xDebugGraphService()
             if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) gDG.flags ^= 0x2;
             if (zPad::GetDebugPad()->Pressed(k_XPAD_D)) gDG.flags ^= 0x1;
         }
+#endif
 
         if (gDG.flags & 0x2)
             xprintf("additive\n");
@@ -1582,8 +1573,8 @@ void xDebugGraphService()
                         } else {
                             ptr = (S64*)((U32)&gStats + gDG.field[i] * sizeof(S64));
                             n = *ptr;
-                            xprintf("%-6s - %2d %-16s %7d  %2d\n", dg_color_str[i], val, xStatsFieldName[val], n,
-                                    (U32)(100.0f * n / (U32)gStats.cpu));
+                            xprintf("%-6s - %2d %-16s %7d  %2d\n", dg_color_str[i], val,
+                                    xStatsFieldName[val], n, (U32)(100.0f * n / (U32)gStats.cpu));
                         }
                     }
                 }
@@ -1648,8 +1639,8 @@ void xDebugReportLoadStats(char* msg, U32 flags)
 {
     char out[128];
 
-    sprintf(out, "load stats:  %7.2f KB read in %7.4f sec (%7.2f KB/sec)\n", gReadBytes / 1024.0f, gReadTime,
-            gReadBytes / 1024.0f / gReadTime);
+    sprintf(out, "load stats:  %7.2f KB read in %7.4f sec (%7.2f KB/sec)\n", gReadBytes / 1024.0f,
+            gReadTime, gReadBytes / 1024.0f / gReadTime);
     iprintf(out);
 
     if (flags & 0x2) {
@@ -1696,7 +1687,6 @@ void xDebugTimestampScreen()
         if (i < 2) {
             RwCameraClear(cam, &bg, rwCAMERACLEARIMAGE);
         }
-
         RwCameraShowRaster(cam, NULL, 1);
     }
 
@@ -1737,7 +1727,6 @@ void xDebugAssertScreen(const char* str1, const char* str2, const char* pretty_s
     if (xglobals->dumpCutscene) {
         return;
     }
-
     static bool in_this_function = false;
 
     RwRGBA bg = { 64, 0, 0, 0 };
@@ -1764,7 +1753,6 @@ void xDebugAssertScreen(const char* str1, const char* str2, const char* pretty_s
         fprintf(stdout, "*** Oi! Recursive ASSERT averted, amigo.\n");
         return;
     }
-
     if (cam == NULL) {
         fprintf(stdout, "!!! ERROR !!! Unable to display Visual Assert\n");
         return;
@@ -1814,11 +1802,9 @@ void xDebugAssertScreen(const char* str1, const char* str2, const char* pretty_s
 
         RwCameraShowRaster(cam, NULL, 1);
     }
-
     RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void*)sOldRenderState.fogenable);
-    xRenderStateBlendAndZModesSet(sOldRenderState.srcblend, sOldRenderState.destblend, sOldRenderState.zwriteenable,
-                                  sOldRenderState.ztestenable);
-
+    xRenderStateBlendAndZModesSet(sOldRenderState.srcblend, sOldRenderState.destblend,
+                                  sOldRenderState.zwriteenable, sOldRenderState.ztestenable);
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void*)sOldRenderState.vertexalphaenable);
     RwRenderStateSet(rwRENDERSTATESHADEMODE, (void*)sOldRenderState.shademode);
     RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void*)sOldRenderState.filter);
@@ -1847,6 +1833,7 @@ void debug_mode_page()
         page = 0;
     }
 
+#if RAT || ROTU
     static S32 delay_switch = 0;
     if (zPad::GetDebugPad()->Pressed(k_XPAD_UP)) {
         selected--;
@@ -1885,6 +1872,7 @@ void debug_mode_page()
         delay_switch = 0;
     }
     else delay_switch = 0;
+#endif
 
     while (selected < 0) {
         selected += 20;
@@ -1917,11 +1905,13 @@ void debug_mode_page()
         page = numPages - 1;
     }
 
+#if RAT || ROTU
     if (zPad::GetDebugPad()->Pressed(k_XPAD_A)) {
         S32 mode = selected + page * 20;
         xDebugModeSet(sDebugModeData[mode].virtualID);
         return;
     }
+#endif
 
     xprintf("\n");
 
@@ -1939,8 +1929,8 @@ void debug_mode_page()
             strncpy(b, sDebugModeData[bItem].name, sizeof(b) - 1);
         bool bSel = (selected == i + 20);
 
-        xprintf("%s%-18s%s %s%-18s%s\n", aSel ? "<" : "{nbsp}", a, aSel ? ">" : " ", bSel ? "<" : " ", b,
-                bSel ? ">" : " ");
+        xprintf("%s%-18s%s %s%-18s%s\n", aSel ? "<" : "{nbsp}", a, aSel ? ">" : " ",
+                bSel ? "<" : " ", b, bSel ? ">" : " ");
     }
 }
 
@@ -1964,7 +1954,6 @@ static S32 texcmp(const void* A, const void* B)
     if (a->size < b->size) {
         return 1;
     }
-
     return strcmp(a->name, b->name);
 }
 
@@ -1979,7 +1968,6 @@ void xDebugTextureReport()
     if (ntex <= 0) {
         return;
     }
-
     TexInfo* texlist = (TexInfo*)xMEMPUSHTEMP_L(ntex * sizeof(TexInfo), 0, 3220);
     if (texlist == NULL) {
         iprintf("ERROR -- not enough free RAM to dump texture report!\n");
@@ -2045,8 +2033,8 @@ void xDebugTextureReport()
     tp = texlist;
     U32 total = 0;
     for (i = 0; i < ntex; i++, tp++) {
-        iprintf("%-6d  %3dx%3d, %2d bpp  0x%08X  %-24s\n", tp->size, tp->width, tp->height, tp->depth, tp->firstPixel,
-                tp->name);
+        iprintf("%-6d  %3dx%3d, %2d bpp  0x%08X  %-24s\n", tp->size, tp->width, tp->height,
+                tp->depth, tp->firstPixel, tp->name);
         total += tp->size;
         if ((i & 0x1F) == 0)
             iDebugVSync();
@@ -2109,7 +2097,7 @@ typedef struct _xDrawTextInfo_t
     xVec3 vPosWS;
     F32 fWidth;
     F32 fHeight;
-} xDrawTextInfo;
+} xDrawTextInfo; // GUESSED NAME
 
 static xDrawTextInfo* _pInfo;
 static xSB _xDrawTextSB;
@@ -2129,7 +2117,6 @@ void xDrawTextInit(U32 uBufferSize, U32 uNumLinesMax)
     _pInfo = (xDrawTextInfo*)RwMallocL(_nDrawTextInfoMaxLines * sizeof(xDrawTextInfo), rwMEMHINTDUR_NADURATION, 3679);
     _nDrawTextInfo = 0;
 }
-
 void xDrawTextExit()
 {
     xSBDestroy(&_xDrawTextSB);
@@ -2142,7 +2129,6 @@ void xDrawTextRender()
     if (!_pInfo) {
         return;
     }
-
     xColor color = { 0xFF, 0xFF, 0x00, 0xC8 };
     xVec2 vUnitScreen;
 
@@ -2177,7 +2163,6 @@ void xDrawText(const xVec3& vWorld, F32 fWidth, F32 fHeight, const char* pszText
     if (!_pInfo) {
         return;
     }
-
     xDrawTextInfo* pIn = &_pInfo[_nDrawTextInfo];
     _nDrawTextInfo++;
     if (_nDrawTextInfo >= _nDrawTextInfoMaxLines)
@@ -2212,13 +2197,11 @@ bool xDrawTextComputeScreenPt(xVec2& vUnitScreen, const xVec3& vWorldSpace)
     if (!pCam) {
         return false;
     }
-
     RwReal fNearClip = RwCameraGetNearClipPlane(pCam);
     RwReal fFarClip = RwCameraGetFarClipPlane(pCam);
 
     xMtx4x3 mtxView;
     mtxView.m_RwMatrix = *RwCameraGetViewMatrix(pCam);
-
     xVec3 vCameraSpace;
     xVec3 vScreenSpace;
     RwV3dTransformPoints((RwV3d*)&vCameraSpace, (const RwV3d*)&vWorldSpace, 1, &mtxView.m_RwMatrix);
@@ -2234,6 +2217,5 @@ bool xDrawTextComputeScreenPt(xVec2& vUnitScreen, const xVec3& vWorldSpace)
         vCameraSpace.z < fNearClip || vCameraSpace.z > fFarClip) {
         return false;
     }
-
     return true;
 }

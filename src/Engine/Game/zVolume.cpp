@@ -11,7 +11,7 @@
 #include "zEvent.h"
 #include "zPlayerContainer.h"
 
-#define MAX_OCCLUDERS 10
+#define MAX_OCCLUDERS 10 // GUESSED NAME
 
 static zVolume* vols;
 static U16 nvols;
@@ -122,7 +122,6 @@ void zVolume_OccludePrecalc(xVec3* camPos)
 
         if (xabs(camdot - depthdot) < 1.0f)
             continue;
-
         calc->DepthVec.w = depthdot;
 
         for (j = 0; j < 4; j++) {
@@ -179,18 +178,18 @@ void zVolumeEventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32)
 
     switch (toEvent) {
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         vol->Reset();
         break;
     case eEventOccludeOn:
         if (gOccludeCount == MAX_OCCLUDERS)
             break;
-
         for (i = 0; i < gOccludeCount; i++)
             if (gOccludeList[i] == vol) {
                 return;
             }
-
         gOccludeList[gOccludeCount] = vol;
         gOccludeCount++;
         break;

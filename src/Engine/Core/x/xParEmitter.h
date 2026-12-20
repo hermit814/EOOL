@@ -12,6 +12,7 @@ struct xSerial;
 struct xScene;
 
 // xParEmitter::emit_flags
+// GUESSED NAMES
 #define k_XPAREMITTER_ACTIVE (1 << 0)
 #define k_XPAREMITTER_CULL_DIST (1 << 1)
 #define k_XPAREMITTER_ATTACH_VELOCITY (1 << 3)
@@ -22,7 +23,9 @@ struct xParEmitter : xBase
     xParEmitterAsset* tasset;
     xParGroup* group;
     xParEmitterPropsAsset* prop;
+#if RAT || ROTU
     U32 sortID;
+#endif
     U8 rate_mode;
     xVec3 last_emit_position;
     xVec3 last_emit_velocity;

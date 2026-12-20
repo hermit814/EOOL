@@ -13,6 +13,10 @@
 #if ROTU
 #include "zPlayer.h"
 #endif
+#if ALLGAMES_SUPPORT
+#include "allgames/in2/zIN2Player.h" // ADDED (evilengine, --allgames)
+#endif
+#line 16
 
 zNavigationMesh* zNavigationMesh::activeNavMesh;
 
@@ -148,7 +152,10 @@ void zNavigationMesh::SetNavigationMeshActive()
 
 #if ROTU
     zPlayer::SwitchedNavmeshes();
+#elif ALLGAMES_SUPPORT
+    in2::zPlayer::SwitchedNavmeshes(); // ADDED (evilengine, --allgames): Rise of the Underminer's players
 #endif
+#line 152
     zNPCMgr_switchedNavmeshes();
 }
 

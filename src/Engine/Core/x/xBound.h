@@ -51,7 +51,7 @@ void xSphereHitsBound(const xSphere* o, const xQCData* q, const xBound* b, xColl
 void xVecHitsBound(const xVec3* v, const xBound* b, xCollis* c);
 void xBoundDraw(const xBound* b);
 bool xBoundHitsBound(const xBound& a, const xBound& b);
-bool xRayHitsBound(const xRay3& r, const xBound& b); // UNUSED
+bool xRayHitsBound(const xRay3& r, const xBound& b);
 bool xSphereHitsBound(const xVec3& c, F32 r, const xBound& b);
 bool xVecHitsBound(const xVec3& v, const xBound& b); // UNUSED
 bool xOBBHitsBound(const xBox& box, const xMat4x3& mat, const xBound& b);

@@ -21,17 +21,22 @@ static xFMVPauseSoundCallback sxFMVPauseSoundCB = DefaultFMVPauseSoundCB;
 void xFMVPauseSound(bool doPause)
 {
     sxFMVPauseSoundCB(doPause);
-
     if (doPause)
+#if RAT || ROTU
         xSndMgrUpdate(0.0f);
+#else
+        xSndMgrUpdate();
+#endif
 }
 
 static void DefaultFMVPauseSoundCB(bool doPause)
 {
+#if !IN_JUL19
     if (zGameIsPaused()) {
         xSndMgrPauseSounds(xSndCat_UI, doPause);
 
-#if RAT || (ROTU && PAL)
+#if RAT || ROTU
+#if RAT || IN2_SEP15
         if (globals.sceneCur && globals.sceneCur->sceneID == IDTAG('M','N','U','S')) {
 #else
         if (globals.sceneCur->sceneID == IDTAG('M','N','U','S')) {
@@ -40,18 +45,29 @@ static void DefaultFMVPauseSoundCB(bool doPause)
                 xSndMgrPauseSounds(xSndCat_ALL, doPause);
             }
         }
-
         if (doPause) {
             xSndMgrStopSounds(xSndCat_DIALOG, true);
         }
+#else
+        if (zMenuRunning()) {
+            xSndMgrPauseSounds(xSndCat_MUSIC, doPause);
+        }
+#endif
     } else {
+#endif
         xSndMgrPauseSounds(xSndCat_ALL, doPause);
+#if !IN_JUL19
     }
+#endif
 }
 
 S32 xFMVGetBinkCompliantVolume()
 {
+#if RAT || ROTU
     S32 volume = (S32)(32768.0f * xSndMixerGetOutputVolume(xSndCat_CUTSCENE) * sFMVVolumeScale);
+#else
+    S32 volume = (S32)(32768.0f * xSndMgrGetDampedVolume(xSndCat_CUTSCENE) * sFMVVolumeScale);
+#endif
     return volume;
 }
 
@@ -61,15 +77,15 @@ RwTexture* xFMVGetTexture(MOVIE* pMovie, U16 looping, U16 freezeframed, U32 star
         iprintf("NULL MOVIE ERROR ENCOUNTERED\n");
         return NULL;
     }
-
+#if !IN_SEP12 && !IN_SEP13 && !IN_JUL19
     if (!pMovie->hBink) {
         return NULL;
     }
+#endif
 
     if (endframe == 0) {
         endframe = pMovie->hBink->Frames;
     }
-
     if (pMovie->hBink->LastFrameNum == 0xFFFFFFFF) {
         BinkGoto(pMovie->hBink, startframe + 1, 0);
     }
@@ -79,13 +95,7 @@ RwTexture* xFMVGetTexture(MOVIE* pMovie, U16 looping, U16 freezeframed, U32 star
         S32 frameSkipped;
         DECOMP_FORCEREGISTER(frameSkipped);
         xprintf("Time Code:       %02d:%02d:%02d:%02d\nFrame %d/%d\nSkipped %d\n",
-                pMovie->hBink->FrameNum / (30 * 60 * 40),
-                pMovie->hBink->FrameNum / (30 * 60) % 60,
-                pMovie->hBink->FrameNum / 30 % 60,
-                pMovie->hBink->FrameNum % 30,
-                pMovie->hBink->FrameNum,
-                pMovie->hBink->Frames,
-                pMovie->hBink->skippedblits);
+                pMovie->hBink->FrameNum / (30 * 60 * 40), pMovie->hBink->FrameNum / (30 * 60) % 60, pMovie->hBink->FrameNum / 30 % 60, pMovie->hBink->FrameNum % 30, pMovie->hBink->FrameNum, pMovie->hBink->Frames, pMovie->hBink->skippedblits);
     }
 #endif
 
@@ -94,21 +104,33 @@ RwTexture* xFMVGetTexture(MOVIE* pMovie, U16 looping, U16 freezeframed, U32 star
     if (!BinkWait(pMovie->hBink)) {
         BinkDoFrame(pMovie->hBink);
 
+#if IN_SEP12 || IN_SEP13 || IN_JUL19
+        RwUInt8* pBits = RwRasterLock(pMovie->pBinkRaster, 0, rwRASTERLOCKWRITE | rwRASTERLOCKRAW);
+
+        RwInt32 format = RwRasterGetFormat(pMovie->pBinkRaster);
+        RwInt32 pixformat = format & rwRASTERFORMATPIXELFORMATMASK;
+        xASSERT_L(194, pBits);
+        RwInt32 nDestPitch = RwRasterGetStride(pMovie->pBinkRaster);
+        S32 bFailed = BinkCopyToBuffer(pMovie->hBink, pBits, nDestPitch, RwRasterGetHeight(pMovie->pBinkRaster), 0, 0, BINKCOPYALL | BINKSURFACE32);
+#else
         RwUInt8* pBits = RwRasterLock(pBinkRaster, 0, rwRASTERLOCKWRITE | rwRASTERLOCKRAW);
 
         RwInt32 format = RwRasterGetFormat(pBinkRaster);
         RwInt32 pixformat = format & rwRASTERFORMATPIXELFORMATMASK;
-
         xASSERT_L(194, pBits);
-
         RwInt32 nDestPitch = RwRasterGetStride(pBinkRaster);
-
         S32 bFailed = BinkCopyToBuffer(pMovie->hBink, pBits, nDestPitch, RwRasterGetHeight(pBinkRaster), 0, 0, BINKCOPYALL | BINKSURFACE32);
+#endif
         xASSERT_L(197, !bFailed);
+#if RAT || ROTU
         if (bFailed)
             return NULL;
-
+#endif
+#if IN_SEP12 || IN_SEP13 || IN_JUL19
+        RwRaster* pNullOnErr = RwRasterUnlock(pMovie->pBinkRaster);
+#else
         RwRaster* pNullOnErr = RwRasterUnlock(pBinkRaster);
+#endif
         xASSERT_L(201, pNullOnErr);
 
         if (pMovie->hBink->Paused != freezeframed) {
@@ -129,6 +151,5 @@ RwTexture* xFMVGetTexture(MOVIE* pMovie, U16 looping, U16 freezeframed, U32 star
             BinkWait(pMovie->hBink);
         }
     }
-
     return pMovie->pBinkTexture;
 }

@@ -16,7 +16,7 @@ struct zFlameEmitter : public xBase
     // flags
     enum
     {
-        FLAG_ON = 0x2
+        FLAG_ON = 0x2 // GUESSED NAME
     };
 
 #if DEBUG || RELEASE
@@ -60,8 +60,10 @@ struct zFlameEmitter : public xBase
     void create_flames(S32 flags);
     void destroy_flames();
     void dump_flames();
+#if RAT || ROTU
     void start_flames_sound();
     void end_flames_sound();
+#endif
     static void cb_dispatch(xBase*, xBase* to, U32 event, const F32* argf, xBase*, U32);
 #if DEBUG || RELEASE
     void debug_init();
@@ -85,12 +87,20 @@ private:
     S32 flags;
     zFire::handle* flames;
     zFire::property_set props;
+#if IN_JUL19
+    U32 flames_size;
+#else
     S32 flames_size;
     S32 flames_allocated;
+#endif
+#if RAT || ROTU
     xSndGroupHandle sound_group;
     xSndHandle sound_playing;
+#endif
     F32 oscil;
+#if RAT || ROTU
     xVec3 driverOffset;
+#endif
 #if DEBUG || RELEASE
     debug_data* debug;
 #endif

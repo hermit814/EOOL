@@ -68,7 +68,7 @@ namespace
     };
 }
 
-#if RAT
+#if RAT && !ALLGAMES_SUPPORT // ADDED (evilengine, --allgames): there, it's in the header (Rise of the Underminer's NPCs)
 struct TGrubConfig
 {
     xEnt* owner;
@@ -101,7 +101,6 @@ void zNPCProjectileTrackingGrub::Freeze()
         xASSERT_FMT_L(109, position.Distance( (xVec3&)bugModel->Mat->pos ) < 0.0001f, "The model's position is off from where the grub is.");
         zNPCProjectileFreeze(*(xMat4x3*)bugModel->Mat, velocity, ezNPCProjectileFrozenType_TrackingGrub);
     }
-
     Destroy();
 }
 
@@ -129,7 +128,6 @@ void zNPCProjectileTrackingGrub::Update(F32 dt)
         Destroy();
         return;
     }
-
     xVec3 velocity;
     velocity.Scale(dir, TGRUB_SPEED);
     turnSpeed = TGRUB_TURN_SPEED;
@@ -154,13 +152,11 @@ void zNPCProjectileTrackingGrub::Update(F32 dt)
         dir = velocity;
         dir.safe_normalize(g_NZ3);
     }
-
     xVec3 dpos; dpos.Scale(velocity, dt);
     Collide(dpos, dt);
     if (!IsActive()) {
         return;
     }
-
     position += dpos;
 
     if (bugModel && wingModel) {
@@ -198,7 +194,6 @@ void zNPCProjectileTrackingGrub::Update(F32 dt)
     if (flyingSound == XSNDMGR_INVALID_SND_HANDLE && flyingSoundGroup != ISND_INVALID_SND_GROUP_HANDLE) {
         flyingSound = xSndMgrPlay(flyingSoundGroup, xSnd_FOLLOW, &position, &velocity);
     }
-
     if (bugModel) {
         xMat4x3 shadowMat;
         xMat4x3Copy(&shadowMat, (xMat4x3*)bugModel->Mat);
@@ -222,12 +217,10 @@ void zNPCProjectileTrackingGrub::Destroy()
         xModelInstanceFree_L(bugModel, true, 232);
         bugModel = NULL;
     }
-
     if (wingModel) {
         xModelInstanceFree_L(wingModel, true, 237);
         wingModel = NULL;
     }
-
     if (flyingSound != XSNDMGR_INVALID_SND_HANDLE && xSndMgrIsLooping(flyingSound))
         xSndMgrStop(flyingSound);
 }
@@ -247,14 +240,12 @@ bool zNPCProjectileTrackingGrub::Setup(void* configData)
         if (!data) {
             return false;
         }
-
         bugModel = xModelInstanceAlloc(data, NULL, 0);
         xModelInstanceSetIDSafe_L(262, bugModel, TGRUB_BUG_MODEL_ID);
         xASSERT_FMT_L(263, bugModel || xModelPoolStressTesting(), "Can't allocate model for tracking grub. Will fail gracefully.");
         if (!bugModel) {
             return false;
         }
-
         zEnv* zen = globals.sceneCur->zen;
         xEnvAsset* easset = zen->easset;
 
@@ -268,14 +259,12 @@ bool zNPCProjectileTrackingGrub::Setup(void* configData)
         if (!data) {
             return false;
         }
-
         wingModel = xModelInstanceAlloc(data, NULL, 0);
         xModelInstanceSetIDSafe_L(282, wingModel, TGRUB_WING_MODEL_ID);
         xASSERT_FMT_L(283, wingModel || xModelPoolStressTesting(), "Can't allocate model for tracking grub. Will fail gracefully Wilma!");
         if (!wingModel) {
             return false;
         }
-
         zEnv* zen = globals.sceneCur->zen;
         xEnvAsset* easset = zen->easset;
 
@@ -316,7 +305,6 @@ bool zNPCProjectileTrackingGrub::Setup(void* configData)
     decalContext.uv[0].assign(0.0f, 0.0f);
     decalContext.uv[1].assign(1.0f, 1.0f);
     decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_grub_splat_seek"));
-
     decalContext.life = 5.0f;
     decalContext.max_dist = 3.0f;
     decalContext.size.assign(TGRUB_DECAL_SIZE, TGRUB_DECAL_SIZE);
@@ -330,7 +318,6 @@ bool zNPCProjectileTrackingGrub::Setup(void* configData)
     xVec3 vel = { 0.0f, 0.0f, 0.0f };
     if (launchGoo && false && bugModel)
         launchGoo->initCB(launchGoo, bugModel, NULL, &vel, NULL);
-
     flyingSound = XSNDMGR_INVALID_SND_HANDLE;
     xSndMgrPlay(launchSoundGroup, 0, NULL);
 
@@ -344,7 +331,6 @@ void zNPCProjectileTrackingGrub::Collide(const xVec3& dpos, F32)
     if (xfeq0(velocity.length2())) {
         return;
     }
-
     xSweptSphere sws;
     memset(&sws, 0, sizeof(sws));
 
@@ -357,7 +343,6 @@ void zNPCProjectileTrackingGrub::Collide(const xVec3& dpos, F32)
 
     S32 result = xSweptSphereToStatDyn(&sws, xglobals->sceneCur, owner, k_XENT_COLLTYPE_PC, 0) ||
                  xSweptSphereToEnv(&sws, xglobals->sceneCur->env);
-
     xClumpColl_RestoreFilterFlags(old_filter_flags);
 
     if (result) {
@@ -368,12 +353,10 @@ void zNPCProjectileTrackingGrub::Collide(const xVec3& dpos, F32)
         xMat4x3 mat;
         xVec3Copy(&mat.pos, &sws.worldContact);
         mat.pos.AddScale(sws.worldNormal, 0.5f * decalContext.max_dist);
-
         xVec3 at;
         xVec3Copy(&at, &sws.worldNormal);
         xMat3x3LookVec(&mat, &at);
         xDecal::emit(decalContext, mat, k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_ENV);
-
         return;
     }
 
@@ -407,10 +390,8 @@ void zNPCProjectileTrackingGrub::Collide(const xVec3& dpos, F32)
 void zNPCProjectileTrackingGrub::Explode(bool doDamage, const xEnt* ent)
 {
     if (doDamage) {
-        sphere_damage(owner, position, TGRUB_EXPLOSION_RADIUS, damage, damage, damage, TGRUB_AWAY_KNOCKBACK,
-                      TGRUB_UP_KNOCKBACK, zHS_ENEMY_DAMAGE);
+        sphere_damage(owner, position, TGRUB_EXPLOSION_RADIUS, damage, damage, damage, TGRUB_AWAY_KNOCKBACK, TGRUB_UP_KNOCKBACK, zHS_ENEMY_DAMAGE);
     }
-
     if (ent && ent->baseType == eBaseTypePlayer)
         zNPCProjectileGrubArc::Emit(arc_emit_remaining, &zNPCProjectileGrubArcPlayerConfig, ent->model);
     else if (ent && ent->baseType == eBaseTypeNPC) {
@@ -418,7 +399,6 @@ void zNPCProjectileTrackingGrub::Explode(bool doDamage, const xEnt* ent)
             zNPCProjectileGrubArc::Emit(arc_emit_remaining, &zNPCProjectileGrubArcNPCConfig, ent->model);
         }
     }
-
     xVec3 vel = { 0.0f, 0.0f, 0.0f };
     xMat4x3* frame;
     xMat4x3 dummyMat;
@@ -453,7 +433,6 @@ bool zNPCProjectileTrackingGrub::LaunchFromEnt(xEnt* ent, const xVec3* localOffs
 {
     TGrubConfig config;
     memset(&config, 0, sizeof(config));
-
     config.owner = ent;
     config.damage = 10;
 
@@ -491,7 +470,6 @@ bool zNPCProjectileTrackingGrub::LaunchFromEnt(xEnt* ent, const xVec3* localOffs
     if (!config.target) {
         config.target = CURPLAYERS[closestTarget];
     }
-
     return Setup(&config);
 }
 

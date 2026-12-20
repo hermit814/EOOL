@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print a Discord message (JSON payload) with the shared engine's and each game's progress, from objdiff reports.
+"""Print a Discord message (JSON payload) with the whole tree's, each game's and the shared engine's progress.
 
 Usage:
     progress.py CUR_DIR [PREV_DIR]
@@ -8,12 +8,18 @@ Usage:
 Each directory holds <GAME>-<VERSION>-<CONFIG>_report/report.json, as downloaded from the Build workflow's artifacts.
 An older run's reports keep their older names (LEGACY).
 
-The message starts with a line for the shared engine (the files two or more games have) and one for each game's
-own code. Each of these lines shows:
-- the code matched (objdiff's fuzzy_match_percent), over each game's first version as treemap.py draws them
+Every number in the first 3 lines sums every build, each build's copy of a file counted, as its bytes and as a file.
+Files without code are left out.
+The first line is every game together. It shows:
+- the code matched (objdiff's fuzzy_match_percent), as fuzzy-matched code over all code
 - the matched and total files
 - the change in each since PREV_DIR, when it moved
 - a 🎉 when the percentage passed a multiple of 10% since PREV_DIR
+The second line lists each game's percentage, oldest first, the names in bold, with its change and the same 🎉.
+The third line lists the percentage of the shared engine (the files two or more games have) and of each game's
+specific code. It reads like `**Shared engine** 90.11% · **Rat-specific** 100.00%`.
+A change is shown only when every build that a line sums has a PREV_DIR report.
+On the third line that is every build, since which files are shared depends on every game.
 A line follows for each build new since PREV_DIR, which had no report there while the others did.
 It reads like `Added **RotU EU** (GIQX78) · 430 / 430 files matched`, counting the files with code.
 
@@ -36,8 +42,8 @@ The line naming who pushed what reads these optional environment variables:
 - HEAD_SHA and PREV_SHA
 - COMMITS, the number of commits pushed
 
-With --badges, it writes a shields.io endpoint badge for each engine and game line instead.
-Each goes to OUT_DIR/<line name>.json (`shared-engine.json`, `rat-only-code.json`).
+With --badges, it writes a shields.io endpoint badge for each part of the third line instead.
+Each goes to OUT_DIR/<part name>.json (`shared-engine.json`, `rat-specific.json`).
 They are published to GitHub Pages with treemap.py's image, for the README.
 """
 import json
@@ -45,20 +51,31 @@ import os
 import sys
 from pathlib import Path
 
-# newest game first, while treemap.py draws them the other way round, oldest on the left
+# newest game first, while the post and treemap.py list them the other way round, oldest first
 GAMES = {"Rat": ["RAT-PROTO-DEBUG", "RAT-PROTO-RELEASE", "RAT-PROTO-MASTERDEBUG", "RAT-PROTO-MASTER"],
-         "RotU": ["ROTU-US-MASTER", "ROTU-EU-MASTER"], "Incredibles": ["INCREDIBLES-US-MASTER"]}
+         "RotU": ["ROTU-US-MASTER", "ROTU-EU-MASTER", "ROTU-JP-MASTER"],
+         "Incredibles": ["INCREDIBLES-US-MASTER", "INCREDIBLES-FR-MASTER", "INCREDIBLES-EU-MASTER",
+                         "INCREDIBLES-DE-MASTER", "INCREDIBLES-JP-MASTER", "INCREDIBLES-SEP13-MASTER",
+                         "INCREDIBLES-SEP12-MASTER", "INCREDIBLES-JUL19-MASTER"]}
 # each game's source folder in the unit names (configure.py's game_root)
 ROOTS = {"Rat": "rt", "RotU": "in2", "Incredibles": "in"}
 VERSIONS = [ver for vers in GAMES.values() for ver in vers]
 GAME_OF = {ver: game for game, vers in GAMES.items() for ver in vers}
 USERNAME = "EvilEngine"
+TOTAL = "EvilEngine"  # the name of the first line, every game together
+SHARED = "Shared engine"
 CATEGORY = "game"
 ABBREVS = {"RAT-PROTO-DEBUG": "D", "RAT-PROTO-RELEASE": "R", "RAT-PROTO-MASTERDEBUG": "MD", "RAT-PROTO-MASTER": "M",
-           "ROTU-US-MASTER": "US", "ROTU-EU-MASTER": "EU", "INCREDIBLES-US-MASTER": "US"}
+           "ROTU-US-MASTER": "US", "ROTU-EU-MASTER": "EU", "ROTU-JP-MASTER": "JP",
+           "INCREDIBLES-US-MASTER": "US", "INCREDIBLES-FR-MASTER": "FR", "INCREDIBLES-EU-MASTER": "EU",
+           "INCREDIBLES-DE-MASTER": "DE", "INCREDIBLES-JP-MASTER": "JP", "INCREDIBLES-SEP13-MASTER": "SEP13",
+           "INCREDIBLES-SEP12-MASTER": "SEP12", "INCREDIBLES-JUL19-MASTER": "JUL19"}
 DISCS = {"RAT-PROTO-DEBUG": "RELSAB", "RAT-PROTO-RELEASE": "RELSAB", "RAT-PROTO-MASTERDEBUG": "RELSAB",
          "RAT-PROTO-MASTER": "RELSAB", "ROTU-US-MASTER": "GIQE78", "ROTU-EU-MASTER": "GIQX78",
-         "INCREDIBLES-US-MASTER": "GICE78"}  # for the Added line
+         "ROTU-JP-MASTER": "GIQJ8P", "INCREDIBLES-US-MASTER": "GICE78", "INCREDIBLES-FR-MASTER": "GICF78",
+         "INCREDIBLES-EU-MASTER": "GICP78", "INCREDIBLES-DE-MASTER": "GICD78", "INCREDIBLES-JP-MASTER": "GICJG9",
+         "INCREDIBLES-SEP13-MASTER": "GICJ78_20040913", "INCREDIBLES-SEP12-MASTER": "GICE78_20040912",
+         "INCREDIBLES-JUL19-MASTER": "GICE78_20040719"}  # for the Added line
 # a previous run's reports under their older artifact names, in this order:
 # - GAME-CONFIG, from before the version axis
 # - the names from before game and config were two axes
@@ -124,34 +141,60 @@ def load(d, ver):
     return {"total_code": int(total), "fuzzy_code": round(fuzzy)}, units
 
 
-def parts(d):
-    """{line name: fuzzy_code, total_code, files, matched_files} for the shared engine and each game's own code.
-    The shared engine is the files in two or more games. Each game counts its first version (Rat's DEBUG), as
-    treemap.py draws them, leaving out units without code. A file is matched when it is complete in every game that
-    has it, green in each of their treemap columns."""
-    files = {}  # file name: [(size, fuzzy %, complete) in each game that has it], [those games]
-    for game, vers in GAMES.items():
-        loaded = load(d, vers[0])
-        for key, unit in (loaded[1] if loaded else {}).items():
-            if unit["size"]:
-                entry = files.setdefault(key.split("/")[-1], ([], []))
-                entry[0].append((unit["size"], unit["fuzzy"], unit["complete"]))
-                entry[1].append(game)
+def file_name(key):
+    """A unit's file name, which decides whether games share it: a file renamed between games is two files."""
+    return key.split("/")[-1]
+
+
+def games_of(sizes):
+    """{file name: the games with code in it}, from {version: {unit key: code bytes}}."""
+    games = {}
+    for ver, units in sizes.items():
+        for key, size in units.items():
+            if size:
+                games.setdefault(file_name(key), set()).add(GAME_OF[ver])
+    return games
+
+
+def summed(d):
+    """({line name: fuzzy_code, total_code, files, matched_files}, the versions with a report) for each line of
+    the post's first 3: TOTAL, each game, "Shared engine" and each "<game>-specific", the games oldest first.
+    Every version's copy of a file with code counts, as its bytes and as a file."""
+    loaded = {ver: load(d, ver) for ver in VERSIONS}
+    loaded = {ver: l[1] for ver, l in loaded.items() if l}
+    shared = games_of({ver: {key: u["size"] for key, u in units.items()} for ver, units in loaded.items()})
+    games = list(reversed(GAMES))
     out = {name: {"fuzzy_code": 0.0, "total_code": 0, "files": 0, "matched_files": 0}
-           for name in ["Shared engine"] + [f"{game}-only code" for game in GAMES]}
-    for units, games in files.values():
-        part = out["Shared engine" if len(games) > 1 else f"{games[0]}-only code"]
-        part["fuzzy_code"] += sum(size * fuzzy / 100 for size, fuzzy, _ in units)
-        part["total_code"] += sum(size for size, _, _ in units)
-        part["files"] += 1
-        part["matched_files"] += all(complete for _, _, complete in units)
-    for part in out.values():
-        part["fuzzy_code"] = round(part["fuzzy_code"])
-    return out
+           for name in [TOTAL, *games, SHARED, *(f"{game}-specific" for game in games)]}
+    for ver, units in loaded.items():
+        game = GAME_OF[ver]
+        for key, u in units.items():
+            if not u["size"]:
+                continue
+            part = SHARED if len(shared[file_name(key)]) > 1 else f"{game}-specific"
+            for name in (TOTAL, game, part):
+                out[name]["fuzzy_code"] += u["size"] * u["fuzzy"] / 100
+                out[name]["total_code"] += u["size"]
+                out[name]["files"] += 1
+                out[name]["matched_files"] += u["complete"]
+    for line in out.values():
+        line["fuzzy_code"] = round(line["fuzzy_code"])
+    return out, set(loaded)
 
 
 def pct(m, key, total):
     return 100.0 * m.get(key, 0) / m[total] if m.get(total) else 0.0
+
+
+def pct_change(cur, prev):
+    """(percentage, its change since prev, the fuzzy-matched bytes gained, " 🎉" when it passed a multiple of 10%).
+    Without prev, or when the fuzzy-matched code didn't move, the change is None and the 🎉 is empty."""
+    cur_pct = pct(cur, "fuzzy_code", "total_code")
+    if not prev or cur.get("fuzzy_code", 0) == prev.get("fuzzy_code", 0):
+        return cur_pct, None, 0, ""
+    prev_pct = pct(prev, "fuzzy_code", "total_code")
+    party = " 🎉" if round(cur_pct, 2) // 10 > round(prev_pct, 2) // 10 else ""
+    return cur_pct, cur_pct - prev_pct, cur.get("fuzzy_code", 0) - prev.get("fuzzy_code", 0), party
 
 
 def step(name, before, after, prev_size, size):
@@ -202,10 +245,12 @@ def contributor():
 
 
 def badges(out_dir, cur_dir):
-    """Write OUT_DIR/<line name>.json for each line of parts().
-    Each badge holds the post's percentage for that line, labelled with the line's name."""
+    """Write OUT_DIR/<part name>.json for each part of the post's third line.
+    Each badge holds the post's percentage for that part, labelled with the part's name."""
     Path(out_dir).mkdir(parents=True, exist_ok=True)
-    for name, cur in parts(cur_dir).items():
+    lines = summed(cur_dir)[0]
+    for name in [SHARED] + [f"{game}-specific" for game in reversed(GAMES)]:
+        cur = lines[name]
         cur_pct = f"{pct(cur, 'fuzzy_code', 'total_code'):.2f}"
         badge = {"schemaVersion": 1, "label": name, "message": f"{cur_pct}%",
                  "color": BADGE_COLORS[cur_pct == "100.00"]}
@@ -240,21 +285,30 @@ def main():
     if not changed and not changes:
         return
 
-    lines = []
-    prev_parts = parts(prev_dir) if prev_dir else {}
-    for name, cur in parts(cur_dir).items():
-        prev = prev_parts.get(name)
-        stats = f"{cur['fuzzy_code']:,} / {cur['total_code']:,}"
-        cur_pct, end = pct(cur, "fuzzy_code", "total_code"), ""
-        if prev and cur["fuzzy_code"] != prev["fuzzy_code"]:
-            prev_pct = pct(prev, "fuzzy_code", "total_code")
-            gained = cur["fuzzy_code"] - prev["fuzzy_code"]
-            stats = f"({cur_pct - prev_pct:+.2f}% {gained:+,}), " + stats
-            if round(cur_pct, 2) // 10 > round(prev_pct, 2) // 10:
-                end = " 🎉"
-        files = cur["matched_files"] - prev["matched_files"] if prev else 0
-        stats += f" · {cur['matched_files']:,} / {cur['files']:,} files" + (f" ({files:+})" if files else "")
-        lines.append(f"**{name}** {cur_pct:.2f}%{end} `{stats}`")
+    cur_lines, cur_vers = summed(cur_dir)
+    prev_lines, prev_vers = summed(prev_dir) if prev_dir else ({}, set())
+
+    def compare(name, vers):
+        """A line now and in PREV_DIR, the latter None unless each of vers, the builds it sums, has a report there."""
+        return cur_lines[name], (prev_lines.get(name) if vers <= prev_vers else None)
+
+    games = list(reversed(GAMES))
+    game_vers = {game: cur_vers & set(GAMES[game]) for game in games}
+    cur, prev = compare(TOTAL, cur_vers)
+    cur_pct, moved, gained, party = pct_change(cur, prev)
+    stats = f"{cur['fuzzy_code']:,} / {cur['total_code']:,}"
+    stats = f"({moved:+.2f}% {gained:+,}), {stats}" if moved is not None else stats
+    files = cur["matched_files"] - prev["matched_files"] if prev else 0
+    stats += f" · {cur['matched_files']:,} / {cur['files']:,} files" + (f" ({files:+})" if files else "")
+    lines = [f"{TOTAL} is **{cur_pct:.2f}%** decompiled{party or '.'} `{stats}`"]
+    for listed in ([(game, game_vers[game]) for game in games],
+                   [(SHARED, cur_vers)] + [(f"{game}-specific", cur_vers) for game in games]):
+        shown = []
+        for name, vers in listed:
+            if cur_lines[name]["total_code"]:
+                cur_pct, moved, _, party = pct_change(*compare(name, vers))
+                shown.append(f"**{name}** {cur_pct:.2f}%" + (f" ({moved:+.2f}%)" if moved is not None else "") + party)
+        lines.append(" · ".join(shown))
     if any(prev for _, _, prev in rows):  # a build new since PREV_DIR (not every build: a first run)
         for ver, _, prev in rows:
             if prev is None:

@@ -1,0 +1,37 @@
+# This file determines the frequencies at which audio files are downsampled to. 
+#
+# The format/parsing works like this
+# Per line
+# 	1. # signifies ignore line
+#		2. anything else is considered a path (pathspec)
+#		3. Following the path are 3 numbers, 
+#							PS2 downsample freq (required),
+#							GC downsample freq (optional), 
+#							XBox downsample freq (optional)
+#   4. text after 3rd number is ignored, text after 1st number ignored and skips line processing
+#		5. Lines without a PS2 frequency are ignored
+#		5. file wild cards * and ? should work
+#		6. filenames with spaces not supported. 
+#		7. !Include directive can insert other spec files, (fully pathed) into the audiospec
+#
+#	The ordering is most general path to most specific path
+#
+#
+# Examples:
+#
+# * 30000 30028 60000 // Set all PS2 to no greater than 30000Hz, 
+#											//  "   "  GC to no greater than 30028Hz, 
+#											//  "   "  XBox to no greater than 60000Hz, 
+# *_loop* 18000 210500 // Set looping to PS2 to no greater than 30000Hz, 
+#											//  "   "  GC to no greater than 30028Hz, 
+#											//  "   "  XBox inherits previous setting, 
+#
+# \\job\in\sound\unlicensed\effects\explosions\explo*.wav 25000 // Sets this path to 25000 on ps2
+#\\job\in\sound\unlicensed\environment\bird_seagull1.wav 25000 // Sets this path to 25000 on ps2
+#!Include \\job\in\sound\default1.audiospec
+
+* 18000 22050 44100
+ 
+\\Job\in2\sound\licensed\source\sfx\Environmental\Doors\UI_Door_mech_close_1.wav               18000 22050 44100
+\\Job\in2\sound\licensed\source\sfx\Environmental\Doors\UI_LrgDoors_metal_open_01.wav          18000 22050 44100
+\\Job\in2\sound\licensed\source\sfx\Environmental\Machinery\UI_Machanical_Far_04_loop.wav      18000 22050 44100

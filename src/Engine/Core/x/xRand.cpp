@@ -9,6 +9,7 @@
 
 #define N 624
 #define M 397
+// GUESSED NAMES
 #define MATRIX_A 0x9908b0dfUL
 #define UMASK 0x80000000UL
 #define LMASK 0x7fffffffUL
@@ -57,7 +58,6 @@ void init_by_array(U32* init_key, U32 key_length)
     state[0] = 0x80000000UL;
     left = 1; initf = 1;
 }
-
 void xrand_RandomInit()
 {
     U32 init[4] = { 0x123, 0x234, 0x345, 0x456 }, length = 4;
@@ -116,6 +116,7 @@ F32 xrand_GenRandFloat()
     return fRandFloat;
 }
 
+#if RAT || ROTU
 F32 xrand_GenRandFloatLessThanOne()
 {
     U32 y;
@@ -138,26 +139,33 @@ F32 xrand_GenRandFloatLessThanOne()
 
     return fRandFloat;
 }
+#endif
 
 U32 xrand_RandomChoice(U32& randomChoiceData, U8& randomChoiceDataSize, U32 maxCount, xRandomChoiceRule rule)
 {
     U32 choice = 0;
-
     switch (rule) {
     case xRandomChoiceRule_ANY_EXCEPT_LAST:
         do {
             choice = xrand_RandomChoice(maxCount);
+#if RAT || ROTU
         } while (maxCount > 1 && choice == randomChoiceData);
         randomChoiceData = choice;
+#else
+        } while (maxCount > 1 && ((1 << choice) & randomChoiceData));
+        randomChoiceData = 1 << choice;
+#endif
         break;
     case xRandomChoiceRule_ANY:
         choice = xrand_RandomChoice(maxCount);
         break;
     case xRandomChoiceRule_ANY_NOT_CHOSEN:
     {
+#if RAT || ROTU
         xASSERT_FMT_L(298, maxCount < 32, "xRandomChoiceRule_ANY_NOT_CHOSEN only works for sets that have 32 elements or less in them. Only first 32 will work!");
         if (maxCount >= 32)
             maxCount = 32;
+#endif
         xASSERT_L(301, randomChoiceDataSize < maxCount);
         U32 ithUnplayed = xrand_RandomChoice(maxCount - randomChoiceDataSize) + 1;
         U32 testMask = 1;
@@ -177,35 +185,53 @@ U32 xrand_RandomChoice(U32& randomChoiceData, U8& randomChoiceDataSize, U32 maxC
                 randomChoiceDataSize = 1;
                 randomChoiceData = 1 << choice;
             } else {
+#if !IN_JUL19
                 randomChoiceDataSize = 0;
+#endif
                 randomChoiceData = 0;
             }
         }
         break;
     }
     case xRandomChoiceRule_IN_ORDER:
+#if RAT || ROTU
         choice = randomChoiceData;
         if (choice >= maxCount)
             choice = 0;
         randomChoiceData = choice + 1;
+#else
+        choice = randomChoiceDataSize;
+        randomChoiceData |= 1 << choice;
+        randomChoiceDataSize++;
+        if (randomChoiceDataSize == maxCount) {
+            randomChoiceDataSize = 0;
+            randomChoiceData = 0;
+        }
+#endif
         break;
     case xRandomChoiceRule_IN_ORDER_RANDOM:
         if (randomChoiceData == 0)
+#if RAT || ROTU
             randomChoiceData = (U8)xrand_RandomChoice(maxCount);
         choice = randomChoiceData;
         if (choice >= maxCount)
             choice = 0;
         randomChoiceData = choice + 1;
+#else
+            randomChoiceDataSize = xrand_RandomChoice(maxCount);
+        choice = randomChoiceDataSize;
+        randomChoiceDataSize++;
+        if (randomChoiceDataSize == maxCount)
+            randomChoiceDataSize = 0;
+#endif
         break;
     }
-
     return choice;
 }
 
 void xRandUniformSpherePoints(xVec3* loc, S32 amount, F32 zmin, F32 zmax)
 {
     xASSERT_L(361, (amount > 0) && (amount <= 0xffff));
-
     F32 z_frac = 0.5f * (zmax - zmin);
     S32 z_sectors = std::ceilf(z_frac * xsqrt(amount));
     if (z_sectors <= 0)
@@ -222,7 +248,6 @@ void xRandUniformSpherePoints(xVec3* loc, S32 amount, F32 zmin, F32 zmax)
         F32 yaw;
         F32 z;
     };
-
     sector_type* sector_buffer = (sector_type*)xMEMPUSHTEMP_L(sectors * sizeof(sector_type), 0, 378);
 
     sector_type* sector = sector_buffer;
@@ -242,7 +267,6 @@ void xRandUniformSpherePoints(xVec3* loc, S32 amount, F32 zmin, F32 zmax)
     F32 z_range = (1.0f / 4294967296.0f) * dz;
     for (S32 i = 0; i < amount; i++, ++loc) {
         S32 rand_index = i + xrand_RandomInt32() % (sectors - i);
-
         sector_yaw = sector_buffer[rand_index].yaw;
         sector_z = sector_buffer[rand_index].z;
         sector_buffer[rand_index] = sector_buffer[i];

@@ -39,7 +39,6 @@ void render_bk_tex_scale(const ztextbox& e)
     RwReal rcz = 1.0f / RwCameraGetNearClipPlane(RwCameraGetCurrentCamera());
     RwReal nsz = RwIm2DGetNearScreenZ();
     xfont::set_render_state(e.bgtex);
-
     RwIm2DVertex vert[6];
     basic_rect<F32> r = e.tb.font.clip;
     r.scale(FB_XRES, FB_YRES);
@@ -56,14 +55,12 @@ void render_bk_tex_scale(const ztextbox& e)
 void render_bk_tex_wrap(const ztextbox&)
 {
 }
-
 void render_bk_by_pieces(const ztextbox& e)
 {
     xColor color = convert(e.asset->backdrop.color);
     RwReal rcz = 1.0f / RwCameraGetNearClipPlane(RwCameraGetCurrentCamera());
     RwReal nsz = RwIm2DGetNearScreenZ();
     xfont::set_render_state(e.bgtex);
-
     basic_rect<F32> r = e.tb.font.clip;
     r.scale(FB_XRES, FB_YRES);
 
@@ -89,7 +86,6 @@ void render_bk_by_pieces(const ztextbox& e)
           1.0f - 2.0f * borderU, 1.0f },
         { r.x + r.w - borderX, r.y + r.h - borderY, borderX, borderY, 1.0f - borderU, 1.0f - borderV, 1.0f, 1.0f },
     };
-
     RwIm2DVertex vert[54];
     for (U32 i = 0; i < 9; i++) {
         set_vert(vert[i * 6 + 0], pieces[i].x, pieces[i].y, pieces[i].lu, pieces[i].lv, color, nsz, rcz);
@@ -97,8 +93,7 @@ void render_bk_by_pieces(const ztextbox& e)
         set_vert(vert[i * 6 + 2], pieces[i].x + pieces[i].w, pieces[i].y, pieces[i].hu, pieces[i].lv, color, nsz, rcz);
         vert[i * 6 + 3] = vert[i * 6 + 2];
         vert[i * 6 + 4] = vert[i * 6 + 1];
-        set_vert(vert[i * 6 + 5], pieces[i].x + pieces[i].w, pieces[i].y + pieces[i].h, pieces[i].hu, pieces[i].hv,
-                 color, nsz, rcz);
+        set_vert(vert[i * 6 + 5], pieces[i].x + pieces[i].w, pieces[i].y + pieces[i].h, pieces[i].hu, pieces[i].hv, color, nsz, rcz);
     }
 
     RwIm2DRenderPrimitive(rwPRIMTYPETRILIST, vert, 54);
@@ -122,17 +117,29 @@ void init_textbox(ztextbox& e)
     e.tb.font.height = a.size.height;
     e.tb.font.space = a.space.x;
     e.tb.line_space = a.space.y;
-
+#if !IN_JUL19
+#if RAT || ROTU
     const bool scale_text = false;
     if (xSTGetLocalizationEnum() == eRegionJP && scale_text) {
+#else
+    if (xSTGetLocalizationEnum() == eRegionKR) {
+#endif
         e.tb.font.width *= 1.33f;
         e.tb.font.height *= 1.33f;
         e.tb.font.space *= 1.33f;
         e.tb.line_space *= 1.33f;
     }
+#endif
 
+#if ROTU && JAPANESE
+    if (xSTGetLocalizationEnum() == eRegionJP && a.id == xStrHash("TUTORIAL_3L_TEXTBOX")) {
+        e.tb.font.width *= 1.4f;
+        e.tb.font.height *= 1.4f;
+    }
+#endif
     e.tb.font.color = convert(a.color);
 
+#if RAT || ROTU
     e.tb.bounds.w = a.bounds.w - a.inset.left - a.inset.right;
     e.tb.bounds.h = a.bounds.h - a.inset.top - a.inset.bottom;
 
@@ -141,6 +148,13 @@ void init_textbox(ztextbox& e)
         e.tb.bounds.y = a.inset.top + (a.bounds.y - a.bounds.h);
     else
         e.tb.bounds.y = a.bounds.y + a.inset.top;
+#else
+    e.tb.bounds.x = a.bounds.x + a.inset.left;
+    e.tb.bounds.y = a.bounds.y + a.inset.top;
+
+    e.tb.bounds.w = a.bounds.w - a.inset.left - a.inset.right;
+    e.tb.bounds.h = a.bounds.h - a.inset.top - a.inset.bottom;
+#endif
 
     static const U32 xjlookup[3] = { 0, 2, 1 };
     e.tb.flags |= a.xjustify >= (S32)ARRAY_LENGTH(xjlookup) ? xjlookup[0] : xjlookup[a.xjustify];
@@ -155,7 +169,11 @@ void init_textbox(ztextbox& e)
         F32 minh = e.tb.bounds.h;
         F32 maxh = a.max_height - a.inset.top - a.inset.bottom;
         e.tb.bounds.h = maxh;
+#if RAT || ROTU
         e.tb.bounds.h = MIN(e.tb.yextent(maxh, lines, false) + a.inset.top + a.inset.bottom + 2.0f * a.backdrop.borderHeight, maxh);
+#else
+        e.tb.bounds.h = e.tb.yextent(maxh, lines, true);
+#endif
         if (e.tb.bounds.h > minh) {
             F32 hmore = e.tb.bounds.h - minh;
             if (a.expand == ztextbox::asset_type::EX_CENTER)
@@ -167,10 +185,12 @@ void init_textbox(ztextbox& e)
         }
     }
 
+#if RAT || ROTU
     if (a.autoCenterOnScreen) {
         e.tb.bounds.x = 0.5f * (1.0f - e.tb.bounds.w);
         e.tb.bounds.y = 0.5f * (1.0f - e.tb.bounds.h);
     }
+#endif
 
     e.tb.font.clip.x = e.tb.bounds.x - a.inset.left;
     e.tb.font.clip.y = e.tb.bounds.y - a.inset.top;
@@ -366,11 +386,9 @@ void ztextbox::get_text(char* buffer, size_t buffer_size) const
             buffer += buffer_size - 1;
             break;
         }
-
         memcpy(buffer, s, len);
         buffer += len;
     }
-
     *buffer = '\0';
 }
 

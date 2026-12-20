@@ -16,7 +16,6 @@ void zGrapple_Init(xBase& data, xDynAsset& asset, size_t asset_size)
 void zGrapple_Init(zGrapple* grapple, zGrappleAsset* asset)
 {
     xBaseInit(grapple, asset);
-
     grapple->grappleAsset = asset;
     grapple->eventFunc = zGrapple_EventCB;
 
@@ -89,10 +88,15 @@ void zGrapple_SceneInit(zScene* zsc)
         numGrapples += zGrapple_Recurse(grapple->grappleAsset->object, NULL, NULL);
     }
 
+#if RAT || ROTU
     if (numGrapples > 0)
-        sGrapplePoints = (zGrapplePoint*)xMEMALLOC_L(numGrapples * sizeof(zGrapplePoint), 0, eMemMgrTag_EnvAbstract, 0, 108);
+        sGrapplePoints = (zGrapplePoint*)xMEMALLOC_L(numGrapples * sizeof(zGrapplePoint), 0,
+                                                     eMemMgrTag_EnvAbstract, 0, 108);
     else
         sGrapplePoints = NULL;
+#else
+    sGrapplePoints = (zGrapplePoint*)xMEMALLOC(numGrapples * sizeof(zGrapplePoint), 0, eMemMgrTag_EnvAbstract, 0);
+#endif
     sNumGrapplePoints = numGrapples;
 
     numGrapples = 0;
@@ -136,9 +140,24 @@ void zGrapple_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32)
     }
 }
 
-// UNUSED: needed to match (code from Incredibles GC)
+S32 zGrapple_NumGrapplePoints()
+{
+    return sNumGrapplePoints;
+}
+
 zGrapplePoint* zGrapple_GetGrapplePoint(S32 i)
 {
     xASSERT(i < sNumGrapplePoints);
     return &sGrapplePoints[i];
+}
+
+void zGrapple_GetPosition(zGrapplePoint* point, xVec3* pos)
+{
+    xVec3Copy(pos, point->pos);
+
+    if (point->offset && point->local) {
+        xVEC3ADDSCALED(pos, &point->local->right, point->offset->x);
+        xVEC3ADDSCALED(pos, &point->local->up, point->offset->y);
+        xVEC3ADDSCALED(pos, &point->local->at, point->offset->z);
+    }
 }

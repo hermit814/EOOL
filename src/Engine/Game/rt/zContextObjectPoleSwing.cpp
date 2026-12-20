@@ -56,8 +56,7 @@ void zContextObjectPoleSwing::Setup()
         length = asset->length;
     } else {
         xASSERT_FMT_L(75, pole->bound.type == k_XBOUNDTYPE_OBB,
-                      "Pole object %s should have an object oriented bounding box for its bound",
-                      xSceneID2Name(xglobals->sceneCur, pole->id));
+                      "Pole object %s should have an object oriented bounding box for its bound", xSceneID2Name(xglobals->sceneCur, pole->id));
 
         xBox& box = pole->bound.box.box;
         length = box.upper.z - box.lower.z;
@@ -68,10 +67,8 @@ bool zContextObjectPoleSwing::CanMount(zCommonPlayer* player, MountData& mountDa
 {
     const xMat4x3& poleMat = pole->frame->mat;
     const xMat4x3& playerMat = player->frame->mat;
-
     xVec3 handPos = playerMat.pos;
     handPos.y += REMY_MOUNT_HEIGHT;
-
 #if DEBUG || RELEASE
     if (debugDraw) {
         xDrawSetColor(g_PINK);
@@ -91,12 +88,10 @@ bool zContextObjectPoleSwing::CanMount(zCommonPlayer* player, MountData& mountDa
     xVec3 grabPoint;
     if (projection > length - HAND_WIDTH || projection < HAND_WIDTH) {
         grabPoint = poleMat.pos;
-
         F32 dist = HAND_WIDTH;
         if (projection > HAND_WIDTH) {
             dist = length - HAND_WIDTH;
         }
-
         grabPoint.AddScale(poleMat.at, dist);
         distance2 = grabPoint.Distance2(handPos);
         valid = distance2 <= xsqr(END_POINT_DIST);
@@ -107,7 +102,6 @@ bool zContextObjectPoleSwing::CanMount(zCommonPlayer* player, MountData& mountDa
         distance2 = dir.length2();
         valid = distance2 <= xsqr(POLE_DIST);
     }
-
 #if DEBUG || RELEASE
     if (debugDraw) {
         xDrawSetColor(g_CYAN);

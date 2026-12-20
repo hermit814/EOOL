@@ -5,7 +5,11 @@
 
 #include "decomp.h"
 
-void XOrdInit(st_XORDEREDARRAY* array, S32 size, xMEMTAG(U32 memtag,) S32 tempAlloc)
+#if RAT || ROTU
+void XOrdInit(st_XORDEREDARRAY* array, S32 size, U32 memtag, S32 tempAlloc)
+#else
+void (XOrdInit)(st_XORDEREDARRAY* array, S32 size, S32 tempAlloc)
+#endif
 {
     xVALIDATE_L(63, size>0);
     if (size<2) {
@@ -43,7 +47,6 @@ void XOrdDone(st_XORDEREDARRAY* array, S32 wasTempAlloc)
 void XOrdAppend(st_XORDEREDARRAY* array, void* elt)
 {
     xASSERT_L(134, array->cnt < array->max);
-
     if (array->cnt >= array->max) {
         DBprintf(DBML_WARN, "XOrdArray: Max size exceeded! (max:%d)\n", array->max);
         return;
@@ -69,7 +72,6 @@ void XOrdInsert(st_XORDEREDARRAY* array, void* elt, XOrdCompareCallback compare)
     }
 
     array->cnt++;
-
     for (i = array->cnt-1; i > 0; i--) {
         if (compare(array->list[i-1], elt) <= 0) {
             array->list[i] = elt;

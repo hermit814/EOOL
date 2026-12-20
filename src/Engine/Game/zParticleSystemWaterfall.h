@@ -62,7 +62,11 @@ public:
         F32 kill_yoffset;
     };
 
+#if RAT || ROTU
     zParticleSystemWaterfall() : zPARTICLESYSTEM(zParticleAsset::SYSTEM_WATERFALL, NEED_SCENE_ENTER | NEED_RESET | NEED_UPDATE, "Waterfall") {}
+#else
+    zParticleSystemWaterfall() : zPARTICLESYSTEM(zParticleAsset::SYSTEM_WATERFALL, NEED_SCENE_ENTER | NEED_UPDATE, "Waterfall") {}
+#endif
 
     virtual zParticleGenerator* create_generator(zParticleAsset& asset);
     virtual void scene_enter();
@@ -78,9 +82,14 @@ struct zParticleGeneratorWaterfall : zParticleGenerator
     void update(F32 dt);
     void create(zParticleSystemWaterfall& system, zParticleAsset& asset);
     virtual void reset();
+#if RAT || ROTU
     virtual void activate(xEnt*);
     virtual void deactivate(xEnt*);
     virtual bool cullUpdate();
+#else
+    virtual void activate();
+    virtual void deactivate();
+#endif
 #if DEBUG || RELEASE
     virtual void add_tweaks(const char* prefix);
     virtual void debug_render(bool all);
@@ -137,7 +146,11 @@ public:
         xColor color;
     };
 
+#if RAT || ROTU
     zParticleSystemWaterfallMist() : zPARTICLESYSTEM(zParticleAsset::SYSTEM_WATERFALL_MIST, NEED_SCENE_ENTER | NEED_RESET | NEED_UPDATE, "WaterfallMist") {}
+#else
+    zParticleSystemWaterfallMist() : zPARTICLESYSTEM(zParticleAsset::SYSTEM_WATERFALL_MIST, NEED_SCENE_ENTER | NEED_UPDATE, "WaterfallMist") {}
+#endif
 
     virtual zParticleGenerator* create_generator(zParticleAsset& asset);
     virtual void scene_enter();
@@ -157,9 +170,14 @@ struct zParticleGeneratorWaterfallMist : zParticleGenerator
     void update(F32 dt);
     void create(zParticleSystemWaterfallMist& system, zParticleAsset& asset);
     virtual void reset();
+#if RAT || ROTU
     virtual void activate(xEnt*);
     virtual void deactivate(xEnt*);
     virtual bool cullUpdate();
+#else
+    virtual void activate();
+    virtual void deactivate();
+#endif
 #if DEBUG || RELEASE
     virtual void add_tweaks(const char* prefix);
     virtual void debug_render(bool all);
@@ -216,7 +234,11 @@ public:
         F32 kill_yoffset;
     };
 
+#if RAT || ROTU
     zParticleSystemWaterfallSplash() : zPARTICLESYSTEM(zParticleAsset::SYSTEM_WATERFALL_SPLASH, NEED_SCENE_ENTER | NEED_RESET | NEED_UPDATE, "WaterfallSplash") {}
+#else
+    zParticleSystemWaterfallSplash() : zPARTICLESYSTEM(zParticleAsset::SYSTEM_WATERFALL_SPLASH, NEED_SCENE_ENTER | NEED_UPDATE, "WaterfallSplash") {}
+#endif
 
     virtual zParticleGenerator* create_generator(zParticleAsset& asset);
     virtual void scene_enter();
@@ -232,9 +254,14 @@ struct zParticleGeneratorWaterfallSplash : zParticleGenerator
     void update(F32 dt);
     void create(zParticleSystemWaterfallSplash& system, zParticleAsset& asset);
     virtual void reset();
+#if RAT || ROTU
     virtual void activate(xEnt*);
     virtual void deactivate(xEnt*);
     virtual bool cullUpdate();
+#else
+    virtual void activate();
+    virtual void deactivate();
+#endif
 #if DEBUG || RELEASE
     virtual void add_tweaks(const char* prefix);
     virtual void debug_render(bool all);

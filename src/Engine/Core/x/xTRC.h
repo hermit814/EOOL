@@ -10,8 +10,10 @@ typedef enum _tagTRCState
     TRC_Unknown,
     TRC_PadMissing,
     TRC_PadInserted,
+#if RAT || ROTU
     TRC_PadActive,
     TRC_PadPreInserted,
+#endif
     TRC_PadInvalidNoAnalog,
     TRC_PadInvalidType,
     TRC_DiskNotIdentified,
@@ -23,7 +25,7 @@ typedef enum _tagTRCState
     TRC_DiskRetry,
     TRC_DiskFatal,
     TRC_Total
-} TRCState;
+} TRCState; // GUESSED NAME
 
 typedef enum _tagTRCPadState
 {
@@ -34,20 +36,26 @@ typedef enum _tagTRCPadState
     TRC_PadStateMissingDuringMainMenu,
     TRC_PadStateMissingDuringMovie,
     TRC_PadStateMissingDuringLoadSave
-} TRCPadState;
+} TRCPadState; // GUESSED NAME
 
 typedef struct _tagTRCPadInfo : iTRCPadInfo
 {
     S32 id;
     TRCState state;
+#if RAT || ROTU
     TRCPadState padstate;
-} TRCPadInfo;
+#endif
+} TRCPadInfo; // GUESSED NAME
 
 typedef struct _tagTRCDiskInfo
 {
     TRCState state;
     TRCState id;
-} TRCDiskInfo;
+} TRCDiskInfo; // GUESSED NAME
+
+#if !RAT && !ROTU
+extern TRCPadInfo gTrcPad[k_MAX_TRC_PADS];
+#endif
 
 TRCState xTRCDiskGetState(); // UNUSED
 U32 xTRCDiskIsIDed(); // UNUSED
@@ -90,6 +98,9 @@ void xTRCReset();
 void xTRCPadGetPressed(TRCState padState, bool& A, bool& B, bool& C, bool& D);
 void xTRCPadSetPressed(S32 port, S32 value, bool reverse);
 void xTRCPadDisplayMessage(S32 pad_id, TRCState);
+#if !RAT && !ROTU
+void xTRCPad(S32 pad_id, TRCState state);
+#endif
 void xTRCDisk(TRCState state);
 void xTRCProcessStateStandalone(); // UNUSED
 void xTRCProcessState(); // UNUSED

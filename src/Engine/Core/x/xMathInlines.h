@@ -12,7 +12,6 @@ inline F32 xsqrt(register F32 x)
     register F32 rsqrt;
     register F32 nwork0;
     register F32 nwork1;
-
     if (x <= 0.0f || isinf(x)) {
         return x;
     }
@@ -28,7 +27,6 @@ inline F32 xsqrt(register F32 x)
     if (rsqrt > EPSILON) {
         return 1.0f / rsqrt;
     }
-
     return 100000.0f;
 }
 
@@ -74,11 +72,9 @@ inline F32 xasin(F32 x)
     if (x < -1.0f) {
         x = -1.0f;
     }
-
     return std::asinf(x);
 }
 
-// UNUSED: needed to match (code from RotU GC)
 inline F32 xatan(F32 x)
 {
     return std::atanf(x);
@@ -93,7 +89,11 @@ inline F32 xatan2(F32 y, F32 x)
     return xAngleClampFast(std::atan2f(y, x));
 }
 
-inline F32 xmin(F32 a, F32 b); // UNUSED
+inline F32 xmin(F32 a, F32 b)
+{
+    return MIN(a, b);
+}
+
 inline F32 xmin3(F32 a, F32 b, F32 c); // UNUSED
 inline F32 xmax(F32 a, F32 b); // UNUSED
 inline F32 xmax3(F32 a, F32 b, F32 c); // UNUSED
@@ -101,7 +101,6 @@ inline F32 xmax3(F32 a, F32 b, F32 c); // UNUSED
 inline void xsqrtfast(F32& o, register F32 fVal)
 {
     register F32 fRetVal;
-
     xASSERT_L(191, fVal >= 0.0f);
 
     if (fVal <= 0.0f)
@@ -111,7 +110,6 @@ inline void xsqrtfast(F32& o, register F32 fVal)
             frsqrte fRetVal, fVal
             fres fRetVal, fRetVal
         }
-
     o = fRetVal;
 }
 
@@ -143,7 +141,7 @@ inline void xsinhfast(F32& o, F32 x); // UNUSED
 inline void xtanhfast(F32& o, F32 x); // UNUSED
 inline void xatan2fast(F32& o, F32 y, F32 x); // UNUSED
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 inline void xabsfast(F32& o, F32 x)
 {
     o = std::fabsf(x);
@@ -155,7 +153,7 @@ inline void xmaxfast(F32& o, F32 a, F32 b); // UNUSED
 inline void xmax3fast(F32& o, F32 a, F32 b, F32 c); // UNUSED
 
 #if DEBUG
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 inline F32 xinv(register F32 fVal)
 {
     register F32 fRetVal;
@@ -173,7 +171,6 @@ inline F32 xinv(register F32 fVal)
 inline F32 xinvsqrt(register F32 fVal)
 {
     register F32 fRetVal;
-
     xASSERT_L(510, fVal > 0.0f);
 
     asm {

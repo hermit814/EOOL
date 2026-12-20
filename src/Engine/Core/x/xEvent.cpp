@@ -26,10 +26,8 @@ U32 gThisCameraTarget;
 void zEntEvent(char* to, U32 toEvent)
 {
     xASSERT_L(52, to);
-
     U32 id = xStrHash(to);
     xBase* sendTo = zSceneFindObject(id);
-
     if (sendTo)
         zEntEvent(sendTo, toEvent);
     else
@@ -41,29 +39,23 @@ void zEntEvent(U32 toID, U32 toEvent)
     xASSERT_L(77, toID);
 
     xBase* sendTo;
-
     sendTo = zSceneFindObject(toID);
-
     if (sendTo)
         zEntEvent(sendTo, toEvent);
     else
         xOutWarn("EVENT", "zEntEvent unable to find object with HashID %x\n", toID);
 }
-
 void zEntEvent(U32 toID, U32 toEvent, F32 toParam0, F32 toParam1, F32 toParam2, F32 toParam3)
 {
     xASSERT_L(90, toID);
-
     xBase* sendTo;
     F32 toParam[4];
-
     toParam[0] = toParam0;
     toParam[1] = toParam1;
     toParam[2] = toParam2;
     toParam[3] = toParam3;
 
     sendTo = zSceneFindObject(toID);
-
     if (sendTo)
         zEntEvent(sendTo, toEvent, toParam);
     else
@@ -72,7 +64,9 @@ void zEntEvent(U32 toID, U32 toEvent, F32 toParam0, F32 toParam1, F32 toParam2, 
 
 void zEntEvent(xBase* from, U32 fromEvent, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID, ForceEvent forceEvent)
 {
+#if RAT || ROTU
     xFAIL_RETURN_IF_L(127, to == NULL);
+#endif
 
 #if DEBUG || RELEASE
     static S32 reentrantCount = 0;
@@ -90,14 +84,22 @@ void zEntEvent(xBase* from, U32 fromEvent, xBase* to, U32 toEvent, const F32* to
     xOutInfo("EVENT", "zEntEvent: %s\n", zEventLogBuf[19]);
 #endif
 
+#if RAT || ROTU
     if (to->baseType != eBaseTypeNPC) {
+#endif
         if (toEvent == eEventDisable)
             xBaseDisable(to);
         else if (toEvent == eEventEnable)
             xBaseEnable(to);
+#if RAT || ROTU
     }
+#endif
 
+#if RAT || ROTU
     if (to->eventFunc && (xBaseIsEnabled(to) || forceEvent == FE_YES || toEvent == eEventDebugReset)) {
+#else
+    if (to->eventFunc && (xBaseIsEnabled(to) || forceEvent == FE_YES)) {
+#endif
         to->eventFunc(from, to, toEvent, toParam, toParamWidget, toParamWidgetID);
         if (to->baseFlags & k_XBASE_IS_ENTITY) {
             if (toEvent == eEventCollisionOn || toEvent == eEventCollision_Visible_On) {
@@ -125,6 +127,7 @@ void zEntEvent(xBase* from, U32 fromEvent, xBase* to, U32 toEvent, const F32* to
                 continue;
             }
 
+#if RAT || ROTU
 #if RAT
             if (idx->dstAssetID == HASH_THIS_PLYR) {
 #else
@@ -132,13 +135,16 @@ void zEntEvent(xBase* from, U32 fromEvent, xBase* to, U32 toEvent, const F32* to
 #endif
                 sendTo = zSceneFindObject(gThisPlayer);
             } else {
+#endif
                 sendTo = zSceneFindObject(idx->dstAssetID);
+#if RAT || ROTU
             }
+#endif
             if (!sendTo)
                 continue;
-
             xBase* b = NULL;
             if (idx->paramWidgetAssetID) {
+#if RAT || ROTU
 #if RAT
                 if (idx->paramWidgetAssetID == HASH_THIS_CAM_TARGET) {
 #else
@@ -146,12 +152,14 @@ void zEntEvent(xBase* from, U32 fromEvent, xBase* to, U32 toEvent, const F32* to
 #endif
                     b = zSceneFindObject(gThisCameraTarget);
                 } else {
+#endif
                     b = zSceneFindObject(idx->paramWidgetAssetID);
                     if (!b)
                         b = (xBase*)xSTFindAsset(idx->paramWidgetAssetID);
+#if RAT || ROTU
                 }
+#endif
             }
-
             zEntEvent(to, toEvent, sendTo, idx->dstEvent, idx->param, b, idx->paramWidgetAssetID);
         }
     }
@@ -170,7 +178,6 @@ void xEventDebugLogDump()
         if (zEventLogBuf[i])
             iprintf(zEventLogBuf[i]);
     }
-
     iprintf("========================================== EVENT LOG DUMP [END]\n");
 #endif
 }

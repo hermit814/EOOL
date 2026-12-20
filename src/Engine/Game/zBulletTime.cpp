@@ -14,8 +14,11 @@
 #include "zGlobals.h"
 #include "zPlayer.h"
 #include "zScene.h"
+#if !RAT && !ROTU
+#include "zMain.h"
+#endif
 
-#define MAX_SNAPSHOTS 12
+#define MAX_SNAPSHOTS 12 // GUESSED NAME
 
 enum zFilterType
 {
@@ -27,13 +30,6 @@ enum zCameraType
 {
     ezCAMERA_TYPE_FILTER,
     ezCAMERA_TYPE_STATIC
-};
-
-// zBulletTimeCamera::cam_flags
-enum en_BULLET_TIME_CAMERA_FLAGS
-{
-    en_BULLET_TIME_CAM_FOLLOW_PLAYER = 0x1,
-    en_BULLET_TIME_CAM_FREEZE = 0x2
 };
 
 class zTimeHandler
@@ -126,7 +122,9 @@ public:
     F32 timer;
     F32 scale;
     U32 counter;
-    F32 elapsed;
+#if !IN_JUL19
+    F32 elapsed; // GUESSED NAME
+#endif
     bool active;
     bool use_snapshots;
 
@@ -156,8 +154,13 @@ public:
 namespace
 {
 F32 zBULLET_TIME_CAMERA_TIMER = 1.2f;
+#if IN_JUL19
+F32 zBULLET_TIME_DEFAULT_ANGLE = 180.0f;
+F32 zBULLET_TIME_ACTIVE_ANGLE = 360.0f;
+#else
 F32 zBULLET_TIME_DEFAULT_ANGLE;
 F32 zBULLET_TIME_ACTIVE_ANGLE;
+#endif
 F32 zBULLET_TIME_CAMERA_ORIGIN_OFFSET = 2.2f;
 F32 CONST_DEG_TO_RAD = (22.0f / 7.0f) / 180.0f;
 zCameraType zCAMERA_TYPE;
@@ -220,14 +223,45 @@ void zBulletTime_SetTimer(F32 value)
     btObj.timer = value;
 }
 
-void zBulletTime_Activate(bool use_camera, bool force_mode)
+#if IN_JUL19
+void zBulletTime_SetCameraFlags(en_BULLET_TIME_CAMERA_FLAGS flags)
 {
+    btCam->cam_flags = flags;
+}
+
+void zBulletTime_Activate(bool use_camera)
+#else
+void zBulletTime_Activate(bool use_camera, bool force_mode)
+#endif
+{
+#if !IN_JUL19
     if (globals.sceneCur->sceneID == IDTAG('B','M','0','1')) {
         return;
     }
+#endif
     if (xCameraFXAnyActive()) {
         return;
     }
+#if IN_JUL19
+    if (btObj.active) {
+        return;
+    }
+    btObj.counter++;
+    if (btObj.asset->frequency && btObj.asset->frequency < 1.0f) {
+        U32 interval = 1.0f / btObj.asset->frequency;
+        if (btObj.counter != 1) {
+            if (btObj.counter >= interval) {
+                btObj.counter = 0;
+            }
+            return;
+        }
+    } else {
+        if (!btObj.asset->frequency) {
+            return;
+        }
+        btObj.counter = 0;
+    }
+#else
     if (!force_mode) {
         if (btObj.elapsed < 60.0f) {
             return;
@@ -241,6 +275,7 @@ void zBulletTime_Activate(bool use_camera, bool force_mode)
     }
     btObj.elapsed = 0.0f;
     btObj.counter++;
+#endif
     btObj.active = true;
     zBULLET_TIME_CAMERA = use_camera;
     zFilterAnglesSet(zBULLET_TIME_ACTIVE_ANGLE);
@@ -276,10 +311,12 @@ void zBulletTime_Stop()
 
 F32 zBulletTime_Update(F32 dt)
 {
+#if !IN_JUL19
     if (globals.sceneCur->sceneID == IDTAG('B','M','0','1')) {
         return dt;
     }
     btObj.elapsed += dt;
+#endif
     if (zBULLET_TIME) {
         if (bt_was_active && btObj.active) {
             bt_was_active = false;
@@ -391,7 +428,9 @@ void zBulletTimeObject::init()
     scale = asset->originalscale;
     counter = 0;
     use_snapshots = false;
+#if !IN_JUL19
     elapsed = 0.0f;
+#endif
 }
 
 void zBulletTimeObject::update(F32 dt)
@@ -458,8 +497,20 @@ void zBulletTimeCamera::update(xScene&, F32 dt)
             mat.at = _eye;
             mat.up = _up;
             zOrthoNormalizeMatrix(mat);
+#if RAT || ROTU
             xVec3* p_pos = &_pos;
             spatial.coord.cart.Sub(*p_pos, _eye);
+#else
+            xVec3* p_pos;
+            if (cam_flags & en_BULLET_TIME_CAM_FOLLOW_PLAYER) {
+                p_pos = &xEntGetFrame(ZPLAYER)->pos;
+            } else if (cam_flags & en_BULLET_TIME_CAM_FREEZE) {
+                p_pos = &_pos;
+            } else {
+                return;
+            }
+            spatial.coord.cart = *p_pos - _eye;
+#endif
             spatial.coord.cart.y = p_pos->y + zBULLET_TIME_CAMERA_ORIGIN_OFFSET;
             mat.pos = spatial.coord.cart;
             xQuatFromMat(&spatial.orient.quat, &mat);
@@ -474,7 +525,11 @@ void zBulletTimeCamera::activate(zFilterType value)
 {
     type = value;
     xMat4x3* c_mat = &zCamGetMatrix();
+#if RAT || ROTU
     xMat4x3* p_mat = xEntGetFrame(CURPLAYERS[0]);
+#else
+    xMat4x3* p_mat = xEntGetFrame(ZPLAYER);
+#endif
     _pos = p_mat->pos;
     _up = p_mat->up;
     _at = p_mat->pos;

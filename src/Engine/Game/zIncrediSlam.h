@@ -11,7 +11,11 @@
 #include <rwcore.h>
 
 struct xEnt;
+namespace xRumble {
+struct effect;
+}
 
+// GUESSED NAMES
 #define INCREDISLAM_MAX_WAVES 3
 #define INCREDISLAM_WAVE_LAYERS 9
 #define INCREDISLAM_LAYER_POINTS 20
@@ -25,16 +29,22 @@ public:
         S32 num_waves;
         RwRaster* textureRaster;
         RwTexture* particleTex;
+#if !IN_JUL19
         RwTexture* decalDefault;
         RwTexture* decalConcrete;
         RwTexture* decalDirt;
+#endif
         bool use_scroll;
+#if RAT || ROTU
         bool shake_camera;
+#endif
         F32 gravity;
         F32 start_alpha;
         F32 genParTime;
         F32 delta_rot;
+#if !IN_JUL19
         F32 decal_size;
+#endif
         struct
         {
             xVec3 pos;
@@ -69,7 +79,9 @@ public:
             F32 scrollSpeed;
         } waveParams;
 
+#if RAT || ROTU
         void SetDefaults();
+#endif
     };
 
     struct Point
@@ -137,7 +149,11 @@ public:
     void UpdatePTankPool();
     void GenerateParticle(xVec3& pos, xVec3& vel, F32 size, F32 deltaSize, F32 life, F32 fadeTime, F32 alpha);
     void UpdateParticles(F32 dt);
+#if RAT || ROTU
     void Start(const xMat4x3& _startMat, F32 _hitRadius, S16 _hitPoints, config* new_cfg, xEnt* _owner, bool drawDecal, zHitSource _hitSource);
+#else
+    void Start(const xMat4x3& _startMat, F32 _hitRadius, S16 _hitPoints, config* new_cfg, xEnt* _owner, bool drawDecal);
+#endif
     void UpdateWaves(F32 dt);
     void RenderWave();
     void SetVert(RwIm3DVertex& vert, const xVec3& loc, F32 u, F32 v, xColor color);
@@ -150,7 +166,9 @@ public:
 private:
     config* cfg;
     xEnt* owner;
+#if RAT || ROTU
     zHitSource hitSource;
+#endif
     Wave wave[INCREDISLAM_MAX_WAVES];
     xMat4x3 startMat;
     F32 scaleOfEffect;
@@ -167,6 +185,11 @@ private:
     xColor color;
     F32 friction;
     F32 cullFade;
+#if IN_JUL19
+    RwTexture* decalDefault;
+    RwTexture* decalConcrete;
+    RwTexture* decalDirt;
+#endif
     xResponseCurve curve;
     xDecal::emit_context ec;
     xSndGroupHandle sound;
@@ -182,8 +205,12 @@ public:
     static void Remove();
     static void Reset();
 
+#if !RAT && !ROTU
+    static void* operator new(size_t size);
+    static void operator delete(void* mem);
+#endif
     zIncrediSlamMgr();
-    ~zIncrediSlamMgr(); // UNUSED
+    ~zIncrediSlamMgr();
 
     zIncrediSlam* GetMem(size_t size);
     void FreeMem(zIncrediSlam* mem); // UNUSED
@@ -192,8 +219,13 @@ public:
     void _Update(F32 dt);
     static void Render();
     void _Render();
+#if RAT || ROTU
     static bool StartSlam(const xMat4x3& startMat, F32 hitRadius, S16 hitPoints, zIncrediSlam::config* cfg, xEnt* owner, bool drawDecal, zHitSource hitSource);
     bool _StartSlam(const xMat4x3& startMat, F32 hitRadius, S16 hitPoints, zIncrediSlam::config* cfg, xEnt* owner, bool drawDecal, zHitSource hitSource);
+#else
+    static bool StartSlam(const xMat4x3& startMat, F32 hitRadius, S16 hitPoints, zIncrediSlam::config* cfg, xEnt* owner, bool drawDecal);
+    bool _StartSlam(const xMat4x3& startMat, F32 hitRadius, S16 hitPoints, zIncrediSlam::config* cfg, xEnt* owner, bool drawDecal);
+#endif
 
 private:
     static zIncrediSlamMgr* incrediSlamMgr;
@@ -201,6 +233,9 @@ private:
     bool isFirstGet;
     zIncrediSlam* freeList;
     zIncrediSlam* usedList;
+#if !RAT && !ROTU
+    xRumble::effect* rumble;
+#endif
 };
 
 #endif

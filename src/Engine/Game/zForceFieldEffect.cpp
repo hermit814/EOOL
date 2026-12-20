@@ -34,7 +34,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define MAX_FORCE_FIELDS 9
+#define MAX_FORCE_FIELDS 9 // GUESSED NAME
 
 namespace {
 
@@ -245,7 +245,6 @@ void zForceFieldEffect::on_change_energy_uv(const tweak_info& info)
     zForceFieldEffect* ffe = (zForceFieldEffect*)info.context;
     ffe->refresh_energy_uv();
 }
-
 void zForceFieldEffect::on_reload_energy_texture(const tweak_info& info)
 {
     zForceFieldEffect* ffe = (zForceFieldEffect*)info.context;
@@ -290,7 +289,6 @@ void zForceFieldEffect::unit_sphere_calc_vertices(xVec3* verts, S32 rows, S32 co
 
     if (midHeight && ((rows - midRows) & 1)) midRows++;
     sphereRows = (rows - midRows) / 2;
-
     F32 heightStep = midHeight / midRows;
     F32 yoffset = 0.5f * midHeight;
     F32 drow = M_PI / (sphereRows * 2);
@@ -320,7 +318,6 @@ void zForceFieldEffect::unit_sphere_calc_vertices(xVec3* verts, S32 rows, S32 co
             *v++ = col_dir;
         }
     }
-
     v++->assign(0.0f, -1.0f + yoffset, 0.0f);
 
 #if DEBUG || RELEASE
@@ -348,7 +345,6 @@ void zForceFieldEffect::refresh_energy_uv()
     }
 
     xModelWarpSphereMapUVsByNormals(uv_buffer, mesh.verts_size, vertNormals);
-
     // BUG: tests wrap_u twice
     if (energy::wrap_u != 1 || energy::wrap_u != 1) {
         xMat4x3 uvmat = g_I3;
@@ -418,18 +414,12 @@ void zForceFieldEffect::create_sphere_mesh()
 #endif
     {
         mesh.verts = (xVec3*)xMEMALLOC_L(mesh.verts_size * sizeof(xVec3), 0, eMemMgrTag_ForceFieldEffect, 0, 668);
-        mesh.strip_indices = (U16*)xMEMALLOC_L(mesh.strip_indices_size * sizeof(U16), 0, eMemMgrTag_ForceFieldEffect,
-                                               0, 669);
-        mesh.full_heightmap[0] = (F32*)xMEMALLOC_L((heightmap_size + 2) * sizeof(F32), 0,
-                                                   eMemMgrTag_ForceFieldEffect, 0, 670);
-        mesh.full_heightmap[1] = (F32*)xMEMALLOC_L((heightmap_size + 2) * sizeof(F32), 0,
-                                                   eMemMgrTag_ForceFieldEffect, 0, 671);
-        mesh.energy_uv = (xVec2*)xMEMALLOC_L(mesh.strip_indices_size * sizeof(xVec2), 0, eMemMgrTag_ForceFieldEffect,
-                                             0, 672);
-        mesh.refract_color = (xColor*)xMEMALLOC_L(mesh.strip_indices_size * sizeof(xColor), 0,
-                                                  eMemMgrTag_ForceFieldEffect, 0, 673);
-        mesh.cell_width_scale = (F32*)xMEMALLOC_L((mesh_rows - 1) * sizeof(F32), 0, eMemMgrTag_ForceFieldEffect, 0,
-                                                  674);
+        mesh.strip_indices = (U16*)xMEMALLOC_L(mesh.strip_indices_size * sizeof(U16), 0, eMemMgrTag_ForceFieldEffect, 0, 669);
+        mesh.full_heightmap[0] = (F32*)xMEMALLOC_L((heightmap_size + 2) * sizeof(F32), 0, eMemMgrTag_ForceFieldEffect, 0, 670);
+        mesh.full_heightmap[1] = (F32*)xMEMALLOC_L((heightmap_size + 2) * sizeof(F32), 0, eMemMgrTag_ForceFieldEffect, 0, 671);
+        mesh.energy_uv = (xVec2*)xMEMALLOC_L(mesh.strip_indices_size * sizeof(xVec2), 0, eMemMgrTag_ForceFieldEffect, 0, 672);
+        mesh.refract_color = (xColor*)xMEMALLOC_L(mesh.strip_indices_size * sizeof(xColor), 0, eMemMgrTag_ForceFieldEffect, 0, 673);
+        mesh.cell_width_scale = (F32*)xMEMALLOC_L((mesh_rows - 1) * sizeof(F32), 0, eMemMgrTag_ForceFieldEffect, 0, 674);
     }
 
     unit_sphere_calc_vertices(mesh.verts, mesh_rows, mesh_columns);
@@ -446,17 +436,19 @@ void zForceFieldEffect::create_sphere_mesh()
 
 void zForceFieldEffect::load_energy_raster()
 {
-    RwTexture* texture = !energy::texture ? NULL : (RwTexture*)xSTFindAsset(energy::texture, NULL);
+    RwTexture* texture = !energy::texture ? NULL : (RwTexture*)xSTFindAsset(energy::texture);
     energy_raster = !texture ? NULL : RwTextureGetRaster(texture);
 }
 
 #if DEBUG || RELEASE
+// GUESSED NAME
 #define WAVE_STEP(sum)                          \
     val = d * (A * (sum) + B * *M0 - *M1);      \
     *M1 = val;                                  \
     total += val;                               \
     abs_total += xabs(val)
 #else
+// GUESSED NAME
 #define WAVE_STEP(sum)                          \
     val = d * (A * (sum) + B * *M0 - *M1);      \
     *M1 = val
@@ -480,7 +472,6 @@ void zForceFieldEffect::animate_heightmap(F32 dt)
     if (A > 0.5f)
         A = 0.5f;
     Aold = A;
-
     F32 B = 2.0f - 4.0f * A;
     const F32* M0 = mesh.heightmap[mesh.active_heightmap];
     F32* M1 = mesh.heightmap[mesh.active_heightmap ^ 1];
@@ -604,14 +595,14 @@ void zForceFieldEffect::nearest_surface_point(xVec2& loc2, const xVec3& dir)
         loc2.y = 0.5f * (mesh_rows + -Ny * midRows / halfHeight);
     } else if (Ny > 0.0f) {
         F32 pitch = -xasin(Ny - halfHeight);
-        loc2.y = (M_PI / 2 + pitch) * (2.0f * sphereRows / M_PI) - 1.0f;
+        loc2.y = (M_PI_2 + pitch) * (2.0f * sphereRows / M_PI) - 1.0f;
     } else {
         F32 pitch = -xasin(Ny + halfHeight);
-        loc2.y = midRows + ((M_PI / 2 + pitch) * (2.0f * sphereRows / M_PI) - 1.0f);
+        loc2.y = midRows + ((M_PI_2 + pitch) * (2.0f * sphereRows / M_PI) - 1.0f);
     }
 }
 
-#if !RAT
+#if !RAT || ALLGAMES_SUPPORT // ADDED (evilengine, --allgames): Rise of the Underminer's code uses these
 void zForceFieldEffect::impact_surface(const xVec2& grid_center, const xVec3& dir, F32 radius, F32 mag, bool depress)
 {
     S32 rows = mesh_rows - 1, cols = mesh_columns;
@@ -669,13 +660,12 @@ void zForceFieldEffect::impact_surface(const xVec2& grid_center, const xVec3& di
     }
 }
 #elif DEBUG || RELEASE
-DECOMP_FORCEACTIVE("(lower_ix >= 0) && (lower_ix < cols)");
+DECOMP_FORCEACTIVE("(lower_ix >= 0) && (lower_ix < cols)")
 #endif
 
 void zForceFieldEffect::shade_sphere(xVec3* verts, xColor* colors, const xMat4x3&, const xFColor* shieldColor)
 {
     const xMat4x3& cam_mat = *(xMat4x3*)RwFrameGetMatrix(RwCameraGetFrame(RwCameraGetCurrentCamera()));
-
     xVec3 cam_loc;
     xMat4x3ToLocal(&cam_loc, &ball_mat, &cam_mat.pos);
     F32 Cx = cam_loc.x, Cy = cam_loc.y, Cz = cam_loc.z;
@@ -710,7 +700,6 @@ void zForceFieldEffect::shade_sphere(xVec3* verts, xColor* colors, const xMat4x3
         F32 EdotN = Ex * Nx + Ey * Ny + Ez * Nz;
         F32 s = height_offset * energy::height_glow + (1.0f - xabs(EdotN));
         s = CLAMP(s, 0.0f, 1.0f);
-
         F32 s2 = s * s, s3 = s2 * s, colorStr = 255.9f * (s3 * shieldColor->a);
         S32 red = (S32)(shieldColor->r * colorStr);
         S32 green = (S32)(shieldColor->g * colorStr);
@@ -722,7 +711,7 @@ void zForceFieldEffect::shade_sphere(xVec3* verts, xColor* colors, const xMat4x3
 
 void zForceFieldEffect::SceneSetup()
 {
-    RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("fx_shield_arc"), NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("fx_shield_arc"));
 
     xParticleBatchSystem batch_system;
     batch_system.context = NULL;
@@ -880,7 +869,6 @@ void zForceFieldEffect::updateColor(F32 dt)
             shieldColorCycle =
                 shieldStrength * xrand_RandomFloatRange(color::min_flicker_time, color::max_flicker_time);
         }
-
         if (shieldColorCycle >= color::transition_time) {
             currentColor = baseShieldColor;
         } else {
@@ -925,7 +913,6 @@ void zForceFieldEffect::Update(F32 dt)
     if (shieldDestroyed) {
         updateDestroyEffects(dt);
     }
-
     animate_heightmap(dt);
 
     energy_spin += energy::spin_speed * dt;
@@ -956,11 +943,10 @@ void zForceFieldEffect::DestroyShield(F32 dt, xModelInstance* model)
         locPtr++, dirPtr++;
         lenPtr++; vertPtr += spark::fraction;
     }
-    zParticleCustomEmitSpark(locList, dirList, num_particles, spark::lifetime, spark::life_rand, spark::size_min,
-                             spark::size_rand, dt, spark::gravity, sparkSystemID);
-    zParticleCustomEmitGlint(locList, dirList, lenVelList, num_particles, spark::lifetime, spark::life_rand,
-                             spark::size_min, spark::size_rand, spark::glint_length_min, spark::glint_length_rand,
-                             spark::glint_length_min, spark::glint_length_rand, dt, spark::gravity, glintSystemID);
+    zParticleCustomEmitSpark(locList, dirList, num_particles, spark::lifetime, spark::life_rand,
+                             spark::size_min, spark::size_rand, dt, spark::gravity, sparkSystemID);
+    zParticleCustomEmitGlint(locList, dirList, lenVelList, num_particles, spark::lifetime,
+                             spark::life_rand, spark::size_min, spark::size_rand, spark::glint_length_min, spark::glint_length_rand, spark::glint_length_min, spark::glint_length_rand, dt, spark::gravity, glintSystemID);
 
     xMEMPOPTEMP(lenVelList);
     xMEMPOPTEMP(dirList);
@@ -971,14 +957,12 @@ void zForceFieldEffect::updateDestroyEffects(F32 dt)
 {
     if (electricModel)
         if (!xModelIsPreinstanced(electricModel))
-            zNPCProjectileGrubArc::Emit(
-                arcEmitRemaining, &sNPCProjectileGrubArcShieldBreakConfig, electricModel, NULL, dt, electricSystemID);
+            zNPCProjectileGrubArc::Emit(arcEmitRemaining, &sNPCProjectileGrubArcShieldBreakConfig, electricModel, NULL, dt, electricSystemID);
 }
 
 void zForceFieldEffect::RenderBack()
 {
 }
-
 void zForceFieldEffect::RenderFront()
 {
     if (skipFrame) {
@@ -1055,7 +1039,7 @@ void zForceFieldEffect::RenderAll()
     }
 }
 
-#if !RAT
+#if !RAT || ALLGAMES_SUPPORT // ADDED (evilengine, --allgames): Rise of the Underminer's code uses these
 void zForceFieldEffect::ImpactSimple(const xVec3& loc, F32 force)
 {
     xVec3 localLoc;

@@ -16,14 +16,14 @@ typedef enum _tagPadInit
     ePadInit_Complete8a,
     ePadInit_Complete8b,
     ePadInit_Finished9
-} ePadInit;
+} ePadInit; // GUESSED NAME
 
 typedef struct _tagiTRCPadInfo
 {
     ePadInit pad_init;
-} iTRCPadInfo;
+} iTRCPadInfo; // GUESSED NAME
 
-typedef void(*ResetButtonCallback)();
+typedef void(*ResetButtonCallback)(); // GUESSED NAME
 
 class ResetButton
 {
@@ -44,7 +44,7 @@ public:
     static bool mDiscIded;
 };
 
-typedef void(*iTRCDiskCallback)();
+typedef void(*iTRCDiskCallback)(); // GUESSED NAME
 
 class iTRCDisk
 {
@@ -53,6 +53,7 @@ public:
     static void SetErrorMessage(const char* errorMessage);
     static void ResetMessage();
     static void SetPadStopRumblingFunction(iTRCDiskCallback padStopRumbing);
+    static void SetSndKillFunction(iTRCDiskCallback sndKillFunction);
     static void SetSndSuspendFunction(iTRCDiskCallback sndSuspendFunction);
     static void SetSndResumeFunction(iTRCDiskCallback sndResumeFunction);
     static void SetAsyncLoadSuspendFunction(iTRCDiskCallback asyncLoadSuspendFunction);
@@ -90,18 +91,21 @@ public:
     static void (*mAsyncLoadSuspend)();
     static void (*mAsyncLoadResume)();
     static void (*mPadStopRumbling)();
+    static void (*mSndKill)();
     static void (*mMovieSuspendFunction)();
     static void (*mMovieResumeFunction)();
     static void (*mMovieResetCallBack)();
 };
 
-#if DEBUG || RELEASE
-#define iTRC_CHECK_L(line) iTRCDisk::TRCCheck(__FUNCTION__, (line))
+#if IN_JUL19
+#define iTRC_CHECK_L(line) iTRCDisk::CheckDVDAndResetState() // GUESSED NAME
+#elif DEBUG || RELEASE
+#define iTRC_CHECK_L(line) iTRCDisk::TRCCheck(__FUNCTION__, (line)) // GUESSED NAME
 #else
-#define iTRC_CHECK_L(line) iTRCDisk::TRCCheck()
+#define iTRC_CHECK_L(line) iTRCDisk::TRCCheck() // GUESSED NAME
 #endif
 
-#define iTRC_CHECK() iTRC_CHECK_L(__LINE__)
+#define iTRC_CHECK() iTRC_CHECK_L(__LINE__) // GUESSED NAME
 
 extern S32 gWasDiskError;
 

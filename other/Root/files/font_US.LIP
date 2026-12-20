@@ -1,0 +1,3513 @@
+
+Packer Library Information
+---------------------------
+Library Version        : 1
+
+General Package Information
+---------------------------
+Package File    : C:\RatsAutobuild\rt\BUILD_GC\FONT_US.hip
+Created         : Wed Jan 11 01:41:39 2006
+Modified        : Wed Jan 11 01:41:39 2006
+Package Version : HIPA
+Sub-Version     : 2
+Compatible      : 1
+Client Version  : 10.15 (655375)
+# of Layers     : 13
+# of Assets     : 112
+Package Settings:
+                   GameTime               Disabled
+                   Statistics Tracking    Enabled
+                   Extra Info             Available
+                   Layered Sorting        Enabled
+
+Type Totals
+-----------
+Following types are defined using indicated byte totals
+
+processing
+...
++++++++++++++
+  Type:  Count #DataBytes  #Pad(Raw)    #Loaded    #Dumped   #Ignored
+  ----:  ----- ----------  ---------    -------    -------   --------
+  TRWT:      0          0          0          0          0          0
+  RANM:      0          0          0          0          0          0
+  TPIK:      0          0          0          0          0          0
+  CSN :      0          0          0          0          0          0
+  CSNM:      0          0          0          0          0          0
+  CTOC:      0          0          0          0          0          0
+  BSP :      0          0          0          0          0          0
+  JSP :      0          0          0          0          0          0
+  TXD :      0          0          0          0          0          0
+  ANIM:      0          0          0          0          0          0
+  ATBL:      0          0          0          0          0          0
+  MINF:      0          0          0          0          0          0
+  MODL:      0          0          0          0          0          0
+  RWTX:      0          0          0          0          0          0
+  TEX :      0          0          0          0          0          0
+  PNG :      0          0          0          0          0          0
+  BMP :      0          0          0          0          0          0
+  TXT :      0          0          0          0          0          0
+  ENV :      0          0          0          0          0          0
+  GRUP:      0          0          0          0          0          0
+  SDF :      0          0          0          0          0          0
+  PORT:      0          0          0          0          0          0
+  TRIG:      0          0          0          0          0          0
+  DPAT:      0          0          0          0          0          0
+  NPC :      0          0          0          0          0          0
+  VIL :      0          0          0          0          0          0
+  VILP:      0          0          0          0          0          0
+  PKUP:      0          0          0          0          0          0
+  PLYR:      0          0          0          0          0          0
+  CAM :      0          0          0          0          0          0
+  CCRV:      0          0          0          0          0          0
+  DOOR:      0          0          0          0          0          0
+  TIMR:      0          0          0          0          0          0
+  TEXT:    112       9404        704      10108          0          0
+  PICK:      0          0          0          0          0          0
+  PLAT:      0          0          0          0          0          0
+  PEND:      0          0          0          0          0          0
+  MVPT:      0          0          0          0          0          0
+  MRKR:      0          0          0          0          0          0
+  SFX :      0          0          0          0          0          0
+  SND :      0          0          0          0          0          0
+  SNDS:      0          0          0          0          0          0
+  CSSS:      0          0          0          0          0          0
+  MPHT:      0          0          0          0          0          0
+  SPLN:      0          0          0          0          0          0
+  SIMP:      0          0          0          0          0          0
+  TRCK:      0          0          0          0          0          0
+  SLID:      0          0          0          0          0          0
+  SNDI:      0          0          0          0          0          0
+  CNTR:      0          0          0          0          0          0
+  HANG:      0          0          0          0          0          0
+  BUTN:      0          0          0          0          0          0
+  SURF:      0          0          0          0          0          0
+  DSTR:      0          0          0          0          0          0
+  BOUL:      0          0          0          0          0          0
+  MAPR:      0          0          0          0          0          0
+  GUST:      0          0          0          0          0          0
+  VOLU:      0          0          0          0          0          0
+  COND:      0          0          0          0          0          0
+  UI  :      0          0          0          0          0          0
+  UIFT:      0          0          0          0          0          0
+  PRJT:      0          0          0          0          0          0
+  LOBM:      0          0          0          0          0          0
+  FOG :      0          0          0          0          0          0
+  PARS:      0          0          0          0          0          0
+  PARE:      0          0          0          0          0          0
+  EGEN:      0          0          0          0          0          0
+  ALST:      0          0          0          0          0          0
+  LODT:      0          0          0          0          0          0
+  SHDW:      0          0          0          0          0          0
+  DYNA:      0          0          0          0          0          0
+  COLL:      0          0          0          0          0          0
+  PARP:      0          0          0          0          0          0
+  LKIT:      0          0          0          0          0          0
+  PIPT:      0          0          0          0          0          0
+  DSCO:      0          0          0          0          0          0
+  JAW :      0          0          0          0          0          0
+  SHRP:      0          0          0          0          0          0
+  FLY :      0          0          0          0          0          0
+  RAW :      0          0          0          0          0          0
+  ZLIN:      0          0          0          0          0          0
+  ARNA:      0          0          0          0          0          0
+  DUPC:      0          0          0          0          0          0
+  NGMS:      0          0          0          0          0          0
+  DTRK:      0          0          0          0          0          0
+  GRSM:      0          0          0          0          0          0
+  CRDT:      0          0          0          0          0          0
+  ONEL:      0          0          0          0          0          0
+  SGRP:      0          0          0          0          0          0
+  NPCS:      0          0          0          0          0          0
+  SDFX:      0          0          0          0          0          0
+  UIM :      0          0          0          0          0          0
+  DEST:      0          0          0          0          0          0
+  SSET:      0          0          0          0          0          0
+  SCRP:      0          0          0          0          0          0
+  PGRS:      0          0          0          0          0          0
+  TEXS:      0          0          0          0          0          0
+  SPLP:      0          0          0          0          0          0
+  SUBT:      0          0          0          0          0          0
+  WIRE:      0          0          0          0          0          0
+  BINK:      0          0          0          0          0          0
+
+  Sums:    112       9404        704      10108          0          0
+
+
+Supported Package Types:
+------------------------
+	TRWT::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RANM::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TPIK::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CSN ::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSNM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CTOC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	JSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXD ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ANIM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ATBL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MINF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MODL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	RWTX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	TEX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PNG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BMP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXT ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ENV ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	GRUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDF ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PORT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRIG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DPAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPC ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VIL ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VILP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PKUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLYR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CAM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CCRV::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DOOR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TIMR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PICK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PEND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MVPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MRKR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SFX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SND ::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SNDS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSSS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MPHT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SPLN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SIMP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRCK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SLID::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SNDI::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CNTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	HANG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BUTN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SURF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BOUL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MAPR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GUST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VOLU::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UI  ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIFT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PRJT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LOBM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FOG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARE::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	EGEN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ALST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LODT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHDW::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DYNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COLL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LKIT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PIPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSCO::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	JAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FLY ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ZLIN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ARNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DUPC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NGMS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DTRK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GRSM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CRDT::Flags00000000
+	{
+		Default Align: 4
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ONEL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SGRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPCS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDFX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DEST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SSET::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SCRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PGRS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXS::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SPLP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SUBT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	WIRE::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BINK::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+
+Layer Information
+-----------------
+Following layers are defined (ordering is load order)
+
+
+Layer #1 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #2 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #3 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #4 is Type 2    (TEXTURE_STRM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #5 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #6 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #7 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #8 is Type 5    (ANIMATION)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #9 is Type 0    (DEFAULT)
+Referenced Assets:
+	0x8C4268D8  (TEXT)  LEGAL TEXT                        (         604)
+	0x88D20177  (TEXT)  LEGAL TEXT DEMO                   (         604)
+	0x7A338125  (TEXT)  PS2_MEMCARD                       (          24)
+	0xEB4CCE29  (TEXT)  PS2_MEMCARD_OLD                   (          40)
+	0x93A6C17F  (TEXT)  PS2_NAME                          (          80)
+	0x7E32A6C7  (TEXT)  PS2_PAD                           (          24)
+	0x3154B2A3  (TEXT)  PS2_PAD_NAME                      (          36)
+	0x16634877  (TEXT)  PS2_PAD_NAME_PAL                  (          40)
+	0x6E7DB76E  (TEXT)  String_Bonus_Pickup               (          28)
+	0x21CE46BE  (TEXT)  TRC_CONTROLLER_INVALID            (         132)
+	0xD8C2C84D  (TEXT)  TRC_CONTROLLER_MISSING            (          92)
+	0x5EF6D64E  (TEXT)  TXT_DEMO                          (          12)
+	0x8F669F8F  (TEXT)  TXT_WIP                           (          24)
+	0xD78E423F  (TEXT)  UI TXT FORMAT CARD GC             (          24)
+	0x71ACB8C0  (TEXT)  UI TXT LOADING                    (          12)
+	0xEFDB5707  (TEXT)  UI TXT MC1                        (          12)
+	0xBD3D88C7  (TEXT)  UI TXT MC12                       (          24)
+	0xEFDB5708  (TEXT)  UI TXT MC2                        (          12)
+	0xEC499237  (TEXT)  button_aoic_text                  (          36)
+	0x1A9C2612  (TEXT)  button_dodge_text                 (          28)
+	0x2EFBB232  (TEXT)  button_freezeray_text             (          36)
+	0xC324DF74  (TEXT)  button_groundpound_text           (          36)
+	0xB69623A0  (TEXT)  button_helper_aggressive_text     (          28)
+	0xAC8CA017  (TEXT)  button_helper_closefollow_text    (          28)
+	0xB077D927  (TEXT)  button_helper_guard_text          (          28)
+	0xF3CD19DC  (TEXT)  button_helper_switch_text         (          28)
+	0xDE0BD0A6  (TEXT)  button_hud_text                   (          28)
+	0xF7896465  (TEXT)  button_iceglide_text              (          36)
+	0x32C9C95D  (TEXT)  button_jump_text                  (          36)
+	0x1C1C66AF  (TEXT)  button_l                          (          16)
+	0x0C5B8A73  (TEXT)  button_navigation_text            (          28)
+	0x0FDAF6CF  (TEXT)  button_pause_text                 (          28)
+	0x8EDA2D73  (TEXT)  button_pickup_text                (          36)
+	0xFA06E237  (TEXT)  button_picture_01                 (          76)
+	0xFA06E238  (TEXT)  button_picture_02                 (          76)
+	0xFA06E239  (TEXT)  button_picture_03                 (          76)
+	0xFA06E23A  (TEXT)  button_picture_04                 (          76)
+	0xFA06E23B  (TEXT)  button_picture_05                 (          72)
+	0xFA06E23C  (TEXT)  button_picture_06                 (          68)
+	0xFA06E23D  (TEXT)  button_picture_07                 (          72)
+	0xFA06E23E  (TEXT)  button_picture_08                 (         100)
+	0xFA06E23F  (TEXT)  button_picture_09                 (         100)
+	0xFA06E2B9  (TEXT)  button_picture_10                 (          68)
+	0xFA06E2BA  (TEXT)  button_picture_11                 (          68)
+	0xFA06E2BB  (TEXT)  button_picture_12                 (          68)
+	0xFA06E2BC  (TEXT)  button_picture_13                 (          96)
+	0xFA06E2BD  (TEXT)  button_picture_14                 (          72)
+	0xFA06E2BE  (TEXT)  button_picture_15                 (          72)
+	0xFA06E2BF  (TEXT)  button_picture_16                 (          72)
+	0xFA06E2C0  (TEXT)  button_picture_17                 (         116)
+	0xFA06E2C1  (TEXT)  button_picture_18                 (         120)
+	0xFA06E2C2  (TEXT)  button_picture_19                 (         120)
+	0xFA06E33C  (TEXT)  button_picture_20                 (         120)
+	0x1AF6E190  (TEXT)  button_picture_scaling_backup     (          96)
+	0x68CF4BDF  (TEXT)  button_punch_text                 (          36)
+	0x1C1C66B5  (TEXT)  button_r                          (          16)
+	0xB9BE2C25  (TEXT)  button_supermove_text             (          76)
+	0x85000253  (TEXT)  button_throw_text                 (          36)
+	0x6D862361  (TEXT)  button_upgrade_text               (          36)
+	0xD0AD5031  (TEXT)  character_either_text             (          16)
+	0xF71CC2F4  (TEXT)  game_name                         (          16)
+	0xADCA3D9C  (TEXT)  icon_stunned_picture              (         104)
+	0x75B750E0  (TEXT)  k_disk_cover_open                 (          28)
+	0xEA8BA8CA  (TEXT)  k_disk_fatal                      (         128)
+	0xF463EC21  (TEXT)  k_disk_no_disk                    (          48)
+	0x538261BD  (TEXT)  k_disk_not_identified             (          64)
+	0xBDB973C2  (TEXT)  k_disk_retry                      (          40)
+	0x94049621  (TEXT)  k_disk_wrong_disk                 (          52)
+	0xE0FD9A69  (TEXT)  keyword                           (          32)
+	0xB3EC16D5  (TEXT)  keyword_green                     (          32)
+	0x6E0D923C  (TEXT)  name_ai_text                      (          16)
+	0xD56E0B9F  (TEXT)  name_either_text                  (          12)
+	0x73DA3CEB  (TEXT)  name_frozone_color                (          36)
+	0x63E0BE26  (TEXT)  name_frozone_nocolor_text         (          12)
+	0x226B5ACD  (TEXT)  name_frozone_text                 (          56)
+	0xE333F3BD  (TEXT)  name_hint_text                    (          52)
+	0xEE269EB8  (TEXT)  name_mri_color                    (          36)
+	0xCF63B1F5  (TEXT)  name_mri_nocolor_text             (          20)
+	0x69B43E3C  (TEXT)  name_mri_text                     (          64)
+	0xDE058AF6  (TEXT)  nuke_icon_picture                 (         104)
+	0xCEC43C21  (TEXT)  nuke_icon_text                    (          28)
+	0x7EE12417  (TEXT)  save_size                         (         172)
+	0xDD433EE9  (TEXT)  text_mem_card_corrupt_file        (         264)
+	0x0B29F661  (TEXT)  text_mem_card_damaged_card        (         180)
+	0xBCE2630E  (TEXT)  text_mem_card_delete_failed       (         200)
+	0xA455046C  (TEXT)  text_mem_card_deleting_file       (          76)
+	0x9C5FD87E  (TEXT)  text_mem_card_format_failed       (         196)
+	0x94FB94ED  (TEXT)  text_mem_card_format_failed_yan   (         176)
+	0x1ACB9844  (TEXT)  text_mem_card_formatting          (          68)
+	0x3A7E1867  (TEXT)  text_mem_card_no_card             (         152)
+	0xF721284E  (TEXT)  text_mem_card_no_format           (         324)
+	0x095FFA03  (TEXT)  text_mem_card_no_space            (         388)
+	0x32BA1673  (TEXT)  text_mem_card_no_space_no_save    (         340)
+	0x0541F56B  (TEXT)  text_mem_card_no_space_overwrit   (         392)
+	0x2A05ED9B  (TEXT)  text_mem_card_wrong_device        (         180)
+	0x15BAB430  (TEXT)  text_no_controller                (          92)
+	0x176D0414  (TEXT)  text_no_controller_pal            (          92)
+	0x987B5986  (TEXT)  text_retry                        (          40)
+	0x2A2CC30E  (TEXT)  tutorial_button_picture_01        (          96)
+	0x2A2CC30F  (TEXT)  tutorial_button_picture_02        (          96)
+	0x2A2CC310  (TEXT)  tutorial_button_picture_03        (          96)
+	0x2A2CC311  (TEXT)  tutorial_button_picture_04        (          96)
+	0x2A2CC390  (TEXT)  tutorial_button_picture_10        (          92)
+	0x2A2CC391  (TEXT)  tutorial_button_picture_11        (          92)
+	0x16F486B2  (TEXT)  upgrade_button_aoic_text          (          28)
+	0x17D38E73  (TEXT)  upgrade_button_freezeray_text     (          28)
+	0x7160A0BD  (TEXT)  upgrade_button_groundpound_text   (          28)
+	0xD42F3150  (TEXT)  upgrade_button_iceglide_text      (          28)
+	0x5D74BDD8  (TEXT)  upgrade_button_jump_text          (          28)
+	0xCCD8F6C6  (TEXT)  upgrade_button_pickup_text        (          28)
+	0x3E4A66D0  (TEXT)  upgrade_button_punch_text         (          28)
+	0x5A7B1D44  (TEXT)  upgrade_button_throw_text         (          28)
+	------------------------------------
+	Size (base/forLoad)...:        10108 / 10112
+	Size Expected (TOC)...:        10240
+	Amt Asset Data........:         9404
+	Amt Pad (total).......:          704
+	Amt Pad (used)........:          704
+	Amt Read Filler.......:            4
+	====================================
+
+Layer #10 is Type 9    (CUTSCENE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #11 is Type 7    (SRAM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #12 is Type 8    (SNDTOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #13 is Type 10   (CUTSCENETOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Asset Details
+-------------
+AID: 0x0541F56B  (text_mem_card_no_space_overwrit)
+{
+	    Type:        TEXT
+	    Size:         392
+	  Offset:       17376
+	    Plus:           8
+	   Check:  0x6D3DFBD8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x095FFA03  (text_mem_card_no_space)
+{
+	    Type:        TEXT
+	    Size:         388
+	  Offset:       16624
+	    Plus:          12
+	   Check:  0x5CC6E3FA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0B29F661  (text_mem_card_damaged_card)
+{
+	    Type:        TEXT
+	    Size:         180
+	  Offset:       15184
+	    Plus:          12
+	   Check:  0xA7C7DCEB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0C5B8A73  (button_navigation_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       11312
+	    Plus:           4
+	   Check:  0x5D3DF594
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0FDAF6CF  (button_pause_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       11344
+	    Plus:           4
+	   Check:  0xE737D986
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x15BAB430  (text_no_controller)
+{
+	    Type:        TEXT
+	    Size:          92
+	  Offset:       17968
+	    Plus:           4
+	   Check:  0x1C21E811
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x16634877  (PS2_PAD_NAME_PAL)
+{
+	    Type:        TEXT
+	    Size:          40
+	  Offset:       10384
+	    Plus:           8
+	   Check:  0xC971562B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x16F486B2  (upgrade_button_aoic_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       18784
+	    Plus:           4
+	   Check:  0xC7C35A05
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x176D0414  (text_no_controller_pal)
+{
+	    Type:        TEXT
+	    Size:          92
+	  Offset:       18064
+	    Plus:           4
+	   Check:  0x1C21E811
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x17D38E73  (upgrade_button_freezeray_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       18816
+	    Plus:           4
+	   Check:  0x3C207111
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1A9C2612  (button_dodge_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       10912
+	    Plus:           4
+	   Check:  0x14309219
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1ACB9844  (text_mem_card_formatting)
+{
+	    Type:        TEXT
+	    Size:          68
+	  Offset:       16048
+	    Plus:          12
+	   Check:  0xFBDBC76E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1AF6E190  (button_picture_scaling_backup)
+{
+	    Type:        TEXT
+	    Size:          96
+	  Offset:       13296
+	    Plus:           0
+	   Check:  0x0A03941E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1C1C66AF  (button_l)
+{
+	    Type:        TEXT
+	    Size:          16
+	  Offset:       11296
+	    Plus:           0
+	   Check:  0x225961F9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1C1C66B5  (button_r)
+{
+	    Type:        TEXT
+	    Size:          16
+	  Offset:       13440
+	    Plus:           0
+	   Check:  0x72B603BD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x21CE46BE  (TRC_CONTROLLER_INVALID)
+{
+	    Type:        TEXT
+	    Size:         132
+	  Offset:       10464
+	    Plus:          12
+	   Check:  0x1136611D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x226B5ACD  (name_frozone_text)
+{
+	    Type:        TEXT
+	    Size:          56
+	  Offset:       14320
+	    Plus:           8
+	   Check:  0xDBB55E2B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2A05ED9B  (text_mem_card_wrong_device)
+{
+	    Type:        TEXT
+	    Size:         180
+	  Offset:       17776
+	    Plus:          12
+	   Check:  0x33504A88
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2A2CC30E  (tutorial_button_picture_01)
+{
+	    Type:        TEXT
+	    Size:          96
+	  Offset:       18208
+	    Plus:           0
+	   Check:  0xBBC6962E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2A2CC30F  (tutorial_button_picture_02)
+{
+	    Type:        TEXT
+	    Size:          96
+	  Offset:       18304
+	    Plus:           0
+	   Check:  0x007CF366
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2A2CC310  (tutorial_button_picture_03)
+{
+	    Type:        TEXT
+	    Size:          96
+	  Offset:       18400
+	    Plus:           0
+	   Check:  0x71D0D705
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2A2CC311  (tutorial_button_picture_04)
+{
+	    Type:        TEXT
+	    Size:          96
+	  Offset:       18496
+	    Plus:           0
+	   Check:  0xE4F9FF50
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2A2CC390  (tutorial_button_picture_10)
+{
+	    Type:        TEXT
+	    Size:          92
+	  Offset:       18592
+	    Plus:           4
+	   Check:  0xB08263CB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2A2CC391  (tutorial_button_picture_11)
+{
+	    Type:        TEXT
+	    Size:          92
+	  Offset:       18688
+	    Plus:           4
+	   Check:  0x96097725
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2EFBB232  (button_freezeray_text)
+{
+	    Type:        TEXT
+	    Size:          36
+	  Offset:       10944
+	    Plus:          12
+	   Check:  0xD4CA8396
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3154B2A3  (PS2_PAD_NAME)
+{
+	    Type:        TEXT
+	    Size:          36
+	  Offset:       10336
+	    Plus:          12
+	   Check:  0x258819A3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x32BA1673  (text_mem_card_no_space_no_save)
+{
+	    Type:        TEXT
+	    Size:         340
+	  Offset:       17024
+	    Plus:          12
+	   Check:  0x7C059EA8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x32C9C95D  (button_jump_text)
+{
+	    Type:        TEXT
+	    Size:          36
+	  Offset:       11248
+	    Plus:          12
+	   Check:  0x74525524
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3A7E1867  (text_mem_card_no_card)
+{
+	    Type:        TEXT
+	    Size:         152
+	  Offset:       16128
+	    Plus:           8
+	   Check:  0x756509F0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3E4A66D0  (upgrade_button_punch_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       18976
+	    Plus:           4
+	   Check:  0x8ECE3D88
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x538261BD  (k_disk_not_identified)
+{
+	    Type:        TEXT
+	    Size:          64
+	  Offset:       13984
+	    Plus:           0
+	   Check:  0x827964EA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5A7B1D44  (upgrade_button_throw_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       19008
+	    Plus:           0
+	   Check:  0x3C207111
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5D74BDD8  (upgrade_button_jump_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       18912
+	    Plus:           4
+	   Check:  0x55D9951F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5EF6D64E  (TXT_DEMO)
+{
+	    Type:        TEXT
+	    Size:          12
+	  Offset:       10704
+	    Plus:           4
+	   Check:  0x38B55210
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x63E0BE26  (name_frozone_nocolor_text)
+{
+	    Type:        TEXT
+	    Size:          12
+	  Offset:       14304
+	    Plus:           4
+	   Check:  0x833B44EE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x68CF4BDF  (button_punch_text)
+{
+	    Type:        TEXT
+	    Size:          36
+	  Offset:       13392
+	    Plus:          12
+	   Check:  0x1425E74A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x69B43E3C  (name_mri_text)
+{
+	    Type:        TEXT
+	    Size:          64
+	  Offset:       14528
+	    Plus:           0
+	   Check:  0x463A3CC8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6D862361  (button_upgrade_text)
+{
+	    Type:        TEXT
+	    Size:          36
+	  Offset:       13584
+	    Plus:          12
+	   Check:  0xCA5601CD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6E0D923C  (name_ai_text)
+{
+	    Type:        TEXT
+	    Size:          16
+	  Offset:       14224
+	    Plus:           0
+	   Check:  0xD4F96EA5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6E7DB76E  (String_Bonus_Pickup)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       10432
+	    Plus:           4
+	   Check:  0x35E6BA36
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7160A0BD  (upgrade_button_groundpound_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       18848
+	    Plus:           4
+	   Check:  0x8ECE3D88
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x71ACB8C0  (UI TXT LOADING)
+{
+	    Type:        TEXT
+	    Size:          12
+	  Offset:       10784
+	    Plus:           4
+	   Check:  0x900C821C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x73DA3CEB  (name_frozone_color)
+{
+	    Type:        TEXT
+	    Size:          36
+	  Offset:       14256
+	    Plus:          12
+	   Check:  0x80FF44F7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x75B750E0  (k_disk_cover_open)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       13776
+	    Plus:           4
+	   Check:  0xA0F08416
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7A338125  (PS2_MEMCARD)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:       10144
+	    Plus:           8
+	   Check:  0xD89F3AF3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7E32A6C7  (PS2_PAD)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:       10304
+	    Plus:           8
+	   Check:  0xF139D6F6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7EE12417  (save_size)
+{
+	    Type:        TEXT
+	    Size:         172
+	  Offset:       14736
+	    Plus:           4
+	   Check:  0x590DF92F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x85000253  (button_throw_text)
+{
+	    Type:        TEXT
+	    Size:          36
+	  Offset:       13536
+	    Plus:          12
+	   Check:  0xD4CA8396
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x88D20177  (LEGAL TEXT DEMO)
+{
+	    Type:        TEXT
+	    Size:         604
+	  Offset:        9536
+	    Plus:           4
+	   Check:  0x59A4CA7E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8C4268D8  (LEGAL TEXT)
+{
+	    Type:        TEXT
+	    Size:         604
+	  Offset:        8928
+	    Plus:           4
+	   Check:  0x59A4CA7E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8EDA2D73  (button_pickup_text)
+{
+	    Type:        TEXT
+	    Size:          36
+	  Offset:       11376
+	    Plus:          12
+	   Check:  0xD4CA8396
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8F669F8F  (TXT_WIP)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:       10720
+	    Plus:           8
+	   Check:  0x68BE5D58
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x93A6C17F  (PS2_NAME)
+{
+	    Type:        TEXT
+	    Size:          80
+	  Offset:       10224
+	    Plus:           0
+	   Check:  0xD3CDB528
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x94049621  (k_disk_wrong_disk)
+{
+	    Type:        TEXT
+	    Size:          52
+	  Offset:       14096
+	    Plus:          12
+	   Check:  0xA8D6EB0C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x94FB94ED  (text_mem_card_format_failed_yan)
+{
+	    Type:        TEXT
+	    Size:         176
+	  Offset:       15872
+	    Plus:           0
+	   Check:  0x4D98517C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x987B5986  (text_retry)
+{
+	    Type:        TEXT
+	    Size:          40
+	  Offset:       18160
+	    Plus:           8
+	   Check:  0xC64F4A32
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9C5FD87E  (text_mem_card_format_failed)
+{
+	    Type:        TEXT
+	    Size:         196
+	  Offset:       15664
+	    Plus:          12
+	   Check:  0x2069DB61
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA455046C  (text_mem_card_deleting_file)
+{
+	    Type:        TEXT
+	    Size:          76
+	  Offset:       15584
+	    Plus:           4
+	   Check:  0xE6C04897
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xAC8CA017  (button_helper_closefollow_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       11072
+	    Plus:           4
+	   Check:  0x4615F8EC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xADCA3D9C  (icon_stunned_picture)
+{
+	    Type:        TEXT
+	    Size:         104
+	  Offset:       13664
+	    Plus:           8
+	   Check:  0x458A2FC8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB077D927  (button_helper_guard_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       11104
+	    Plus:           4
+	   Check:  0x0F189F61
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB3EC16D5  (keyword_green)
+{
+	    Type:        TEXT
+	    Size:          32
+	  Offset:       14192
+	    Plus:           0
+	   Check:  0x474CCEFA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB69623A0  (button_helper_aggressive_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       11040
+	    Plus:           4
+	   Check:  0x2A84E862
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB9BE2C25  (button_supermove_text)
+{
+	    Type:        TEXT
+	    Size:          76
+	  Offset:       13456
+	    Plus:           4
+	   Check:  0x254CAC10
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBCE2630E  (text_mem_card_delete_failed)
+{
+	    Type:        TEXT
+	    Size:         200
+	  Offset:       15376
+	    Plus:           8
+	   Check:  0x034E7D39
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBD3D88C7  (UI TXT MC12)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:       10816
+	    Plus:           8
+	   Check:  0x2CEA5332
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBDB973C2  (k_disk_retry)
+{
+	    Type:        TEXT
+	    Size:          40
+	  Offset:       14048
+	    Plus:           8
+	   Check:  0x3118A751
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC324DF74  (button_groundpound_text)
+{
+	    Type:        TEXT
+	    Size:          36
+	  Offset:       10992
+	    Plus:          12
+	   Check:  0x1425E74A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCCD8F6C6  (upgrade_button_pickup_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       18944
+	    Plus:           4
+	   Check:  0x3C207111
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCEC43C21  (nuke_icon_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       14704
+	    Plus:           4
+	   Check:  0x36E3202A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCF63B1F5  (name_mri_nocolor_text)
+{
+	    Type:        TEXT
+	    Size:          20
+	  Offset:       14496
+	    Plus:          12
+	   Check:  0x0230BBD1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD0AD5031  (character_either_text)
+{
+	    Type:        TEXT
+	    Size:          16
+	  Offset:       13632
+	    Plus:           0
+	   Check:  0x849BB4C1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD42F3150  (upgrade_button_iceglide_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       18880
+	    Plus:           4
+	   Check:  0x3C207111
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD56E0B9F  (name_either_text)
+{
+	    Type:        TEXT
+	    Size:          12
+	  Offset:       14240
+	    Plus:           4
+	   Check:  0xCC3D876C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD78E423F  (UI TXT FORMAT CARD GC)
+{
+	    Type:        TEXT
+	    Size:          24
+	  Offset:       10752
+	    Plus:           8
+	   Check:  0xCB311027
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD8C2C84D  (TRC_CONTROLLER_MISSING)
+{
+	    Type:        TEXT
+	    Size:          92
+	  Offset:       10608
+	    Plus:           4
+	   Check:  0x1C21E811
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDD433EE9  (text_mem_card_corrupt_file)
+{
+	    Type:        TEXT
+	    Size:         264
+	  Offset:       14912
+	    Plus:           8
+	   Check:  0x5D0AE5D4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDE058AF6  (nuke_icon_picture)
+{
+	    Type:        TEXT
+	    Size:         104
+	  Offset:       14592
+	    Plus:           8
+	   Check:  0x5DF222AF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDE0BD0A6  (button_hud_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       11168
+	    Plus:           4
+	   Check:  0x4EF19867
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE0FD9A69  (keyword)
+{
+	    Type:        TEXT
+	    Size:          32
+	  Offset:       14160
+	    Plus:           0
+	   Check:  0xA2CB3EC7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE333F3BD  (name_hint_text)
+{
+	    Type:        TEXT
+	    Size:          52
+	  Offset:       14384
+	    Plus:          12
+	   Check:  0x2127614A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEA8BA8CA  (k_disk_fatal)
+{
+	    Type:        TEXT
+	    Size:         128
+	  Offset:       13808
+	    Plus:           0
+	   Check:  0x0D4228A9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEB4CCE29  (PS2_MEMCARD_OLD)
+{
+	    Type:        TEXT
+	    Size:          40
+	  Offset:       10176
+	    Plus:           8
+	   Check:  0x9E521689
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEC499237  (button_aoic_text)
+{
+	    Type:        TEXT
+	    Size:          36
+	  Offset:       10864
+	    Plus:          12
+	   Check:  0xC8487DFD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEE269EB8  (name_mri_color)
+{
+	    Type:        TEXT
+	    Size:          36
+	  Offset:       14448
+	    Plus:          12
+	   Check:  0x4351D8B2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEFDB5707  (UI TXT MC1)
+{
+	    Type:        TEXT
+	    Size:          12
+	  Offset:       10800
+	    Plus:           4
+	   Check:  0x8172FC35
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEFDB5708  (UI TXT MC2)
+{
+	    Type:        TEXT
+	    Size:          12
+	  Offset:       10848
+	    Plus:           4
+	   Check:  0x831B09BC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF3CD19DC  (button_helper_switch_text)
+{
+	    Type:        TEXT
+	    Size:          28
+	  Offset:       11136
+	    Plus:           4
+	   Check:  0xFC1FD4FE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF463EC21  (k_disk_no_disk)
+{
+	    Type:        TEXT
+	    Size:          48
+	  Offset:       13936
+	    Plus:           0
+	   Check:  0x77C2FA3F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF71CC2F4  (game_name)
+{
+	    Type:        TEXT
+	    Size:          16
+	  Offset:       13648
+	    Plus:           0
+	   Check:  0x7D2D6104
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF721284E  (text_mem_card_no_format)
+{
+	    Type:        TEXT
+	    Size:         324
+	  Offset:       16288
+	    Plus:          12
+	   Check:  0x90418067
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF7896465  (button_iceglide_text)
+{
+	    Type:        TEXT
+	    Size:          36
+	  Offset:       11200
+	    Plus:          12
+	   Check:  0xD4CA8396
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E237  (button_picture_01)
+{
+	    Type:        TEXT
+	    Size:          76
+	  Offset:       11424
+	    Plus:           4
+	   Check:  0xAD61695C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E238  (button_picture_02)
+{
+	    Type:        TEXT
+	    Size:          76
+	  Offset:       11504
+	    Plus:           4
+	   Check:  0x76392BC8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E239  (button_picture_03)
+{
+	    Type:        TEXT
+	    Size:          76
+	  Offset:       11584
+	    Plus:           4
+	   Check:  0x6D25304E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E23A  (button_picture_04)
+{
+	    Type:        TEXT
+	    Size:          76
+	  Offset:       11664
+	    Plus:           4
+	   Check:  0x2412F1C2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E23B  (button_picture_05)
+{
+	    Type:        TEXT
+	    Size:          72
+	  Offset:       11744
+	    Plus:           8
+	   Check:  0x3B98FAF2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E23C  (button_picture_06)
+{
+	    Type:        TEXT
+	    Size:          68
+	  Offset:       11824
+	    Plus:          12
+	   Check:  0x2D4150C7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E23D  (button_picture_07)
+{
+	    Type:        TEXT
+	    Size:          72
+	  Offset:       11904
+	    Plus:           8
+	   Check:  0xE0CBE42A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E23E  (button_picture_08)
+{
+	    Type:        TEXT
+	    Size:         100
+	  Offset:       11984
+	    Plus:          12
+	   Check:  0x4851AFBA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E23F  (button_picture_09)
+{
+	    Type:        TEXT
+	    Size:         100
+	  Offset:       12096
+	    Plus:          12
+	   Check:  0x64E9B725
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E2B9  (button_picture_10)
+{
+	    Type:        TEXT
+	    Size:          68
+	  Offset:       12208
+	    Plus:          12
+	   Check:  0xF284733B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E2BA  (button_picture_11)
+{
+	    Type:        TEXT
+	    Size:          68
+	  Offset:       12288
+	    Plus:          12
+	   Check:  0x2ED2D12A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E2BB  (button_picture_12)
+{
+	    Type:        TEXT
+	    Size:          68
+	  Offset:       12368
+	    Plus:          12
+	   Check:  0x3664795F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E2BC  (button_picture_13)
+{
+	    Type:        TEXT
+	    Size:          96
+	  Offset:       12448
+	    Plus:           0
+	   Check:  0x31ABA9C0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E2BD  (button_picture_14)
+{
+	    Type:        TEXT
+	    Size:          72
+	  Offset:       12544
+	    Plus:           8
+	   Check:  0x3B98FAF2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E2BE  (button_picture_15)
+{
+	    Type:        TEXT
+	    Size:          72
+	  Offset:       12624
+	    Plus:           8
+	   Check:  0x3B98FAF2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E2BF  (button_picture_16)
+{
+	    Type:        TEXT
+	    Size:          72
+	  Offset:       12704
+	    Plus:           8
+	   Check:  0x3B98FAF2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E2C0  (button_picture_17)
+{
+	    Type:        TEXT
+	    Size:         116
+	  Offset:       12784
+	    Plus:          12
+	   Check:  0x128309A9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E2C1  (button_picture_18)
+{
+	    Type:        TEXT
+	    Size:         120
+	  Offset:       12912
+	    Plus:           8
+	   Check:  0xB50B67A7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E2C2  (button_picture_19)
+{
+	    Type:        TEXT
+	    Size:         120
+	  Offset:       13040
+	    Plus:           8
+	   Check:  0x9DCFD54B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA06E33C  (button_picture_20)
+{
+	    Type:        TEXT
+	    Size:         120
+	  Offset:       13168
+	    Plus:           8
+	   Check:  0x9E040605
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+
+Layer Alignment
+---------------
+Index   Type   SectorSize   Aligned?  HIPPosition
+-----   ----   ----------   --------  -----------
+0          1           32        N/A          N/A
+1          1           32        N/A          N/A
+2          1           32        N/A          N/A
+3          2           32        N/A          N/A
+4          4           32        N/A          N/A
+5          4           32        N/A          N/A
+6          4           32        N/A          N/A
+7          5           32        N/A          N/A
+8          0           32        Yes         8928
+9          9           32        N/A          N/A
+10         7           32        N/A          N/A
+11         8           32        N/A          N/A
+12        10           32        N/A          N/A
+
+Asset Alignment
+---------------
+AssetID    Name                                Requested   Aligned?
+-------    ----                                ---------   --------
+0x0541F56B text_mem_card_no_space_overwrit            16        Yes
+0x095FFA03 text_mem_card_no_space                     16        Yes
+0x0B29F661 text_mem_card_damaged_card                 16        Yes
+0x0C5B8A73 button_navigation_text                     16        Yes
+0x0FDAF6CF button_pause_text                          16        Yes
+0x15BAB430 text_no_controller                         16        Yes
+0x16634877 PS2_PAD_NAME_PAL                           16        Yes
+0x16F486B2 upgrade_button_aoic_text                   16        Yes
+0x176D0414 text_no_controller_pal                     16        Yes
+0x17D38E73 upgrade_button_freezeray_text              16        Yes
+0x1A9C2612 button_dodge_text                          16        Yes
+0x1ACB9844 text_mem_card_formatting                   16        Yes
+0x1AF6E190 button_picture_scaling_backup              16        Yes
+0x1C1C66AF button_l                                   16        Yes
+0x1C1C66B5 button_r                                   16        Yes
+0x21CE46BE TRC_CONTROLLER_INVALID                     16        Yes
+0x226B5ACD name_frozone_text                          16        Yes
+0x2A05ED9B text_mem_card_wrong_device                 16        Yes
+0x2A2CC30E tutorial_button_picture_01                 16        Yes
+0x2A2CC30F tutorial_button_picture_02                 16        Yes
+0x2A2CC310 tutorial_button_picture_03                 16        Yes
+0x2A2CC311 tutorial_button_picture_04                 16        Yes
+0x2A2CC390 tutorial_button_picture_10                 16        Yes
+0x2A2CC391 tutorial_button_picture_11                 16        Yes
+0x2EFBB232 button_freezeray_text                      16        Yes
+0x3154B2A3 PS2_PAD_NAME                               16        Yes
+0x32BA1673 text_mem_card_no_space_no_save             16        Yes
+0x32C9C95D button_jump_text                           16        Yes
+0x3A7E1867 text_mem_card_no_card                      16        Yes
+0x3E4A66D0 upgrade_button_punch_text                  16        Yes
+0x538261BD k_disk_not_identified                      16        Yes
+0x5A7B1D44 upgrade_button_throw_text                  16        Yes
+0x5D74BDD8 upgrade_button_jump_text                   16        Yes
+0x5EF6D64E TXT_DEMO                                   16        Yes
+0x63E0BE26 name_frozone_nocolor_text                  16        Yes
+0x68CF4BDF button_punch_text                          16        Yes
+0x69B43E3C name_mri_text                              16        Yes
+0x6D862361 button_upgrade_text                        16        Yes
+0x6E0D923C name_ai_text                               16        Yes
+0x6E7DB76E String_Bonus_Pickup                        16        Yes
+0x7160A0BD upgrade_button_groundpound_text            16        Yes
+0x71ACB8C0 UI TXT LOADING                             16        Yes
+0x73DA3CEB name_frozone_color                         16        Yes
+0x75B750E0 k_disk_cover_open                          16        Yes
+0x7A338125 PS2_MEMCARD                                16        Yes
+0x7E32A6C7 PS2_PAD                                    16        Yes
+0x7EE12417 save_size                                  16        Yes
+0x85000253 button_throw_text                          16        Yes
+0x88D20177 LEGAL TEXT DEMO                            16        Yes
+0x8C4268D8 LEGAL TEXT                                 16        Yes
+0x8EDA2D73 button_pickup_text                         16        Yes
+0x8F669F8F TXT_WIP                                    16        Yes
+0x93A6C17F PS2_NAME                                   16        Yes
+0x94049621 k_disk_wrong_disk                          16        Yes
+0x94FB94ED text_mem_card_format_failed_yan            16        Yes
+0x987B5986 text_retry                                 16        Yes
+0x9C5FD87E text_mem_card_format_failed                16        Yes
+0xA455046C text_mem_card_deleting_file                16        Yes
+0xAC8CA017 button_helper_closefollow_text             16        Yes
+0xADCA3D9C icon_stunned_picture                       16        Yes
+0xB077D927 button_helper_guard_text                   16        Yes
+0xB3EC16D5 keyword_green                              16        Yes
+0xB69623A0 button_helper_aggressive_text              16        Yes
+0xB9BE2C25 button_supermove_text                      16        Yes
+0xBCE2630E text_mem_card_delete_failed                16        Yes
+0xBD3D88C7 UI TXT MC12                                16        Yes
+0xBDB973C2 k_disk_retry                               16        Yes
+0xC324DF74 button_groundpound_text                    16        Yes
+0xCCD8F6C6 upgrade_button_pickup_text                 16        Yes
+0xCEC43C21 nuke_icon_text                             16        Yes
+0xCF63B1F5 name_mri_nocolor_text                      16        Yes
+0xD0AD5031 character_either_text                      16        Yes
+0xD42F3150 upgrade_button_iceglide_text               16        Yes
+0xD56E0B9F name_either_text                           16        Yes
+0xD78E423F UI TXT FORMAT CARD GC                      16        Yes
+0xD8C2C84D TRC_CONTROLLER_MISSING                     16        Yes
+0xDD433EE9 text_mem_card_corrupt_file                 16        Yes
+0xDE058AF6 nuke_icon_picture                          16        Yes
+0xDE0BD0A6 button_hud_text                            16        Yes
+0xE0FD9A69 keyword                                    16        Yes
+0xE333F3BD name_hint_text                             16        Yes
+0xEA8BA8CA k_disk_fatal                               16        Yes
+0xEB4CCE29 PS2_MEMCARD_OLD                            16        Yes
+0xEC499237 button_aoic_text                           16        Yes
+0xEE269EB8 name_mri_color                             16        Yes
+0xEFDB5707 UI TXT MC1                                 16        Yes
+0xEFDB5708 UI TXT MC2                                 16        Yes
+0xF3CD19DC button_helper_switch_text                  16        Yes
+0xF463EC21 k_disk_no_disk                             16        Yes
+0xF71CC2F4 game_name                                  16        Yes
+0xF721284E text_mem_card_no_format                    16        Yes
+0xF7896465 button_iceglide_text                       16        Yes
+0xFA06E237 button_picture_01                          16        Yes
+0xFA06E238 button_picture_02                          16        Yes
+0xFA06E239 button_picture_03                          16        Yes
+0xFA06E23A button_picture_04                          16        Yes
+0xFA06E23B button_picture_05                          16        Yes
+0xFA06E23C button_picture_06                          16        Yes
+0xFA06E23D button_picture_07                          16        Yes
+0xFA06E23E button_picture_08                          16        Yes
+0xFA06E23F button_picture_09                          16        Yes
+0xFA06E2B9 button_picture_10                          16        Yes
+0xFA06E2BA button_picture_11                          16        Yes
+0xFA06E2BB button_picture_12                          16        Yes
+0xFA06E2BC button_picture_13                          16        Yes
+0xFA06E2BD button_picture_14                          16        Yes
+0xFA06E2BE button_picture_15                          16        Yes
+0xFA06E2BF button_picture_16                          16        Yes
+0xFA06E2C0 button_picture_17                          16        Yes
+0xFA06E2C1 button_picture_18                          16        Yes
+0xFA06E2C2 button_picture_19                          16        Yes
+0xFA06E33C button_picture_20                          16        Yes
+
+Checksum Validation
+-------------------
+AssetID     Name                             Packed      UnPacked    Status  
+-------     ----                             ------      --------    ------  
+0x0541F56B  text_mem_card_no_space_overwrit  0x6D3DFBD8  0x6D3DFBD8  ok      
+0x095FFA03  text_mem_card_no_space           0x5CC6E3FA  0x5CC6E3FA  ok      
+0x0B29F661  text_mem_card_damaged_card       0xA7C7DCEB  0xA7C7DCEB  ok      
+0x0C5B8A73  button_navigation_text           0x5D3DF594  0x5D3DF594  ok      
+0x0FDAF6CF  button_pause_text                0xE737D986  0xE737D986  ok      
+0x15BAB430  text_no_controller               0x1C21E811  0x1C21E811  ok      
+0x16634877  PS2_PAD_NAME_PAL                 0xC971562B  0xC971562B  ok      
+0x16F486B2  upgrade_button_aoic_text         0xC7C35A05  0xC7C35A05  ok      
+0x176D0414  text_no_controller_pal           0x1C21E811  0x1C21E811  ok      
+0x17D38E73  upgrade_button_freezeray_text    0x3C207111  0x3C207111  ok      
+0x1A9C2612  button_dodge_text                0x14309219  0x14309219  ok      
+0x1ACB9844  text_mem_card_formatting         0xFBDBC76E  0xFBDBC76E  ok      
+0x1AF6E190  button_picture_scaling_backup    0x0A03941E  0x0A03941E  ok      
+0x1C1C66AF  button_l                         0x225961F9  0x225961F9  ok      
+0x1C1C66B5  button_r                         0x72B603BD  0x72B603BD  ok      
+0x21CE46BE  TRC_CONTROLLER_INVALID           0x1136611D  0x1136611D  ok      
+0x226B5ACD  name_frozone_text                0xDBB55E2B  0xDBB55E2B  ok      
+0x2A05ED9B  text_mem_card_wrong_device       0x33504A88  0x33504A88  ok      
+0x2A2CC30E  tutorial_button_picture_01       0xBBC6962E  0xBBC6962E  ok      
+0x2A2CC30F  tutorial_button_picture_02       0x007CF366  0x007CF366  ok      
+0x2A2CC310  tutorial_button_picture_03       0x71D0D705  0x71D0D705  ok      
+0x2A2CC311  tutorial_button_picture_04       0xE4F9FF50  0xE4F9FF50  ok      
+0x2A2CC390  tutorial_button_picture_10       0xB08263CB  0xB08263CB  ok      
+0x2A2CC391  tutorial_button_picture_11       0x96097725  0x96097725  ok      
+0x2EFBB232  button_freezeray_text            0xD4CA8396  0xD4CA8396  ok      
+0x3154B2A3  PS2_PAD_NAME                     0x258819A3  0x258819A3  ok      
+0x32BA1673  text_mem_card_no_space_no_save   0x7C059EA8  0x7C059EA8  ok      
+0x32C9C95D  button_jump_text                 0x74525524  0x74525524  ok      
+0x3A7E1867  text_mem_card_no_card            0x756509F0  0x756509F0  ok      
+0x3E4A66D0  upgrade_button_punch_text        0x8ECE3D88  0x8ECE3D88  ok      
+0x538261BD  k_disk_not_identified            0x827964EA  0x827964EA  ok      
+0x5A7B1D44  upgrade_button_throw_text        0x3C207111  0x3C207111  ok      
+0x5D74BDD8  upgrade_button_jump_text         0x55D9951F  0x55D9951F  ok      
+0x5EF6D64E  TXT_DEMO                         0x38B55210  0x38B55210  ok      
+0x63E0BE26  name_frozone_nocolor_text        0x833B44EE  0x833B44EE  ok      
+0x68CF4BDF  button_punch_text                0x1425E74A  0x1425E74A  ok      
+0x69B43E3C  name_mri_text                    0x463A3CC8  0x463A3CC8  ok      
+0x6D862361  button_upgrade_text              0xCA5601CD  0xCA5601CD  ok      
+0x6E0D923C  name_ai_text                     0xD4F96EA5  0xD4F96EA5  ok      
+0x6E7DB76E  String_Bonus_Pickup              0x35E6BA36  0x35E6BA36  ok      
+0x7160A0BD  upgrade_button_groundpound_text  0x8ECE3D88  0x8ECE3D88  ok      
+0x71ACB8C0  UI TXT LOADING                   0x900C821C  0x900C821C  ok      
+0x73DA3CEB  name_frozone_color               0x80FF44F7  0x80FF44F7  ok      
+0x75B750E0  k_disk_cover_open                0xA0F08416  0xA0F08416  ok      
+0x7A338125  PS2_MEMCARD                      0xD89F3AF3  0xD89F3AF3  ok      
+0x7E32A6C7  PS2_PAD                          0xF139D6F6  0xF139D6F6  ok      
+0x7EE12417  save_size                        0x590DF92F  0x590DF92F  ok      
+0x85000253  button_throw_text                0xD4CA8396  0xD4CA8396  ok      
+0x88D20177  LEGAL TEXT DEMO                  0x59A4CA7E  0x59A4CA7E  ok      
+0x8C4268D8  LEGAL TEXT                       0x59A4CA7E  0x59A4CA7E  ok      
+0x8EDA2D73  button_pickup_text               0xD4CA8396  0xD4CA8396  ok      
+0x8F669F8F  TXT_WIP                          0x68BE5D58  0x68BE5D58  ok      
+0x93A6C17F  PS2_NAME                         0xD3CDB528  0xD3CDB528  ok      
+0x94049621  k_disk_wrong_disk                0xA8D6EB0C  0xA8D6EB0C  ok      
+0x94FB94ED  text_mem_card_format_failed_yan  0x4D98517C  0x4D98517C  ok      
+0x987B5986  text_retry                       0xC64F4A32  0xC64F4A32  ok      
+0x9C5FD87E  text_mem_card_format_failed      0x2069DB61  0x2069DB61  ok      
+0xA455046C  text_mem_card_deleting_file      0xE6C04897  0xE6C04897  ok      
+0xAC8CA017  button_helper_closefollow_text   0x4615F8EC  0x4615F8EC  ok      
+0xADCA3D9C  icon_stunned_picture             0x458A2FC8  0x458A2FC8  ok      
+0xB077D927  button_helper_guard_text         0x0F189F61  0x0F189F61  ok      
+0xB3EC16D5  keyword_green                    0x474CCEFA  0x474CCEFA  ok      
+0xB69623A0  button_helper_aggressive_text    0x2A84E862  0x2A84E862  ok      
+0xB9BE2C25  button_supermove_text            0x254CAC10  0x254CAC10  ok      
+0xBCE2630E  text_mem_card_delete_failed      0x034E7D39  0x034E7D39  ok      
+0xBD3D88C7  UI TXT MC12                      0x2CEA5332  0x2CEA5332  ok      
+0xBDB973C2  k_disk_retry                     0x3118A751  0x3118A751  ok      
+0xC324DF74  button_groundpound_text          0x1425E74A  0x1425E74A  ok      
+0xCCD8F6C6  upgrade_button_pickup_text       0x3C207111  0x3C207111  ok      
+0xCEC43C21  nuke_icon_text                   0x36E3202A  0x36E3202A  ok      
+0xCF63B1F5  name_mri_nocolor_text            0x0230BBD1  0x0230BBD1  ok      
+0xD0AD5031  character_either_text            0x849BB4C1  0x849BB4C1  ok      
+0xD42F3150  upgrade_button_iceglide_text     0x3C207111  0x3C207111  ok      
+0xD56E0B9F  name_either_text                 0xCC3D876C  0xCC3D876C  ok      
+0xD78E423F  UI TXT FORMAT CARD GC            0xCB311027  0xCB311027  ok      
+0xD8C2C84D  TRC_CONTROLLER_MISSING           0x1C21E811  0x1C21E811  ok      
+0xDD433EE9  text_mem_card_corrupt_file       0x5D0AE5D4  0x5D0AE5D4  ok      
+0xDE058AF6  nuke_icon_picture                0x5DF222AF  0x5DF222AF  ok      
+0xDE0BD0A6  button_hud_text                  0x4EF19867  0x4EF19867  ok      
+0xE0FD9A69  keyword                          0xA2CB3EC7  0xA2CB3EC7  ok      
+0xE333F3BD  name_hint_text                   0x2127614A  0x2127614A  ok      
+0xEA8BA8CA  k_disk_fatal                     0x0D4228A9  0x0D4228A9  ok      
+0xEB4CCE29  PS2_MEMCARD_OLD                  0x9E521689  0x9E521689  ok      
+0xEC499237  button_aoic_text                 0xC8487DFD  0xC8487DFD  ok      
+0xEE269EB8  name_mri_color                   0x4351D8B2  0x4351D8B2  ok      
+0xEFDB5707  UI TXT MC1                       0x8172FC35  0x8172FC35  ok      
+0xEFDB5708  UI TXT MC2                       0x831B09BC  0x831B09BC  ok      
+0xF3CD19DC  button_helper_switch_text        0xFC1FD4FE  0xFC1FD4FE  ok      
+0xF463EC21  k_disk_no_disk                   0x77C2FA3F  0x77C2FA3F  ok      
+0xF71CC2F4  game_name                        0x7D2D6104  0x7D2D6104  ok      
+0xF721284E  text_mem_card_no_format          0x90418067  0x90418067  ok      
+0xF7896465  button_iceglide_text             0xD4CA8396  0xD4CA8396  ok      
+0xFA06E237  button_picture_01                0xAD61695C  0xAD61695C  ok      
+0xFA06E238  button_picture_02                0x76392BC8  0x76392BC8  ok      
+0xFA06E239  button_picture_03                0x6D25304E  0x6D25304E  ok      
+0xFA06E23A  button_picture_04                0x2412F1C2  0x2412F1C2  ok      
+0xFA06E23B  button_picture_05                0x3B98FAF2  0x3B98FAF2  ok      
+0xFA06E23C  button_picture_06                0x2D4150C7  0x2D4150C7  ok      
+0xFA06E23D  button_picture_07                0xE0CBE42A  0xE0CBE42A  ok      
+0xFA06E23E  button_picture_08                0x4851AFBA  0x4851AFBA  ok      
+0xFA06E23F  button_picture_09                0x64E9B725  0x64E9B725  ok      
+0xFA06E2B9  button_picture_10                0xF284733B  0xF284733B  ok      
+0xFA06E2BA  button_picture_11                0x2ED2D12A  0x2ED2D12A  ok      
+0xFA06E2BB  button_picture_12                0x3664795F  0x3664795F  ok      
+0xFA06E2BC  button_picture_13                0x31ABA9C0  0x31ABA9C0  ok      
+0xFA06E2BD  button_picture_14                0x3B98FAF2  0x3B98FAF2  ok      
+0xFA06E2BE  button_picture_15                0x3B98FAF2  0x3B98FAF2  ok      
+0xFA06E2BF  button_picture_16                0x3B98FAF2  0x3B98FAF2  ok      
+0xFA06E2C0  button_picture_17                0x128309A9  0x128309A9  ok      
+0xFA06E2C1  button_picture_18                0xB50B67A7  0xB50B67A7  ok      
+0xFA06E2C2  button_picture_19                0x9DCFD54B  0x9DCFD54B  ok      
+0xFA06E33C  button_picture_20                0x9E040605  0x9E040605  ok      
+
+
+------MISSING FROM LODSPEC------
+
+
+------MISSING FROM PIPESPEC------
+
+
+------PERSISTENT DATA------
+
+
+#### End of HIP Log Report ####

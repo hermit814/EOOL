@@ -14,7 +14,6 @@ inline void iAsyncLockRW()
         OSWaitSemaphore(&asyncSema);
     }
 }
-
 inline void iAsyncUnlockRW()
 {
     if (needToLock) {
@@ -37,7 +36,6 @@ void iAsyncEnd();
 struct iAsyncLockRWSentry
 {
     iAsyncLockRWSentry() { iAsyncLockRW(); }
-
     ~iAsyncLockRWSentry() { iAsyncUnlockRW(); }
 };
 

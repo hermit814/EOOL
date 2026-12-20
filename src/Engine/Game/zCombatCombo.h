@@ -23,10 +23,12 @@ public:
     F32 timer;
     bool enabled;
 
+    void setEnabled(bool value);
     bool getEnabled();
     void init();
     void update(F32 dt);
     void add(en_HIT_TYPE type);
+    void clear() { clear_queue(); }
 };
 
 extern zCombatCombo zccombo;

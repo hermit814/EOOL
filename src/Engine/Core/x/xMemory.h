@@ -38,6 +38,16 @@ inline void xMemorySetV32A32(void* memory, U32 value, U32 count)
     }
 }
 
+inline void xMemorySetV32A128(void* memory, U32 value, U32 count)
+{
+    U32* memoryIterator = (U32*)memory;
+
+    count /= 4;
+    while (count--) {
+        *memoryIterator++ = value;
+    }
+}
+
 inline void xMemoryCopyUpA32(void* dest, const void* source, U32 count)
 {
     xASSERT_L(245, count % 4 == 0 && (U32)dest % 4 == 0 && (U32)source % 4 == 0);

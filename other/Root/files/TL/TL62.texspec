@@ -1,0 +1,104 @@
+
+## This is a sample texture specification file
+## Lines starting with ## are comments
+## Blank lines are ignored
+## Lines starting with # (just one) are texture specification lines
+##   You have to specify values for 
+##   maxX, maxY, minX, minY : Resolution limits
+##                maxLevels : Maximum number of mipmap layers
+##                  tilable : 0 for clamped textures, 1 for tiled textures
+##                palettize : 0 for 32 bit textures,
+##                            1 for images that should be reduced to 8 bit (256 colors)
+##			      2 for images that should be reduced to 4 bit (16 colors)	
+##			      3 for images that should be reduced to 8 bit (256 colors) and
+##			          turned into a pink and black checkerboard pattern
+##                   dither : 0 for no dithering, 
+##                            1 for Floyd-Steinberg (spelling?) dithering
+##                        k : This value specifies how far away the texture
+##                            should be before it starts drawing the 
+##                            highest resolution MipMap.  A value of -2 will
+##                            make the high res texture appear at about
+##                            6 meters (what ever that means), and a value
+##                            of -5 will make the high res texture appear
+##                            really far away.  A good value is -4.
+##                        L : This value says what angle at which this
+##                            texture is typically going to be seen.
+##                            0 means perpindicular to line of sight (most
+##                            things).  3 means parallel to line of sight
+##                            (floors and cielings).
+## 
+## Someone else could probably explain the K and L values better.
+## If this file is causing problems let me know (Phil x165)
+## Someone else could probably explain the K and L values better.
+## Someone else could probably explain the K and L values better.
+
+## ===== BEGIN NI
+
+## non level specific
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+
+
+
+##level specific
+
+# maxX=8 maxY=8 minX=8 minY=8 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=3
+
+
+# maxX=64 maxY=64 minX=32 minY=32 maxLevels=3 tilable=2 palettize=1 dither=0 k=-4.0 L=0
+
+
+# maxX=64 maxY=64 minX=32 minY=32 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=3
+
+
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+
+
+
+# maxX=128 maxY=128 minX=32 minY=32 maxLevels=3 tilable=2 palettize=1 dither=0 k=-4.0 L=0
+temp_blue_pl.bmp
+temp_terracotta_pl.bmp
+1x1_square.bmp
+en_swarm_fly.bmp
+wine_bottle.bmp
+Jar_olive_kd.bmp
+temp_lav_pl.bmp
+1x2_cylinder.bmp
+pickup_attractor.bmp
+env_metal02_kd.bmp
+temp_moss_pl.bmp
+temp_yellow_pl.bmp
+pickup_repellor.bmp
+4x4_cylinder.bmp
+jar_kd.bmp
+metal_green_tint_rd.bmp
+
+# maxX=128 maxY=128 minX=32 minY=32 maxLevels=3 tilable=2 palettize=2 dither=0 k=-4.0 L=0
+
+
+
+
+# maxX=128 maxY=128 minX=128 minY=128 maxLevels=0 tilable=2 palettize=2 dither=0 k=-4.0 L=0
+
+
+
+# maxX=256 maxY=256 minX=256 minY=256 maxLevels=0 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

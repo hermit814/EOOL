@@ -7,6 +7,7 @@
 struct zFlame;
 
 // zTransient::damage_result::type
+// GUESSED NAMES
 #define k_ZTRANSIENT_TYPE_FLAME 0x1
 #define k_ZTRANSIENT_TYPE_EXPLOSION 0x2
 #define k_ZTRANSIENT_TYPE_ALL 0x3
@@ -18,11 +19,17 @@ struct instance_data;
 
 struct damage_result
 {
+#if RAT || ROTU
     U32 flags;
+#endif
     S32 type;
     F32 damage;
+#if RAT || ROTU
     F32 knockbackAmt;
     xVec3 knockbackDir;
+#else
+    F32 knockback;
+#endif
     zHitSource source;
     xBound bound;
     union

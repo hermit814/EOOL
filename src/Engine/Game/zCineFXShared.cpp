@@ -27,11 +27,10 @@ void zCinFX_clamp_bone_index(S32* index, RpAtomic* model)
         RpSkin* skin = RpSkinGeometryGetSkin(geom);
         if (skin) bones = RpSkinGetNumBones(skin);
     }
-
     *index = range_limit(*index, 0, bones);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zCinFX_clamp_bone_index(F32* index, RpAtomic* model)
 {
     S32 bones = 0;
@@ -46,7 +45,7 @@ void zCinFX_clamp_bone_index(F32* index, RpAtomic* model)
 }
 #endif
 
-// UNUSED: needed to match (code from TSSM GC)
+// UNUSED (code from TSSM GC)
 void zCinFX_Generic_Upd(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit)
 {
     xASSERT(fxrec->flg_stat & NCIN_FXF_ACTIVE);
@@ -56,7 +55,7 @@ void zCinFX_Generic_Upd(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit)
         fxrec->flg_stat |= NCIN_FXF_DONE;
 }
 
-// UNUSED: needed to match (code from TSSM GC)
+// UNUSED (code from TSSM GC)
 void zCinFX_GenNCINInput_Upd(const zCutsceneMgr* csnmgr, NCINEntry* fxrec, S32 killit)
 {
     xASSERT_FMT(fxrec->input.fxparm, "'%s' missing data pointer", fxrec->info.twk_name ? fxrec->info.twk_name : "?");
@@ -67,6 +66,18 @@ void zCinFX_GenNCINInput_Upd(const zCutsceneMgr* csnmgr, NCINEntry* fxrec, S32 k
     }
 
     zCinFX_Generic_Upd(csnmgr, fxrec, killit);
+}
+
+void zCinFX_CycleOnce_Upd(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit)
+{
+    xASSERT(fxrec->flg_stat & NCIN_FXF_ACTIVE);
+    xASSERT(!(fxrec->flg_stat & NCIN_FXF_DONE));
+
+    if (killit) {
+        fxrec->flg_stat |= NCIN_FXF_DONE;
+    } else if (!(fxrec->flg_stat & NCIN_FXF_START)) {
+        fxrec->flg_stat |= NCIN_FXF_DONE;
+    }
 }
 
 #if DEBUG || RELEASE
@@ -123,7 +134,6 @@ void zCinFX_BoneProbe_AR(const zCutsceneMgr*, NCINEntry* fxrec, RpAtomic* model,
         RpSkin* skin = RpSkinGeometryGetSkin(geom);
         if (skin) numBones = RpSkinGetNumBones(skin);
     }
-
     S32 boneIndex = fxrec->index.idx_bone;
     if (boneIndex < 0) {
         boneIndex = 0;
@@ -215,7 +225,6 @@ void zCinFX_EntityBonePar_AR(const zCutsceneMgr*, NCINEntry* fxrec, RpAtomic* mo
     xParEmitter* pe = fxrec->fxdata.pardata.emitter;
     if (!pe)
         return;
-
     xParEmitterAsset* a = pe->tasset;
     xParEmitterPropsAsset* prop = pe->prop;
     xParSys* ps = pe->parSys;
@@ -235,7 +244,8 @@ void zCinFX_EntityBonePar_AR(const zCutsceneMgr*, NCINEntry* fxrec, RpAtomic* mo
     while (pe->rate_time > prop->rate.freq)
         pe->rate_time -= prop->rate.freq;
 
-    F32 rate = xParInterpCompute(pe->rate_mode, &prop->rate, pe->rate_time, rate_has_elapsed, pe->rate);
+    F32 rate = xParInterpCompute(pe->rate_mode, &prop->rate, pe->rate_time, rate_has_elapsed,
+                                 pe->rate);
 
     pe->rate = rate;
 
@@ -284,7 +294,6 @@ void zCinFX_EntityBonePar_AR(const zCutsceneMgr*, NCINEntry* fxrec, RpAtomic* mo
 
         p->m_lifetime = life;
         p->totalLifespan = life;
-
         p->m_size = size_birth;
         p->m_sizeVel = (size_death - size_birth) / life;
 
@@ -295,9 +304,11 @@ void zCinFX_EntityBonePar_AR(const zCutsceneMgr*, NCINEntry* fxrec, RpAtomic* mo
         p->m_rotdeg[2] = pe->rot[2];
 
         for (S32 c = 0; c < 4; c++) {
-            F32 fc1 = xParInterpCompute(prop->color_birth[c].interp, &prop->color_birth[c], pe->rate_time);
+            F32 fc1 = xParInterpCompute(prop->color_birth[c].interp, &prop->color_birth[c],
+                                        pe->rate_time);
 
-            F32 fc2 = xParInterpCompute(prop->color_death[c].interp, &prop->color_death[c], pe->rate_time);
+            F32 fc2 = xParInterpCompute(prop->color_death[c].interp, &prop->color_death[c],
+                                        pe->rate_time);
 
             p->m_cfl[c] = fc1;
             p->m_c[c] = fc1;

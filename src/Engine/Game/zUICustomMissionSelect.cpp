@@ -35,9 +35,9 @@ void zUICustomMissionSelect::Exit()
     zUICustom::Exit();
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 const char* nameTextFormat = "WORLD UIF %02d";
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 const char* descTextFormat = "MISSION UIF %02d";
 const char* bubbleTextFormat = "WARP_BUBBLE UII %02d";
 const char* glowTextFormat = "WARP_BUBBLE GLOW UII %02d";
@@ -177,7 +177,6 @@ xBase* zUICustomMissionSelect::GetColorMotionScene(U32 idx)
 {
     return GetColorMotion(zUIIncrediblesAllGoalsCompleted(idx), zUIIncrediblesIsSceneUnlocked(idx));
 }
-
 void zUICustomMissionSelect::GetArenasLevelCompletion(S32 i, bool& scene1Comp, bool& scene2Comp, bool& scene3Comp,
                                                       bool& scene1Unlock, bool& scene2Unlock, bool& scene3Unlock)
 {
@@ -190,7 +189,6 @@ void zUICustomMissionSelect::GetArenasLevelCompletion(S32 i, bool& scene1Comp, b
     scene2Unlock = zUIIncrediblesIsSceneUnlocked(j + 1);
     scene3Unlock = zUIIncrediblesIsSceneUnlocked(j + 2);
 }
-
 void zUICustomMissionSelect::SetLevelBubblesExtraState(S32 i, bool& allComplete, bool& allUnlocked,
                                                        bool setExtraBubbles)
 {
@@ -376,8 +374,7 @@ bool zUICustomMissionSelect::HandleEvent(xBase* from, U32 toEvent, const F32* to
 
                 pSysMessageManager->Signal(ui, eEventUISysMessageWaitResponse);
                 ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
-                    ZDSP_elcb_event, eEventUISysMessageWaitResponse, eEventWarpGo, toParams, from, NULL, 0,
-                    xTextFindString(missionTextHash));
+                    ZDSP_elcb_event, eEventUISysMessageWaitResponse, eEventWarpGo, toParams, from, NULL, 0, xTextFindString(missionTextHash));
                 ((zUI*)from)->Signal(ui, eEventUIFocusOff_Unselect);
             }
         } else
@@ -420,8 +417,6 @@ void zUICustomMissionSelect::FormatLevelGoals(char* buffer)
     Scene* sceneCur = zUIIncrediblesGetScene(count);
     const char* checkBox = xTextFindString(xStrHash("UI CHECKBOX ICON"));
     const char* uncheckBox = xTextFindString(xStrHash("UI UNCHECKBOX ICON"));
-    sprintf(buffer, "{n}%s{n}%s{n} {n}%s{n}%s", sceneCur->flags & SCENEFLAGS_GOAL1 ? checkBox : uncheckBox,
-            sceneCur->flags & SCENEFLAGS_GOAL2 ? checkBox : uncheckBox,
-            sceneCur->flags & SCENEFLAGS_GOAL3 ? checkBox : uncheckBox,
-            sceneCur->flags & SCENEFLAGS_GOAL4 ? checkBox : uncheckBox);
+    sprintf(buffer, "{n}%s{n}%s{n} {n}%s{n}%s",
+            sceneCur->flags & SCENEFLAGS_GOAL1 ? checkBox : uncheckBox, sceneCur->flags & SCENEFLAGS_GOAL2 ? checkBox : uncheckBox, sceneCur->flags & SCENEFLAGS_GOAL3 ? checkBox : uncheckBox, sceneCur->flags & SCENEFLAGS_GOAL4 ? checkBox : uncheckBox);
 }

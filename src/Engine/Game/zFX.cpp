@@ -15,7 +15,7 @@
 #include "zFXScreenCrack.h"
 #endif
 
-#define MAX_SHOCKWAVES 6
+#define MAX_SHOCKWAVES 6 // GUESSED NAME
 
 U32 gFXSurfaceFlags = 0;
 
@@ -36,17 +36,22 @@ void zFXScreenRender()
 
 void zFXUpdate(F32 dt)
 {
+#if RAT || ROTU
     zFXGooUpdate(dt);
+#endif
     xFXUpdate(dt);
+#if RAT || ROTU
     zFXShockwaveUpdate(dt);
     zFXScreenDecalUpdate(dt);
     zNPCProjectileGrubFX_Update(dt);
+#endif
 }
 
 void zFX_SceneEnter(RpWorld* world)
 {
     xFXanimUV2PSetTexture(NULL);
     xFX_SceneEnter(world);
+#if RAT || ROTU
     zFXGoo_SceneEnter();
     zFXShockwaveSceneEnter(MAX_SHOCKWAVES);
     zParSysSnowsplosionSceneSetup();
@@ -55,20 +60,25 @@ void zFX_SceneEnter(RpWorld* world)
     zFXScreenCrack::Init();
 #endif
     zNPCProjectileGrubFX_SceneSetup();
+#endif
 }
 
 void zFX_SceneExit(RpWorld* world)
 {
     xFX_SceneExit(world);
+#if RAT || ROTU
     zFXGoo_SceneExit();
     zFXShockwaveSceneExit();
     zNPCProjectileGrubFX_SceneExit();
+#endif
 }
 
 void zFX_SceneReset()
 {
+#if RAT || ROTU
     zFXGoo_SceneReset();
     zFXShockwaveSceneReset();
     zFXScreenDecalSceneReset();
     zNPCProjectileGrubFX_SceneReset();
+#endif
 }

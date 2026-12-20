@@ -35,7 +35,6 @@ void xDebugTweak_StaticReset()
 {
     xDebugTweak_StaticCurr = HIMEM_MORE_TWEAK_BASE;
 }
-
 void* xDebugTweak_StaticAlloc(U32 size)
 {
     size = (size + 15) & ~15;
@@ -51,6 +50,7 @@ void* xDebugTweak_StaticAlloc(U32 size)
 namespace {
     struct tweak_callback_wrapper : tweak_callback
     {
+// GUESSED NAMES
 #define WRAP_EVENT_L(name, first, second, line)                                                   \
         static void wrap_##name(const tweak_info& info)                                           \
         {                                                                                         \
@@ -86,7 +86,6 @@ namespace {
             ncinfo.cb = cb_wrap->cb2;
             cb_wrap->cb2->convert_mem_to_tweak(ncinfo, value);
         }
-
         static void wrap_convert_tweak_to_mem(const tweak_info& info, void* value)
         {
             const tweak_callback_wrapper* cb_wrap = (const tweak_callback_wrapper*)info.cb;
@@ -97,21 +96,17 @@ namespace {
             ncinfo.cb = cb_wrap->cb1;
             cb_wrap->cb1->convert_tweak_to_mem(ncinfo, value);
         }
-
         tweak_callback_wrapper(const tweak_callback& cb1, const tweak_callback& cb2)
         {
             this->cb1 = &cb1;
             this->cb2 = &cb2;
-            create(wrap_on_change, wrap_on_select, wrap_on_unselect, wrap_on_start_edit, wrap_on_stop_edit,
-                   wrap_on_expand, wrap_on_collapse, wrap_on_update,
-                   wrap_convert_mem_to_tweak, wrap_convert_tweak_to_mem);
+            create(wrap_on_change, wrap_on_select, wrap_on_unselect, wrap_on_start_edit,
+                   wrap_on_stop_edit, wrap_on_expand, wrap_on_collapse, wrap_on_update, wrap_convert_mem_to_tweak, wrap_convert_tweak_to_mem);
         }
-
         const tweak_callback* cb1;
         const tweak_callback* cb2;
     };
 }
-
 tweak_callback* xDebugTweakChainCallbacks(const tweak_callback& cb1, const tweak_callback& cb2)
 {
     return new (eMemTweakType_0, 8) tweak_callback_wrapper(cb1, cb2);
@@ -227,6 +222,7 @@ namespace {
     const char whitespace_buffer[] = "                                                                                                    ";
     bool debug_tweak_inited;
 
+    // GUESSED NAMES
     enum
     {
         DT_BRANCH,
@@ -241,6 +237,7 @@ namespace {
 
     enum
     {
+        // GUESSED NAMES, except DTF_BUFFER
         DTF_READ_ONLY = 0x1,
         DTF_BUFFER = 0x2,
         DTF_NO_LOAD = 0x4,
@@ -283,6 +280,7 @@ namespace {
 
         enum
         {
+            // GUESSED NAMES, except MAX_VALUES, MAX_NAME, INVALID_INDEX
             VALUE_MEM = (sizeof(HIMEM_DEBUG_TWEAK_BASE) * 4 / 7 + 3) & ~3,
             STRING_MEM = sizeof(HIMEM_DEBUG_TWEAK_BASE) - VALUE_MEM,
             MAX_VALUES = VALUE_MEM / (sizeof(value_type) + sizeof(stripped_value_type)),
@@ -293,6 +291,7 @@ namespace {
             INVALID_INDEX = 0xFFFF
         };
 
+        // GUESSED NAMES
         typedef fixed_stack_list<string_type, MAX_STRINGS> string_list;
         typedef fixed_stack_list<tweak_info, MAX_INSERTS> insert_list;
 
@@ -364,7 +363,9 @@ namespace {
         void on_collapse(const value_type& v);
         void convert_mem_to_tweak(const value_type& v, void* value);
         void convert_tweak_to_mem(const value_type& v, void* value);
+#if RAT || ROTU
         S32 timed_move(F32 dt);
+#endif
         void expand_all(size_t at);
         U16 get_index(const value_type& v);
         void load_tweaks();
@@ -419,7 +420,6 @@ namespace {
                 S32 strmem = STRING_MEM;
                 S32 asdf = 123;
             }
-
             need_relink = false;
             need_sort_stripped = false;
             need_sort_changed = false;
@@ -449,8 +449,8 @@ namespace {
             refresh_dump_file();
 
             static const tweak_callback file_index_cb = { on_change_file_index };
-            xDebugAddSelectTweak("\001{c=ffffff00}Tweak Box|Save/Load File", &dump_file_index, tweak_dump_files, NULL,
-                                 ARRAY_LENGTH(tweak_dump_files) - 1, &file_index_cb, NULL, 0);
+            xDebugAddSelectTweak("\001{c=ffffff00}Tweak Box|Save/Load File", &dump_file_index,
+                                 tweak_dump_files, NULL, ARRAY_LENGTH(tweak_dump_files) - 1, &file_index_cb, NULL, 0);
 
             static const tweak_callback save_cb = { on_change_save };
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|Save To", dump_file, &save_cb, NULL, 0);
@@ -515,7 +515,6 @@ namespace {
             if (!check_insert(t.name)) {
                 return;
             }
-
             tweak_info& nt = get(t.name, exists, t.flags & 0xFF);
 
             nt.value = t.value;
@@ -587,12 +586,10 @@ namespace {
                     return;
                 }
             }
-
             for (size_t i = at; i < values_size; i++) {
                 if (simemcmp(name.text, values[i].name.text, name.size) != 0) {
                     break;
                 }
-
                 if (values[i].parent != INVALID_INDEX && !(values[values[i].parent].flags & DTF_ERASED) && cb &&
                     !cb(values[i], context)) continue;
 
@@ -618,6 +615,7 @@ namespace {
         {
             flush_and_relink();
             if (!values_size) return;
+#if RAT || ROTU
             bool edit_pad = zPad::GetDebugPad()->Pressed(k_XPAD_A);
             value_type& sv = values[selected];
 
@@ -772,6 +770,7 @@ namespace {
                 }
                 else moving = false;
             }
+#endif
         }
 
         tweak_info* find(const substr& name)
@@ -929,7 +928,6 @@ namespace {
             dump_file_index = old_dump_file_index;
             refresh_dump_file();
         }
-
         void autosave()
         {
             U32 old_dump_file_index = dump_file_index;
@@ -991,7 +989,6 @@ namespace {
         }
 
         bool values_dirty;
-
         void flush_inserts()
         {
             if (inserts.empty()) return;
@@ -1160,7 +1157,7 @@ namespace {
             refresh_changed();
         }
 
-        // UNUSED: needed to match (speculative code)
+        // UNUSED (reconstruction)
         void render_backgrounds()
         {
             basic_rect<F32> r = help_box.bounds;
@@ -1180,7 +1177,7 @@ namespace {
         {
             help_box = xtextbox::create();
             help_box.font.id = 1;
-            help_box.font.width = 18.0f / 640.0f;
+            help_box.font.width = 18.0f / SCREEN_WIDTH;
             help_box.font.height = 22.0f / 448.0f;
             help_box.flags = 0x2;
             help_box.font.color = tweak_box_help_color;
@@ -1382,10 +1379,14 @@ namespace {
             fit_value(value_box, v, y, 0.6f, 0.98f, 0.0f, DTF_NO_SCALE_VALUE);
 #endif
 
+#if RAT || ROTU
             if ((v.flags & DTF_SELECTED) && zPad::GetDebugPad()->Pressed(k_XPAD_A) &&
                 !(v.flags & DTF_READ_ONLY))
                 value_box.font.color = tweak_box_value_press_color[v.type];
             else if ((v.flags & DTF_SELECTED) && editting)
+#else
+            if ((v.flags & DTF_SELECTED) && editting)
+#endif
                 value_box.font.color = tweak_box_value_edit_color[v.type];
             else if (v.flags & DTF_READ_ONLY)
                 value_box.font.color = tweak_box_value_read_only_color[v.type];
@@ -1671,7 +1672,6 @@ namespace {
                 }
                 break;
             }
-
             return false;
         }
 
@@ -1729,7 +1729,6 @@ namespace {
                     changed = reset_value(values[i], false) || changed;
                 return changed;
             }
-
             if (v.value_size) {
                 U32 val;
                 get_value(v, val);
@@ -1739,7 +1738,6 @@ namespace {
                     return true;
                 }
             }
-
             return false;
         }
 
@@ -1849,7 +1847,6 @@ namespace {
                 }
                 break;
             }
-
             if (scale > 0) v.flags |= (U16)DTF_CHECKED;
             else v.flags &= (U16)~DTF_CHECKED;
 
@@ -1906,7 +1903,6 @@ namespace {
             const U16* v1 = (const U16*)e1, *v2 = (const U16*)e2;
             return *v1 - *v2;
         }
-
         void sort_changed()
         {
             if (!need_sort_changed) return;
@@ -2001,13 +1997,11 @@ namespace {
         void on_collapse(const value_type& v) { if (v.cb && v.cb->on_collapse) v.cb->on_collapse(v); }
 
         void on_update(const value_type& v) { if (v.cb && v.cb->on_update) v.cb->on_update(v); }
-
         void convert_mem_to_tweak(const value_type& v, void* value)
         {
             if (v.cb && v.cb->convert_mem_to_tweak)
                 v.cb->convert_mem_to_tweak(v, value);
         }
-
         void convert_tweak_to_mem(const value_type& v, void* value)
         {
             if (v.cb && v.cb->convert_tweak_to_mem)
@@ -2035,6 +2029,7 @@ namespace {
             return true;
         }
 
+#if RAT || ROTU
         S32 timed_move(F32 dt)
         {
             if (!moving) {
@@ -2054,6 +2049,7 @@ namespace {
             move_time -= inc * inc_time;
             return inc;
         }
+#endif
 
         void refresh_dump_file()
         {
@@ -2111,7 +2107,6 @@ namespace {
                 return (v.flags & DTF_CHANGED) != 0;
             case FILTER_ALL: break;
             }
-
             return true;
         }
 
@@ -2262,7 +2257,6 @@ namespace {
         void touch_branch(const char* name)
         {
             if (!name || !*name) return;
-
             substr path[8];
             S32 total = 1;
             path[0] = substr::create(name, strlen(name));
@@ -2296,13 +2290,11 @@ namespace {
             char* buffer = NULL;
             bool opened;
             U32 fsize;
-
             opened = iFileOpen(dump_file, IFILE_READ | IFILE_HOST_IO, &file) == 0;
             refresh_dump_file();
             if (!opened) {
                 goto done;
             }
-
             fsize = iFileGetSize(&file);
             if (!fsize) goto done;
             buffer = (char*)xMEMPUSHTEMP_L(fsize, 0, 2886);
@@ -2310,7 +2302,6 @@ namespace {
             if (fsize != iFileRead(&file, buffer, fsize)) {
                 goto done;
             }
-
             ini = xIniParse(buffer, fsize);
             if (!ini) goto done;
 
@@ -2397,7 +2388,6 @@ namespace {
                 S32 val = (hex1 << 4) | hex2;
                 *dst = val;
                 dst++;
-
                 src += 4;
             }
         }
@@ -2407,7 +2397,6 @@ namespace {
             if (!automenu_enable.any) {
                 return;
             }
-
             char fname[] = "automenu.ini";
             xFile file;
             S32 flags = IFILE_WRITE | IFILE_HOST_IO | 0xC;
@@ -2455,12 +2444,10 @@ namespace {
             char fname[] = "automenu.ini";
             bool opened; U32 fsize;
             char name[256];
-
             opened = iFileOpen(fname, IFILE_READ | IFILE_HOST_IO, &file) == 0;
             if (!opened) {
                 goto done;
             }
-
             fsize = iFileGetSize(&file);
             if (!fsize) goto done;
             buffer = (char*)xMEMPUSHTEMP_L(fsize, 0, 3062);
@@ -2523,27 +2510,22 @@ namespace {
         {
             refresh_dump_file();
         }
-
         void on_change_save(const tweak_info&)
         {
             save_tweaks(FILTER_ALL);
         }
-
         void on_change_save_changed(const tweak_info&)
         {
             save_tweaks(FILTER_CHANGED);
         }
-
         void on_change_save_opened(const tweak_info&)
         {
             save_tweaks(FILTER_OPEN);
         }
-
         void on_change_load(const tweak_info&)
         {
             load_tweaks();
         }
-
         void expand_all()
         {
             flush();
@@ -2562,7 +2544,6 @@ namespace {
                 flush();
             } while (last_size != values_size);
         }
-
         void collapse_all()
         {
             flush();
@@ -2588,7 +2569,6 @@ namespace {
             if (at == INVALID_INDEX) {
                 return;
             }
-
             char name_buffer[128];
             substr name = { name_buffer, values[at].name.size };
             memcpy(name_buffer, values[at].name.text, name.size);
@@ -2604,7 +2584,6 @@ namespace {
                 if (!find(name, at)) {
                     return;
                 }
-
                 U16 ci = begin_child(at);
                 if (ci == INVALID_INDEX) return;
 
@@ -2612,7 +2591,6 @@ namespace {
                 if (end_ci == INVALID_INDEX) {
                     end_ci = values_size;
                 }
-
                 value_type* v = values + ci, *endv = values + end_ci;
                 for (; v != endv; v++) {
                     if (v->type == DT_BRANCH && !(v->flags & DTF_EXPANDED)) {
@@ -2641,7 +2619,6 @@ namespace {
             if (end_ci == INVALID_INDEX) {
                 end_ci = values_size;
             }
-
             value_type* v = values + ci, *endv = values + end_ci;
             for (; v != endv; v++) {
                 if (v->type == DT_BRANCH && (v->flags & DTF_EXPANDED)) {
@@ -2655,7 +2632,6 @@ namespace {
         {
             expand_all();
         }
-
         void on_change_collapse_all(const tweak_info&)
         {
             collapse_all();
@@ -2669,7 +2645,6 @@ namespace {
             count = (count + 1) % 10;
             s[len - 1] = count + '0';
         }
-
         void test_add_remove(const tweak_info&)
         {
             static bool above = true;
@@ -2684,7 +2659,6 @@ namespace {
                 xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|2 Below|1", "Whatever", NULL, NULL, 0);
                 xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|2 Below|2", "Whatever", NULL, NULL, 0);
             }
-
             above = !above;
         }
 
@@ -2706,9 +2680,7 @@ namespace {
             strcpy((char*)v.value, "0");
             xDebugRemoveTweak("\001{c=ffffff00}Tweak Box|tester|Overflow Data");
         }
-
-#define MAX_TEST_SELECT_VALUES 9
-
+#define MAX_TEST_SELECT_VALUES 9 // GUESSED NAME
         void add_test_tweaks()
         {
             static U32 test_u32 = 11;
@@ -2734,10 +2706,10 @@ namespace {
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|test i8", &test_i8, -100, 100, NULL, NULL, 0);
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|test group|test f32", &test_f32, -1.0f, -1.0f, NULL, NULL, 0);
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|test bool", &test_bool, NULL, NULL, 0);
-            xDebugAddSelectTweak("\001{c=ffffff00}Tweak Box|tester|test select", &test_select, test_select_labels, NULL,
-                                 MAX_TEST_SELECT_VALUES, NULL, NULL, 0);
-            xDebugAddSelectTweak("\001{c=ffffff00}Tweak Box|tester|test map", &test_select_float, test_select_labels,
-                                 test_select_values, MAX_TEST_SELECT_VALUES, NULL, NULL, 0);
+            xDebugAddSelectTweak("\001{c=ffffff00}Tweak Box|tester|test select", &test_select,
+                                 test_select_labels, NULL, MAX_TEST_SELECT_VALUES, NULL, NULL, 0);
+            xDebugAddSelectTweak("\001{c=ffffff00}Tweak Box|tester|test map", &test_select_float,
+                                 test_select_labels, test_select_values, MAX_TEST_SELECT_VALUES, NULL, NULL, 0);
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|test map value", &test_select_float, 0.0f, 0.0f, NULL, NULL, 0);
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|test read-only", "splat", NULL, NULL, 0);
 
@@ -2810,7 +2782,6 @@ namespace {
         if ((void*)ti.name.text >= buffer && (void*)ti.name.text <= buffer + 4096 && !(ti.flags & DTF_BUFFER)) {
             xFAIL_MSG_L(3451, "tweak most likely on stack");
         }
-
         if (!debug_tweak_inited) debug_tweak::reset();
         debug_tweak::insert(ti);
     }
@@ -2951,6 +2922,7 @@ bool xDebugTweakSelected(const char* name)
     return false;
 }
 
+// GUESSED NAMES
 #define ADD_TWEAK_L(T, dt, ctx, line)                                                                                                               \
     void xDebugAddTweak(const char* name, T* v, T vmin, T vmax, const tweak_callback* cb, void* context, U32 flags)                                 \
     {                                                                                                                                               \
@@ -3002,6 +2974,7 @@ void xDebugAddTweak(const char* name, size_t* v, size_t vmin, size_t vmax, const
     xDebugAddTweak(ti);
 }
 
+// GUESSED NAMES
 #define ADD_SELECT_TWEAK_L(T, line)                                                                                                                                                                   \
     void xDebugAddSelectTweak(const char* name, T* v, const char** labels, const T* values, U32 labels_size, const tweak_callback* cb, void* context, U32 flags)                                      \
     {                                                                                                                                                                                                 \
@@ -3040,6 +3013,7 @@ ADD_SELECT_TWEAK_L(F32, 3740)
 #undef ADD_SELECT_TWEAK
 #undef ADD_SELECT_TWEAK_L
 
+// GUESSED NAMES
 #define ADD_FLAG_TWEAK_L(T, line)                                                                                                                   \
     void xDebugAddFlagTweak(const char* name, T* v, T mask, const tweak_callback* cb, void* context, U32 flags)                                     \
     {                                                                                                                                               \
@@ -3294,7 +3268,6 @@ void tweak_rtod(const tweak_info&, void* value)
     F32& f = *(F32*)value;
     f = RAD2DEG(f);
 }
-
 void tweak_dtor(const tweak_info&, void* value)
 {
     F32& f = *(F32*)value;
@@ -3308,7 +3281,6 @@ void tweak_acos(const tweak_info&, void* value)
     F32& f = *(F32*)value;
     f = RAD2DEG(xacos(f));
 }
-
 void tweak_cos(const tweak_info&, void* value)
 {
     F32& f = *(F32*)value;
@@ -3342,6 +3314,7 @@ namespace {
     };
 }
 
+// GUESSED NAME
 #define TWEAK_FORCE(cb, ioffset, foffset)                                                         \
     switch (info.type) {                                                                          \
     case DT_INT: force_change(info, (S32)(ioffset), cb<S32>()); break;                            \
@@ -3353,17 +3326,14 @@ void tweak_force_lt(const tweak_info& info)
 {
     TWEAK_FORCE(cb_get_min, 1, -0.001f);
 }
-
 void tweak_force_gt(const tweak_info& info)
 {
     TWEAK_FORCE(cb_get_max, -1, 0.001f);
 }
-
 void tweak_force_lteq(const tweak_info& info)
 {
     TWEAK_FORCE(cb_get_min, 0, 0.0f);
 }
-
 void tweak_force_gteq(const tweak_info& info)
 {
     TWEAK_FORCE(cb_get_max, 0, 0.0f);

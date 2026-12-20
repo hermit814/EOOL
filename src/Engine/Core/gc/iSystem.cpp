@@ -38,8 +38,10 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAX_ARAM_BLOCKS 32
 
+#define MAX_ARAM_BLOCKS 32 // GUESSED NAME
+
+#line 43
 struct AramAllocNode
 {
     U32 pAramAddress;
@@ -57,6 +59,10 @@ static U32 iRenderWareInit1();
 static U32 iRenderWareInit2();
 #if DEBUG || RELEASE
 static void iSystemRWDebugModeCB();
+#endif
+#if IN_JUL19
+#define iSystemRWExit RenderWareExit // ALIAS (evilengine)
+static void iSystemRWExit();
 #endif
 static void NewRwDebugHandler(RwDebugType type, const RwChar* string);
 static RwTexture* TextureRead(const RwChar* name, const RwChar* maskName);
@@ -116,8 +122,10 @@ void my_dsc(U16 token)
     (void)token;
 }
 
+#if RAT || ROTU
 static void* xfb1;
 static void* xfb2;
+#endif
 
 class StackCrawl
 {
@@ -132,32 +140,165 @@ public:
 #if RT_FIRST_PLAYABLE
 DECOMP_FORCEACTIVE("%08x: %s + 0x%X\n", "%08x\n")
 #endif
+#if RAT || ROTU
 DECOMP_FORCEACTIVE(" ", "-- Build %d Exception %d (context %08X) --", "-- Build %d Exception %d (context %08X) --\n",
                    "LR    = %08X     CR = %08X", "LR    = %08X     CR = %08X\n", "SRR0  = %08X   SRR1 = %08X",
                    "SRR0  = %08X   SRR1 = %08X\n", "DSISR = %08X    DAR = %08X", "DSISR = %08X    DAR = %08X\n",
                    "%08x: %s + 0x%X\n", "%08x\n", "F%-2d   = %08X    F%-2d = %08X",
                    "F%-2d   = %08X    F%-2d = %08X\n", "R%-2d   = %08X    R%-2d = %08X", "\n",
                    "\nInstruction at 0x%X (read from SRR0) attempted to access invalid address 0x%X (read from DAR)\n")
+#endif
 
 static void exception_info(OSError error, OSContext* context, u32 dsisr, u32 dar, void* xfb); // UNUSED
-static void MyErrorHandler(OSError error, OSContext* context, u32 dsisr, u32 dar); // UNUSED
+static void MyErrorHandler(OSError error, OSContext* context, u32 dsisr, u32 dar);
 static void exception_out_of_mem_info(const char*, U32, void*, const char*); // UNUSED
 
+#if RAT || ROTU
 void iExceptionMemCrash(const char* location, U32 size, const char* optionalString)
 {
+#if ALLGAMES_SUPPORT
+    // ADDED (evilengine, --allgames): say so, since a build without asserts otherwise runs on with a NULL block
+    OSReport("allgames: OUT OF MEMORY in %s allocating %u bytes%s%s\n", location, size, optionalString ? ": " : "",
+             optionalString ? optionalString : "");
+#endif
+#line 157
+}
+#endif
+#line 159
+
+static void FloatingPointErrorHandler(OSError error, OSContext* context, u32 dsisr, u32 dar)
+{
+    u32 fpscr = context->fpscr;
+
+    fpscr &= ((fpscr & (FPSCR_VE | FPSCR_OE | FPSCR_UE | FPSCR_ZE | FPSCR_XE)) << 22) | FPSCR_VXSNAN | FPSCR_VXISI |
+             FPSCR_VXIDI | FPSCR_VXZDZ | FPSCR_VXIMZ | FPSCR_VXVC | FPSCR_VXSOFT | FPSCR_VXSQRT | FPSCR_VXCVI;
+    if (fpscr & FPSCR_VX) {
+        OSReport("FPE: Invalid operation: ");
+        if (fpscr & FPSCR_VXSNAN) {
+            OSReport("SNaN\n");
+        }
+        if (fpscr & FPSCR_VXISI) {
+            OSReport("Infinity - Infinity\n");
+        }
+        if (fpscr & FPSCR_VXIDI) {
+            OSReport("Infinity / Infinity\n");
+        }
+        if (fpscr & FPSCR_VXZDZ) {
+            OSReport("0 / 0\n");
+        }
+        if (fpscr & FPSCR_VXIMZ) {
+            OSReport("Infinity * 0\n");
+        }
+        if (fpscr & FPSCR_VXVC) {
+            OSReport("Invalid compare\n");
+        }
+        if (fpscr & FPSCR_VXSOFT) {
+            OSReport("Software request\n");
+        }
+        if (fpscr & FPSCR_VXSQRT) {
+            OSReport("Invalid square root\n");
+        }
+        if (fpscr & FPSCR_VXCVI) {
+            OSReport("Invalid integer convert\n");
+        }
+    }
+    if (fpscr & FPSCR_OX) {
+        OSReport("FPE: Overflow\n");
+    }
+    if (fpscr & FPSCR_UX) {
+        OSReport("FPE: Underflow\n");
+    }
+    if (fpscr & FPSCR_ZX) {
+        OSReport("FPE: Zero division\n");
+    }
+    if (fpscr & FPSCR_XX) {
+        OSReport("FPE: Inexact result\n");
+    }
+    context->srr0 += 4;
 }
 
-static void FloatingPointErrorHandler(OSError error, OSContext* context, u32 dsisr, u32 dar); // UNUSED
+OSError last_error;
+OSContext* last_context;
 
-DECOMP_FORCEACTIVE("FPE: Invalid operation: ", "SNaN\n", "Infinity - Infinity\n", "Infinity / Infinity\n", "0 / 0\n",
-                   "Infinity * 0\n", "Invalid compare\n", "Software request\n", "Invalid square root\n",
-                   "Invalid integer convert\n", "FPE: Overflow\n", "FPE: Underflow\n", "FPE: Zero division\n",
-                   "FPE: Inexact result\n")
+#if !RAT && !ROTU
+static void MemoryProtectionErrorHandler(OSError error, OSContext* context, u32 dsisr, u32 dar)
+{
+    last_error = error;
+    last_context = context;
+    if (context->fpscr) {
+        null_func();
+    }
+}
+
+#if !IN_JUL19
+static U32 sNoOnscreenError;
+static const GXColor skFatalBg = { 0x80, 0, 0, 0 };
+static const GXColor skFatalFg = { 0xFF, 0xFF, 0xFF, 0 };
+static char sDebuggerBuf[4096];
+
+#pragma global_optimizer off
+static void MyErrorHandler(OSError error, OSContext* context, u32 dsisr, u32 dar)
+{
+    u32 i;
+    u32* p;
+    S32 len = 0;
+
+    if (error == OS_ERROR_PROTECTION && ((dsisr & 0x10) || dar > 0x1800000)) {
+        return;
+    }
+    OSProtectRange(OS_PROTECT_CHAN3, NULL, 0, OS_PROTECT_CONTROL_RDWR);
+    OSReport("Unhandled exception %d\n", error);
+    OSReport("------------------------- Context 0x%08X -------------------------\n", context);
+    for (i = 0; i < 16; i++) {
+        OSReport("r%-2d  = 0x%08X (%14d)  r%-2d  = 0x%08X (%14d)\n", i, context->gpr[i], context->gpr[i], i + 16,
+                 context->gpr[i + 16], context->gpr[i + 16]);
+    }
+    OSReport("LR   = 0x%08X                   CR   = 0x%08X\n", context->lr, context->cr);
+    OSReport("SRR0 = 0x%08X                   SRR1 = 0x%08X\n", context->srr0, context->srr1);
+    OSReport("DSISR= 0x%08X                   DAR  = 0x%08X\n", dsisr, dar);
+    len += sprintf(sDebuggerBuf + len, "Exception %d\n", error);
+    len += sprintf(sDebuggerBuf + len, "IP: 0x%8.8x  Mem: 0x%8.8x", context->srr0, dar);
+    if (error == OS_ERROR_PROTECTION) {
+        len += sprintf(sDebuggerBuf + len, " - %d", dsisr);
+    }
+    len += sprintf(sDebuggerBuf + len, "\n\n");
+    OSReport("\nAddress:      Back Chain    LR Save\n");
+    for (i = 0, p = (u32*)context->gpr[1]; p && (u32)p != 0xFFFFFFFF && i++ < 16; p = (u32*)*p) {
+        if (p > (u32*)0x80000400 && p < (u32*)0x81800000) {
+            OSReport("0x%08X:   0x%08X    0x%08X\n", p, p[0], p[1]);
+            len += sprintf(sDebuggerBuf + len, "0x%08X: 0x%08X 0x%08X\n", p, p[0], p[1]);
+        } else {
+            OSReport("0x%08X:   BAD PTR\n", p);
+            len += sprintf(sDebuggerBuf + len, "0x%08X: BAD PTR\n", p);
+            break;
+        }
+    }
+    OSReport("\nInstruction at 0x%X (read from SRR0) attempted to access invalid address 0x%X (read from DAR)\n",
+             context->srr0, dar);
+    if (!sNoOnscreenError) {
+        OSFatal(skFatalFg, skFatalBg, sDebuggerBuf);
+    }
+}
+#pragma global_optimizer reset
+
+static void iSystemRegisterErrorHandlers()
+{
+    OSSetErrorHandler(OS_ERROR_DSI, (OSErrorHandler)MyErrorHandler);
+    OSSetErrorHandler(OS_ERROR_ISI, (OSErrorHandler)MyErrorHandler);
+    OSSetErrorHandler(OS_ERROR_ALIGNMENT, (OSErrorHandler)MyErrorHandler);
+    OSSetErrorHandler(OS_ERROR_PROTECTION, (OSErrorHandler)MyErrorHandler);
+}
+#endif
+#endif
 
 static void TRCInit()
 {
     iTRCDisk::Init();
     iTRCDisk::SetPadStopRumblingFunction(iPadStopRumble);
+#if IN_JUL19
+    iTRCDisk::SetSndKillFunction(iSndDIEDIEDIE);
+    ResetButton::SetSndKillFunction(iSndDIEDIEDIE);
+#else
     iTRCDisk::SetSndSuspendFunction(iSndSuspend);
     iTRCDisk::SetSndResumeFunction(iSndResume);
     iTRCDisk::SetMovieSuspendFunction(iFMVSuspend);
@@ -166,6 +307,7 @@ static void TRCInit()
     iTRCDisk::SetAsyncLoadResumeFunction(iAsyncResume);
     ResetButton::SetSndKillFunction(iSndKill);
     ResetButton::SetMovieKillFunction(iFMVKill);
+#endif
 }
 
 void iSystemGetWidthHeight(U32& uWidth, U32& uHeight, bool bPALMode)
@@ -185,6 +327,14 @@ void iSystemInit(U32)
     OSInit();
     DVDInit();
     VIInit();
+#if IN_JUL19
+    __OSFpscrEnableBits = FPSCR_ZE;
+    OSSetErrorHandler(OS_ERROR_FPE, (OSErrorHandler)FloatingPointErrorHandler);
+    OSSetErrorHandler(OS_ERROR_PROTECTION, (OSErrorHandler)MemoryProtectionErrorHandler);
+#endif
+#if IN_SEP12 || IN_SEP13
+    iSystemRegisterErrorHandlers();
+#endif
     xDebugInit();
     xMemInit();
     iFileInit();
@@ -203,7 +353,9 @@ void iSystemInit(U32)
 void iSystemInitGraphics()
 {
     iRenderWareInit2();
+#if RAT || ROTU || IN_RETAIL
     TexCacheInit();
+#endif
     xShadowInit();
     xFXInit();
 #if DEBUG || RELEASE
@@ -224,14 +376,19 @@ void iSystemExit()
     iFileExit();
     iTimeExit();
     xMemExit();
+#if RAT || ROTU
     OSHalt_L("bye", RT_FIRST_PLAYABLE ? 836 : 794);
+#elif IN_JUL19
+    OSHalt_L("(With apologies to Jim Morrison) This the end, my only friend, The End.", 480);
+#else
+    OSHalt_L("bye", (IN_SEP12 || IN_SEP13) ? 702 : 705);
+#endif
 }
 
 #if DEBUG || RELEASE
 static void iSystemRWDebugModeCB()
 {
     RwInt32 size, used;
-
     xprintf("Res: (%d x %d x %d)\n", sVideoMode.width, sVideoMode.height, sVideoMode.depth);
     xprintf("DeepZBuffer = %d\n", 0);
     size = RwResourcesGetArenaSize();
@@ -375,9 +532,11 @@ GXRenderModeObj myGXPal528IntDf = {
 
 static U32 iRenderWareInit2()
 {
+#if !IN_JUL19
     VISetBlack(TRUE);
     VIFlush();
     VIWaitForRetrace();
+#endif
     renderObject = myGXNtsc480IntDf;
     if (zMainIsNTSC())
         renderObject = myGXNtsc480IntDf;
@@ -392,9 +551,11 @@ static U32 iRenderWareInit2()
     RwEngineOpenParams openParams;
     openParams.displayID = &deviceConfig;
     if (!RwEngineOpen(&openParams)) {
+#if !IN_JUL19
         VISetBlack(FALSE);
         VIFlush();
         VIWaitForRetrace();
+#endif
         RwEngineTerm();
         return 1;
     }
@@ -406,14 +567,18 @@ static U32 iRenderWareInit2()
     if (!RwEngineStart()) {
         RwEngineClose();
         RwEngineTerm();
+#if !IN_JUL19
         VISetBlack(FALSE);
         VIFlush();
+#endif
         return 1;
     }
 #if DEBUG
     debugMemoryDoAsserts = true;
 #endif
+#if RAT || ROTU
     RwGameCubeGetXFBs(&xfb1, &xfb2);
+#endif
     RwTextureSetReadCallBack(TextureRead);
     RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLBACK);
     xShadowInit();
@@ -423,6 +588,7 @@ static U32 iRenderWareInit2()
 #endif
     RwTextureSetMipmapping(TRUE);
     RwTextureSetAutoMipmapping(TRUE);
+#if !IN_JUL19
     RwCamera* cam = iCameraCreate(FB_XRES, FB_YRES);
     RwRGBA bg = { 0, 0, 0, 0 };
     RwCameraClear(cam, &bg, rwCAMERACLEARIMAGE | rwCAMERACLEARZ);
@@ -432,13 +598,13 @@ static U32 iRenderWareInit2()
     VIWaitForRetrace();
     VISetBlack(FALSE);
     VIFlush();
+#endif
     return 0;
 }
 
 void iSystemRWExit()
 {
     RwBool ret;
-
     ret = RwEngineStop();
     ret = RwEngineClose();
     ret = RwEngineTerm();
@@ -451,7 +617,7 @@ void iSystemExitRWFailSafe()
     iprintf("========= Shutting down Fail Safe RenderWare =========\n");
     ret = RwEngineStop();
     ret = RwEngineClose();
-#if RAT
+#if RAT || IN2_OCT21
     _RwDlRenderMode = NULL;
 #endif
     iprintf("========= Done.\n =========");
@@ -518,7 +684,6 @@ char* malloc(s32 msize)
 void free(char* p)
 {
     extern S32 the_heap;
-
     if (p != NULL) {
         OSFreeToHeap(the_heap, p);
     }
@@ -534,31 +699,24 @@ static void* _rwDolphinHeapRealloc(void* memory, unsigned long size, U32); // UN
 s32 iGetMinute()
 {
     OSCalendarTime td;
-
     OSTicksToCalendarTime(OSGetTime(), &td);
     return td.min;
 }
-
 s32 iGetHour()
 {
     OSCalendarTime td;
-
     OSTicksToCalendarTime(OSGetTime(), &td);
     return td.hour;
 }
-
 s32 iGetDay()
 {
     OSCalendarTime td;
-
     OSTicksToCalendarTime(OSGetTime(), &td);
     return td.mday;
 }
-
 s32 iGetMonth()
 {
     OSCalendarTime td;
-
     OSTicksToCalendarTime(OSGetTime(), &td);
     return td.mon + 1;
 }
@@ -594,7 +752,6 @@ u32 iGetCurrFormattedTime(char* p)
     OSCalendarTime td;
     char* tp = p;
     S32 am = FALSE;
-
     OSTicksToCalendarTime(OSGetTime(), &td);
     if (td.hour < 12) {
         am = TRUE;
@@ -644,16 +801,14 @@ void* iSystemARAMAlloc(U32 numbytes_to_use)
                 }
                 AramMgr[blockIndex].uAllocByteCount += AramMgr[segIndex].uAllocByteCount;
                 AramMgr[segIndex].uAllocByteCount = 0;
-                AramMgr[segIndex].pAramAddress =
-                    AramMgr[blockIndex].pAramAddress + AramMgr[blockIndex].uAllocByteCount;
+                AramMgr[segIndex].pAramAddress = AramMgr[blockIndex].pAramAddress + AramMgr[blockIndex].uAllocByteCount;
                 segIndex++;
             }
             if (uNumBytes <= AramMgr[blockIndex].uAllocByteCount) {
                 AramMgr[blockIndex].uFlags |= 1;
                 AramMgr[blockIndex].uAllocByteCount = uNumBytes;
                 if (!(AramMgr[blockIndex + 1].uFlags & 1)) {
-                    U32 pOldEndAddress =
-                        AramMgr[blockIndex + 1].pAramAddress + AramMgr[blockIndex + 1].uAllocByteCount;
+                    U32 pOldEndAddress = AramMgr[blockIndex + 1].pAramAddress + AramMgr[blockIndex + 1].uAllocByteCount;
                     AramMgr[blockIndex + 1].pAramAddress = AramMgr[blockIndex].pAramAddress + uNumBytes;
                     AramMgr[blockIndex + 1].uAllocByteCount = pOldEndAddress - AramMgr[blockIndex + 1].pAramAddress;
                 }
@@ -686,7 +841,13 @@ void iSystemARAMInit()
     ARInit(NULL, 0);
     pARAMBaseAddressFMOD = ARGetBaseAddress();
     pARAMBaseAddressFMOD = (pARAMBaseAddressFMOD + 255) & ~255;
+#if RAT || ROTU
     ARAMBytesForFMOD = 0xD00000;
+#elif IN_JUL19
+    ARAMBytesForFMOD = 0xA00000;
+#else
+    ARAMBytesForFMOD = 0xB00000;
+#endif
     pARAMBaseAddressBink = pARAMBaseAddressFMOD + ARAMBytesForFMOD;
     ARAMBytesForBink = 0x1000000 - pARAMBaseAddressBink;
     for (S32 i = 0; i < MAX_ARAM_BLOCKS; i++) {
@@ -718,8 +879,10 @@ static void NewRwDebugHandler(RwDebugType type, const RwChar* string)
     }
     if (strstr(string, "baresour.c"))
         return;
+#if RAT || ROTU
     if (strstr(string, "RwMatrixInvert: rwMatrixIsIdentity"))
         return;
+#endif
     oldDebugHandler(type, string);
 }
 
@@ -783,7 +946,6 @@ void iSystemAlarmCallBack(OSAlarm* alarm, OSContext*)
 void iSystemSleep(S32 milliSecondsToSleep, U32 cancelAlarmsTag)
 {
     GCAlarm gcAlarm;
-
     gcAlarm.thread = OSGetCurrentThread();
     OSCreateAlarm(&gcAlarm.alarm);
     OSSetAlarm(&gcAlarm.alarm, OSMillisecondsToTicks(milliSecondsToSleep), iSystemAlarmCallBack);

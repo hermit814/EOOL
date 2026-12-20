@@ -26,7 +26,9 @@ private:
     S32 reflect_ents_size;
     S32 body_id;
     bool visible;
+#if RAT || ROTU
     S32 motion_cfg_id;
+#endif
 #if DEBUG || RELEASE
     debug_info* debug;
 #endif

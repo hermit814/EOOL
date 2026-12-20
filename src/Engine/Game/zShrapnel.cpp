@@ -25,12 +25,16 @@
 #include "zPlayer.h"
 #include "zRocket.h"
 #include "zScene.h"
+#if !RAT && !ROTU
+#include "xCurveAsset.h"
+#include "zMain.h"
+#endif
 
 #include "decomp.h"
 
 #include <string.h>
 
-#define MAX_FRAGS 150
+#define MAX_FRAGS 150 // GUESSED NAME
 
 struct zShrapnelInitTable
 {
@@ -88,29 +92,10 @@ static void zFrag_DistortionManager(F32 dt);
 static void zFrag_DefaultGooUpdate(zFrag* frag, F32 dt);
 static void zFrag_GooManager(F32 dt);
 
-// UNUSED: needed to match (speculative code)
-static void drawParabola(xVec3* initPos, xVec3* initVel, F32 g, F32 minT, F32 maxT)
-{
-    xVec3 lastPos, currPos;
-    F32 param;
+static void drawParabola(xVec3* initPos, xVec3* initVel, F32 g, F32 minT, F32 maxT); // UNUSED
 
-    xVec3Copy(&lastPos, initPos);
-    lastPos.AddScale(*initVel, minT);
-    lastPos.y -= 0.5f * g * minT * minT;
-
-    for (param = minT + 0.1f; param < maxT; param += 0.1f) {
-        xVec3Copy(&currPos, initPos);
-        currPos.AddScale(*initVel, param);
-        currPos.y -= 0.5f * g * param * param;
-        xDrawLine(&lastPos, &currPos);
-        xVec3Copy(&lastPos, &currPos);
-    }
-
-    xVec3Copy(&currPos, initPos);
-    currPos.AddScale(*initVel, maxT);
-    currPos.y -= 0.5f * g * maxT * maxT;
-    xDrawLine(&lastPos, &currPos);
-}
+DECOMP_FORCEFLOAT(0.5f)
+DECOMP_FORCEFLOAT(0.1f)
 
 inline void zFrag_CheckDuplicateModel(const zFrag*)
 {
@@ -149,6 +134,7 @@ bool zFrag_Throttler_Permission(zFragType type)
     return xrand_RandomChance(probability);
 }
 
+#if RAT || ROTU
 zFrag* zFrag_Alloc(zFragType type, bool useThrottling)
 {
     if (sNumActiveFrags >= cFragThrottleCeiling) {
@@ -162,7 +148,15 @@ zFrag* zFrag_Alloc(zFragType type, bool useThrottling)
     if (useThrottling && !zFrag_Throttler_Permission(type)) {
         return NULL;
     }
+#else
+zFrag* zFrag_Alloc(zFragType type)
+{
+    if (sNumActiveFrags == MAX_FRAGS) {
+        return NULL;
+    }
 
+    xASSERT_L(296, sFirstFreeFrag.next != NULL);
+#endif
     zFrag* result = sFirstFreeFrag.next;
 
     if (result->prev) result->prev->next = result->next;
@@ -183,12 +177,16 @@ zFrag* zFrag_Alloc(zFragType type, bool useThrottling)
 void zFrag_Free(zFrag* frag)
 {
     xASSERT_L(326, frag->type != eFragInactive);
+#if RAT || ROTU
     zFrag_CheckDuplicateModel(frag);
+#endif
 
+#if !IN_JUL19
     if (frag->destroy) {
         frag->destroy(frag);
         frag->destroy = NULL;
     }
+#endif
 
     frag->type = eFragInactive;
 
@@ -202,14 +200,15 @@ void zFrag_Free(zFrag* frag)
 
     if (frag->next) frag->next->prev = frag;
     if (frag->prev) frag->prev->next = frag;
+#if RAT || ROTU
     zFrag_CheckDuplicateModel(frag);
+#endif
 }
 
 void zShrapnel_GameInit()
 {
     S32 i;
     zShrapnelInitTable* curr;
-
     i = 0;
     curr = sShrapnelTable;
     while (curr->name) {
@@ -236,22 +235,26 @@ void zShrapnel_GameInit()
 void zShrapnel_FragShrapnelSceneInit(zFragShrapnelAsset* asset)
 {
     if (asset->shrapnelID) {
-        asset->shrapAsset = (zShrapnelAsset*)xSTFindAsset(asset->shrapnelID, NULL);
+        asset->shrapAsset = (zShrapnelAsset*)xSTFindAsset(asset->shrapnelID);
     }
 }
 
 void zShrapnel_ProjectileSceneInit(zFragProjectileAsset* asset)
 {
     if (asset->modelInfoID) {
-        asset->modelFile = (RpAtomic*)xSTFindAsset(asset->modelInfoID, NULL);
+        asset->modelFile = (RpAtomic*)xSTFindAsset(asset->modelInfoID);
     }
 
     if (asset->_scaleCurveID) {
+#if RAT || ROTU
         asset->_scaleCurve = NULL;
+#else
+        asset->_scaleCurve = xSTFindAsset(asset->_scaleCurveID);
+#endif
     }
 
     if (asset->childID) {
-        asset->child = (zShrapnelAsset*)xSTFindAsset(asset->childID, NULL);
+        asset->child = (zShrapnelAsset*)xSTFindAsset(asset->childID);
     }
 }
 
@@ -259,9 +262,11 @@ static z::smoke_trail::smoke_config smoke_config;
 
 void zShrapnel_ParticleSceneInit(zFragParticleAsset* asset)
 {
+#if RAT || ROTU
     if (asset->parEmitterID) {
         asset->parEmitter = zParEmitterFind(asset->parEmitterID);
     }
+#endif
 
     z::smoke_trail::setup();
     smoke_config = z::smoke_trail::default_config;
@@ -273,7 +278,6 @@ void zShrapnel_ParticleSceneInit(zFragParticleAsset* asset)
     smoke_config.START_ALPHA = 0.3f;
     smoke_config.SMOKE_SIZE_DELTA = 1.1f;
     smoke_config.SMOKE_START_SIZE = 0.5f;
-
 #if DEBUG || RELEASE
     z::smoke_trail::add_tweaks("FX|Shrapnel|", &smoke_config);
 #endif
@@ -290,18 +294,20 @@ void zShrapnel_SmokeSceneInit(zFragSmokeAsset* asset)
 void zShrapnel_GooSceneInit(zFragGooAsset* asset)
 {
     if (asset->dropModelInfoID) {
-        asset->dropModelFile = (RpAtomic*)xSTFindAsset(asset->dropModelInfoID, NULL);
+        asset->dropModelFile = (RpAtomic*)xSTFindAsset(asset->dropModelInfoID);
     }
 
     if (asset->splatModelInfoID) {
-        asset->splatModelFile = (RpAtomic*)xSTFindAsset(asset->splatModelInfoID, NULL);
+        asset->splatModelFile = (RpAtomic*)xSTFindAsset(asset->splatModelInfoID);
     }
 
     if (asset->splatSndID) {
-        asset->splatSnd = (zShrapnelAsset*)xSTFindAsset(asset->splatSndID, NULL);
+        asset->splatSnd = (zShrapnelAsset*)xSTFindAsset(asset->splatSndID);
     }
 
+#if RAT || ROTU
     xTWEAK_BOOL("FX|Shrapnel|Goo|DrawBoundingSphere", &GOO_DRAW_BOUNDING_SPHERE, NULL, NULL, 0);
+#endif
 }
 
 void zShrapnel_SetShrapnelAssetInitCB(zShrapnelAsset* sasset)
@@ -314,7 +320,6 @@ void zShrapnel_SetShrapnelAssetInitCB(zShrapnelAsset* sasset)
             sasset->initCB = curr->initCB;
             break;
         }
-
         i++;
         curr = &sShrapnelTable[i];
     }
@@ -335,7 +340,6 @@ void zShrapnel_SceneInit(zScene*)
     sFragPool[0].prev = &sFirstFreeFrag;
 
     sFragPool[MAX_FRAGS - 1].next = NULL;
-
     sNumActiveFrags = 0;
     sProjectileList.next = NULL;
     sLightningList.next = NULL;
@@ -406,6 +410,7 @@ void zShrapnel_SceneInit(zScene*)
                 fa = (zFragAsset*)(ass + 1);
                 break;
             }
+#if RAT || ROTU
             case eFragLight:
             {
                 zFragLightAsset* ass = (zFragLightAsset*)fa;
@@ -426,6 +431,7 @@ void zShrapnel_SceneInit(zScene*)
                 fa = (zFragAsset*)(ass + 1);
                 break;
             }
+#endif
             case eFragShrapnel:
             {
                 zFragShrapnelAsset* shrapAss = (zFragShrapnelAsset*)fa;
@@ -434,7 +440,8 @@ void zShrapnel_SceneInit(zScene*)
                 break;
             }
             default:
-                xFAIL_MSG_L(617, "Unsupported frag type was packed. This usually means there is a mismatch between your engine and editor. Get latest of both and repack");
+                xFAIL_MSG_L(617,
+                            "Unsupported frag type was packed. This usually means there is a mismatch between your engine and editor. Get latest of both and repack");
                 break;
             }
 
@@ -445,12 +452,13 @@ void zShrapnel_SceneInit(zScene*)
 
 void zShrapnel_Update(F32 dt)
 {
+#if RAT || ROTU
     CheckModelsInFreeList();
+#endif
 
     if (!sNumActiveFrags) {
         return;
     }
-
     zFrag* curr = sFirstActiveFrag.next;
     zFrag* next;
 
@@ -461,39 +469,34 @@ void zShrapnel_Update(F32 dt)
         } else if (curr->update) {
             curr->update(curr, dt);
         }
-
         curr = next;
     }
 
     if (sProjectileList.next) {
         zFrag_ProjectileManager(dt);
     }
-
     if (sLightningList.next) {
         zFrag_LightningManager(dt);
     }
-
     if (sParticleList.next) {
         zFrag_ParticleManager(dt);
     }
-
     if (sSoundList.next) {
         zFrag_SoundManager(dt);
     }
-
     if (sExplosionList.next) {
         zFrag_ExplosionManager(dt);
     }
-
     if (sDistortionList.next) {
         zFrag_DistortionManager(dt);
     }
-
+#if RAT || ROTU
     if (sGooList.next) {
         zFrag_GooManager(dt);
     }
 
     CheckModelsInFreeList();
+#endif
 }
 
 void zShrapnel_Reset()
@@ -503,11 +506,12 @@ void zShrapnel_Reset()
         while (frag) {
             zFrag* next = frag->next;
             if (frag->info.projectile.model) {
+#if RAT || ROTU
                 zFrag_CheckDuplicateModel(frag);
+#endif
                 xModelInstanceFree_L(frag->info.projectile.model, true, 684);
                 frag->info.projectile.model = NULL;
             }
-
             zFrag_Free(frag);
             frag = next;
         }
@@ -520,26 +524,36 @@ void zShrapnel_Render()
         if (sProjectileList.next) {
             zFrag_ProjectileRenderer();
         }
-
+#if RAT || ROTU
         if (sGooList.next) {
             zFrag_GooRenderer();
         }
+#endif
     }
 }
 
+#if RAT || ROTU
 void zShrapnel_DefaultInit(zShrapnelAsset* shrap, xModelInstance* parent, xVec3* initOffset, xVec3* initVel,
                            zShrapnelFragCallback cb)
+#else
+void zShrapnel_DefaultInit(zShrapnelAsset* shrap, xModelInstance* parent, xVec3* initVel, zShrapnelFragCallback cb)
+#endif
 {
     zShrapnelParentList* plist;
     zFrag* frag;
     zFragAsset* fasset;
     S32 i, j, k;
 
-    plist = (zShrapnelParentList*)xMEMPUSHTEMP_L(shrap->fassetCount * sizeof(zShrapnelParentList), 0, 741);
+    plist = (zShrapnelParentList*)xMEMPUSHTEMP_L(shrap->fassetCount * sizeof(zShrapnelParentList),
+                                                 0, 741);
 
     fasset = (zFragAsset*)(shrap + 1);
     for (i = 0; i < shrap->fassetCount; i++) {
+#if RAT || ROTU
         frag = zFrag_Alloc(fasset->type, true);
+#else
+        frag = zFrag_Alloc(fasset->type);
+#endif
         if (frag) {
             for (j = 0; j < 2; j++) {
                 if (fasset->parentID[j] == 0) {
@@ -548,13 +562,16 @@ void zShrapnel_DefaultInit(zShrapnelAsset* shrap, xModelInstance* parent, xVec3*
                     for (k = 0; k < i; k++) {
                         if (fasset->parentID[j] == plist[k].parentID) break;
                     }
-
+#if IN_JUL19
+                    frag->parent[j] = plist[k].parentModel;
+#else
                     if (k == i) {
                         xFAIL_MSG_L(756, "Parent frag not initialized beforehand");
                         frag->parent[j] = parent;
                     } else {
                         frag->parent[j] = plist[k].parentModel;
                     }
+#endif
                 }
             }
 
@@ -571,9 +588,11 @@ void zShrapnel_DefaultInit(zShrapnelAsset* shrap, xModelInstance* parent, xVec3*
                 if (initVel && !(((zFragProjectileAsset*)fasset)->flags & k_ZFRAGPROJECTILEASSET_IGNORE_SPAWN_VELOCITY)) {
                     xVec3AddTo(&frag->info.projectile.path.initVel, initVel);
                 }
+#if RAT || ROTU
                 if (initOffset) {
                     xVec3AddTo(&frag->info.projectile.path.initPos, initOffset);
                 }
+#endif
             } else {
                 plist[i].parentModel = frag->parent[0];
             }
@@ -582,6 +601,11 @@ void zShrapnel_DefaultInit(zShrapnelAsset* shrap, xModelInstance* parent, xVec3*
                 cb(frag, fasset);
             }
         }
+#if !RAT && !ROTU
+        else {
+            break;
+        }
+#endif
 
         switch (fasset->type) {
         case eFragProjectile:
@@ -605,6 +629,7 @@ void zShrapnel_DefaultInit(zShrapnelAsset* shrap, xModelInstance* parent, xVec3*
         case eFragFire:
             fasset = (zFragAsset*)((zFragFireAsset*)fasset + 1);
             break;
+#if RAT || ROTU
         case eFragLight:
             fasset = (zFragAsset*)((zFragLightAsset*)fasset + 1);
             break;
@@ -614,6 +639,7 @@ void zShrapnel_DefaultInit(zShrapnelAsset* shrap, xModelInstance* parent, xVec3*
         case eFragGoo:
             fasset = (zFragAsset*)((zFragGooAsset*)fasset + 1);
             break;
+#endif
         case eFragShrapnel:
             fasset = (zFragAsset*)((zFragShrapnelAsset*)fasset + 1);
             break;
@@ -667,11 +693,16 @@ inline void zShrapnel_GameInit_Cinematic()
 
 inline void zShrapnel_SceneInit_Cinematic()
 {
+#if RAT || ROTU
     const char* dummyModel = "light_card_b_tl";
-    sCinModel = (RpAtomic*)xSTFindAsset(xStrHash(dummyModel), NULL);
+#elif IN_JUL19
+    const char* dummyModel = "pwrup_hlth_full";
+#else
+    const char* dummyModel = "target_reticle";
+#endif
+    sCinModel = (RpAtomic*)xSTFindAsset(xStrHash(dummyModel));
 }
 
-// UNUSED: needed to match (code from Incredibles GC, TSSM GC, BFBB GC)
 static void CinFragCB(zFrag* frag, zFragAsset* asset)
 {
     F32 time = frag->delay + frag->lifetime + 1.0f;
@@ -684,7 +715,6 @@ static void CinFragCB(zFrag* frag, zFragAsset* asset)
     }
 }
 
-// UNUSED: needed to match (code from Incredibles GC, TSSM GC, BFBB GC)
 void zShrapnel_CinematicInit(zShrapnelAsset* shrap, RpAtomic* cinModel, RwMatrix* animMat, xVec3* initVel,
                              zShrapnelFragCallback cb)
 {
@@ -694,7 +724,11 @@ void zShrapnel_CinematicInit(zShrapnelAsset* shrap, RpAtomic* cinModel, RwMatrix
         return;
     }
 
+#if RAT || ROTU
     zFrag* frag = zFrag_Alloc(eFragProjectile, false);
+#else
+    zFrag* frag = zFrag_Alloc(eFragProjectile);
+#endif
     zFragProjectile* proj = &frag->info.projectile;
 
     frag->parent[0] = NULL;
@@ -703,7 +737,11 @@ void zShrapnel_CinematicInit(zShrapnelAsset* shrap, RpAtomic* cinModel, RwMatrix
     if (initVel) {
         F32 spd = initVel->length();
         if (spd > 0.1f) {
+#if RAT || ROTU
             proj->axis.Scale(*initVel, 1.0f / spd);
+#else
+            proj->axis = *initVel / spd;
+#endif
         } else {
             proj->axis = g_Z3;
         }
@@ -729,7 +767,11 @@ void zShrapnel_CinematicInit(zShrapnelAsset* shrap, RpAtomic* cinModel, RwMatrix
 
     sCinCB = cb;
     sCinFrag = frag;
+#if RAT || ROTU
     shrap->initCB(shrap, model, initVel, NULL, CinFragCB);
+#else
+    shrap->initCB(shrap, model, initVel, CinFragCB);
+#endif
     sCinCB = NULL;
     sCinFrag = NULL;
     sCinProj.modelFile = NULL;
@@ -738,7 +780,8 @@ void zShrapnel_CinematicInit(zShrapnelAsset* shrap, RpAtomic* cinModel, RwMatrix
 void zFragLoc_Setup(zFragLocation* loc, xModelInstance* parent)
 {
     if ((loc->type & ~1) == eFragLocTag) {
-        iModelTagSetup(&loc->info.tag, parent->Data, loc->info.tag.v.x, loc->info.tag.v.y, loc->info.tag.v.z);
+        iModelTagSetup(&loc->info.tag, parent->Data, loc->info.tag.v.x, loc->info.tag.v.y,
+                       loc->info.tag.v.z);
     }
 }
 
@@ -752,7 +795,11 @@ static void random_sphere_offset(xVec3& offset, F32 radius)
     offset.assign(rr * r * icos(ang), rr * r * isin(ang), rr * uz);
 }
 
+#if RAT || ROTU
 void zFragLoc_InitMat(zFragLocation* loc, xMat4x3* mat, xModelInstance* parent, U32 flags)
+#else
+void zFragLoc_InitMat(zFragLocation* loc, xMat4x3* mat, xModelInstance* parent)
+#endif
 {
     switch (loc->type & ~1) {
     case eFragLocBone:
@@ -761,12 +808,16 @@ void zFragLoc_InitMat(zFragLocation* loc, xMat4x3* mat, xModelInstance* parent, 
         S32 index = loc->info.bone.index;
         if (index > parent->BoneCount) index = 0;
         if (index == 0) {
+#if RAT || ROTU
             xMat4x3 normalizedMat = *(xMat4x3*)parent->Mat;
             normalizedMat.right.safe_normalize(xVec3::m_UnitAxisX);
             normalizedMat.up.safe_normalize(xVec3::m_UnitAxisY);
             normalizedMat.at.safe_normalize(xVec3::m_UnitAxisZ);
 
             xMat4x3Copy(mat, &normalizedMat);
+#else
+            xMat4x3Copy(mat, (xMat4x3*)parent->Mat);
+#endif
         } else {
             xMat4x3Mul(mat, (xMat4x3*)&parent->Mat[index], (xMat4x3*)&parent->Mat[0]);
         }
@@ -781,10 +832,14 @@ void zFragLoc_InitMat(zFragLocation* loc, xMat4x3* mat, xModelInstance* parent, 
     xVec3 offset;
     switch (loc->type & ~1) {
     case eFragLocBone:
+#if RAT || ROTU
         if (flags & k_ZFRAGPROJECTILEASSET_WORLD_OFFSETS)
             offset = loc->info.bone.offset;
         else
             xMat3x3RMulVec(&offset, (xMat3x3*)parent->Mat, &loc->info.bone.offset);
+#else
+        xMat3x3RMulVec(&offset, (xMat3x3*)parent->Mat, &loc->info.bone.offset);
+#endif
         xVec3AddTo(&mat->pos, &offset);
         break;
     case eFragLocBoneLocal:
@@ -802,7 +857,6 @@ void zFragLoc_InitMat(zFragLocation* loc, xMat4x3* mat, xModelInstance* parent, 
 void zFragLoc_InitVec(zFragLocation* loc, xVec3* vec, xModelInstance* parent)
 {
     xMat4x3 tmpMat;
-
     switch (loc->type & ~1) {
     case eFragLocBone:
     case eFragLocBoneLocal:
@@ -832,7 +886,6 @@ void zFragLoc_InitVec(zFragLocation* loc, xVec3* vec, xModelInstance* parent)
         xVec3AddTo(&tmpMat.pos, &offset);
         break;
     }
-
     xVec3Copy(vec, &tmpMat.pos);
 
     if (loc->rand_radius > 0.0f) {
@@ -874,7 +927,7 @@ struct ParabolaData
     F32 d;
 };
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 static S32 parabolaEnvFunc(xClumpCollBSPTriangle* triangles, void* data)
 {
     xASSERT(triangles);
@@ -945,7 +998,7 @@ static S32 parabolaEnvFunc(xClumpCollBSPTriangle* triangles, void* data)
 
                     if (t1 >= proj->path.minTime && t1 < proj->path.maxTime && t1 < proj->tColl) {
                         xVec3Copy(&s1, &proj->path.initPos);
-                        s1.AddScale(proj->path.initVel, t1);
+                        xVEC3ADDSCALED(&s1, &proj->path.initVel, t1);
                         s1.y -= 0.5f * proj->path.gravity * t1 * t1;
 
                         xVec3Sub(&pp, &s1, v0);
@@ -963,7 +1016,7 @@ static S32 parabolaEnvFunc(xClumpCollBSPTriangle* triangles, void* data)
 
                     if (t2 >= proj->path.minTime && t2 < proj->path.maxTime && t2 < proj->tColl) {
                         xVec3Copy(&s2, &proj->path.initPos);
-                        s2.AddScale(proj->path.initVel, t2);
+                        xVEC3ADDSCALED(&s2, &proj->path.initVel, t2);
                         s2.y -= 0.5f * proj->path.gravity * t2 * t2;
 
                         xVec3Sub(&pp, &s2, v0);
@@ -994,7 +1047,9 @@ bool zFrag_DefaultInit(zFrag* frag, zFragAsset* fasset)
     frag->alivetime = 0.0f;
     frag->lifetime = fasset->lifetime;
     frag->delay = fasset->delay;
+#if !IN_JUL19
     frag->destroy = NULL;
+#endif
     switch (fasset->type) {
     case eFragProjectile:
     {
@@ -1009,7 +1064,9 @@ bool zFrag_DefaultInit(zFrag* frag, zFragAsset* fasset)
         xASSERT_MSG_L(1298, m, "Failed to locate frag projectile model");
         if (m) {
             frag->info.projectile.model = xModelInstanceAlloc(m, NULL, 0);
+#if RAT || ROTU
             xModelInstanceSetIDSafeDesign_L(1314, frag->info.projectile.model, passet->modelInfoID);
+#endif
         } else {
             frag->info.projectile.model = NULL;
         }
@@ -1021,30 +1078,42 @@ bool zFrag_DefaultInit(zFrag* frag, zFragAsset* fasset)
 
         if (frag->info.projectile.model && frag->parent[0]) {
             zFragProjectile* proj = &frag->info.projectile;
+#if !IN_JUL19
             if ((frag->info.projectile.model->Pipe.Flags & eSRCBLEND_MASK) == (ePIPEBLEND_ONE << eSRCBLEND_SHIFT)) {
                 passet->flags |= k_ZFRAGPROJECTILEASSET_ADDITIVE_BLEND;
             }
+#endif
 
             xVec3Init(&proj->path.initVel, 0.0f, 0.0f, 0.0f);
 
             if (!(passet->flags & k_ZFRAGPROJECTILEASSET_DEFER_PATH_SETUP)) {
                 zFrag_ProjectileSetupPath(frag, passet);
             }
+#if RAT || ROTU
             if ((frag->info.projectile.model->Pipe.Flags & eLIGHT_MASK) == ePIPELIGHT_PRELIGHTONLY)
                 frag->info.projectile.model->LightKit = NULL;
             else
                 frag->info.projectile.model->LightKit = CURPLAYERS[0]->model->LightKit;
+#else
+            frag->info.projectile.model->LightKit = ZPLAYER->model->LightKit;
+#endif
             frag->info.projectile.alpha = 1.0f;
             frag->info.projectile.numBounces = 0;
-            zShrapnel_CalcBounceCoefficients(frag->info.projectile.bounceC1, frag->info.projectile.bounceC2,
-                                             proj->fasset->bounce, 0.0f);
+#if !IN_JUL19
+            zShrapnel_CalcBounceCoefficients(frag->info.projectile.bounceC1,
+                                             frag->info.projectile.bounceC2, proj->fasset->bounce, 0.0f);
+#endif
 
             frag->info.projectile.scale = passet->minScale;
 
             if (passet->_scaleCurve != NULL) {
+#if !RAT && !ROTU
+                frag->info.projectile.scale *= xCurveAssetEvaluate((xCurveAsset*)passet->_scaleCurve, 0.0f);
+#endif
             }
         }
 
+#if RAT || ROTU
         if (passet->flags & k_ZFRAGPROJECTILEASSET_HAS_LIGHT) {
             frag->info.projectile.light = zFrag_InitLight(passet->lightInfo, frag->lifetime);
             if (frag->info.projectile.light)
@@ -1052,8 +1121,8 @@ bool zFrag_DefaultInit(zFrag* frag, zFragAsset* fasset)
         } else {
             frag->info.projectile.light = NULL;
         }
-
         zFrag_CheckDuplicateModel(frag);
+#endif
         break;
     }
     case eFragLightning:
@@ -1076,7 +1145,6 @@ bool zFrag_DefaultInit(zFrag* frag, zFragAsset* fasset)
         xASSERT_L(1397, frag->type == eFragParticle);
 
         zFragParticleAsset* prasset = (zFragParticleAsset*)fasset;
-
         frag->info.particle.fasset = prasset;
         frag->info.particle.emit_remaining = 0.0f;
         frag->info.particle.no_last_position = true;
@@ -1123,10 +1191,10 @@ bool zFrag_DefaultInit(zFrag* frag, zFragAsset* fasset)
         frag->info.fire.fasset = (zFragFireAsset*)fasset;
         frag->update = zFrag_DefaultFireUpdate;
         break;
+#if RAT || ROTU
     case eFragLight:
     {
         zFragLightAsset* lasset = (zFragLightAsset*)fasset;
-
         frag->info.light.fasset = lasset;
         frag->update = zFrag_DefaultLightUpdate;
 
@@ -1169,7 +1237,6 @@ bool zFrag_DefaultInit(zFrag* frag, zFragAsset* fasset)
     {
         zFragGooAsset* gasset = (zFragGooAsset*)fasset;
         zFragGoo* goo = &frag->info.goo;
-
         goo->fasset = gasset;
         frag->update = zFrag_DefaultGooUpdate;
 
@@ -1204,8 +1271,8 @@ bool zFrag_DefaultInit(zFrag* frag, zFragAsset* fasset)
         zEnv* zen = globals.sceneCur->zen;
         xEnvAsset* easset = zen->easset;
         xASSERT_L(1548, easset->objectLightKit);
-        xModelSetLightKit(goo->dropModel, (xLightKit*)xSTFindAsset(easset->objectLightKit, NULL), 0.0f);
-        xModelSetLightKit(goo->splatModel, (xLightKit*)xSTFindAsset(easset->objectLightKit, NULL), 0.0f);
+        xModelSetLightKit(goo->dropModel, (xLightKit*)xSTFindAsset(easset->objectLightKit), 0.0f);
+        xModelSetLightKit(goo->splatModel, (xLightKit*)xSTFindAsset(easset->objectLightKit), 0.0f);
 
         xEntDriveSimpleInit(&goo->drivenData, (xMat4x3*)goo->splatModel->Mat);
 
@@ -1216,7 +1283,7 @@ bool zFrag_DefaultInit(zFrag* frag, zFragAsset* fasset)
         goo->decalContext.curve = NULL;
         goo->decalContext.uv[0].assign(0.0f, 0.0f);
         goo->decalContext.uv[1].assign(1.0f, 1.0f);
-        goo->decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_grub_smear_reg"), NULL);
+        goo->decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_grub_smear_reg"));
         goo->decalContext.life = GOO_FADE_TIME;
         goo->decalContext.max_dist = 3.0f;
         goo->decalContext.size.assign(1.0f, 1.0f);
@@ -1237,6 +1304,7 @@ bool zFrag_DefaultInit(zFrag* frag, zFragAsset* fasset)
         goo->slide = false;
         break;
     }
+#endif
     case eFragShrapnel:
         frag->info.shrapnel.fasset = (zFragShrapnelAsset*)fasset;
         frag->update = zFrag_DefaultShrapnelUpdate;
@@ -1245,8 +1313,9 @@ bool zFrag_DefaultInit(zFrag* frag, zFragAsset* fasset)
         xFAIL_MSG_L(1591, "Unknown frag type");
         break;
     }
-
+#if RAT || ROTU
     zFrag_CheckDuplicateModel(frag);
+#endif
     return true;
 }
 
@@ -1254,8 +1323,10 @@ void zFrag_DefaultParticleUpdate(zFrag* frag, F32)
 {
     zFragParticleAsset* passet = frag->info.particle.fasset;
 
+#if RAT || ROTU
     zFragLoc_InitVec(&passet->source, &passet->emit.pos, frag->parent[0]);
     zFragLoc_InitDir(&passet->vel, &passet->emit.vel, frag->parent[0]);
+#endif
 
     if (frag->prev)
         frag->prev->next = frag->next;
@@ -1286,6 +1357,7 @@ void zFrag_ParticleManager(F32 dt)
         if (frag->lifetime < 0.0f) {
             zFrag_Free(frag);
         } else {
+#if RAT || ROTU
             if (passet->source.type & 1) {
                 zFragLoc_InitVec(&passet->source, &passet->emit.pos, frag->parent[0]);
             }
@@ -1297,6 +1369,20 @@ void zFrag_ParticleManager(F32 dt)
             if (passet->parEmitter) {
                 xParEmitterEmitCustom(passet->parEmitter, dt, &passet->emit);
             }
+#else
+            xVec3 pos, dir;
+            zFragLoc_InitVec(&passet->source, &pos, frag->parent[0]);
+            zFragLoc_InitDir(&passet->vel, &dir, frag->parent[0]);
+
+            if (part->no_last_position) {
+                part->last_position = pos;
+            }
+
+            xVec3 velocity = (pos - part->last_position) / dt;
+            part->last_position = pos;
+
+            z::smoke_trail::emit(part->emit_remaining, pos, velocity, dt, &smoke_config);
+#endif
         }
 
         frag = next;
@@ -1314,8 +1400,12 @@ void zFrag_ProjectileCollData(zFrag* frag)
 
     xASSERT_MSG_L(1712, proj->model, "Projectile frag has no model ...");
 
+#if IN_JUL19
+    proj->path.initPos.y -= proj->model->Data->boundingSphere.radius;
+#else
     F32 radius = proj->model->Data->boundingSphere.radius * proj->scale;
     proj->path.initPos.y -= radius;
+#endif
 
     xCollis colls;
     xParabolaHitsEnv(&proj->path, globals.sceneCur->env, &colls);
@@ -1326,21 +1416,29 @@ void zFrag_ProjectileCollData(zFrag* frag)
         proj->tColl = HUGE;
     }
 
+#if IN_JUL19
+    proj->path.initPos.y += proj->model->Data->boundingSphere.radius;
+#else
     proj->path.initPos.y += radius;
+#endif
 }
 
 inline void zFrag_ProjectileSetupPath(zFrag* frag, zFragProjectileAsset* passet)
 {
     zFragProjectile* proj = &frag->info.projectile;
-
     zFragLoc_Setup(&passet->launch, frag->parent[0]);
 
+#if RAT || ROTU
     zFragLoc_InitMat(&passet->launch, (xMat4x3*)proj->model->Mat, frag->parent[0], passet->flags);
+#else
+    zFragLoc_InitMat(&passet->launch, (xMat4x3*)proj->model->Mat, frag->parent[0]);
+#endif
 
     xVec3Copy(&proj->path.initPos, (xVec3*)&proj->model->Mat->pos);
 
     proj->t = 0.0f;
 
+#if RAT || ROTU
     if (passet->flags & k_ZFRAGPROJECTILEASSET_INITIAL_ROTATION) {
         xMat3x3 rotMat;
         xVec3 rotVals;
@@ -1350,16 +1448,21 @@ inline void zFrag_ProjectileSetupPath(zFrag* frag, zFragProjectileAsset* passet)
         xMat3x3Euler(&rotMat, &rotVals);
         xMat3x3Mul((xMat3x3*)proj->model->Mat, &rotMat, (xMat3x3*)proj->model->Mat);
     }
+#endif
 
     xVec3 baseVel;
 
     if (passet->flags & k_ZFRAGPROJECTILEASSET_HAS_VELOCITY) {
         zFragLoc_Setup(&passet->vel, frag->parent[0]);
 
+#if RAT || ROTU
         if (proj->fasset->flags & k_ZFRAGPROJECTILEASSET_WORLD_OFFSETS)
             baseVel = passet->vel.info.bone.offset;
         else
             zFragLoc_InitDir(&passet->vel, &baseVel, frag->parent[0]);
+#else
+        zFragLoc_InitDir(&passet->vel, &baseVel, frag->parent[0]);
+#endif
 
         if (proj->fasset->flags & k_ZFRAGPROJECTILEASSET_RANDOM_VELOCITY) {
             zFragLocation randLoc = passet->velPlusMinus;
@@ -1371,10 +1474,14 @@ inline void zFrag_ProjectileSetupPath(zFrag* frag, zFragProjectileAsset* passet)
             zFragLoc_Setup(&randLoc, frag->parent[0]);
 
             xVec3 randVel;
+#if RAT || ROTU
             if (proj->fasset->flags & k_ZFRAGPROJECTILEASSET_WORLD_OFFSETS)
                 randVel = randLoc.info.bone.offset;
             else
                 zFragLoc_InitDir(&randLoc, &randVel, frag->parent[0]);
+#else
+            zFragLoc_InitDir(&randLoc, &randVel, frag->parent[0]);
+#endif
             xVec3AddTo(&baseVel, &randVel);
         }
     } else {
@@ -1387,7 +1494,6 @@ inline void zFrag_ProjectileSetupPath(zFrag* frag, zFragProjectileAsset* passet)
         baseVel.x += 6.0f * xurand() - 3.0f;
         baseVel.z += 6.0f * xurand() - 3.0f;
     }
-
     xVec3AddTo(&proj->path.initVel, &baseVel);
 
     if (proj->fasset->flags & k_ZFRAGPROJECTILEASSET_ORIENT_TO_PATH) {
@@ -1401,7 +1507,6 @@ inline void zFrag_ProjectileSetupPath(zFrag* frag, zFragProjectileAsset* passet)
             else
                 xVec3Init(&proj->axis, 0.0f, -1.0f, 0.0f);
         }
-
         xVec3 back;
         xVec3Inv(&back, &proj->axis);
         xMat3x3LookVec((xMat3x3*)proj->model->Mat, &back);
@@ -1435,7 +1540,6 @@ inline void zFrag_ProjectileSetupPath(zFrag* frag, zFragProjectileAsset* passet)
         } else {
             xVec3Init(&proj->axis, 0.0f, 1.0f, 0.0f);
         }
-
         proj->angVel = DEG2RAD(proj->angVel);
     } else {
         if (baseVel.x < 0.01f && baseVel.x > -0.01f && baseVel.z < 0.01f && baseVel.z > -0.01f) {
@@ -1456,7 +1560,9 @@ inline void zFrag_ProjectileSetupPath(zFrag* frag, zFragProjectileAsset* passet)
 
 void zFrag_DefaultProjectileUpdate(zFrag* frag, F32)
 {
+#if RAT || ROTU
     CheckModelsInFreeList();
+#endif
     zFragProjectileAsset* passet = frag->info.projectile.fasset;
 
     if (passet->flags & k_ZFRAGPROJECTILEASSET_DEFER_PATH_SETUP) {
@@ -1479,46 +1585,62 @@ void zFrag_DefaultProjectileUpdate(zFrag* frag, F32)
 
     if (frag->prev) frag->prev->next = frag;
     if (frag->next) frag->next->prev = frag;
+#if RAT || ROTU
     CheckModelsInFreeList();
+#endif
 }
 
 void zFrag_DeleteProjectile(zFrag* frag)
 {
+#if RAT || ROTU
     CheckModelsInFreeList();
+#endif
     zShrapnelAsset* child = frag->info.projectile.fasset->child;
     if (child && child->initCB) {
         xVec3 finalVel;
 
         xParabolaEvalVel(&frag->info.projectile.path, &finalVel, frag->info.projectile.t);
 
+#if RAT || ROTU
         child->initCB(child, frag->info.projectile.model, NULL, &finalVel, NULL);
+#else
+        child->initCB(child, frag->info.projectile.model, &finalVel, NULL);
+#endif
     }
     if (frag->info.projectile.model) {
+#if RAT || ROTU
         zFrag_CheckDuplicateModel(frag);
+#endif
         xModelInstanceFree_L(frag->info.projectile.model, true, 1931);
         frag->info.projectile.model = NULL;
     }
+#if RAT || ROTU
     if (frag->info.projectile.light) {
         zFrag_FreeLight(frag->info.projectile.light);
     }
+#endif
     zFrag_Free(frag);
+#if RAT || ROTU
     CheckModelsInFreeList();
+#endif
 }
 
 void zFrag_ProjectileManager(F32 dt)
 {
+#if RAT || ROTU
     CheckModelsInFreeList();
+#endif
     zFrag* frag = sProjectileList.next;
 
     while (frag) {
+#if RAT || ROTU
         zFrag_CheckDuplicateModel(frag);
+#endif
 
         zFragProjectile* proj;
         zFrag* next = frag->next;
-
         frag->lifetime -= dt;
         frag->alivetime += dt;
-
         proj = &frag->info.projectile;
         if (frag->lifetime < 0.0f) {
             zFrag_DeleteProjectile(frag);
@@ -1539,10 +1661,14 @@ void zFrag_ProjectileManager(F32 dt)
 
                         F32 normComp = xVec3Dot(&proj->N, &proj->path.initVel);
 
-                        proj->path.initVel.AddScale(proj->N, proj->bounceC1 * normComp);
+#if IN_JUL19
+                        xVec3AddScaled(&proj->path.initVel, &proj->N, -(1.0f + proj->fasset->bounce) * normComp);
+#else
+                        xVEC3ADDSCALED(&proj->path.initVel, &proj->N, proj->bounceC1 * normComp);
                         xVec3SMulBy(&proj->path.initVel, proj->bounceC2);
+#endif
 
-                        proj->path.initPos.AddScale(proj->path.initVel, proj->t - proj->tColl);
+                        xVEC3ADDSCALED(&proj->path.initPos, &proj->path.initVel, proj->t - proj->tColl);
                         proj->path.minTime = 0.0f;
                         proj->path.maxTime = frag->lifetime;
 
@@ -1552,8 +1678,12 @@ void zFrag_ProjectileManager(F32 dt)
                             xVec3Cross(&proj->axis, &proj->N, &proj->path.initVel);
                             xVec3Normalize(&proj->axis, &proj->axis);
                             xVec3Copy(&tanVel, &proj->path.initVel);
-                            tanVel.AddScale(proj->N, normComp * proj->fasset->bounce);
+                            xVEC3ADDSCALED(&tanVel, &proj->N, normComp * proj->fasset->bounce);
+#if IN_JUL19
+                            proj->angVel = xVec3Length(&tanVel) / proj->model->Data->boundingSphere.radius;
+#else
                             proj->angVel = xVec3Length(&tanVel) / (proj->model->Data->boundingSphere.radius * proj->scale);
+#endif
                         }
 
                         zFrag_ProjectileCollData(frag);
@@ -1577,7 +1707,15 @@ void zFrag_ProjectileManager(F32 dt)
 
                     F32 newScale = percent * (maxScale - minScale) + minScale;
                     if (proj->fasset->_scaleCurve) {
+#if RAT || ROTU
                         DECOMP_FORCEVREGS(proj->fasset->_scaleCurve);
+#else
+                        if (proj->fasset->flags & k_ZFRAGPROJECTILEASSET_SCALE_CURVE_PERCENT) {
+                            newScale *= xCurveAssetEvaluate((xCurveAsset*)proj->fasset->_scaleCurve, percent);
+                        } else {
+                            newScale *= xCurveAssetEvaluate((xCurveAsset*)proj->fasset->_scaleCurve, frag->alivetime);
+                        }
+#endif
                     }
 
                     proj->scale = newScale;
@@ -1587,7 +1725,7 @@ void zFrag_ProjectileManager(F32 dt)
                 xVec3Copy(&oldpos, (xVec3*)&proj->model->Mat->pos);
                 xVec3Copy((xVec3*)&proj->model->Mat->pos, &proj->path.initPos);
 
-                ((xVec3&)proj->model->Mat->pos).AddScale(proj->path.initVel, proj->t);
+                xVEC3ADDSCALED((xVec3*)&proj->model->Mat->pos, &proj->path.initVel, proj->t);
                 proj->model->Mat->pos.y -= 0.5f * proj->path.gravity * proj->t * proj->t;
 
                 if (proj->fasset->flags & k_ZFRAGPROJECTILEASSET_ORIENT_TO_PATH) {
@@ -1597,7 +1735,6 @@ void zFrag_ProjectileManager(F32 dt)
                     if (len2 > EPSILON) {
                         xVec3SMul(&proj->axis, &newAxis, 1.0f / xsqrt(len2));
                     }
-
                     xVec3 back;
                     xVec3Inv(&back, &proj->axis);
                     xMat3x3LookVec((xMat3x3*)proj->model->Mat, &back);
@@ -1607,21 +1744,28 @@ void zFrag_ProjectileManager(F32 dt)
                     xMat3x3Mul((xMat3x3*)proj->model->Mat, (xMat3x3*)proj->model->Mat, &spin);
                 }
 
+#if RAT || ROTU
                 if (proj->light) {
                     xLightSetPos(proj->light, (xVec3&)proj->model->Mat->pos);
                 }
+#endif
             }
-
+#if RAT || ROTU
             zFrag_CheckDuplicateModel(frag);
+#endif
         }
 
+#if RAT || ROTU
         if (proj->light) {
             zFrag_UpdateLightIntensity(proj->light, proj->fasset->lightInfo, frag->lifetime);
         }
+#endif
 
         frag = next;
     }
+#if RAT || ROTU
     CheckModelsInFreeList();
+#endif
 }
 
 void zFrag_DefaultLightningUpdate(zFrag* frag, F32)
@@ -1636,8 +1780,10 @@ void zFrag_DefaultLightningUpdate(zFrag* frag, F32)
 
     zFragLoc_InitVec(&lasset->end, sLightningAddInfo.end, frag->parent[1]);
 
+#if !IN_JUL19
     sLightningAddInfo.mainTexture = HASH_lightning;
     sLightningAddInfo.branchTexture = HASH_lightning;
+#endif
 
     frag->info.lightning.lightning = zLightningAdd(&sLightningAddInfo);
 
@@ -1665,12 +1811,16 @@ void zFrag_LightningManager(F32 dt)
 
         inst = ligh->lightning;
         lasset = ligh->fasset;
-
         frag->lifetime -= dt;
         frag->alivetime += dt;
+#if IN_JUL19
+        if (frag->lifetime < 0.0f) {
+            zLightningKill(inst);
+#else
         if (frag->lifetime < 0.0f || !inst) {
             if (inst)
                 zLightningKill(inst);
+#endif
             zFrag_Free(frag);
         } else {
             if ((lasset->start.type & 1) || (lasset->end.type & 1)) {
@@ -1704,7 +1854,11 @@ void zFrag_DefaultSoundUpdate(zFrag* frag, F32)
 
     zFragLoc_InitVec(&sasset->source, &source, frag->parent[0]);
 
+#if RAT || ROTU
     sound->soundID = xSndMgrPlay(xSndMgrGetSoundGroup(sasset->assetID), xSnd_STATICPOS, &source);
+#else
+    sound->soundID = xSndMgrPlay(xSndMgrGetSoundGroup(sasset->assetID), 0, &source);
+#endif
 
     if (frag->prev) frag->prev->next = frag->next;
     if (frag->next) frag->next->prev = frag->prev;
@@ -1729,9 +1883,13 @@ void zFrag_SoundManager(F32 dt)
         frag->alivetime += dt;
         if (frag->lifetime < 0.0f) {
             if (sound->soundID != XSNDMGR_INVALID_SND_HANDLE) {
+#if IN_JUL19
+                xSndMgrStop(sound->soundID);
+#else
                 if (xSndMgrIsLooping(sound->soundID)) {
                     xSndMgrStop(sound->soundID);
                 }
+#endif
             }
 
             zFrag_Free(frag);
@@ -1752,7 +1910,6 @@ static void zFrag_DefaultExplosionUpdate(zFrag* frag, F32)
     } else {
         xVec3Copy(&loc, &f->initPos);
     }
-
     S32 type = zExplosion::find_type(a->type);
     if (a->loc.type & 1) {
         f->trail.start(type, loc);
@@ -1817,7 +1974,8 @@ static void zFrag_DefaultDistortionUpdate(zFrag* frag, F32)
         a->repeat_delay = 0.0f;
     }
 
-    xScreenWarp::emit(f->loc, a->radius, a->duration, (xScreenWarp::type_enum)f->type, a->intensity, a->freq, flags);
+    xScreenWarp::emit(f->loc, a->radius, a->duration, (xScreenWarp::type_enum)f->type, a->intensity,
+                      a->freq, flags);
 
     if (frag->prev) frag->prev->next = frag->next;
     if (frag->next) frag->next->prev = frag->prev;
@@ -1840,7 +1998,12 @@ static void zFrag_DefaultFireUpdate(zFrag* frag, F32)
     spawn.fuel = a->fuel;
     spawn.heat = a->heat;
     spawn.heat_absorb = 0.0f;
+#if RAT || ROTU
     spawn.props = &a->props;
+#else
+    spawn.driver = NULL;
+    spawn.props = (const zFire::property_set*)&a->damage;
+#endif
     if (a->flags & 0x1) spawn.flags |= 0x1;
     spawn.up.assign(0.0f, 1.0f, 0.0f);
     zFragLoc_Setup(&a->loc, frag->parent[0]);
@@ -1862,7 +2025,6 @@ static xLight* zFrag_InitLight(zFragLightInfo& lightInfo, F32 lifetime)
     if (!tempLight) {
         return NULL;
     }
-
     xLightSetColor(tempLight, lightInfo.lightColor, 0.0f);
     xLightSetRadius(tempLight, lightInfo.radius);
     xLightOn(tempLight, true, 0.0f);
@@ -1890,7 +2052,6 @@ static void zFrag_UpdateLightIntensity(xLight* light, const zFragLightInfo& info
         col.g *= percentage;
         col.b *= percentage;
     }
-
     xLightSetColor(light, col, 0.0f);
 }
 
@@ -1934,12 +2095,11 @@ static void zFrag_DistortionManager(F32 dt)
         if (a->loc.type & 1) {
             zFragLoc_InitVec(&a->loc, &f->loc, frag->parent[0]);
         }
-
         if (a->repeat_delay > 0.0f) {
             f->repeat_time += dt;
             if (f->repeat_time >= a->repeat_delay) {
-                xScreenWarp::emit(f->loc, a->radius, a->duration, (xScreenWarp::type_enum)f->type, a->intensity,
-                                  a->freq, 0);
+                xScreenWarp::emit(f->loc, a->radius, a->duration, (xScreenWarp::type_enum)f->type,
+                                  a->intensity, a->freq, 0);
                 f->repeat_time -= a->repeat_delay;
             }
         }
@@ -1977,7 +2137,6 @@ static void zFrag_DefaultGooUpdate(zFrag* frag, F32)
     if (frag->next) {
         frag->next->prev = frag->prev;
     }
-
     frag->next = sGooList.next;
     frag->prev = &sGooList;
 
@@ -1987,6 +2146,7 @@ static void zFrag_DefaultGooUpdate(zFrag* frag, F32)
         frag->next->prev = frag;
 }
 
+#if RAT || ROTU
 static void zFrag_GooManager(F32 dt)
 {
     zFrag* frag = sGooList.next;
@@ -2012,7 +2172,6 @@ static void zFrag_GooManager(F32 dt)
 
             goo->t += dt;
             goo->velocity.y -= GOO_FLY_GRAVITY * dt;
-
             xVec3 start, end;
             xVec3Copy(&start, &goo->currentPosition);
             goo->currentPosition.AddScale(goo->velocity, dt);
@@ -2023,7 +2182,8 @@ static void zFrag_GooManager(F32 dt)
             memset(&sws, 0, sizeof(sws));
 
             U32 previousFlags = xClumpColl_SetFilterFlags(0, 8, 8);
-            xSweptSpherePrepare(&sws, &start, &end, model->Data->boundingSphere.radius * goo->scale, 0);
+            xSweptSpherePrepare(&sws, &start, &end, model->Data->boundingSphere.radius * goo->scale,
+                                0);
 
             S32 result = xSweptSphereToEnv(&sws, xglobals->sceneCur->env);
             if (!result)
@@ -2103,8 +2263,7 @@ static void zFrag_GooManager(F32 dt)
                 }
 
                 if (!xModelIsPreinstanced(frag->parent[0])) {
-                    iModelVertEval(frag->parent[0]->Data, goo->refVertIndex, 1, frag->parent[0]->Mat, NULL,
-                                   &goo->currentPosition);
+                    iModelVertEval(frag->parent[0]->Data, goo->refVertIndex, 1, frag->parent[0]->Mat, NULL, &goo->currentPosition);
                     xVec3Copy((xVec3*)&model->Mat->pos, &goo->currentPosition);
                 }
             }
@@ -2147,7 +2306,6 @@ static void zFrag_GooManager(F32 dt)
                     } else {
                         goo->slide = false;
                     }
-
                     xClumpColl_RestoreFilterFlags(previousFlags);
 
                     if (goo->slide) {
@@ -2187,19 +2345,22 @@ static void zFrag_GooManager(F32 dt)
                 }
             }
         }
-
         frag = next;
     }
 }
+#endif
 
 void zFrag_DefaultShrapnelUpdate(zFrag* frag, F32)
 {
     zShrapnelAsset* sasset = frag->info.shrapnel.fasset->shrapAsset;
 
     if (sasset && sasset->initCB) {
+#if RAT || ROTU
         sasset->initCB(sasset, frag->parent[0], NULL, NULL, NULL);
+#else
+        sasset->initCB(sasset, frag->parent[0], NULL, NULL);
+#endif
     }
-
     zFrag_Free(frag);
 }
 
@@ -2212,6 +2373,16 @@ void zFrag_ProjectileRenderer()
         zFragProjectile* proj = &frag->info.projectile;
 
         if (proj->model && !(proj->fasset->flags & k_ZFRAGPROJECTILEASSET_HIDDEN)) {
+#if IN_JUL19
+            proj->model->Scale.x = proj->model->Scale.y = proj->model->Scale.z = proj->scale;
+
+            proj->model->Alpha = proj->alpha;
+            if (frag->lifetime < 1.0f && !proj->fasset->child) {
+                proj->model->Alpha *= frag->lifetime;
+            }
+
+            xModelRender(proj->model);
+#else
             if (!(proj->fasset->flags & k_ZFRAGPROJECTILEASSET_MATRIX_SCALE)) {
                 proj->model->Scale.x = proj->model->Scale.y = proj->model->Scale.z = proj->scale;
             }
@@ -2229,7 +2400,6 @@ void zFrag_ProjectileRenderer()
                         model_mat.up *= scale;
                         model_mat.at *= scale;
                     }
-
                     xModelBucket_Add(proj->model, false);
                 } else {
                     xModelBucket_AddAlphaFade(proj->model, frag->lifetime, false);
@@ -2237,12 +2407,14 @@ void zFrag_ProjectileRenderer()
             } else {
                 xModelBucket_Add(proj->model, false);
             }
+#endif
         }
 
         frag = frag->next;
     }
 }
 
+#if RAT || ROTU
 void zFrag_GooRenderer()
 {
     zFrag* frag = sGooList.next;
@@ -2274,5 +2446,6 @@ void zFrag_GooRenderer()
         frag = frag->next;
     }
 }
+#endif
 
 static void exampleFragCB(zFrag*, zFragAsset*); // UNUSED

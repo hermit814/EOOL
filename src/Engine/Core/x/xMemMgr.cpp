@@ -3,7 +3,9 @@
 
 #include "iSystem.h"
 #include "xFile.h"
+#if RAT || DEBUG || RELEASE
 #include "xGlobals.h"
+#endif
 #include "xMath.h"
 #include "xstransvc.h"
 #include "xutil.h"
@@ -23,12 +25,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+// GUESSED NAMES, except MAX_ALLOC_IDENTIFIERS
 #define XMEM_GUARD_BREAK_ADDR 0x234D060
 #define MAX_ALLOC_IDENTIFIERS ((U32)4)
 #define MAX_GENERIC_MALLOC_TAGS 8
 
 enum
 {
+    // GUESSED NAMES, except eMemActive, eMemHeapGrowsDown
     eMemActive = 0x2,
     eMemHeapGuarded = 0x20,
     eMemHeapGrowsDown = 0x100,
@@ -75,6 +79,7 @@ static void xMemDebugModeCB()
 {
     iMemMgrXPrintDebugInfo();
 
+#if RAT || ROTU
     if (zPad::GetDebugPad()->Pressed(k_XPAD_A)) {
         xMemHeap* heap = gxHeap;
         for (S32 i = 0; i < XMEM_MAX_HEAPS; i++, heap++) {
@@ -86,6 +91,7 @@ static void xMemDebugModeCB()
     if (zPad::GetDebugPad()->Pressed(k_XPAD_B)) {
         iMemMgrDumpActiveList();
     }
+#endif
 #endif
 }
 #endif
@@ -134,7 +140,8 @@ void xMemDebug_SoakLog(U32 SceneId)
         DBSLastSceneId = SceneId;
     }
     else if (SceneId != DBSLastSceneId) {
-        sprintf(soakbuf, "Scene = %s Memfree = %d\r\n", xUtil_idtag2string(DBSLastSceneId), DBSSceneMemFree);
+        sprintf(soakbuf, "Scene = %s Memfree = %d\r\n", xUtil_idtag2string(DBSLastSceneId),
+                DBSSceneMemFree);
         if (soakidx < soakcnt) {
 #if DEBUG || RELEASE
             char dfname[128];
@@ -410,7 +417,6 @@ void xMemMgrUsageTrackerInit()
     strcpy(xglobals->MemTrackLogFileName, "memtracklog.txt");
     xDebugModeRegisterCallback(0xD, xMemMgrUsageTrackerCB);
 }
-
 void xMemMgrUsageTrackerShutdown()
 {
     if (sMemMgrTrckLogIsOpen) {
@@ -423,19 +429,18 @@ void xMemMgrUsageTrackerCB()
     xMemMgrUsageTrackerPrintTotals();
     xMemMgrUsageTrackerGetInput();
 }
-
 static void xMemMgrUsageTrackerGetDeptTotals(U32* totArray)
 {
     memset(totArray, 0, eMemMgrDeptTag_NumDepts * sizeof(U32));
     for (U32 i = 0; i < eMemMgrTag_NumTags; i++) {
-        totArray[xMemMgrUsageTrackerLookupTable[i].deptID] += xMemMgrGetTotalMemUsageByTag(xMemMgrUsageTrackerLookupTable[i].tagID);
+        totArray[xMemMgrUsageTrackerLookupTable[i].deptID] += xMemMgrGetTotalMemUsageByTag(
+            xMemMgrUsageTrackerLookupTable[i].tagID);
     }
 }
 
 static void xMemMgrUsageTrackerPrintTotals()
 {
     S32 curline = -sMemMgrUsageTrackerTopLine;
-
     xprintf("*MEMORY USAGE*\n");
     xprintf("*USE DPAD UP AND DOWN TO SCROLL*\n");
     if (sMemMgrTrckLogDisplayDumpedDelay == 0) {
@@ -444,12 +449,12 @@ static void xMemMgrUsageTrackerPrintTotals()
         xprintf("*DUMPED TO LOG*\n\n");
         sMemMgrTrckLogDisplayDumpedDelay--;
     }
-
     U32 deptTotals[eMemMgrDeptTag_NumDepts];
     xMemMgrUsageTrackerGetDeptTotals(deptTotals);
 
     for (S32 deptit = 0; deptit < eMemMgrDeptTag_NumDepts; deptit++) {
-        xprintf("*** %-24s %-5d K ***\n", xMemMgrDeptLookupTable[deptit].deptNameString, deptTotals[xMemMgrDeptLookupTable[deptit].deptID] / 1024);
+        xprintf("*** %-24s %-5d K ***\n", xMemMgrDeptLookupTable[deptit].deptNameString,
+                deptTotals[xMemMgrDeptLookupTable[deptit].deptID] / 1024);
     }
 
     xprintf("\n");
@@ -457,7 +462,8 @@ static void xMemMgrUsageTrackerPrintTotals()
     for (S32 j = 0; j < eMemMgrDeptTag_NumDepts && curline < sMemMgrUsageTrackerTopLine + 11; j++) {
         for (S8 k = 0; k < 3; k++) {
             if (k == 1 && curline > -1) {
-                xprintf("*** %-24s %-5d K ***\n", xMemMgrDeptLookupTable[j].deptNameString, deptTotals[xMemMgrDeptLookupTable[j].deptID] / 1024);
+                xprintf("*** %-24s %-5d K ***\n", xMemMgrDeptLookupTable[j].deptNameString,
+                        deptTotals[xMemMgrDeptLookupTable[j].deptID] / 1024);
             }
             else if (curline > -1) {
                 xprintf("\n");
@@ -468,16 +474,17 @@ static void xMemMgrUsageTrackerPrintTotals()
         for (S32 i = 0; i < eMemMgrTag_NumTags && curline < sMemMgrUsageTrackerTopLine + 11; i++) {
             if (xMemMgrUsageTrackerLookupTable[i].deptID == xMemMgrDeptLookupTable[j].deptID) {
                 if (curline > -1) {
-                    xprintf("%-28s %-5d K\n", xMemMgrUsageTrackerLookupTable[i].tagNameString, xMemMgrGetTotalMemUsageByTag(xMemMgrUsageTrackerLookupTable[i].tagID) / 1024);
+                    xprintf("%-28s %-5d K\n", xMemMgrUsageTrackerLookupTable[i].tagNameString,
+                            xMemMgrGetTotalMemUsageByTag(xMemMgrUsageTrackerLookupTable[i].tagID) / 1024);
                 }
                 curline++;
             }
         }
     }
 }
-
 static void xMemMgrUsageTrackerGetInput()
 {
+#if RAT || ROTU
     if (zPad::GetDebugPad()->On(k_XPAD_UP) && sMemMgrUsageTrackerTopLine > 0) {
         sMemMgrUsageTrackerTopLine--;
     }
@@ -488,6 +495,7 @@ static void xMemMgrUsageTrackerGetInput()
         xMemMgrUsageTrackerDumpLog("Dumped by request at tweak menu\n");
         sMemMgrTrckLogDisplayDumpedDelay = 100;
     }
+#endif
 }
 
 void xMemMgrUsageTrackerSetDumpFile(char* filename)
@@ -498,7 +506,8 @@ void xMemMgrUsageTrackerSetDumpFile(char* filename)
 void xMemMgrUsageTrackerDumpLog(char* fmt, ...)
 {
     if (!sMemMgrTrckLogIsOpen) {
-        iFileOpen(xglobals->MemTrackLogFileName, IFILE_WRITE | IFILE_HOST_IO | IFILE_TEXT | 0xC, &sMemMgrTrckLog);
+        iFileOpen(xglobals->MemTrackLogFileName, IFILE_WRITE | IFILE_HOST_IO | IFILE_TEXT | 0xC,
+                  &sMemMgrTrckLog);
         sMemMgrTrckLogIsOpen = true;
     }
     char logfilebuf[2048];
@@ -521,7 +530,8 @@ void xMemMgrUsageTrackerDumpLog(char* fmt, ...)
             logfilebuf[0] = '\0';
         }
         lfbufloc = logfilebuf + strlen(logfilebuf);
-        sprintf(lfbufloc, "*** %-24s %-5d K ***\n", xMemMgrDeptLookupTable[deptit].deptNameString, deptTotals[xMemMgrDeptLookupTable[deptit].deptID] / 1024);
+        sprintf(lfbufloc, "*** %-24s %-5d K ***\n", xMemMgrDeptLookupTable[deptit].deptNameString,
+                deptTotals[xMemMgrDeptLookupTable[deptit].deptID] / 1024);
     }
 
     lfbufloc = logfilebuf + strlen(logfilebuf);
@@ -534,7 +544,8 @@ void xMemMgrUsageTrackerDumpLog(char* fmt, ...)
         }
 
         lfbufloc = logfilebuf + strlen(logfilebuf);
-        sprintf(lfbufloc, "\n*** %-24s %-5d K ***\n\n", xMemMgrDeptLookupTable[j].deptNameString, deptTotals[xMemMgrDeptLookupTable[j].deptID] / 1024);
+        sprintf(lfbufloc, "\n*** %-24s %-5d K ***\n\n", xMemMgrDeptLookupTable[j].deptNameString,
+                deptTotals[xMemMgrDeptLookupTable[j].deptID] / 1024);
         lfbufloc = logfilebuf + strlen(logfilebuf);
 
         for (S32 i = sMemMgrUsageTrackerTopLine; i < eMemMgrTag_NumTags; i++) {
@@ -545,7 +556,8 @@ void xMemMgrUsageTrackerDumpLog(char* fmt, ...)
                 }
 
                 lfbufloc = logfilebuf + strlen(logfilebuf);
-                sprintf(lfbufloc, "%-28s %-5d K\n", xMemMgrUsageTrackerLookupTable[i].tagNameString, xMemMgrGetTotalMemUsageByTag(xMemMgrUsageTrackerLookupTable[i].tagID) / 1024);
+                sprintf(lfbufloc, "%-28s %-5d K\n", xMemMgrUsageTrackerLookupTable[i].tagNameString,
+                        xMemMgrGetTotalMemUsageByTag(xMemMgrUsageTrackerLookupTable[i].tagID) / 1024);
             }
         }
     }
@@ -564,7 +576,6 @@ void xMemMgrUsageTrackerCloseLog()
 void xMemMgrPackerStaticTally(U32, U32)
 {
 }
-
 void xMemMgrPackerStaticRemove(U32, U32)
 {
 }
@@ -669,7 +680,6 @@ U32 xMemMgrGenericMallocGetTag()
             }
         }
     }
-
     return sMemMgrGenericMallocTag[MAX_GENERIC_MALLOC_TAGS - 1];
 }
 
@@ -677,14 +687,14 @@ void xMemMgrGenericMallocPopTag()
 {
     for (U8 i = 0; i < MAX_GENERIC_MALLOC_TAGS; i++) {
         if (sMemMgrGenericMallocTag[i] == eMemMgrTag_NumTags) {
-            xASSERT_L(RT_FIRST_PLAYABLE ? 1180 : 1174, i &&"Tried to pop without a corresponding push");
+            xASSERT_L(RT_FIRST_PLAYABLE ? 1180 : 1174,
+                      i &&"Tried to pop without a corresponding push");
             if (i != 0) {
                 sMemMgrGenericMallocTag[i - 1] = eMemMgrTag_NumTags;
                 return;
             }
         }
     }
-
     sMemMgrGenericMallocTag[MAX_GENERIC_MALLOC_TAGS - 1] = eMemMgrTag_NumTags;
 }
 
@@ -692,12 +702,10 @@ bool xMemMgrGenericMallocVerifyClearTag()
 {
     return sMemMgrGenericMallocTag[0] == eMemMgrTag_NumTags;
 }
-
 void xMemMgrUsageTracker::Init()
 {
     memset(this, 0, sizeof(xMemMgrUsageTracker));
 }
-
 void xMemMgrUsageTracker::TrackAllocation(U32 size, U32 tag)
 {
     xASSERT_L(RT_FIRST_PLAYABLE ? 1201 : 1195, tag < eMemMgrTag_NumTags);
@@ -720,10 +728,10 @@ void xMemMgrUsageTracker::TrackAllocation(U32 size, U32 tag)
 
     usageByTag[tag] += size;
     if (xglobals->MemTrackingLvl >= 2) {
-        xMemMgrUsageTrackerDumpLog("%s : Mem Allocated\n", xMemMgrUsageTrackerLookupTable[tag].tagNameString);
+        xMemMgrUsageTrackerDumpLog("%s : Mem Allocated\n",
+                                   xMemMgrUsageTrackerLookupTable[tag].tagNameString);
     }
 }
-
 U32 xMemMgrUsageTracker::GetMemUsageByTag(U32 tag) const
 {
     xASSERT_L(RT_FIRST_PLAYABLE ? 1232 : 1226, tag < eMemMgrTag_NumTags);
@@ -760,11 +768,12 @@ void xMemInitHeap(xMemHeap* heap, U32 base, U32 size, U32 flags)
     heap->size = size;
     heap->flags = flags;
     heap->lastblk = NULL;
-
     xHeapState* sp = &heap->state[heap->state_idx];
     sp->curr = base;
     sp->blk_ct = 0;
+#if !IN_JUL19
     sp->free_funcs = NULL;
+#endif
 
 #if DEBUG || RELEASE
     sp->memoryUsed.Init();
@@ -848,7 +857,6 @@ static U32 xMemGetBlockInfo(xMemHeap* heap, U32 size, S32 align, xMemBlkInfo* in
     } else {
         info->header = (xMemBlock*)(sp->curr + hdr);
     }
-
     info->pre = sp->curr + pre;
     info->block = sp->curr + block;
     info->post = sp->curr + post;
@@ -890,7 +898,13 @@ void* xMemGrowAlloc(U32 heapID, U32 size)
     newalignsize = hdr->size + size;
 
     if (sp->used + (newalignsize - oldalignsize) > heap->size) {
-        iprintf("ERROR grow-allocating %d bytes:  over by %d bytes\n", size, sp->used + size - heap->size);
+        iprintf("ERROR grow-allocating %d bytes:  over by %d bytes\n", size,
+                sp->used + size - heap->size);
+#if ALLGAMES_SUPPORT
+        OSReport("allgames: OUT OF MEMORY grow-allocating %u bytes in heap %u (over by %d)\n", size, heapID,
+                 sp->used + size - heap->size); // ADDED (evilengine, --allgames)
+#endif
+#line 903
         xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1463 : 1457, sp->used + size <= heap->size, "out of memory grow-allocating %d bytes\n(over by %d bytes)\n", size, sp->used + size - heap->size);
         return NULL;
     }
@@ -915,7 +929,6 @@ void* xMemGrowAlloc(U32 heapID, U32 size)
             iprintf("put a breakpoint here\n");
 #endif
     }
-
     sp->used += newalignsize - oldalignsize;
 #if DEBUG || RELEASE
     sp->memoryUsed.TrackAllocation(size, tag);
@@ -939,7 +952,6 @@ void* xMemAlloc(U32 heapID, U32 size, S32 align)
     xHeapState* sp;
     xMemBlkInfo info;
     U32 i, total;
-
 #if DEBUG
     assetID = 0;
 #endif
@@ -948,8 +960,8 @@ void* xMemAlloc(U32 heapID, U32 size, S32 align)
     if (globals.sceneCur && globals.sceneCur->parameters) {
         reservedMem = (zConfigGetSceneMemReserve(globals.sceneCur->sceneID) + globals.sceneCur->parameters->piggybank) * 1024;
         availMem = iMemMgrGetMinFreeSpace();
-        xASSERT_DESIGN_L(1555, (availMem + (xMemMgrGetTotalMemUsageByTag( eMemMgrTag_DecalRWMalloc )/1024) - reservedMem) > (S32) size,
-                         "Ran out of reserved memory!\nTrying to allocate %d bytes, but only %d available", size, availMem + xMemMgrGetTotalMemUsageByTag(eMemMgrTag_DecalRWMalloc) / 1024 - reservedMem);
+        xASSERT_DESIGN_L(1555,
+                         (availMem + (xMemMgrGetTotalMemUsageByTag( eMemMgrTag_DecalRWMalloc )/1024) - reservedMem) > (S32) size, "Ran out of reserved memory!\nTrying to allocate %d bytes, but only %d available", size, availMem + xMemMgrGetTotalMemUsageByTag(eMemMgrTag_DecalRWMalloc) / 1024 - reservedMem);
     }
 #endif
 
@@ -975,11 +987,13 @@ void* xMemAlloc(U32 heapID, U32 size, S32 align)
 #endif
 
     if (sp->used + total > heap->size) {
-        iprintf("ERROR allocating %d bytes:  over by %d bytes\n", total, sp->used + total - heap->size);
+        iprintf("ERROR allocating %d bytes:  over by %d bytes\n", total,
+                sp->used + total - heap->size);
 #if DEBUG
         iprintf("heap %d asset %08X file %s func %s line %d\n", heapID, assetID, file, func, line);
         xMemCheckHeap(heap, TRUE);
-        xASSERT_FMT_L(1607, sp->used + total <= heap->size, "out of memory allocating %d bytes\n(over by %d bytes). Func %s, File %s, line %d, Asset %s\n", total, sp->used + total - heap->size, func, file, line, xSTAssetName(assetID));
+        xASSERT_FMT_L(1607, sp->used + total <= heap->size,
+                      "out of memory allocating %d bytes\n(over by %d bytes). Func %s, File %s, line %d, Asset %s\n", total, sp->used + total - heap->size, func, file, line, xSTAssetName(assetID));
 #else
         xASSERT_FMT_L(1621, sp->used + total <= heap->size, "out of memory allocating %d bytes\n(over by %d bytes)\n", total, sp->used + total - heap->size);
 #endif
@@ -994,13 +1008,15 @@ void* xMemAlloc(U32 heapID, U32 size, S32 align)
         S16 idx = heap->opp_heap[i];
         if (idx != -1) {
             xMemHeap* other = &gxHeap[idx];
-            other = &gxHeap[idx];
+            other = &gxHeap[idx]; // FAKEMATCH: dead store
             xHeapState* op = &other->state[other->state_idx];
             U32 collision = FALSE;
-            xASSERT_L(RT_FIRST_PLAYABLE ? 1647 : 1637, (((heap->flags ^ other->flags) & eMemHeapGrowsDown) != 0,"xMemMgr internal error"));
+            xASSERT_L(RT_FIRST_PLAYABLE ? 1647 : 1637,
+                      (((heap->flags ^ other->flags) & eMemHeapGrowsDown) != 0,"xMemMgr internal error"));
             collision = (heap->flags & eMemHeapGrowsDown) ? (sp->curr < op->curr) : (sp->curr > op->curr);
             if (collision) {
-                iprintf("Heap collision detected between heap %d and heap %d (%08X <?> %08X)\n", gActiveHeap, idx, sp->curr, op->curr);
+                iprintf("Heap collision detected between heap %d and heap %d (%08X <?> %08X)\n",
+                        gActiveHeap, idx, sp->curr, op->curr);
             }
             xASSERT_L(RT_FIRST_PLAYABLE ? 1654 : 1644, !collision);
         }
@@ -1041,11 +1057,11 @@ void* xMemAlloc(U32 heapID, U32 size, S32 align)
     hdr->line = line;
     hdr->func = func;
 #endif
-
     sp->used += total;
     sp->wasted += info.waste;
 
-    xASSERT_L(RT_FIRST_PLAYABLE ? 1714 : 1704, sp->used == (U32)abs((S32)sp->curr - (S32)heap->hard_base));
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1714 : 1704,
+              sp->used == (U32)abs((S32)sp->curr - (S32)heap->hard_base));
 
     memset((void*)hdr->addr, 0, size);
     heap->lastblk = hdr;
@@ -1055,7 +1071,8 @@ void* xMemAlloc(U32 heapID, U32 size, S32 align)
 
     if (gMemReporting) {
         if (size >= gMemReportingThreshold) {
-            iprintf(" * * * * * * xMemAlloc 0x%05X (%7d) bytes at 0x%08X (%s:%s line %d)\n", size, size, hdr->addr, file, func, line);
+            iprintf(" * * * * * * xMemAlloc 0x%05X (%7d) bytes at 0x%08X (%s:%s line %d)\n", size,
+                    size, hdr->addr, file, func, line);
         }
     }
 
@@ -1132,9 +1149,11 @@ static U32 xMemCheckHeap(xMemHeap* heap, U32 dump)
     if (dump) {
         iprintf("\n");
         if (heap->flags & eMemHeapGrowsDown) {
-            iprintf("xMemCheckHeap %d:  %08X - %08X, %d blocks, curr %08X\n", heapID, heap->hard_base - 1, heap->hard_base - heap->size, sp->blk_ct, sp->curr);
+            iprintf("xMemCheckHeap %d:  %08X - %08X, %d blocks, curr %08X\n", heapID,
+                    heap->hard_base - 1, heap->hard_base - heap->size, sp->blk_ct, sp->curr);
         } else {
-            iprintf("xMemCheckHeap %d:  %08X - %08X, %d blocks, curr %08X\n", heapID, heap->hard_base, heap->hard_base + heap->size - 1, sp->blk_ct, sp->curr);
+            iprintf("xMemCheckHeap %d:  %08X - %08X, %d blocks, curr %08X\n", heapID,
+                    heap->hard_base, heap->hard_base + heap->size - 1, sp->blk_ct, sp->curr);
         }
     }
 
@@ -1151,7 +1170,6 @@ static U32 xMemCheckHeap(xMemHeap* heap, U32 dump)
     save_curr = sp->curr;
     sp->curr = heap->hard_base;
     align = 1 << ((heap->flags >> 9) & 0x1F);
-
     for (j = 0; j < sp->blk_ct; j++) {
         if (heap->flags & eMemHeapHeaderInBlock) {
             if (heap->flags & eMemHeapGrowsDown) {
@@ -1162,9 +1180,9 @@ static U32 xMemCheckHeap(xMemHeap* heap, U32 dump)
         } else {
             hdr = &heap->blk[j];
         }
-
         if (dump) {
-            iprintf("block %d:  %d bytes at %08X   %s:%d\n", j, hdr->size, hdr->addr, hdr->file, hdr->line);
+            iprintf("block %d:  %d bytes at %08X   %s:%d\n", j, hdr->size, hdr->addr, hdr->file,
+                    hdr->line);
         }
 
         total = xMemGetBlockInfo(heap, hdr->size, hdr->align, &info);
@@ -1205,7 +1223,6 @@ U32 xMemCheck()
 {
     U32 i;
     xMemHeap* heap = gxHeap;
-
     for (i = 0; i < XMEM_MAX_HEAPS; i++, heap++) {
         xMemCheckHeap(heap, FALSE);
     }
@@ -1234,12 +1251,13 @@ S32 xMemPushBase(U32 heapID)
     heap->state_idx++;
     xHeapState* sp = &heap->state[heap->state_idx];
     *sp = sp[-1];
+#if !IN_JUL19
     sp->free_funcs = NULL;
+#endif
 
     if (sMemBaseNotifyFunc) {
         sMemBaseNotifyFunc();
     }
-
     return heap->state_idx - 1;
 }
 
@@ -1248,6 +1266,7 @@ S32 xMemPushBase()
     return xMemPushBase(gActiveHeap);
 }
 
+#if !IN_JUL19
 void* xMemAllocFreeable(void* alloced_memory, S32 asked_for_size, xMemFreeFunc func, void* param)
 {
     xMemFreeLink* link = (xMemFreeLink*)((U8*)alloced_memory + asked_for_size);
@@ -1260,6 +1279,7 @@ void* xMemAllocFreeable(void* alloced_memory, S32 asked_for_size, xMemFreeFunc f
 
     return alloced_memory;
 }
+#endif
 
 S32 xMemPopBase(U32 heapID, S32 depth)
 {
@@ -1288,6 +1308,7 @@ S32 xMemPopBase(U32 heapID, S32 depth)
     }
 #endif
 
+#if !IN_JUL19
     for (S32 popped = heap->state_idx; popped > new_idx; popped--) {
         xMemFreeLink* list = heap->state[popped].free_funcs;
         while (list) {
@@ -1295,6 +1316,7 @@ S32 xMemPopBase(U32 heapID, S32 depth)
             list = list->next;
         }
     }
+#endif
 
     heap->state_idx = new_idx;
     sp = &heap->state[heap->state_idx];
@@ -1302,7 +1324,6 @@ S32 xMemPopBase(U32 heapID, S32 depth)
     if (sMemBaseNotifyFunc) {
         sMemBaseNotifyFunc();
     }
-
     return heap->state_idx;
 }
 
@@ -1343,7 +1364,6 @@ static void xMemPoolAddElements(xMemPool* pool, void* buffer, U32 count)
     }
     *(void**)((U8*)curr + next) = pool->FreeList;
     if (initCB) initCB(pool, curr);
-
     pool->FreeList = buffer;
     pool->Total += count;
 }
@@ -1371,7 +1391,8 @@ void* xMemPoolAlloc(xMemPool* pool, U32 memtag)
 
     if (!retval) {
         xASSERT_L(RT_FIRST_PLAYABLE ? 2477 : 2467, pool->NumRealloc);
-        xMemPoolAddElements(pool, xMEMALLOC_L(pool->NumRealloc * pool->Size, 0, memtag, 0, 2469), pool->NumRealloc);
+        xMemPoolAddElements(pool,
+                            xMEMALLOC_L(pool->NumRealloc * pool->Size, 0, memtag, 0, 2469), pool->NumRealloc);
         retval = pool->FreeList;
     }
 
@@ -1399,14 +1420,14 @@ void xMemPoolFree(xMemPool* pool, void* data)
         U32 flags = pool->Flags;
 
         if (flags & 0x1) {
-            void* prev = &pool->UsedList;
+            void** prev = &pool->UsedList;
             void* curr = pool->UsedList;
             while (curr && curr != data) {
-                prev = (U8*)curr + next;
+                prev = (void**)((U8*)curr + next);
                 curr = *(void**)((U8*)curr + next);
             }
             if (curr) {
-                *(void**)prev = *(void**)((U8*)curr + next);
+                *prev = *(void**)((U8*)curr + next);
             }
         }
 
@@ -1442,9 +1463,12 @@ static S32 scratch_allocations;
 void* xMemScratchPush(U32 size, U32 align)
 {
     xASSERT_L(RT_FIRST_PLAYABLE ? 2576 : 2566, size > 0);
-    xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 2578 : 2568, scratch_allocations < MAX_SCRATCH_ALLOC, "Reached scratch-pad allocation limit.  Try not to make so many tiny allocations.");
+    xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 2578 : 2568, scratch_allocations < MAX_SCRATCH_ALLOC,
+                  "Reached scratch-pad allocation limit.  Try not to make so many tiny allocations.");
 
+#if RAT
     bool rendering = xglobals->inLoadingScreen || RwCameraGetCurrentCamera() != NULL;
+#endif
 
     U8* scratch = scratch_buffer;
 
@@ -1457,7 +1481,6 @@ void* xMemScratchPush(U32 size, U32 align)
     U32 used = size + (mem - scratch);
     if (used > sizeof(scratch_buffer))
         return NULL;
-
     scratch_stack[scratch_allocations] = used - scratch_mem_used;
     scratch_mem_used = used;
     scratch_allocations++;
@@ -1472,7 +1495,6 @@ void xMemScratchPop(void* mem)
 
     xASSERT_L(RT_FIRST_PLAYABLE ? 2648 : 2638, scratch_allocations > 0);
     xASSERT_L(RT_FIRST_PLAYABLE ? 2649 : 2639, (mem >= scratch) && (mem < (scratch + scratch_mem_used)));
-
     U16 last_size = scratch_stack[scratch_allocations - 1];
     U8* last_mem = scratch + scratch_mem_used - last_size;
     xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 2652 : 2642, mem == last_mem, "Out-of-order scratch-pad deallocation (I think)");

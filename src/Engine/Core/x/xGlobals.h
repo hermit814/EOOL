@@ -9,6 +9,7 @@
 #include "zPlayerContainer.h"
 #if !RAT && !ROTU
 #include "xPad.h"
+#include "zPlayer.h"
 #endif
 
 #include <rpworld.h>
@@ -17,9 +18,6 @@ struct xCamGroup;
 struct xCamScreen;
 struct zScene;
 class xDebugLink;
-#if !RAT && !ROTU
-struct zPlayer;
-#endif
 
 enum sceDemoEndReason
 {
@@ -42,7 +40,9 @@ struct PS2DemoGlobals
     U32 FMV_playing : 1;
     U32 more_padding : 31;
     F32 bail_timer;
+#if RAT || ROTU
     S32 inactive_detect;
+#endif
     F32 inactive_timer;
     F32 gameplay_timer;
     char subdir[16];
@@ -113,7 +113,9 @@ struct xGlobals
 #endif
     bool firstStartPressed;
     bool fromLauncher;
+#if !IN_JUL19
     bool skipAssertWithController;
+#endif
 #if RAT || ROTU
     bool enableHelperAI;
     bool enableHelperAIAttack;

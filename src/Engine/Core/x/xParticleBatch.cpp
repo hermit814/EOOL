@@ -10,14 +10,26 @@
 #include "xstransvc.h"
 #include "xutil.h"
 #include "zScene.h"
+#if INCREDIBLES
+#include "zGlobals.h"
+#endif
 
 #include <stdlib.h>
 #include <string.h>
 
 namespace {
 
+#if RAT || ROTU
     enum { MAX_SYSTEMS = 128, MAX_SYSTEMS_PER_GROUP = 32 };
+#else
+    enum { MAX_SYSTEMS = 128, MAX_SYSTEMS_PER_GROUP = 16 };
+#endif
 #define MAX_BLOCKS 32
+
+#if !RAT && !ROTU && !IN_JUL19
+    S32 BATCH_BLOCK_SIZE = 0x500;
+    S32 BUFFER_SIZE = MAX_BLOCKS * BATCH_BLOCK_SIZE;
+#endif
 
     namespace tweak {
 
@@ -70,7 +82,9 @@ namespace {
     internal_system systems[MAX_SYSTEMS];
     system_bucket buckets[MAX_PGT][MAX_SYSTEMS];
     block_info* head_free_block;
+#if RAT || ROTU
     S32 free_block_count;
+#endif
     U8* block_buffer;
     block_info block_info_buffer[MAX_BLOCKS];
     S32 systems_size;
@@ -79,10 +93,11 @@ namespace {
     block_info* alloc_block()
     {
         xASSERT_L(105, head_free_block != 0);
-
         block_info* b = head_free_block;
         head_free_block = head_free_block->next;
+#if RAT || ROTU
         free_block_count--;
+#endif
         return b;
     }
 
@@ -90,7 +105,9 @@ namespace {
     {
         b->next = head_free_block;
         head_free_block = b;
+#if RAT || ROTU
         free_block_count++;
+#endif
     }
 
     void create_system(internal_system& isys, const xParticleBatchSystem& sys)
@@ -99,7 +116,11 @@ namespace {
         isys.block_list = 0;
         isys.blocks_used = 0;
         isys.units_used = 0;
+#if RAT || ROTU || IN_JUL19
         isys.units_per_block = 0x1400 / isys.stride;
+#else
+        isys.units_per_block = BATCH_BLOCK_SIZE / isys.stride;
+#endif
         isys.best_block = 0;
 
         if (!(isys.rs.flags & ptank_pool::FLAG_ORDERED)) {
@@ -114,9 +135,8 @@ namespace {
         {
             const system_bucket& b1 = *(const system_bucket*)e1;
             const system_bucket& b2 = *(const system_bucket*)e2;
-            return (*this)(*(const system_bucket*)e1, *(const system_bucket*)e2);
+            return (*this)(*(const system_bucket*)e1, *(const system_bucket*)e2); // FAKEMATCH: cast
         }
-
         S32 operator()(const system_bucket& b1, const system_bucket& b2) const
         {
             if (b1.texture != b2.texture) {
@@ -254,7 +274,6 @@ namespace {
         } else {
             s0 = second; s1 = first; ps0 = &first->next;
         }
-
         block_info *b = second->next, **pb = &second->next;
         for (; b; pb = &b->next, b = b->next) {
             if (b->used < s0->used) {
@@ -355,17 +374,48 @@ namespace {
     inline void validate_system(const internal_system&) {}
 #endif
 
+#if RAT || ROTU
     inline void adjust_batch_size()
     {
     }
+#elif !IN_JUL19
+    void adjust_batch_size()
+    {
+        switch (globals.sceneCur->sceneID) {
+        case IDTAG('F','T','0','1'):
+        case IDTAG('H','S','0','1'):
+        case IDTAG('L','D','0','1'):
+        case IDTAG('N','I','0','3'):
+        case IDTAG('N','J','0','2'):
+        case IDTAG('N','J','0','3'):
+        case IDTAG('O','M','0','1'):
+        case IDTAG('O','M','0','3'):
+        case IDTAG('O','M','0','4'):
+        case IDTAG('R','S','0','2'):
+            BATCH_BLOCK_SIZE = 0x1400;
+            break;
+        default:
+            BATCH_BLOCK_SIZE = 0x500;
+            break;
+        }
+
+        BUFFER_SIZE = MAX_BLOCKS * BATCH_BLOCK_SIZE;
+    }
+#endif
 
 }
 
 void xParticleBatchSceneEnter()
 {
+#if !IN_JUL19
     adjust_batch_size();
+#endif
 
+#if RAT || ROTU || IN_JUL19
     block_buffer = (U8*)xMEMALLOC_L(MAX_BLOCKS * 0x1400, 0, eMemMgrTag_Particle, 0, 458);
+#else
+    block_buffer = (U8*)xMEMALLOC(BUFFER_SIZE, 0, eMemMgrTag_Particle, 0);
+#endif
     xASSERT_L(459, block_buffer != 0);
 
     systems_size = 0;
@@ -392,10 +442,16 @@ void xParticleBatchReset()
     }
 
     head_free_block = block_info_buffer;
+#if RAT || ROTU
     free_block_count = MAX_BLOCKS;
+#endif
     block_info *b = block_info_buffer, *endb = b + MAX_BLOCKS - 1;
     U8* mem = block_buffer;
+#if RAT || ROTU || IN_JUL19
     for (; b != endb; b++, mem += 0x1400) {
+#else
+    for (; b != endb; b++, mem += BATCH_BLOCK_SIZE) {
+#endif
         b->mem = mem;
         b->next = b + 1;
     }
@@ -407,14 +463,19 @@ void xParticleBatchPreRender()
 {
     F32 dt = xglobals->update_dt;
 
-    pre_render_buckets<ptank_pool__color_mat>(buckets[PGT_COLOR_MAT], buckets[PGT_COLOR_MAT] + buckets_size[PGT_COLOR_MAT], dt);
-    pre_render_buckets<ptank_pool__color_mat_uv2>(buckets[PGT_COLOR_MAT_UV2], buckets[PGT_COLOR_MAT_UV2] + buckets_size[PGT_COLOR_MAT_UV2], dt);
-    pre_render_buckets<ptank_pool__pos_color_size>(buckets[PGT_POS_COLOR_SIZE], buckets[PGT_POS_COLOR_SIZE] + buckets_size[PGT_POS_COLOR_SIZE], dt);
-    pre_render_buckets<ptank_pool__pos_color_size_uv2>(buckets[PGT_POS_COLOR_SIZE_UV2], buckets[PGT_POS_COLOR_SIZE_UV2] + buckets_size[PGT_POS_COLOR_SIZE_UV2], dt);
-    pre_render_buckets<ptank_pool__pos_color_size_rot>(buckets[PGT_POS_COLOR_SIZE_ROT], buckets[PGT_POS_COLOR_SIZE_ROT] + buckets_size[PGT_POS_COLOR_SIZE_ROT], dt);
-    pre_render_buckets<ptank_pool__pos_color_size_rot_uv2>(buckets[PGT_POS_COLOR_SIZE_ROT_UV2], buckets[PGT_POS_COLOR_SIZE_ROT_UV2] + buckets_size[PGT_POS_COLOR_SIZE_ROT_UV2], dt);
+    pre_render_buckets<ptank_pool__color_mat>(buckets[PGT_COLOR_MAT],
+                                              buckets[PGT_COLOR_MAT] + buckets_size[PGT_COLOR_MAT], dt);
+    pre_render_buckets<ptank_pool__color_mat_uv2>(buckets[PGT_COLOR_MAT_UV2],
+                                                  buckets[PGT_COLOR_MAT_UV2] + buckets_size[PGT_COLOR_MAT_UV2], dt);
+    pre_render_buckets<ptank_pool__pos_color_size>(buckets[PGT_POS_COLOR_SIZE],
+                                                   buckets[PGT_POS_COLOR_SIZE] + buckets_size[PGT_POS_COLOR_SIZE], dt);
+    pre_render_buckets<ptank_pool__pos_color_size_uv2>(buckets[PGT_POS_COLOR_SIZE_UV2],
+                                                       buckets[PGT_POS_COLOR_SIZE_UV2] + buckets_size[PGT_POS_COLOR_SIZE_UV2], dt);
+    pre_render_buckets<ptank_pool__pos_color_size_rot>(buckets[PGT_POS_COLOR_SIZE_ROT],
+                                                       buckets[PGT_POS_COLOR_SIZE_ROT] + buckets_size[PGT_POS_COLOR_SIZE_ROT], dt);
+    pre_render_buckets<ptank_pool__pos_color_size_rot_uv2>(buckets[PGT_POS_COLOR_SIZE_ROT_UV2],
+                                                           buckets[PGT_POS_COLOR_SIZE_ROT_UV2] + buckets_size[PGT_POS_COLOR_SIZE_ROT_UV2], dt);
 }
-
 #if DEBUG || RELEASE
 S32 xParticleBatchAddSystem(const xParticleBatchSystem& system, const char* dbgFile, S32 dbgLine)
 #else
@@ -443,7 +504,11 @@ void xParticleBatchReplaceSystem(S32 system_id, const xParticleBatchSystem& syst
     internal_system& isys = systems[system_id];
     if (system.stride != isys.stride) {
         clear_system(isys);
+#if RAT || ROTU || IN_JUL19
         isys.units_per_block = 0x1400 / isys.stride;
+#else
+        isys.units_per_block = BATCH_BLOCK_SIZE / isys.stride;
+#endif
     }
 
     remove_from_bucket(isys);
@@ -452,6 +517,7 @@ void xParticleBatchReplaceSystem(S32 system_id, const xParticleBatchSystem& syst
     validate_system(isys);
 }
 
+#if RAT || ROTU
 xTWEAKABLE F32 SCALE_FREE_PERCENT = 0.3f;
 xTWEAKABLE F32 SCALE_SYSTEM_FREE_PERCENT = 0.75f;
 
@@ -476,7 +542,6 @@ F32 xParticleBatchRequest(S32 system_id, F32 amount, S32 max_blocks)
     if (amount < 1.0f || newBlockUsage <= 0.75f) {
         return throttledAmount;
     }
-
     F32 free_percent = free_block_count / (F32)MAX_BLOCKS;
     if (free_block_count == 0 || free_percent >= SCALE_FREE_PERCENT) {
         return throttledAmount;
@@ -485,6 +550,7 @@ F32 xParticleBatchRequest(S32 system_id, F32 amount, S32 max_blocks)
     F32 newAmount = amount * free_percent / SCALE_FREE_PERCENT;
     return MIN(newAmount, throttledAmount);
 }
+#endif
 
 S32 xParticleBatchEmit(S32 system_id, S32 amount, U8** mem)
 {
@@ -502,7 +568,6 @@ S32 xParticleBatchEmit(S32 system_id, S32 amount, U8** mem)
     if (amount >= remain) {
         isys.best_block = 0; amount = remain;
     }
-
     block->used += amount;
     isys.units_used += amount;
     return amount;
@@ -557,11 +622,10 @@ namespace {
         xASSERT_L(741, (sysid1 < systems_size) && (sysid2 < systems_size));
         const xParticleBatchSystem& isys1 = systems[sysid1];
         const xParticleBatchSystem& isys2 = systems[sysid2];
-        return compare_systems(systems[sysid1], systems[sysid2]);
+        return compare_systems(systems[sysid1], systems[sysid2]); // FAKEMATCH: invented arguments
     }
 
 }
-
 #if DEBUG || RELEASE
 S32 xParticleBatchGroup::create_system(const xParticleBatchSystem& system, const char* dbgFile, S32 dbgLine)
 #else
@@ -656,7 +720,6 @@ void xParticleBatchGroup::on_reload(const tweak_info& info)
     if (memcmp(&system, &isys, sizeof(system)) == 0) {
         return;
     }
-
     if (context.privatized) {
         xParticleBatchReplaceSystem(*system_id, system);
     } else {
@@ -671,9 +734,12 @@ void xParticleBatchDebugCB()
     for (block_info* block = head_free_block; block; block = block->next) {
         numFreeBlocks++;
     }
+#if RAT || ROTU
     xASSERT_L(858, numFreeBlocks == free_block_count);
+#endif
     xprintf("\nParticle Blocks free: %d\n", numFreeBlocks);
 
+#if RAT || ROTU
     F32 free_percent = free_block_count / (F32)MAX_BLOCKS;
     if (free_block_count == 0) {
         xprintf("NO FREE BLOCKS\n");
@@ -682,7 +748,7 @@ void xParticleBatchDebugCB()
             xprintf("Reducing new particle requests to %f\n", free_percent / SCALE_FREE_PERCENT);
         }
     }
-
+#endif
     xprintf("Blocks Units Name\n");
     xprintf("------ ----- ----------\n");
     for (S32 i = 0; i < systems_size; i++) {

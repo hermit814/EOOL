@@ -1,0 +1,183 @@
+
+## This is a sample texture specification file
+## Lines starting with ## are comments
+## Blank lines are ignored
+## Lines starting with # (just one) are texture specification lines
+##   You have to specify values for 
+##   maxX, maxY, minX, minY : Resolution limits
+##                maxLevels : Maximum number of mipmap layers
+##                  tilable : 0 for clamped textures, 1 for tiled textures
+##                palettize : 0 for 32 bit textures,
+##                            1 for images that should be reduced to 8 bit (256 colors)
+##			      2 for images that should be reduced to 4 bit (16 colors)	
+##			      3 for images that should be reduced to 8 bit (256 colors) and
+##			          turned into a pink and black checkerboard pattern
+##                   dither : 0 for no dithering, 
+##                            1 for Floyd-Steinberg (spelling?) dithering
+##                        k : This value specifies how far away the texture
+##                            should be before it starts drawing the 
+##                            highest resolution MipMap.  A value of -2 will
+##                            make the high res texture appear at about
+##                            6 meters (what ever that means), and a value
+##                            of -5 will make the high res texture appear
+##                            really far away.  A good value is -4.
+##                        L : This value says what angle at which this
+##                            texture is typically going to be seen.
+##                            0 means perpindicular to line of sight (most
+##                            things).  3 means parallel to line of sight
+##                            (floors and cielings).
+## 
+## Someone else could probably explain the K and L values better.
+## If this file is causing problems let me know (Phil x165)
+## Someone else could probably explain the K and L values better.
+## Someone else could probably explain the K and L values better.
+
+## ===== BEGIN
+
+##Test Primatives
+
+# maxX=512 maxY=512 minX=512 minY=512 maxLevels=0 tilable=0 palettize=1 dither=1 k=-4 L=0
+lightmap_cd.tif
+
+# maxX=8 maxY=8 minX=8 minY=8 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=3
+invis_walls_rr.tif
+
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+1x1_cylinder.tif
+1x1_square.tif
+1x2_cylinder.tif
+1x2_square.tif
+2x2_cylinder.tif
+2x2_square.tif
+2x2xp4_plat.tif
+2x4_cylinder.tif
+2x4_square.tif
+2x4xp4_plat.tif
+2x4xp4_ramp.tif
+2x8xp4_plat.tif
+2x8xp4_ramp.tif
+2x16xp4_plat.tif
+2x16xp4_ramp.tif
+3x3_cylinder.tif
+3x3_square.tif
+3x3_tube.tif
+4x4_cylinder.tif
+4x4_square.tif
+4x4_tube.tif
+4x4L_pipe.tif
+4x4Sramp_pipe.tif
+4x4T_pipe.tif
+4x4x4_pipe.tif
+4x4x10_pipe.tif
+4x4xp4_plat.tif
+4x4xp4_ramp.tif
+4x8xp4_plat.tif
+4x8xp4_ramp.tif
+4x16xp4_plat.tif
+4x16xp4_ramp.tif
+8x8x8_square.tif
+8x8x8_cylinder.tif
+20x20x20_cylinder.tif
+
+2x4xp5_plat.tif
+4x4xp5_plat.tif
+2x2xp5_plat.tif
+2x16xp5_plat.tif
+4x16xp5_plat.tif
+2x8xp5_plat.tif
+4x8xp5_plat.tif
+4x8xp5_ramp.tif
+2x8xp5_ramp.tif
+2x1_pipe.tif
+4x4xp5_ramp.tif
+2x4xp5_ramp.tif
+2x16xp5_ramp.tif
+4x16xp5_ramp.tif
+
+moon_glow_sk.bmp
+
+# maxX=256 maxY=256 minX=256 minY=256 maxLevels=0 tilable=1 palettize=1 dither=0 k=-4.0 L=0
+temp_grid_cd.tif
+milk_crate_cd.bmp
+wood_door3_cd.bmp
+wall4a_pixaref_cd.bmp
+stone_large2_cd.bmp
+sign_wall_cd.bmp
+pallet_cd.bmp
+lamp_street_cd.bmp
+floor_mat_cd.bmp
+cardboard2_box_cd.bmp
+brick_style9_cd.bmp
+512x512.bmp
+moon_sk.bmp
+leaf_grouping_one.bmp
+wall_botmborder1a_cd.bmp
+wall1a_pixaref_cd.bmp
+stone_floor3_pixaref_cd.bmp
+plastic1_pixaref_cd.bmp
+metal_rivited2_cd.bmp
+lamp_cd.bmp
+elec_box_cd.bmp
+building_den2a_cd.bmp
+barrel_cd.bmp
+bg_cityscape_rd.bmp
+stars_cd.tif
+bike_tire_cd.bmp
+wall4b_pixaref_cd.bmp
+stone_wall2_cd.bmp
+stone_floor1_pixaref_cd.bmp
+pipes.bmp
+light_bulb_cd.bmp
+glass_window_pixref_cd.bmp
+dumpster_cd.bmp
+building_a_cd.bmp
+banana_cd.bmp
+gradated_fog_sk.bmp
+skydome_night_cd.bmp
+leaves_decal1_cd.tif
+glow_rect_yellow_cd.tif
+brick_style10_cd.bmp
+roof_shingles_grey_cd.bmp
+rock_cobbled2c_cd.bmp
+metal2_cd.tif
+decal_wall_stains_cd.tif
+building_den3a_cd.tif
+building_den4a_cd.bmp
+building_den6a_cd.bmp
+building_den7a_cd.bmp
+building_den8a_cd.tif
+building_den9a_cd.tif
+building_den10a_cd.tif
+decal_wall_stains_cd.tif
+decal_concrete_water_cd.tif
+
+
+
+# maxX=256 maxY=256 minX=256 minY=256 maxLevels=0 tilable=1 palettize=1 dither=0 k=-4.0 L=
+skydome_clouds_sk.bmp
+skydome_clouds_large_sk.bmp
+skydome_blue_sk.bmp
+
+
+
+
+## TEMP TEMP TEMP
+# maxX=128 maxY=128 minX=64 minY=64 maxLevels=3 tilable=1 palettize=1 dither=0 k=-4.0 L=0
+
+# maxX=256 maxY=256 minX=128 minY=128 maxLevels=2 tilable=1 palettize=1 dither=0 k=-4.0 L=0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

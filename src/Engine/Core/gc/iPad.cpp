@@ -18,17 +18,21 @@
 #include <string.h>
 
 #if RT_GRC
-#define iPadControlMotor(chan, cmd) WPADControlMotor(chan, cmd)
+#define iPadControlMotor(chan, cmd) WPADControlMotor(chan, cmd) // GUESSED NAME
 #else
-#define iPadControlMotor(chan, cmd) PADControlMotor(chan, cmd)
+#define iPadControlMotor(chan, cmd) PADControlMotor(chan, cmd) // GUESSED NAME
 #endif
 
+#if RAT || ROTU
 F32 g_rumblingThreshold;
+#else
+F32 g_rumblingThreshold = 0.5f;
+#endif
 
 #if RT_GRC
 namespace {
 
-#define MAX_KPAD_READS 10
+#define MAX_KPAD_READS 10 // GUESSED NAME
 
 KPADStatus kpads[PAD_MAX_CONTROLLERS][MAX_KPAD_READS] = {};
 S32 kpad_reads;
@@ -58,7 +62,7 @@ static S32 sPadDeltaLevel[PAD_MAX_CONTROLLERS];
 
 S32 iPadInit()
 {
-#if DEBUG || RELEASE
+#if DEBUG || RELEASE || IN_JUL19
     xTWEAK("Rumble Start Threshold", &g_rumblingThreshold, 0.0f, 1.0f, NULL, NULL, 0);
 #endif
 
@@ -104,14 +108,20 @@ xPad* iPadEnable(xPad* pad, S16 port)
 {
     pad->port = port;
     pad->slot = 0;
+#if !RAT && !ROTU
+    pad->state = ePad_Enabled;
+    gTrcPad[pad->port].state = TRC_PadInserted;
+#endif
     pad->flags |= 0x3;
     pad->flags |= 0x4;
 
+#if !IN_JUL19
     U32 new_on;
     iPadUpdate(pad, &new_on);
     pad->on = new_on;
     pad->pressed = 0;
     pad->released = 0;
+#endif
 
     return pad;
 }
@@ -261,8 +271,8 @@ void iPadUpdateDataAll()
 
         if (sPadData[i].err != PAD_ERR_NO_CONTROLLER)
             if (spew)
-                xprintf("sp %d stick %4d,%4d substick %4d,%4d\n", i, sPadData[i].stickX, sPadData[i].stickY,
-                        sPadData[i].substickX, sPadData[i].substickY);
+                xprintf("sp %d stick %4d,%4d substick %4d,%4d\n", i, sPadData[i].stickX,
+                        sPadData[i].stickY, sPadData[i].substickX, sPadData[i].substickY);
     }
 #else
     PADRead(sPadData);
@@ -290,22 +300,35 @@ S32 iPadUpdate(xPad* pad, U32* on)
 {
     U32 read_on = 0;
 
+#if !RAT && !ROTU
+    if (pad->port == 0) {
+        PADRead(sPadData);
+        PADClamp(sPadData);
+    }
+#endif
+
     switch (sPadData[pad->port].err) {
     case PAD_ERR_NO_CONTROLLER:
+#if RAT || ROTU
         xTRCPadRemove(pad->port);
         mPad[pad->port].state = ePad_Disabled;
+#else
+        xTRCPad(pad->port, TRC_PadMissing);
+#endif
 #if RT_GRC
         if (gFrameCount > 100)
             xprintf("port %d no pad\n", pad->port);
 #else
         PADReset(PAD_CHAN0_BIT >> pad->port);
 #endif
+#if !IN_JUL19
         pad->pressed = 0;
         pad->released = 0;
         pad->analog1.x = 0;
         pad->analog1.y = 0;
         pad->analog2.x = 0;
         pad->analog2.y = 0;
+#endif
         break;
     case PAD_ERR_NOT_READY:
     case PAD_ERR_TRANSFER:
@@ -362,19 +385,28 @@ read:
     pad->analog2.x = iPadConvStick(sPadData[pad->port].substickX);
     pad->analog2.y = -iPadConvStick(sPadData[pad->port].substickY);
 
+#if RAT || ROTU
     mPad[pad->port].state = ePad_Enabled;
 
     xTRCPadInsert(pad->port);
-
+#else
+    if (gTrcPad[pad->port].state != TRC_PadInserted)
+        xTRCPad(pad->port, TRC_PadInserted);
+#endif
 #if DEBUG || RELEASE
     if (pad && xDebugModeGet() == 15)
         xprintf("pad %d state %d:  %05X (% 4d,% 4d) (% 4d,% 4d)\n", pad->port, pad->state,
-                sPadData[pad->port].button, sPadData[pad->port].stickX, sPadData[pad->port].stickY,
-                sPadData[pad->port].substickX, sPadData[pad->port].substickY);
+                sPadData[pad->port].button, sPadData[pad->port].stickX, sPadData[pad->port].stickY, sPadData[pad->port].substickX, sPadData[pad->port].substickY);
+#endif
+
+#if IN_JUL19
+    if ((*on & k_XPAD_START) && (*on & k_XPAD_B) && (*on & k_XPAD_D))
+        ResetButton::ResetSystem();
 #endif
 
     iPadUpdateRumble(pad);
 
+#if RAT || ROTU
     if (!globals.firstStartPressed) {
         if (xTRCPadIsPort(pad->port, TRC_PadInserted))
             iPadInHandReset(pad->port, on);
@@ -382,6 +414,22 @@ read:
         if (xTRCPadIsPort(pad->port, TRC_PadActive))
             iPadInHandReset(pad->port, on);
     }
+#elif !IN_JUL19
+    static iTime held_start = 0;
+    static bool held_through_reset = true;
+
+    if (pad->port == 0) {
+        bool held = (*on & (k_XPAD_B | k_XPAD_D | k_XPAD_START)) == (k_XPAD_B | k_XPAD_D | k_XPAD_START);
+        if (held && !held_through_reset) {
+            if (iTimeDiffSec(held_start, iTimeGet()) >= 0.5f)
+                ResetButton::ResetSystem();
+        } else {
+            held_start = iTimeGet();
+            if (!held)
+                held_through_reset = false;
+        }
+    }
+#endif
 
     return TRUE;
 }
@@ -396,15 +444,21 @@ void iPadStopRumble(xPad* pad)
 
 void iPadStopRumble()
 {
+#if RAT || ROTU
     for (S32 j = 0; j < PAD_MAX_CONTROLLERS; j++) {
         if (xTRCPadIsPort(j, TRC_PadActive)) {
             xPad* pad = &mPad[j];
+#else
+            xPad* pad = &mPad[globals.currentActivePad];
+#endif
             sPadCurrLevel[pad->port] = 0;
             sPadDeltaLevel[pad->port] = 0;
             sPadMotor[pad->port] = PAD_MOTOR_STOP;
             iPadControlMotor(pad->port, PAD_MOTOR_STOP);
+#if RAT || ROTU
         }
     }
+#endif
 }
 
 void iPadStartRumble(xPad* pad, F32 intensity)
@@ -419,7 +473,6 @@ void iPadStartRumble(xPad* pad, F32 intensity)
             sPadDeltaLevel[pad->port] = 3600.0 * (0.05 + intensity);
             sPadMotor[pad->port] = PAD_MOTOR_RUMBLE;
         }
-
         iPadControlMotor(pad->port, sPadMotor[pad->port]);
     }
 }

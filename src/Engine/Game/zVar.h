@@ -2,18 +2,28 @@
 #define ZVAR_H
 
 #include "types.h"
+#if ALLGAMES_SUPPORT
+#include "allgames/zAllGamesN100FVars.h"
+#endif
+#line 5
 
 struct substr;
 struct xSerial;
 
 // zVarEntry::entry
+// GUESSED NAMES
 enum
 {
     eVarEntrySndMode,
     eVarEntrySndMusicVol,
     eVarEntrySndFXVol,
     eVarEntryMCAvailable,
-    eVarEntryVibrationOnP1,
+#if RAT || ROTU
+    eVarEntryVibrationOnP1, // GUESSED NAME
+#else
+    eVarEntryVibrationOn, // GUESSED NAME
+#endif
+    // GUESSED NAMES
     eVarEntrySubtitlesOn,
     eVarEntryCurrentSceneLetter,
     eVarEntryCurrentRoom,
@@ -34,16 +44,23 @@ enum
     eVarEntryUserSelectsYes,
     eVarEntryUserSelectsNo,
     eVarEntryUserSelectsBack,
+#if !IN_JUL19
+    // GUESSED NAMES
     eVarEntryPlayerType,
     eVarEntryIsSignedIn,
     eVarEntryPendingFriendRequest,
     eVarEntryPendingGameInvite,
     eVarEntryStriaghtToMainMenuOnXbox,
     eVarEntryShowEnglishVideos,
+#endif
+#if RAT || ROTU
+    // GUESSED NAMES
     eVarEntryIsSceneUnlocked,
     eVarEntryIsSceneCompleted,
     eVarEntryShowHints,
-#if ROTU
+#endif
+#if ROTU || ALLGAMES_SUPPORT
+    // GUESSED NAMES
     eVarEntryUpgradeMrIHealth,
     eVarEntryUpgradeMrINuke,
     eVarEntryUpgradeMrIMelee,
@@ -62,8 +79,11 @@ enum
     eVarEntryIsHelperGuard,
     eVarEntryIsPAL,
 #endif
-    eVarEntryVibrationOnP2,
-#if ROTU
+#if RAT || ROTU
+    eVarEntryVibrationOnP2, // GUESSED NAME
+#endif
+#if ROTU || ALLGAMES_SUPPORT
+    // GUESSED NAMES
     eVarEntryShouldShowBonus,
     eVarEntryIsLanguageUS,
     eVarEntryIsLanguageUK,
@@ -75,7 +95,14 @@ enum
     eVarEntryIsLanguageIT,
     eVarEntryIsLanguageFR,
 #endif
-    eVarEntryCount
+#if ALLGAMES_SUPPORT
+    eVarEntryVibrationOn, // ADDED (evilengine, --allgames): The Incredibles' only player's vibration
+#define N100F_VAR(id, name, value) eVarEntryN100F_##id,
+    ALLGAMES_N100F_VARS // Night of 100 Frights' (allgames/zAllGamesN100FVars.h)
+#undef N100F_VAR
+#endif
+#line 94
+    eVarEntryCount // GUESSED NAME
 };
 
 struct zVarEntry
@@ -107,9 +134,20 @@ U32 zVarEntryCB_SndMode(void* = NULL);
 U32 zVarEntryCB_SndMusicVol(void* = NULL);
 U32 zVarEntryCB_SndFXVol(void* = NULL);
 U32 zVarEntryCB_MCAvailable(void*);
+#if RAT || ROTU
 U32 zVarEntryCB_VibrationOnP1(void*);
 U32 zVarEntryCB_VibrationOnP2(void*);
+#else
+U32 zVarEntryCB_VibrationOn(void*);
+#endif
 U32 zVarEntryCB_SubtitlesOn(void*);
+#if ALLGAMES_SUPPORT
+U32 zVarEntryCB_VibrationOn(void*);
+#define N100F_VAR(id, name, value) U32 zVarEntryCB_N100F_##id(void*);
+ALLGAMES_N100F_VARS
+#undef N100F_VAR
+#endif
+#line 133
 void zVarSetArea(U32 sceneID); // UNUSED
 char* zVMCB_SoundMusicVolume(char* dst); // UNUSED
 char* zVMCB_SoundFXVolume(char* dst); // UNUSED
@@ -167,7 +205,7 @@ U32 zVarEntryCB_HitCheckpoints(void*);
 U32 zVarEntryCB_TotalCheckpoints(void*);
 U32 zVarEntryCB_PauseType(void*);
 U32 zVarEntryCB_ShowEnglishVideos(void*);
-#if ROTU
+#if ROTU || ALLGAMES_SUPPORT
 U32 zVarEntryCB_UpgradeMrIHealth(void*);
 U32 zVarEntryCB_UpgradeMrINuke(void*);
 U32 zVarEntryCB_UpgradeMrIMelee(void*);
@@ -198,3 +236,4 @@ U32 zVarEntryCB_IsLanguageFR(void*);
 #endif
 
 #endif
+#line 221

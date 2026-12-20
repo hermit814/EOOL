@@ -5,8 +5,10 @@
 #include "zScene.h"
 #include "zEvent.h"
 #include "xRand.h"
-#include "zNPCCoverPoint.h"
 #include "xOutputMgr.h"
+#if RAT || ROTU
+#include "zNPCCoverPoint.h"
+#endif
 
 #include "decomp.h"
 
@@ -30,10 +32,11 @@ void xGroupInit(xBase* b, xGroupAsset* asset)
         t->link = NULL;
 
     U32 count = xGroupGetCount(t);
-
     t->item = (count > 0) ? (xBase**)xMEMALLOC_L(sizeof(xBase*) * count, 0, eMemMgrTag_Scene, 0, 53) : NULL;
     t->last_index = 0;
+#if RAT || ROTU
     t->ptr_last_index = 0;
+#endif
     t->flg_group = 0;
 }
 
@@ -43,11 +46,12 @@ void xGroupSetup(xGroup* g)
 
     if (g->flg_group & 0x1)
         return;
-
     U32 count = xGroupGetCount(g);
     for (U32 i = 0; i < count; i++) {
+#if IN_JUL19
+        g->item[i] = xGroupFindItemPtr(g, i);
+#else
         U32 itemID = xGroupGetItem(g, i);
-
         g->item[i] = zSceneFindObject(itemID);
         if (g->item[i]) {
             g->flg_group |= XGRP_FLG_HASWIDGET;
@@ -57,14 +61,15 @@ void xGroupSetup(xGroup* g)
                 g->flg_group |= XGRP_FLG_HASASSET;
             }
         }
+#endif
     }
 
     g->flg_group |= 0x1;
 
     xASSERT_FMT_L(99, ((XGRP_FLG_HASWIDGET|XGRP_FLG_HASASSET) & g->flg_group) != (
-                       XGRP_FLG_HASWIDGET|XGRP_FLG_HASASSET),
-                 "ERROR:  Group 0x%08x  \"%s\" has both widgets and assets!\n",
-                 g->id, xSTAssetName(g->id));
+                        XGRP_FLG_HASWIDGET|XGRP_FLG_HASASSET),
+                  "ERROR:  Group 0x%08x  \"%s\" has both widgets and assets!\n",
+                  g->id, xSTAssetName(g->id));
 }
 
 void xGroupSave(xGroup* ent, xSerial* s)
@@ -99,15 +104,19 @@ void xGroupEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBas
 
     switch (toEvent) {
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         xGroupReset(g);
         break;
     case eEventDisableGroupContents:
         toEvent = eEventDisable;
         break;
+#if RAT || ROTU
     case eEventEnableGroupContents:
         toEvent = eEventEnable;
         break;
+#endif
     }
 
     S32 rand = -1;
@@ -117,9 +126,11 @@ void xGroupEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBas
 
     U32* idx = (U32*)((U8*)g->asset + sizeof(xGroupAsset));
     switch (toEvent) {
+#if RAT || ROTU
     case eEventNPCRetreatToCover:
         zNPCCoverManageRetreatToCover(from, g, toEvent, toParam, (xGroup*)toParamWidget, toParamWidgetID);
         break;
+#endif
     case eEventFastVisible:
     case eEventFastInvisible:
     case eEventVisibilityCullOn:
@@ -194,6 +205,11 @@ xBase* xGroupGetItemPtr(xGroup* g, U32 index)
     return g->item ? g->item[index] : NULL;
 }
 
+xBase* xGroupFindItemPtr(xGroup* g, U32 index)
+{
+    return zSceneFindObject(((U32*)(g->asset + 1))[index]);
+}
+
 U32 xGroupGetItem(xGroup* g, U32 index)
 {
     xASSERT_L(319, g);
@@ -219,6 +235,20 @@ U32 xGroupGetAny(xGroup* g)
 
     return id;
 }
+
+#if !RAT && !ROTU
+U32 xGroup::get_any()
+{
+    if (asset->itemCount == 0) return 0;
+
+    U32* ids = (U32*)((U8*)asset + sizeof(xGroupAsset));
+    U32 id = ids[last_index];
+
+    last_index = (last_index+1) % asset->itemCount;
+
+    return id;
+}
+#endif
 
 DECOMP_FORCEACTIVE("g->ptr_last_index < g->asset->itemCount")
 

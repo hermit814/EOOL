@@ -12,7 +12,9 @@ public:
     virtual void Reset();
     virtual void PreUpdate(F32 dt);
 #if DEBUG || RELEASE
+#if RAT || ROTU
     virtual void AddTweaks(const char* baseName);
+#endif
 #endif
 
 private:
@@ -30,7 +32,9 @@ public:
     virtual bool HandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
     virtual void PreUpdate(F32 dt);
 #if DEBUG || RELEASE
+#if RAT || ROTU
     virtual void AddTweaks(const char* baseName);
+#endif
 #endif
 
 private:
@@ -50,7 +54,9 @@ public:
     virtual bool HandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
     virtual void PreUpdate(F32 dt);
 #if DEBUG || RELEASE
+#if RAT || ROTU
     virtual void AddTweaks(const char* baseName);
+#endif
 #endif
     virtual void PreApplyMotionFrame(zUIMotionFrame* frame);
 

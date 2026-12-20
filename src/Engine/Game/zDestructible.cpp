@@ -30,10 +30,19 @@
 #include "zPlatform.h"
 #include "zPlayer.h"
 #include "zScene.h"
-#if ROTU
+#if !RAT
 #include "zGlobals.h"
+#endif
+#if ROTU
 #include "zThrowableSystem.h"
 #include "zUICustomGenericHUD.h"
+#endif
+#if !RAT && !ROTU
+#if IN_JUL19
+#include "zBulletTime.h"
+#endif
+#include "zMain.h"
+#include "zUIIncredibles.h"
 #endif
 
 #include "decomp.h"
@@ -57,41 +66,81 @@ const U32 hashID[] = { HASH_S1_VERM_TGT_PLAT, HASH_S2_VERM_TGT_PLAT, HASH_S3_VER
 U32 hashIDIDX = 0;
 #endif
 
+#if IN_JUL19
+void UpdateModelBound(xEnt* ent, xModelInstance* model)
+#else
 void UpdateModelBound(xEnt* ent, xModelInstance* model, bool gridUpdate)
+#endif
 {
+#if IN_JUL19
+    xBoxForModelLocal(ent->bound.box.box, model, false);
+#else
     xBoxForModelLocal(ent->bound.box.box, model, true);
+#endif
     ent->bound.mat = (xMat4x3*)model->Mat;
     xQuickCullForBound(&ent->bound.qcd, &ent->bound);
     xBoundUpdate(&ent->bound);
+#if !IN_JUL19
     if (gridUpdate) {
+#endif
         zGridUpdateEnt(ent);
+#if !IN_JUL19
     }
+#endif
 }
 
+#if RAT || ROTU
 void LoadModel(xEnt* ent, zDestructible* dest, bool gridUpdate)
+#elif IN_JUL19
+void LoadModel(xEnt* ent, U32 modelID)
+#else
+void LoadModel(xEnt* ent, U32 modelID, bool gridUpdate)
+#endif
 {
+#if RAT || ROTU
     U32 modelID = dest->base_model->modelID;
+#endif
     RpAtomic* imodel = (RpAtomic*)xSTFindAsset(modelID);
     if (imodel) {
         RwV3d temp_pos = ent->model->Mat->pos;
         if (ent->model) {
+#if !RAT && !ROTU
+            xModelInstanceFree(ent->model, true);
+#endif
             ent->model = NULL;
         }
+#if RAT || ROTU
         ent->model = xEntLoadModel(NULL, imodel, dest->base_model);
         if (ent->model) {
+#else
+        ent->model = xEntLoadModel(NULL, imodel);
+#endif
             ent->model->Mat->pos = temp_pos;
             xASSERT_L(80, ent->model);
             ent->model->Flags &= (U16)~ModelInstance_NoRender;
+#if !RAT && !ROTU
+            ent->model->Pipe.Flags |= ePIPEFORCEOPAQUE_BLEND;
+#endif
             ent->model->modelID = modelID;
+#if IN_JUL19
+            UpdateModelBound(ent, ent->model);
+#else
             if (gridUpdate)
                 UpdateModelBound(ent, ent->collModel ? ent->collModel : ent->model, true);
+#endif
+#if RAT || ROTU
         }
+#endif
     }
 }
 
 void SwapModelThroughState(xEnt* ent, zDestructibleState* state, zDestructible* dest)
 {
+#if IN_JUL19
+    if (ent->model != state->model) {
+#else
     if (ent->model->modelID != state->model->modelID) {
+#endif
         state->model->Scale = ent->model->Scale;
         state->model->BoneIndex = ent->model->BoneIndex;
         state->model->BoneCount = ent->model->BoneCount;
@@ -100,6 +149,9 @@ void SwapModelThroughState(xEnt* ent, zDestructibleState* state, zDestructible* 
         state->model->anim_coll = ent->model->anim_coll;
         *state->model->Mat = *ent->model->Mat;
         state->model->Flags &= (U16)~ModelInstance_NoRender;
+#if IN_JUL19
+        state->model->LightKit = ent->model->LightKit;
+#else
         if ((state->model->Pipe.Flags & eLIGHT_MASK) == ePIPELIGHT_PRELIGHTONLY) {
             state->model->LightKit = NULL;
         } else {
@@ -112,22 +164,33 @@ void SwapModelThroughState(xEnt* ent, zDestructibleState* state, zDestructible* 
             }
             xASSERT_FMT_L(116, curr, "I'm sorry, but a destructible is going from something with no light kits to something with a light kit. This is not supported. Entity \"%s\" will appear incorrectly.", xSceneID2Name(xglobals->sceneCur, ent->id));
         }
+#endif
+#if !RAT && !ROTU
+        state->model->Pipe.Flags |= ePIPEFORCEOPAQUE_BLEND;
+#endif
         state->model->Surf = ent->model->Surf;
         *ent->model = *state->model;
         xASSERT_FMT_L(122, ent->model->modelID, "Model ID should be valid, not zero");
+#if IN_JUL19
+        UpdateModelBound(ent, state->model);
+#endif
         if (ent->collModel) {
+#if IN_JUL19
+            if (state->model == dest->base_model) {
+#else
             if (state->model->Data == dest->base_model->Data && dest->base_collision) {
+#endif
                 *ent->collModel = *dest->base_collision;
             } else {
                 *ent->collModel = *state->model;
             }
         }
+#if !IN_JUL19
         UpdateModelBound(ent, ent->collModel ? ent->collModel : ent->model, false);
+#endif
     }
 }
-
 F32 DOBJ_STD_BOUND_VAR = 0.5f;
-
 void zDestructible_Launch(xEnt* ent, xVec3& direction)
 {
     xVec3 vec;
@@ -184,6 +247,7 @@ void zDestructible_SendEvent(xEnt* ent, xBase* dest)
 void zDestructible_AffectAll(xEnt* ent, zDestructible* dest, xScene* sc, F32 dt)
 {
     if (!(dest->behaviour & 0x8)) {
+#if RAT || ROTU
         for (S32 i = 0; i < CURPLAYERS.size(); i++) {
             xVec3 dist;
             dist.Sub(ent->frame->mat.pos, CURPLAYERS[i]->frame->mat.pos);
@@ -191,6 +255,13 @@ void zDestructible_AffectAll(xEnt* ent, zDestructible* dest, xScene* sc, F32 dt)
                 zDestructible_SendEvent(ent, CURPLAYERS[i]);
             }
         }
+#else
+        xVec3 dist;
+        dist = ent->frame->mat.pos - ZPLAYER->frame->mat.pos;
+        if (xsqr(dist.x) + xsqr(dist.y) + xsqr(dist.z) < xsqr(DAMAGE_RADIUS)) {
+            zDestructible_SendEvent(ent, ZPLAYER);
+        }
+#endif
     }
 
     xEntBoundUpdateCallback bak_bupdate = ent->bupdate;
@@ -263,15 +334,22 @@ void zDestructibleAsset_Reset(zDestructible*& dest, xEnt* ent)
     if (!dest) {
         return;
     }
-
     if (!dest->asset) {
         return;
     }
 
+#if IN_JUL19
+    xDestructibleAssetState* d_states = (xDestructibleAssetState*)&dest->asset->states;
+#endif
+
     if (dest->dstates[dest->curstateidx].model && dest->dstates[dest->curstateidx].model->LightKit) {
         xASSERT_L(325, ent && ent->model);
         ent->model->LightKit = dest->dstates[dest->curstateidx].model->LightKit;
+#if IN_JUL19
+        UpdateModelBound(ent, ent->model);
+#else
         UpdateModelBound(ent, ent->collModel ? ent->collModel : ent->model, true);
+#endif
     }
 
     dest->cur_hit_pts = 0;
@@ -279,11 +357,13 @@ void zDestructibleAsset_Reset(zDestructible*& dest, xEnt* ent)
     dest->hit_pts = dest->asset->hit_points;
     dest->nstates = dest->asset->nstates;
     dest->hit_filter = dest->asset->hit_filter;
+#if RAT || ROTU
     dest->hit_filter_excluded = dest->asset->hit_filter_excluded;
     dest->healthPoints = dest->asset->healthPoints;
     dest->expPoints = dest->asset->expPoints;
     dest->healthChance = dest->asset->healthChance / 100.0f;
     dest->expChance = dest->asset->expChance / 100.0f;
+#endif
     dest->launch_flag = dest->asset->launch_flag;
     dest->behaviour = dest->asset->behaviour;
     dest->respawn_time = dest->asset->respawn;
@@ -307,15 +387,21 @@ void zDestructibleAsset_Reset(zDestructible*& dest, xEnt* ent)
 #endif
 
     xASSERT_L(366, dest->dstates[0].model);
+#if !IN_JUL19
+#if RAT || ROTU
     if (dest->dstates[0].model) {
+#endif
         ent->model->FadeEnd = dest->dstates[0].model->FadeEnd;
         ent->model->FadeStart = dest->dstates[0].model->FadeStart;
+#if RAT || ROTU
     }
+#endif
 
     xDestructibleAssetState* d_states = (xDestructibleAssetState*)&dest->asset->states;
+#endif
     for (U32 i = 0; i < dest->asset->nstates; i++) {
-        xASSERT_FMT_L(378, d_states->modelID, "Must have a model for state %i for destructable asset 0x%X tied to entity 0x%x",
-                      i, dest->asset->id, ent->asset->id);
+        xASSERT_FMT_L(378, d_states->modelID,
+                      "Must have a model for state %i for destructable asset 0x%X tied to entity 0x%x", i, dest->asset->id, ent->asset->id);
         RpAtomic* imodel = (RpAtomic*)xSTFindAsset(d_states->modelID);
         if (imodel) {
             xASSERT_L(383, dest->dstates[i].model);
@@ -336,6 +422,7 @@ void zDestructibleAsset_Reset(zDestructible*& dest, xEnt* ent)
 
         dest->dstates[i].percent = d_states->percent;
 
+#if RAT || ROTU
         U32 fx_count = 0;
         if (d_states->fx_flags & 0x1)
             fx_count++;
@@ -360,13 +447,16 @@ void zDestructibleAsset_Reset(zDestructible*& dest, xEnt* ent)
                 fx_Param->emitter = zParEmitterFind("PAREMIT_FIRESMOKE");
             }
         }
+#endif
 
         xDestructibleAssetAttachedAnimList* ds_state_anim_list = (xDestructibleAssetAttachedAnimList*)&d_states->animlist;
         if (ds_state_anim_list && ds_state_anim_list->nanimations) {
             U32* animListIDs = (U32*)&ds_state_anim_list->animationIDs;
-            xASSERT_L(446, dest->dstates[i].animList->nanimations == ds_state_anim_list->nanimations);
+            xASSERT_L(446,
+                      dest->dstates[i].animList->nanimations == ds_state_anim_list->nanimations);
             for (U32 j = 0; j < ds_state_anim_list->nanimations; j++) {
-                xASSERT_L(449, animListIDs[j] || ( !animListIDs[j] && dest->dstates[i].animList->animData[j] ));
+                xASSERT_L(449,
+                          animListIDs[j] || ( !animListIDs[j] && dest->dstates[i].animList->animData[j] ));
                 dest->dstates[i].animList->animData[j] = xSTFindAsset(animListIDs[j]);
                 xASSERT_FMT_L(451, (dest->dstates[i].animList->animData[j]), "animation %08X can't be found ", animListIDs[j]);
             }
@@ -386,7 +476,8 @@ void zDestructibleAsset_Reset(zDestructible*& dest, xEnt* ent)
         if (d_states->rumbleIDhit)
             dest->dstates[i].rumbleHit = (xRumble::sphericalEmitter*)zSceneFindObject(d_states->rumbleIDhit);
         if (d_states->rumbleIDswitch) {
-            dest->dstates[i].rumbleSwitch = (xRumble::sphericalEmitter*)zSceneFindObject(d_states->rumbleIDswitch);
+            dest->dstates[i].rumbleSwitch = (xRumble::sphericalEmitter*)zSceneFindObject(
+                d_states->rumbleIDswitch);
         }
 
         xDestructibleAssetNextState(d_states, ds_state_anim_list);
@@ -396,6 +487,16 @@ void zDestructibleAsset_Reset(zDestructible*& dest, xEnt* ent)
 void zDestructibleAsset_ReReset(zDestructible*& dest, xEnt*)
 {
     xASSERT_L(491, dest && dest->asset);
+#if !RAT && !ROTU
+    if (!dest) {
+        return;
+    }
+
+    if (!dest->asset) {
+        return;
+    }
+#endif
+
     xDestructibleAssetState* d_states = (xDestructibleAssetState*)&dest->asset->states;
 
     for (U32 i = 0; i < dest->asset->nstates; i++) {
@@ -415,7 +516,6 @@ void zDestructibleAsset_Init(U32 assetID, zDestructible*& dest, xEnt* ent, U32)
     xASSERT_L(517, assetID);
     if (!assetID)
         return;
-
 #if DEBUG || RELEASE
     add_tweaks_destructible("Destructible");
 #endif
@@ -428,9 +528,12 @@ void zDestructibleAsset_Init(U32 assetID, zDestructible*& dest, xEnt* ent, U32)
 
     dest->dstates = (zDestructibleState*)xMEMALLOC_L(dest->asset->nstates * sizeof(zDestructibleState), 0, eMemMgrTag_Destructible, 0, 530);
 
+#if RAT || ROTU
     dest->baseChildrenCount = xModelGetNumAtomics(*ent->model->Data) - 1;
+#endif
 
     U32 i;
+#if RAT || ROTU
     if (dest->baseChildrenCount > 0) {
         dest->baseChildrenList = (xModelInstance**)xMEMALLOC_L(dest->baseChildrenCount * sizeof(xModelInstance*), 0, eMemMgrTag_Destructible, 0, 540);
         xModelInstance* baseModel = ent->model;
@@ -439,8 +542,10 @@ void zDestructibleAsset_Init(U32 assetID, zDestructible*& dest, xEnt* ent, U32)
             baseModel = baseModel->Next;
         }
     }
+#endif
 
     for (i = 0; i < dest->asset->nstates; i++) {
+#if RAT || ROTU
         U32 fx_count = 0;
         if (d_states->fx_flags & 0x1)
             fx_count++;
@@ -451,35 +556,50 @@ void zDestructibleAsset_Init(U32 assetID, zDestructible*& dest, xEnt* ent, U32)
         if (d_states->fx_flags & 0x8) {
             fx_count++;
         }
-
         if (fx_count) {
             dest->dstates[i].fxList.nfx = fx_count;
             dest->dstates[i].fxList.fxParams = (zDestructibleStateFXParams*)xMEMALLOC_L(fx_count * sizeof(zDestructibleStateFXParams), 0, eMemMgrTag_Destructible, 0, 573);
         } else {
             dest->dstates[i].fxList.nfx = 0;
         }
+#endif
 
         xDestructibleAssetAttachedAnimList* ds_state_anim_list = (xDestructibleAssetAttachedAnimList*)&d_states->animlist;
         if (ds_state_anim_list && ds_state_anim_list->nanimations) {
             dest->dstates[i].animList = (zDestructibleStateAttachedAnimList*)xMEMALLOC_L(sizeof(zDestructibleStateAttachedAnimList), 0, eMemMgrTag_Destructible, 0, 585);
             xASSERT_L(586, ds_state_anim_list->nanimations &&"we should have some animations here");
             dest->dstates[i].animList->animData = (void**)xMEMALLOC_L(ds_state_anim_list->nanimations * sizeof(void*), 0, eMemMgrTag_Destructible, 0, 587);
+#if RAT || ROTU
             dest->dstates[i].animList->nanimations = ds_state_anim_list->nanimations;
+#endif
         }
 
+#if IN_JUL19
+        RpAtomic* imodel = (RpAtomic*)xSTFindAsset(d_states->modelID);
+        if (!imodel) {
+            imodel = (RpAtomic*)xSTFindAsset(xStrHashCat(d_states->modelID, ".dff"));
+        }
+#else
         U32 modelID = d_states->modelID;
         RpAtomic* imodel = (RpAtomic*)xSTFindAsset(modelID);
         if (!imodel) {
             modelID = xStrHashCat(d_states->modelID, ".dff");
             imodel = (RpAtomic*)xSTFindAsset(modelID);
         }
+#endif
 
         xASSERT_L(601, imodel);
+#if RAT || ROTU
         if (imodel) {
+#endif
             dest->dstates[i].model = xEntLoadModel(NULL, imodel);
+#if !IN_JUL19
             dest->dstates[i].model->modelID = modelID;
             xASSERT_FMT_L(608, modelID, "Model ID should be valid, not zero");
+#endif
+#if RAT || ROTU
         }
+#endif
 
         xDestructibleAssetNextState(d_states, ds_state_anim_list);
     }
@@ -495,7 +615,6 @@ void zDestructibleAsset_CopyLODDistances(xEnt* ent, zDestructible* destructible)
         S32 asdf = 1234;
     }
 #endif
-
     for (U32 state = 0; state < destructible->asset->nstates; state++) {
         xModelInstance* model = destructible->dstates[state].model;
         model->FadeEnd = ent->model->FadeEnd;
@@ -503,6 +622,7 @@ void zDestructibleAsset_CopyLODDistances(xEnt* ent, zDestructible* destructible)
     }
 }
 
+#if RAT || ROTU
 static zEntAnimData* zDestructible_GetOwnerAnimData(xEnt* ent, S32 ownerID)
 {
     switch (ownerID) {
@@ -522,6 +642,18 @@ static void zDestructible_SetAnimation(xEnt* ent, zDestructible* dest, zDestruct
 
     ent_animdata->ClearTime();
 }
+#else
+static void zDestructible_SetAnimation(xEnt* ent, zDestructibleState* state, S32 idx)
+{
+    zEntSimpleObj* ent_animdata = (zEntSimpleObj*)ent;
+    if (state->animList)
+        ent_animdata->anim = state->animList->animData[idx];
+    else
+        ent_animdata->anim = NULL;
+
+    ent_animdata->animTime = 0.0f;
+}
+#endif
 
 static void zDestructible_SwapAnimations(xEnt* ent, zDestructible* dest)
 {
@@ -529,10 +661,18 @@ static void zDestructible_SwapAnimations(xEnt* ent, zDestructible* dest)
     zDestructibleState* state = &dest->dstates[dest->curstateidx];
     xASSERT_L(664, state);
 
+#if RAT || ROTU
     zDestructible_SetAnimation(ent, dest, state, 0);
+#else
+    zDestructible_SetAnimation(ent, state, 0);
+#endif
 }
 
+#if RAT || ROTU
 static void zDestructible_Swap(xEnt* ent, zDestructible* dest, xVec3& initial_velocity, S32 pad_port, bool state_change)
+#else
+static void zDestructible_Swap(xEnt* ent, zDestructible* dest, xVec3& initial_velocity, bool state_change)
+#endif
 {
     xASSERT_L(672, dest->dstates[dest->curstateidx].model);
     zDestructibleState* state = &dest->dstates[dest->curstateidx];
@@ -541,16 +681,26 @@ static void zDestructible_Swap(xEnt* ent, zDestructible* dest, xVec3& initial_ve
     if (dest->has_animation) {
         zDestructible_SwapAnimations(ent, dest);
     }
-
     if (state->rumbleHit && state->rumbleHit->pAsset) {
         state->rumbleHit->pAsset->position = ent->frame->mat.pos;
+#if RAT || ROTU
         zEntEvent(state->rumbleHit, eEventStartRumbleEffect, (S8)pad_port);
+#else
+        zEntEvent(state->rumbleHit, eEventStartRumbleEffect, globals.currentActivePad);
+#endif
     }
 
+#if RAT || ROTU
     if (!state_change || !state->shrapnel) {
         if (state->shrapnelhit && state->shrapnelhit->initCB)
             state->shrapnelhit->initCB(state->shrapnelhit, state->model, NULL, &initial_velocity, NULL);
     }
+#else
+    if (!state_change) {
+        if (state->shrapnelhit && state->shrapnelhit->initCB)
+            state->shrapnelhit->initCB(state->shrapnelhit, state->model, &initial_velocity, NULL);
+    }
+#endif
 }
 
 static void zDestructible_StopSwitchStatesSounds(xEnt* ent, zDestructible* dest); // UNUSED
@@ -559,7 +709,9 @@ static void zDestructible_StartSwitchStatesSounds(xEnt* ent, zDestructible* dest
 {
     xASSERT_L(717, ent && dest && dest->dstates);
 
+#if !IN_JUL19
     if (dest->dstates[dest->curstateidx].sh_handle_hit_switch == XSNDMGR_INVALID_SND_HANDLE)
+#endif
         dest->dstates[dest->curstateidx].sh_handle_hit_switch = xSndMgrPlay(dest->dstates[dest->curstateidx].sg_handle_hit_switch, xSnd_FOLLOW, &ent->frame->mat.pos, NULL, ent);
     if (dest->dstates[dest->curstateidx].sg_fx_id_switch) {
         xSoundFX* soundfxswitch = xSoundFXGet(dest->dstates[dest->curstateidx].sg_fx_id_switch);
@@ -568,7 +720,11 @@ static void zDestructible_StartSwitchStatesSounds(xEnt* ent, zDestructible* dest
     }
 }
 
+#if RAT || ROTU
 static void zDestructible_StateChange(xEnt* ent, zDestructible* dest, S32 pad_port)
+#else
+static void zDestructible_StateChange(xEnt* ent, zDestructible* dest)
+#endif
 {
     xASSERT_L(733, dest->dstates[dest->curstateidx].model);
     zDestructibleState* state = &dest->dstates[dest->curstateidx];
@@ -578,12 +734,20 @@ static void zDestructible_StateChange(xEnt* ent, zDestructible* dest, S32 pad_po
 
     if (state->rumbleSwitch && state->rumbleSwitch->pAsset) {
         state->rumbleSwitch->pAsset->position = ent->frame->mat.pos;
+#if RAT || ROTU
         zEntEvent(state->rumbleSwitch, eEventStartRumbleEffect, (S8)pad_port);
+#else
+        zEntEvent(state->rumbleSwitch, eEventStartRumbleEffect, globals.currentActivePad);
+#endif
     }
 
     if (state->shrapnel && state->shrapnel->initCB) {
         *state->model->Mat = *ent->model->Mat;
+#if RAT || ROTU
         state->shrapnel->initCB(state->shrapnel, state->model, NULL, NULL, NULL);
+#else
+        state->shrapnel->initCB(state->shrapnel, state->model, NULL, NULL);
+#endif
     }
 }
 
@@ -604,6 +768,7 @@ static void zDestructible_StopSounds(xEnt* ent, zDestructible* dest)
     }
 }
 
+#if !IN_JUL19
 static void zDestructible_StopAllIdleSounds(xEnt* ent, zDestructible* dest)
 {
     xASSERT_L(774, ent && dest && dest->dstates);
@@ -611,24 +776,28 @@ static void zDestructible_StopAllIdleSounds(xEnt* ent, zDestructible* dest)
     if (dest->sh_handle_idle != XSNDMGR_INVALID_SND_HANDLE) {
         xSndMgrStop(dest->sh_handle_idle);
     }
-
     for (U32 i = 0; i < dest->nstates; i++) {
         if (dest->dstates[i].sh_handle_idle != XSNDMGR_INVALID_SND_HANDLE)
             xSndMgrStop(dest->dstates[i].sh_handle_idle);
     }
 }
+#endif
 
 static void zDestructible_StartSounds(xEnt* ent, zDestructible* dest)
 {
     xASSERT_L(790, ent && dest && dest->dstates);
+#if !IN_JUL19
     if (dest->dstates[dest->curstateidx].sh_handle_idle == XSNDMGR_INVALID_SND_HANDLE) {
+#endif
         dest->dstates[dest->curstateidx].sh_handle_idle = xSndMgrPlay(dest->dstates[dest->curstateidx].sg_handle_idle, xSnd_FOLLOW, &ent->frame->mat.pos, NULL, ent);
+#if !IN_JUL19
     }
-
     if (dest->dstates[dest->curstateidx].sh_handle_hit == XSNDMGR_INVALID_SND_HANDLE) {
+#endif
         dest->dstates[dest->curstateidx].sh_handle_hit = xSndMgrPlay(dest->dstates[dest->curstateidx].sg_handle_hit, xSnd_FOLLOW, &ent->frame->mat.pos, NULL, ent);
+#if !IN_JUL19
     }
-
+#endif
     if (dest->dstates[dest->curstateidx].sg_fx_id) {
         xSoundFX* soundfx = xSoundFXGet(dest->dstates[dest->curstateidx].sg_fx_id);
         xASSERT_FMT_L(800, (soundfx), "Can't find soundfx with assetid %u!", dest->dstates[dest->curstateidx].sg_fx_id);
@@ -636,37 +805,31 @@ static void zDestructible_StartSounds(xEnt* ent, zDestructible* dest)
     }
 }
 
-// UNUSED: needed to match (speculative code)
-static void zDestructible_UpdateFX(xEnt* ent, zDestructible* dest, F32 dt)
-{
-    xASSERT(ent && dest && dest->dstates);
+static void zDestructible_UpdateFX(xEnt* ent, zDestructible* dest, F32 dt); // UNUSED
 
-    zDestructibleStateFXList* fx_List = &dest->dstates[dest->curstateidx].fxList;
+#if DEBUG || RELEASE
+DECOMP_FORCEACTIVE("fx_List->fxParams[i].emitter")
+#endif
+#if RAT || ROTU
+DECOMP_FORCEBLOCK((U32 i) {
+    *(F32*)0 = i;
+})
+#endif
 
-    for (U32 i = 0; i < fx_List->nfx; i++) {
-        xASSERT(fx_List->fxParams[i].emitter);
-
-        if (fx_List->fxParams[i].flags & 0x1) {
-            fx_List->fxParams[i].timer += dt;
-
-            xParEmitterCustomSettings info;
-            memset(&info, 0, sizeof(info));
-            info.custom_flags = 0x110;
-            info.pos = *xEntGetPos(ent);
-            info.rate.set(fx_List->fxParams[i].fn(fx_List->fxParams[i].timer));
-            xParEmitterEmitCustom(fx_List->fxParams[i].emitter, dt, &info);
-        }
-    }
-}
-
+#if RAT || ROTU
 static void zDestructible_StateProcess(xEnt* ent, zDestructible* dest, U32 damage, U32 idx, const F32* toParam,
                                        xVec3& initial_velocity, S32 pad_port, bool state_change)
+#else
+static void zDestructible_StateProcess(xEnt* ent, zDestructible* dest, U32 damage, U32 idx, const F32* toParam,
+                                       xVec3& initial_velocity, bool state_change)
+#endif
 {
     xASSERT_L(844, dest);
 
     if (idx >= dest->nstates) {
         dest->curstateidx--;
 
+#if RAT || ROTU
         zDestructible_StateChange(ent, dest, pad_port);
 
         for (xModelInstance* curr = ent->model; curr; curr = curr->Next) {
@@ -675,6 +838,7 @@ static void zDestructible_StateProcess(xEnt* ent, zDestructible* dest, U32 damag
                 break;
             }
         }
+#endif
 
         if (dest->launch_flag)
             zDestructibleAsset_EventCB(ent, dest->root_ent, dest, eEventDestructibleLaunch, toParam, NULL, 0);
@@ -690,13 +854,22 @@ static void zDestructible_StateProcess(xEnt* ent, zDestructible* dest, U32 damag
         damage = std::ceil(0.01f * (dest->hit_pts * (_percent - dest->dstates[dest->curstateidx].percent)));
         dest->cur_hit_pts -= damage;
 
+#if RAT || ROTU
         zDestructible_StateProcess(ent, dest, damage, ++dest->curstateidx, toParam, initial_velocity, pad_port, true);
+#else
+        if (!state_change) {
+            zDestructible_StateChange(ent, dest);
+        }
+
+        zDestructible_StateProcess(ent, dest, damage, ++dest->curstateidx, toParam, initial_velocity, true);
+#endif
         return;
     }
 
     zDestructible_StopSounds(ent, dest);
     zDestructible_StartSounds(ent, dest);
 
+#if RAT || ROTU
     if (state_change) {
         dest->curstateidx--;
         zDestructible_StateChange(ent, dest, pad_port);
@@ -704,12 +877,19 @@ static void zDestructible_StateProcess(xEnt* ent, zDestructible* dest, U32 damag
     }
 
     zDestructible_Swap(ent, dest, initial_velocity, pad_port, state_change);
+#else
+    zDestructible_Swap(ent, dest, initial_velocity, state_change);
+#endif
 }
 
 static void zDestructible_PlayAnim(xEnt* ent, zDestructible* dest, zDestructibleState* state, S32 idx)
 {
     if (dest->has_animation) {
+#if RAT || ROTU
         zDestructible_SetAnimation(ent, dest, state, idx);
+#else
+        zDestructible_SetAnimation(ent, state, idx);
+#endif
     }
 }
 
@@ -728,16 +908,18 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
 
     switch (toEvent) {
     case eEventSceneBegin:
+#if IN_JUL19
+        xSndMgrPlay(dest->sg_handle_idle, 0, &ent->frame->mat.pos, NULL, ent);
+#else
         dest->sh_handle_idle = xSndMgrPlay(dest->sg_handle_idle, 0, &ent->frame->mat.pos, NULL, ent);
+#endif
         break;
     case eEventAnimPlayRandom:
     {
         if (!cstate->animList) {
             break;
         }
-
         xASSERT_L(936, cstate->animList->nanimations);
-
         S32 low = 1;
         S32 up = cstate->animList->nanimations;
         S32 idx = low + (S32)xrand_RandomInt32() % (up - low + 1);
@@ -778,10 +960,12 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
         if (dest->destroy_notify) {
             dest->destroy_notify(dest, dest->notify_context);
         }
-
         zDestructible_StopSounds(ent, dest);
+#if !IN_JUL19
         zDestructible_StopAllIdleSounds(ent, dest);
+#endif
 
+#if RAT || ROTU
         S32 padport = -1;
         if (CURPLAYERS.IsPlayer(dest->root_ent)) {
             zPlayerInput pinput = ((zPlayer*)dest->root_ent)->GetPlayerInput();
@@ -805,16 +989,30 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
                 }
             }
         }
-
         zDestructible_Swap(ent, dest, ent->frame->vel, padport, false);
+#else
+        zDestructible_Swap(ent, dest, ent->frame->vel, false);
+
+        if (dest->root_ent == ZPLAYER) {
+            ZPLAYER->pOneLinerSys->Inform(eOL_STRIKE_BREAKS, (void*)NULL, -1.0f);
+        }
+#endif
 
         if (dest->dstates[dest->curstateidx].percent != 100) {
             xSurface* surf = ent->model->Surf;
+#if RAT || ROTU
             LoadModel(ent, dest, false);
+#elif IN_JUL19
+            LoadModel(ent, dest->base_modelID);
+#else
+            LoadModel(ent, dest->base_modelID, false);
+#endif
             ent->model->Surf = surf;
 
+#if RAT || ROTU
             zEntAnimData* ent_animdata = zDestructible_GetOwnerAnimData(ent, dest->owner);
             ent_animdata->ClearAnim();
+#endif
 
             zEntEvent(ent, ent, eEventCollisionOff);
             zEntEvent(ent, ent, eEventInvisible);
@@ -835,13 +1033,23 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
         zEntEvent(from, from, eEventDestroy);
         dest->timer = RESPAWN_THRESHOLD;
 
+#if IN_JUL19
+        if (dest->flags & 0x1) {
+            if (!zBulletTime_IsActive()) {
+                zBulletTime_Activate(true);
+                zBulletTime_SetCameraFlags(en_BULLET_TIME_CAM_FOLLOW_PLAYER);
+            }
+        }
+#endif
+
         if (dest->flags & 0x2) {
             zCombo_Add(1.0f, eComboType_NonDecreasing);
         }
-
+#if !IN_JUL19
         if (dest->dstates[dest->curstateidx].percent != 100) {
             zEntEvent(ent, ent, eEventDisable);
         }
+#endif
         break;
     }
     case eEventHit:
@@ -860,15 +1068,15 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
 #endif
 
         if (!dest->active) {
+#if RAT || ROTU
             xBaseDisable(from);
+#endif
             break;
         }
 
         dest->root_ent = root_ent;
 
-#if RAT
-        U32 hit_source_flag = 1 << (S32)toParam[1];
-#else
+#if ROTU
         S32 hit_sourcetype = (S32)toParam[1];
         switch (hit_sourcetype) {
         case zHS_INCREDISLAM_FALL_LEVEL1:
@@ -915,27 +1123,46 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
         }
 
         U32 hit_source_flag = 1 << hit_sourcetype;
+#else
+        U32 hit_source_flag = 1 << (S32)toParam[1];
 #endif
         U32 damage = (U32)toParam[0];
 
+#if RAT || ROTU
         for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         }
+#else
+        stats::add("Objects Destroyed", 1.0f);
+        if (ent == ZPLAYER) {
+            stats::add("Damage Delt", damage);
+        }
+#endif
 
         if ((dest->hit_filter & 0x2) || (dest->hit_filter & hit_source_flag)) {
+#if RAT || ROTU
             if (dest->hit_filter_excluded & hit_source_flag) {
                 break;
             }
+#endif
 
             xVec3 kickback = { toParam[2], 3.0f, toParam[3] };
 
+#if RAT || ROTU
             S32 padport = -1;
             if (CURPLAYERS.IsPlayer(ent)) {
                 zPlayerInput pinput = ((zPlayer*)ent)->GetPlayerInput();
                 padport = pinput.GetPad()->GetPadPort();
             }
+#endif
 
+#if !IN_JUL19
             xSndMgrStop(dest->sh_handle_idle);
+#endif
+#if RAT || ROTU
             zDestructible_StateProcess(ent, dest, damage, dest->curstateidx, toParam, kickback, padport, false);
+#else
+            zDestructible_StateProcess(ent, dest, damage, dest->curstateidx, toParam, kickback, false);
+#endif
 
 #if ROTU
             if (globals.sceneCur->sceneID == IDTAG('B','1','0','1') && hashIDIDX < ARRAY_LENGTH(hashID) &&
@@ -953,25 +1180,28 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
             }
 #endif
 
+#if RAT || ROTU
             bool isEnabled = xBaseIsEnabled(from);
             if (!isEnabled) {
                 xBaseEnable(from);
             }
-
+#endif
             zEntEvent(from, from, eEventHit);
 
+#if RAT || ROTU
             if (!isEnabled)
                 xBaseDisable(from);
+#endif
         }
         break;
     }
+#if !IN_JUL19
     case eEventVisible:
     case eEventCollision_Visible_On:
     case eEventFastVisible:
         if (dest->sh_handle_idle == XSNDMGR_INVALID_SND_HANDLE) {
             dest->sh_handle_idle = xSndMgrPlay(dest->sg_handle_idle, 0, &ent->frame->mat.pos, NULL, ent);
         }
-
         zDestructible_StartSounds(ent, dest);
         break;
     case eEventInvisible:
@@ -980,6 +1210,7 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
         xSndMgrStop(dest->sh_handle_idle);
         zDestructible_StopSounds(ent, dest);
         break;
+#endif
     default:
         DBprintf(DBML_VDBG, "zDestructible: Unknown event %d\n", toEvent);
         break;
@@ -992,7 +1223,6 @@ void zDestructibleAsset_Update(xEnt* ent, zDestructible* dest, xScene* sc, F32 d
         if ((dest->behaviour & 0x8) && dest->hit_to_destroy_timer > 0.3f) {
             dest->behaviour = dest->behaviour & ~0x8;
         }
-
         dest->hit_to_destroy_timer += dt;
 
         if (dest->behaviour & 0x2) {
@@ -1010,10 +1240,11 @@ void zDestructibleAsset_Update(xEnt* ent, zDestructible* dest, xScene* sc, F32 d
         dest->timer += dt;
         if (dest->timer > dest->respawn_time) {
             dest->timer = 0.0f;
+#if RAT || ROTU
             if (!xBaseIsEnabled(ent)) {
                 xBaseEnable(ent);
             }
-
+#endif
             zEntEvent(ent, ent, eEventCollisionOn);
             zEntEvent(ent, ent, eEventVisible);
             zEntEvent(ent, ent, eEventReset);
@@ -1047,4 +1278,6 @@ void add_tweaks_destructible(const char* prefix)
 
 static xDestructibleAsset* zDestructible_GetDestructible(U32 assetID, U32& destructibleAssetID); // UNUSED
 
-DECOMP_FORCEACTIVE("_destruct");
+#if RAT || ROTU
+DECOMP_FORCEACTIVE("_destruct")
+#endif

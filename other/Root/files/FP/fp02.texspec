@@ -1,0 +1,396 @@
+
+
+## This is a sample texture specification file
+## Lines starting with ## are comments
+## Blank lines are ignored
+## Lines starting with # (just one) are texture specification lines
+##   You have to specify values for 
+##   maxX, maxY, minX, minY : Resolution limits
+##                maxLevels : Maximum number of mipmap layers
+##                  tilable : 0 for clamped textures, 1 for tiled textures
+##                palettize : 0 for 32 bit textures,
+##                            1 for images that should be reduced to 8 bit (256 colors)
+##			      2 for images that should be reduced to 4 bit (16 colors)	
+##			      3 for images that should be reduced to 8 bit (256 colors) and
+##			          turned into a pink and black checkerboard pattern
+##                   dither : 0 for no dithering, 
+##                            1 for Floyd-Steinberg (spelling?) dithering
+##                        k : This value specifies how far away the texture
+##                            should be before it starts drawing the 
+##                            highest resolution MipMap.  A value of -2 will
+##                            make the high res texture appear at about
+##                            6 meters (what ever that means), and a value
+##                            of -5 will make the high res texture appear
+##                            really far away.  A good value is -4.
+##                        L : This value says what angle at which this
+##                            texture is typically going to be seen.
+##                            0 means perpindicular to line of sight (most
+##                            things).  3 means parallel to line of sight
+##                            (floors and cielings).
+## 
+## Someone else could probably explain the K and L values better.
+## If this file is causing problems let me know (Phil x165)
+## Someone else could probably explain the K and L values better.
+## Someone else could probably explain the K and L values better.
+
+## ===== BEGIN
+
+##Test Primatives
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+
+
+## non level specific
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+2x2_cube_green.tif
+2x2_cube_blue.tif
+2x1_pipe.tif
+2x4_square.tif
+
+## HUD
+# maxX=128 maxY=128 minX=128 minY=128 maxLevels=0 tilable=1 palettize=1 dither=0 k=-4.0 L=0
+HUD_linguini_calm.tif
+HUD_linguini_stressed.tif
+HUD_linguini_panic.tif
+HUD_cooking_skinner_happy.tif
+HUD_cooking_skinner_complacent.tif
+HUD_cooking_skinner_angry.tif
+HUD_cooking_remy.tif
+HUD_cooking_remy_normal.tif
+HUD_cooking_remy_sad.tif
+HUD_cooking_tick_marker.tif
+HUD_cooking_satis_bar.tif
+MG09_drink.tif
+MG09_meh.tif
+MG09_yuck.tif
+MG09_yum.tif
+
+
+# maxX=64 maxY=64 minX=128 minY=128 maxLevels=0 tilable=1 palettize=1 dither=0 k=-4.0 L=0
+ui_broccoli_ch.tif
+ui_cabbage_ch.tif
+ui_garlic_whole_ch.tif
+ui_onion_red_ch.tif
+ui_onion_yellow_ch.tif
+ui_mushroom_ch.tif
+ui_radish_ch.tif
+ui_potato_brown_ch.tif
+ui_carrot_ch.tif
+ui_chop_blue_ribbon.tif
+UI_event_padpress_circle.png
+UI_event_padpress_cross.png
+UI_event_padpress_square.png
+UI_event_padpress_triangle.png
+HUD_coffee_2d.tif
+HUD_soup_2d.tif
+HUD_sandwich_2d.tif
+HUD_lobster_2d.tif
+HUD_cake_2d.tif
+HUD_star.tif
+HUD_star_grey.tif
+
+# maxX=128 maxY=128 minX=32 minY=32 maxLevels=3 tilable=2 palettize=1 dither=0 k=-4.0 L=0
+HUD_MG09_apple.tif
+HUD_MG09_donut.tif
+HUD_MG09_lettuce.tif
+HUD_MG09_tomato.tif
+HUD_remy_calm_256.tif
+
+# maxX=128 maxY=64 minX=128 minY=128 maxLevels=0 tilable=1 palettize=1 dither=0 k=-4.0 L=0
+HUD_text_box.tif
+
+# maxX=64 maxY=128 minX=128 minY=128 maxLevels=0 tilable=1 palettize=1 dither=0 k=-4.0 L=0
+HUD_order_card.tif
+
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+HUD_cooking_bubble.tif
+
+##PAD
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+pad_button_L_analog.bmp
+pad_button_L_analog_CCWv1.bmp
+pad_button_L_analog_CCWv2.bmp
+pad_button_L_analog_CWv1.bmp
+pad_button_L_analog_CWv2.bmp
+pad_button_L_analog_fronton.bmp
+pad_button_L_analog_pushD.bmp
+pad_button_L_analog_pushL.bmp
+pad_button_L_analog_pushR.bmp
+pad_button_L_analog_pushU.bmp
+pad_button_L_analog_sweepDL.bmp
+pad_button_L_analog_sweepDR.bmp
+pad_button_L_analog_sweepUL.bmp
+pad_button_L_analog_sweepUR.bmp
+pad_button_L1.bmp
+pad_button_L2.bmp
+pad_button_R_analog.bmp
+pad_button_R_analog_CCWv1.bmp
+pad_button_R_analog_CCWv2.bmp
+pad_button_R_analog_CWv1.bmp
+pad_button_R_analog_CWv2.bmp
+pad_button_R_analog_fronton.bmp
+pad_button_R_analog_pushD.bmp
+pad_button_R_analog_pushL.bmp
+pad_button_R_analog_pushR.bmp
+pad_button_R_analog_pushU.bmp
+pad_button_R_analog_sweepDL.bmp
+pad_button_R_analog_sweepDR.bmp
+pad_button_R_analog_sweepUL.bmp
+pad_button_R_analog_sweepUR.bmp
+pad_button_R1.bmp
+pad_button_R2.bmp
+pad_button_select.bmp
+pad_button_select_old.bmp
+pad_button_start.bmp
+pad_button_start_new.bmp
+pad_button_start_old.bmp
+
+##PAD
+# maxX=64 maxY=64 minX=64 minY=64 maxLevels=3 tilable=1 palettize=0 dither=0 k=-4.0 L=0
+UI_box_blue_center.tif
+UI_box_blue_side.tif
+UI_box_blue_corner.tif
+
+# maxX=64 maxY=64 minX=64 minY=64 maxLevels=3 tilable=2 palettize=1 dither=0 k=-4.0 L=0
+ui_cake_flower_square.tif
+ui_cake_icing_bag_circle.tif
+ui_cake_icing_tube_triangle.tif
+ui_cake_reticle.tif
+ui_cake_strawberry_cross.tif
+
+##ICON
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+icon_blue_fp02.tif
+icon_green_fp02.tif
+icon_grey_fp02.tif
+icon_orange_fp02.tif
+icon_purple_fp02.tif
+icon_yellow_fp02.tif
+
+
+##level specific
+
+# maxX=256 maxY=256 minX=256 minY=256 maxLevels=0 tilable=1 palettize=1 dither=0 k=-4.0 L=0
+coffee_pouring.tif
+lobster_boxing.tif
+sandwich_making.tif
+
+# maxX=256 maxY=256 minX=256 minY=256 maxLevels=0 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+metal_brushed02_dirty_kd.tif
+skydome_pink_blue_ni.tif
+wall_grey_arch_kd.tif
+wall_grey02_kd.tif
+ui_cake_bkg.tif
+
+# maxX=256 maxY=256 minX=256 minY=256 maxLevels=0 tilable=1 palettize=1 dither=1 k=-4.0 L=0
+ui_cake_bkg.tif
+
+# maxX=128 maxY=128 minX=128 minY=128 maxLevels=3 tilable=2 palettize=1 dither=0 k=-4.0 L=0
+wood_door_arch_kd.tif
+
+# maxX=128 maxY=128 minX=32 minY=32 maxLevels=3 tilable=2 palettize=1 dither=0 k=-4.0 L=0
+coin_hud_soup_kd.tif
+coin_hud_sandwich_kd.tif
+coin_hud_lobster_kd.tif
+coin_hud_drink_kd.tif
+coin_hud_cake_kd.tif
+beverage_machine_mc.bmp
+BrownBread.tif
+bubbles_float_mc.bmp
+bubbles_mc.bmp
+cake_bottom.tif
+cake_mg.tif
+cake_top.tif
+carrot_broccoli_ch.tif
+coffee_mc.bmp
+flour_ca.tif
+marble_kd.tif
+metal_02_kd.tif
+metal_brass_ch.tif
+metal_brushed02_kd.tif
+metal_kd.tif
+metal_light_kd.tif
+metal_material_wall_kd.tif
+metal_plate_shiny_kd.tif
+Metal_stainless_kd.tif 
+Metal_stainless02_kd.tif
+metal_stove01_kd.tif
+mountains_background_ni.tif
+onion_ch.tif
+onion_red_ch.tif
+onion_yellow_ch.tif
+Painted_Wall_kd.tif
+potato_ch.tif
+produce_box3_kd.tif
+pyrexbowl_mc.bmp
+sandwich_more_slices_ss.tif
+sandwich_slices_ss.tif
+sandwich_slices_kd.tif
+shaker.tif
+soup_ch.tif
+spices.tif
+spices_kd.tif
+temp_en_01_grnd_fast.tif
+temp_en_03.bmp
+temp_lobster_boxing.tif
+Tile_BW_kd.tif
+Tile_BW_manhole_kd.tif
+Tile_BW02_damg_kd.tif
+Tile_BW02_dirty_kd.tif
+Tile_BW02_dirtyB_kd.tif
+Tile_BW02_dirtyS_kd.tif
+Tile_BW02_kd.tif
+Tile_White_kd.tif
+UI_CIRCLE.png
+ui_cross.png
+UI_SQUARE.png
+UI_TRIANGLE.png
+wall_brick_kd.tif
+wall_grey_kd.tif
+whisk_kd.tif
+wood_panel02_kd.tif
+wood_panel03_kd.tif
+wood_twotone_kd.tif
+metal_rivited.tif
+door_main_kd.tif
+soup_stains_ch.tif
+vfx_smoke_quad.tif
+vfx_steam_dirty_kd.tif
+towel_white_mg.tif
+cake_frosting_trans.tif
+icing_splat.tif
+cardboard_box_kd.tif
+
+# maxX=64 maxY=64 minX=16 minY=16 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+1x1_cylinder.bmp
+1x1_square.bmp
+1x2_cylinder.bmp
+2x2_cylinder.bmp
+2x2_square.bmp
+2x4_cylinder.bmp
+4x8xp4_ramp.tif
+barrel.tif
+barrel_rusted_kd.tif
+Beef_cooked.tif
+Beef_uncooked.tif
+bleach_kd.tif
+bread_onion_kd.tif
+cake_icing_bag.bmp
+cake_icing_tube.bmp
+cake_kd.tif
+can_tomato_kd.tif
+cardboard_box.tif
+cardboard_box_wet.tif
+carrot_broccoli_kd.tif
+concrete_lining_ni.bmp
+crate_one.tif
+crate_vegetable.tif
+decal_dirt_kd.bmp
+decal_food_stains_kd.bmp
+decal_wall_stains_kd.bmp
+door_main_kd.tif
+dishrack_kd.tif
+env_metal02_kd.tif
+FireLong4Volume.bmp
+FireShort_4volume.bmp
+Floor_mat_kd.tif
+food_A_kd.tif
+food_B_kd.tif
+ForceFieldEnergy.bmp
+forcefiled_energy.bmp
+fx_streak1.bmp
+glass_kd.bmp
+grass_triangle_NI.bmp
+icecream_vanilla_mc.tif
+jar_kd.tif
+Jar_olive_kd.tif
+jar_tangerine_kd.tif
+light_beam_kd.tif
+light_glow_bc_orange.bmp
+light_red_kd.tif
+lightning.bmp
+marble_beige.bmp
+metal_brass_kd.tif
+metal_brushed_kd.tif
+metal_kd.tif
+metal_stove_mt.tif
+metal_stove02_kd.bmp
+ND_LightRay_warm.bmp
+ND_SpotLightRay_warm.bmp
+pallet_kd.tif
+pipe_blue_kd.tif
+pipes_kd.tif
+plastic_BLK_kd.tif
+pot1.tif
+potato_kd.tif
+red_laser.bmp
+skydome_mg.tif
+Splash_Mist_Clumpy.bmp
+strawberry_mg.bmp
+swimming_ripples.bmp
+temp_blue.tif
+temp_blue.tif
+temp_door.tif
+temp_grid_rest.tif
+temp_rainbow.tif
+temp_texture_rr.tif
+temp_texure.tif
+temp_yellow_pl.tif
+tomato_kd.tif
+wall_concrete_base_ni.bmp
+wall_grey_dirtyS_kd.bmp
+WallCrackDecal.bmp
+whisk_rs.tif
+wine_bottle.tif
+wood_door_arch_kd
+dirt_splat_mg.tif
+soap_splat_mg.tif
+
+# maxX=64 maxY=64 minX=64 minY=64 maxLevels=3 tilable=2 palettize=1 dither=0 k=-4.0 L=0
+UI_clear-box.tif
+ui_white_box.tif
+ 
+
+# maxX=8 maxY=8 minX=8 minY=8 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=3
+invis_walls_rr.tif
+
+# maxX=16 maxY=16 minX=16 minY=16 maxLevels=0 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+laser_beam_cyan.tif
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

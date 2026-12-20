@@ -36,15 +36,10 @@ void on_update_counter_tweak(const tweak_info& info)
 {
     xCounter& c = *(xCounter*)info.context;
     const char* msg_st = NULL;
-
     if (c.state == 0) msg_st = "Idle";
     else if (c.state == 1) msg_st = "{r=1}Expired{~:r}";
     else msg_st = "???";
-
-    sprintf(c.stats, "{f=2}{w*.5}{h*.5}%d/%d %s %s",
-            c.count,
-            c.asset->count,
-            msg_st,
+    sprintf(c.stats, "{f=2}{w*.5}{h*.5}%d/%d %s %s", c.count, c.asset->count, msg_st,
             xBaseIsEnabled(&c) ? "Enabled" : "{r=1}Disabled{~:r}");
 }
 
@@ -52,11 +47,8 @@ void add_tweaks(xCounter& counter)
 {
     char prefix[128];
     sprintf(prefix, "Widgets|Counters|%s", get_asset_name(counter.asset));
-
     static tweak_callback cb_update = tweak_callback::create_update(on_update_counter_tweak);
-
     counter.stats[0] = '\0';
-
     xTWEAK_MESSAGE(prefix, counter.stats, &cb_update, &counter, 0x3);
 }
 #else
@@ -147,6 +139,9 @@ void xCounterEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase* 
 
     switch (toEvent) {
     case eEventDecrement:
+#if !RAT && !ROTU
+        if (t->state != 1) {
+#endif
         t->count--;
         if (t->count <= 0) {
             zEntEvent(t, t, eEventExpired);
@@ -154,8 +149,14 @@ void xCounterEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase* 
         else if (t->count > 0 && t->count <= 20) {
             zEntEvent(t, t, eEventCount1 + (U32)(t->count - 1));
         }
+#if !RAT && !ROTU
+        }
+#endif
         break;
     case eEventIncrement:
+#if !RAT && !ROTU
+        if (t->state != 1) {
+#endif
         t->count++;
         if (t->count <= 0) {
             zEntEvent(t, t, eEventExpired);
@@ -163,9 +164,14 @@ void xCounterEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase* 
         else if (t->count > 0 && t->count <= 20) {
             zEntEvent(t, t, eEventCount1 + (U32)(t->count - 1));
         }
+#if !RAT && !ROTU
+        }
+#endif
         break;
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         t->state = 0;
         xASSERT_L(256, t->asset);
         t->count = t->asset->count;
@@ -175,12 +181,19 @@ void xCounterEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase* 
         t->state = 1;
         break;
     case eEventSetCount:
+#if !RAT && !ROTU
+        if (t->state != 1) {
+#endif
         if (toParamWidget && toParamWidget->baseType == eBaseTypeCounter) {
             xCounter* paramCounter = (xCounter*)toParamWidget;
             t->count = paramCounter->count;
         } else
             t->count = toParam[0];
+#if !RAT && !ROTU
+        }
+#endif
         break;
+#if RAT || ROTU
     case eEventSetCounterToCurrentLevel:
         t->count = zUIIncrediblesGetCurrentSceneNumber();
         break;
@@ -195,13 +208,20 @@ void xCounterEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase* 
             t->count = 0;
         break;
     }
+#endif
     default:
+#if !RAT && !ROTU
+        if (t->state != 1) {
+#endif
         if (toEvent >= eEventCount1 && toEvent <= eEventCount20) {
             t->count = toEvent - (eEventCount1 - 1);
         }
         else if (toEvent == eEventCount0) {
             t->count = 0;
         }
+#if !RAT && !ROTU
+        }
+#endif
         break;
     }
 }

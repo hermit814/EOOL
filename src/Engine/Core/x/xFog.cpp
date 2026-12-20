@@ -86,7 +86,9 @@ void xFogEventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32)
         iCameraSetFogParams(NULL, 0.0f);
         break;
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         xFogReset(t);
         break;
     }

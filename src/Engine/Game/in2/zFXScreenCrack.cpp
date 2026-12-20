@@ -4,7 +4,6 @@
 #include "iMath.h"
 #include "xGlobals.h"
 #include "xMath2.h"
-#include "xMemMgr.h"
 #include "xRand.h"
 #include "xstransvc.h"
 #include "zHashes.h"
@@ -48,6 +47,7 @@ private:
         firstBranch = branch;
     }
 
+    // GUESSED NAMES
     F32 growSpeed;
     F32 progress;
     F32 length;
@@ -87,14 +87,14 @@ inline void SetVertex(RwIm2DVertex& vert, const xVec2& pos, F32 u, F32 v, U8 alp
     RwIm2DVertexSetV(&vert, v, 1.0f);
 }
 
-typedef zLightweightList<zFXScreenCrackSegment> SegmentListBase;
+typedef zLightweightList<zFXScreenCrackSegment> SegmentListBase; // GUESSED NAME
 
 class SegmentList : public SegmentListBase
 {
 public:
     virtual void Init(S32 size)
     {
-        RwTexture* texture = (RwTexture*)xSTFindAsset(HASH_fx_nuke_crack, NULL);
+        RwTexture* texture = (RwTexture*)xSTFindAsset(HASH_fx_nuke_crack);
         if (texture) {
             raster = RwTextureGetRaster(texture);
         } else {
@@ -151,6 +151,7 @@ public:
     }
 
 private:
+    // GUESSED NAMES
     RwRaster* raster;
     mutable RwIm2DVertex* vertices;
     mutable S32 numVertices;

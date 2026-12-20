@@ -21,8 +21,9 @@ void iScrFxInit();
 void iScrFxBlankScreen(U32 blank); // UNUSED
 void iScrFxBegin();
 void iScrFxEnd();
+void iScrFxDrawBox(F32 x1, F32 y1, F32 x2, F32 y2, U8 red, U8 green, U8 blue, U8 alpha, bool clear_z_to_far);
 void iCameraMotionBlurActivate(U32 activate);
-void iCameraSetBlurriness(F32 amount); // UNUSED
+void iCameraSetBlurriness(F32 amount);
 inline void iScrFxCruiseDistortSetFactor(F32 factor); // UNUSED
 void iScrFxCameraCreated(RwCamera* pCamera);
 void iScrFxCameraEndScene(RwCamera* pCamera);

@@ -16,7 +16,6 @@ static U32 dbg_culls = 0;
 void xQuickCullInit(xQCControl* ctrl, F32 xmin, F32 ymin, F32 zmin, F32 xmax, F32 ymax, F32 zmax)
 {
     xASSERT_L(54, ctrl);
-
     ctrl->world_xmin = xmin;
     ctrl->world_ymin = ymin;
     ctrl->world_zmin = zmin;
@@ -28,8 +27,8 @@ void xQuickCullInit(xQCControl* ctrl, F32 xmin, F32 ymin, F32 zmin, F32 xmax, F3
     ctrl->world_zsz = zmax - zmin;
 
     if (ctrl->world_xsz <= 0.0f || ctrl->world_ysz <= 0.0f || ctrl->world_zsz <= 0.0f) {
-        iprintf("xQuickCullInit: invalid box <%f %f %f><%f %f %f>\n",
-                xmin, ymin, zmin, xmax, ymax, zmax);
+        iprintf("xQuickCullInit: invalid box <%f %f %f><%f %f %f>\n", xmin, ymin, zmin, xmax, ymax,
+                zmax);
         ctrl->world_xsz = ctrl->world_ysz = ctrl->world_zsz = 1.0f;
     }
 
@@ -48,9 +47,8 @@ void xQuickCullInit(xQCControl* ctrl, F32 xmin, F32 ymin, F32 zmin, F32 xmax, F3
 void xQuickCullInit(xQCControl* ctrl, const xBox* box)
 {
     xASSERT_L(129, box);
-    xQuickCullInit(ctrl,
-                   box->lower.x, box->lower.y, box->lower.z,
-                   box->upper.x, box->upper.y, box->upper.z);
+    xQuickCullInit(ctrl, box->lower.x, box->lower.y, box->lower.z, box->upper.x, box->upper.y,
+                   box->upper.z);
 }
 
 S32 xQuickCullIsects(const xQCData* a, const xQCData* b)
@@ -64,14 +62,12 @@ S32 xQuickCullIsects(const xQCData* a, const xQCData* b)
     }
     dbg_comps++;
 #endif
-
     return result;
 }
 
 void xQuickCullForBound(xQCControl* ctrl, xQCData* q, const xBound* b)
 {
     xASSERT_L(184, ctrl);
-
     if (b->type == k_XBOUNDTYPE_SPHERE) {
         xQuickCullForSphere(ctrl, q, &b->sph);
     } else if (b->type == k_XBOUNDTYPE_BOX) {
@@ -119,9 +115,7 @@ void xQuickCullForLine(xQCControl* ctrl, xQCData* q, const xLine3* ln)
 
     xQCData a, b;
     xQuickCullCellForVec(ctrl, &a, &ln->p1);
-
     xQuickCullCellForVec(ctrl, &b, &ln->p2);
-
     xQuickCullCellMerge(q, &a, &b);
 }
 
@@ -132,14 +126,11 @@ void xQuickCullForRay(xQCControl* ctrl, xQCData* q, const xRay3* r)
     xASSERT_L(558, r);
 
     xLine3 ln;
-
     xLine3FromRay(ln, r);
 
     xQCData a, b;
     xQuickCullCellForVec(ctrl, &a, &ln.p1);
-
     xQuickCullCellForVec(ctrl, &b, &ln.p2);
-
     xQuickCullCellMerge(q, &a, &b);
 }
 
@@ -151,26 +142,15 @@ void xQuickCullForSphere(xQCControl* ctrl, xQCData* q, const xSphere* s)
 
     xVec3 v1, v2;
     F32 radius_adjusted = 0.05f + s->r;
-
-    v1.x = -radius_adjusted,
-        v1.y = -radius_adjusted,
-        v1.z = -radius_adjusted;
-    v2.x = radius_adjusted,
-        v2.y = radius_adjusted,
-        v2.z = radius_adjusted;
-
-    v1.x += s->center.x,
-        v1.y += s->center.y,
-        v1.z += s->center.z;
+    v1.x = -radius_adjusted, v1.y = -radius_adjusted, v1.z = -radius_adjusted;
+    v2.x = radius_adjusted, v2.y = radius_adjusted, v2.z = radius_adjusted;
+    v1.x += s->center.x, v1.y += s->center.y, v1.z += s->center.z;
     v2.x += s->center.x,
         v2.y += s->center.y,
         v2.z += s->center.z;
-
     xQCData a, b;
     xQuickCullCellForVec(ctrl, &a, &v1);
-
     xQuickCullCellForVec(ctrl, &b, &v2);
-
     xQuickCullCellMerge(q, &a, &b);
 }
 
@@ -182,9 +162,7 @@ void xQuickCullForBox(xQCControl* ctrl, xQCData* q, const xBox* box)
 
     xQCData a, b;
     xQuickCullCellForVec(ctrl, &a, &box->lower);
-
     xQuickCullCellForVec(ctrl, &b, &box->upper);
-
     xQuickCullCellMerge(q, &a, &b);
 }
 
@@ -194,7 +172,6 @@ void xQuickCullForOBB(xQCControl* ctrl, xQCData* q, const xBox* b, const xMat4x3
 
     xBox worldbox;
     xBoxInitBoundOBB(&worldbox, b, m);
-
     xQuickCullForBox(ctrl, q, &worldbox);
 }
 
@@ -213,16 +190,15 @@ void xQuickCullForEverything(xQCData* q)
 #if DEBUG
 void xQuickCullDebugCB()
 {
-    xprintf("world_min=<%.3f %.3f %.3f>\n",
-            xqc_def_ctrl.world_xmin, xqc_def_ctrl.world_ymin, xqc_def_ctrl.world_zmin);
-    xprintf("world_max=<%.3f %.3f %.3f>\n",
-            xqc_def_ctrl.world_xmax, xqc_def_ctrl.world_ymax, xqc_def_ctrl.world_zmax);
-    xprintf("world_sz=<%.3f %.3f %.3f>\n",
-            xqc_def_ctrl.world_xsz, xqc_def_ctrl.world_ysz, xqc_def_ctrl.world_zsz);
-    xprintf("block_sz=<%.3f %.3f %.3f>\n",
-            xqc_def_ctrl.world_xsz / 254.0f, xqc_def_ctrl.world_ysz / 254.0f, xqc_def_ctrl.world_zsz / 254.0f);
-    xprintf("cull ratio: %.4f%% (%d/%d)\n",
-            dbg_culls * 100.0f / dbg_comps, dbg_culls, dbg_comps);
+    xprintf("world_min=<%.3f %.3f %.3f>\n", xqc_def_ctrl.world_xmin, xqc_def_ctrl.world_ymin,
+            xqc_def_ctrl.world_zmin);
+    xprintf("world_max=<%.3f %.3f %.3f>\n", xqc_def_ctrl.world_xmax, xqc_def_ctrl.world_ymax,
+            xqc_def_ctrl.world_zmax);
+    xprintf("world_sz=<%.3f %.3f %.3f>\n", xqc_def_ctrl.world_xsz, xqc_def_ctrl.world_ysz,
+            xqc_def_ctrl.world_zsz);
+    xprintf("block_sz=<%.3f %.3f %.3f>\n", xqc_def_ctrl.world_xsz / 254.0f,
+            xqc_def_ctrl.world_ysz / 254.0f, xqc_def_ctrl.world_zsz / 254.0f);
+    xprintf("cull ratio: %.4f%% (%d/%d)\n", dbg_culls * 100.0f / dbg_comps, dbg_culls, dbg_comps);
 }
 
 void xQuickCullDebugUpdate()

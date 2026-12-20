@@ -11,6 +11,10 @@
 #include "zOtherAsset.h"
 #include "zPlayer.h"
 #include "zScene.h"
+#if !RAT && !ROTU
+#include "zCam.h"
+#include "zMain.h"
+#endif
 #if ROTU
 #include "xSpacePartitionTree.h"
 #endif
@@ -26,6 +30,7 @@ struct zCamPreset::debug_info
 };
 #endif
 
+#if RAT || ROTU
 namespace {
 
 xVec3 GetCheckpointLocation()
@@ -40,6 +45,7 @@ xVec3 GetCheckpointLocation()
 }
 
 } // namespace
+#endif
 
 void zCamPreset::load(xBase& data, xDynAsset& asset, size_t asset_size)
 {
@@ -86,7 +92,11 @@ zCamPreset* zCamPreset::find_preset(bool scene_prepare)
     F32 best_dist2 = HUGE;
     bool best_has_checkpoint = false;
 
+#if RAT || ROTU
     xVec3 to = GetCheckpointLocation();
+#else
+    xVec3& to = globals.player.checkpoint.pos;
+#endif
 
     zScene& s = *globals.sceneCur;
     zCamPreset* preset = (zCamPreset*)s.baseList[eBaseTypeCamPreset], * const end_preset = preset + s.baseCount[eBaseTypeCamPreset];
@@ -102,7 +112,6 @@ zCamPreset* zCamPreset::find_preset(bool scene_prepare)
         if (has_checkpoint && !preset->at_checkpoint()) {
             continue;
         }
-
         F32 dist2 = preset->distance2(to);
         if (dist2 < best_dist2) {
             best_dist2 = dist2; best_preset = preset;
@@ -126,11 +135,12 @@ void zCamPreset::load(const asset_type& a)
 
 bool zCamPreset::get_checkpoint(xVec3& loc, F32& yaw) const
 {
+#if RAT || ROTU
     xVec3 check_loc = GetCheckpointLocation();
+#endif
     PKRAssetTOCInfo ainfo;
     S32 found = xSTGetAssetInfo(asset->checkpoint, &ainfo);
     xASSERT_FMT_L(145, found, "Camera Preset %s - Could not find checkpoint: 0x%08x.", xSTAssetNameOrID(asset->id), asset->checkpoint);
-
     xBaseAsset* checkpoint = (xBaseAsset*)ainfo.mempos;
     U32 type = ainfo.typeref->typetag;
     if (type == 'PLYR') {
@@ -146,7 +156,6 @@ bool zCamPreset::get_checkpoint(xVec3& loc, F32& yaw) const
     } else {
         xASSERT_L(169, false && "Unexpected checkpoint type.");
     }
-
     return false;
 }
 
@@ -156,7 +165,11 @@ bool zCamPreset::at_checkpoint() const
     F32 check_yaw;
     if (!get_checkpoint(check_loc, check_yaw))
         return false;
+#if RAT || ROTU
     return xVec3Eq(GetCheckpointLocation(), check_loc, 0.1f);
+#else
+    return xVec3Eq(globals.player.checkpoint.pos, check_loc, 0.1f);
+#endif
 }
 
 F32 zCamPreset::distance2(const xVec3& to) const
@@ -169,13 +182,23 @@ F32 zCamPreset::distance2(const xVec3& to) const
 
 void zCamPreset::apply()
 {
+#if !RAT && !ROTU
+    xMat4x3 mat;
+    get_matrix(mat);
+
+    zCamGetDefault()->snap_to(mat);
+#endif
 }
 
 bool zCamPreset::get_relative(xVec3& offset, F32& yaw) const
 {
 #if DEBUG || RELEASE
     if (debug->player_relative) {
+#if RAT || ROTU
         const xMat4x3& player_mat = *xEntGetFrame(CURPLAYERS[0]);
+#else
+        const xMat4x3& player_mat = *xEntGetFrame(ZPLAYER);
+#endif
         offset = player_mat.pos;
         yaw = xatan2(player_mat.at.x, player_mat.at.z);
         return true;
@@ -252,7 +275,6 @@ void zCamPreset::add_tweaks()
     const U32* player_ids, * pointer_ids;
     U32 players = zSceneGetAssetTweakMap(player_labels, player_ids, 'PLYR', 0);
     U32 pointers = zSceneGetAssetTweakMap(pointer_labels, pointer_ids, 'DYNA', xStrHash(pointer_asset::type_name()));
-
     pointers--;
     pointer_labels++;
     pointer_ids++;

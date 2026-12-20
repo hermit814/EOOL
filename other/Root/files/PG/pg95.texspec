@@ -1,0 +1,184 @@
+
+## This is a sample texture specification file
+## Lines starting with ## are comments
+## Blank lines are ignored
+## Lines starting with # (just one) are texture specification lines
+##   You have to specify values for 
+##   maxX, maxY, minX, minY : Resolution limits
+##                maxLevels : Maximum number of mipmap layers
+##                  tilable : 0 for clamped textures, 1 for tiled textures
+##                palettize : 0 for 32 bit textures,
+##                            1 for images that should be reduced to 8 bit (256 colors)
+##			      2 for images that should be reduced to 4 bit (16 colors)	
+##			      3 for images that should be reduced to 8 bit (256 colors) and
+##			          turned into a pink and black checkerboard pattern
+##                   dither : 0 for no dithering, 
+##                            1 for Floyd-Steinberg (spelling?) dithering
+##                        k : This value specifies how far away the texture
+##                            should be before it starts drawing the 
+##                            highest resolution MipMap.  A value of -2 will
+##                            make the high res texture appear at about
+##                            6 meters (what ever that means), and a value
+##                            of -5 will make the high res texture appear
+##                            really far away.  A good value is -4.
+##                        L : This value says what angle at which this
+##                            texture is typically going to be seen.
+##                            0 means perpindicular to line of sight (most
+##                            things).  3 means parallel to line of sight
+##                            (floors and cielings).
+## 
+## Someone else could probably explain the K and L values better.
+## If this file is causing problems let me know (Phil x165)
+## Someone else could probably explain the K and L values better.
+## Someone else could probably explain the K and L values better.
+
+## ===== BEGIN
+
+##level specific
+
+# maxX=256 maxY=256 minX=256 minY=256 maxLevels=0 tilable=1 palettize=2 dither=0 k=-4.0 L=0
+skydome_pink_blue_rk.tif
+lightmap_kd01.tif
+
+# maxX=256 maxY=256 minX=128 minY=128 maxLevels=2 tilable=1 palettize=1 dither=0 k=-4.0 L=0
+Tile_BW_kd.tif
+metal_brushed02_dirty_kd.tif
+Painted_Wall_kd.tif
+Painted_Wall_dirty_kd.tif
+wall_brick_kd.tif
+decal_food_stains_kd.tif
+decal_dirt_kd.tif
+decal_wall_stains_kd.tif
+
+
+
+# maxX=128 maxY=128 minX=64 minY=64 maxLevels=3 tilable=2 palettize=1 dither=0 k=-4.0 L=0
+fish_b_md.tif
+barrel_cd.tif
+1x2_cylinder.tif
+2x2_cube_blue.tif
+building_b_md.tif
+metal_dark_md.tif
+roof_shingles_red_rd.tif
+truck_md.tif
+glass_bars_crossed_md.tif
+sandwich_slices_ss.tif
+pallet_cd.tif
+2x4xp4_ramp.tif
+2x2_cube_red.tif
+borders_yellow_md.tif
+building_c_md.tif
+rock_grey_lines_rd.tif
+sidewalk_md.tif
+wall_white_md.tif
+glass_bars_md.tif
+Ratz_olive_wine_bottle_NG.tif
+2x2xp4_plat.tif
+2x2_cube_green.tif
+bricks_large_white_md.tif
+clock_md.tif
+rock_grey_rooflines_rd.tif
+street_stones_lrg_md.tif
+glass_arches_md.tif
+ironwork_arch_md.tif
+signs_cafe_consulat.tif
+fruit_barrel_md.tif
+pallet_kd.tif
+carrot_broccoli_kd.tif
+10x10xp5_plat.tif
+2x1_pipe.tif
+cardboard_box_kd.tif
+ironwork_fencing_md.tif
+brick_chimney_md.tif
+building_a_md.tif
+Metal_stainless_kd.tif
+whisk_kd.tif
+
+# maxX=64 maxY=64 minX=32 minY=32 maxLevels=3 tilable=2 palettize=1 dither=0 k=-4.0 L=0
+pipe_blue_kd.tif
+Jar_olive_kd.tif
+temp_door.tif
+temp_blue.tif
+jar_kd.tif
+can_tomato_kd.tif
+wine_bottle.tif
+cardboard_box_wet.tif
+dishrack_kd.tif
+jar_tangerine_kd.tif
+barrel.tif
+Floor_mat_kd.tif
+cardboard_box.tif
+crate_one.tif
+temp_yellow_pl.tif
+temp_blue.tif
+temp_texture_rr.tif
+metal_brushed_kd.tif
+temp_texure.tif
+metal_stove_mt.tif
+metal_kd.tif
+temp_grid_rest.tif
+plastic_BLK_kd.tif
+pipes_kd.tif
+light_red_kd.tif
+barrel_rusted_kd.tif
+food_A_kd.tif
+tomato_kd.tif
+food_B_kd.tif
+Water_kd.tif
+shadow_objects_ca.tif
+temp_rope.tif
+pyrexbowl_mc.tif
+fence_chainlink_pl.tif
+metal_ribs_rd.tif
+env_metal02_kd.tif
+table_top_rd.tif
+2x2_square.tif
+red_ca.tif
+1x1_cylinder.tif
+pickup_attractor.tif
+metal_brass_ch.tif
+
+# maxX=64 maxY=64 minX=32 minY=32 maxLevels=3 tilable=2 palettize=3 dither=0 k=-4.0 L=0
+green_numbers.tif
+temp_rainbow.tif
+4x4xp4_ramp.tif
+
+# maxX=8 maxY=8 minX=8 minY=8 maxLevels=3 tilable=1 palettize=2 dither=0 k=-4.0 L=3
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -141,8 +141,11 @@ static char* g_strz_basetypes[eBaseTypeCount + 1] = {
     "NPCShield",
     "CamPreset",
     "Spark Emitter",
+#if !IN_JUL19
     "Timed Splash",
     "Rubble Chunk",
+#endif
+#if RAT || ROTU
     "Camera Curve",
     "Light Effect Flicker",
     "Light Effect Strobe",
@@ -200,11 +203,26 @@ static char* g_strz_basetypes[eBaseTypeCount + 1] = {
     "NPC Gate",
     "Pour Stream",
 #endif
+#endif
     NULL
 };
 
 const char* zBaseTypeName(S32 baseTypeIndex)
 {
+#if RAT && ALLGAMES_SUPPORT
+    if (baseTypeIndex == eBaseTypeBossBrain) {
+        return "Boss Brain";
+    }
+#endif
+#if CRASH_SUPPORT
+    if (baseTypeIndex == eBaseTypeCrashEntity) {
+        return "Crash Entity";
+    }
+    if (baseTypeIndex == eBaseTypeCrashEnvironment) {
+        return "Crash Environment";
+    }
+#endif
+#line 212
     xVALIDATE_L(237, g_strz_basetypes[baseTypeIndex]);
     if (g_strz_basetypes[baseTypeIndex]) {
         return g_strz_basetypes[baseTypeIndex];

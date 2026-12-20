@@ -29,7 +29,11 @@
 #include <cmath>
 
 #define MAX_CUTSCENE_TABLES 16
+#if RAT || ROTU
 #define FAKE_MAX 64
+#else
+#define FAKE_MAX 8
+#endif
 #define MAX_WEIGHTS 128
 
 namespace {
@@ -41,16 +45,28 @@ namespace {
 }
 
 xCutscene sActiveCutscene;
+#if IN_JUL19
+static U32 sCutTocCount;
+static xCutsceneInfo* sCutTocInfo;
+#else
 static U32 sCutTocCount[MAX_CUTSCENE_TABLES] = { 0 };
 static xCutsceneInfo* sCutTocInfo[MAX_CUTSCENE_TABLES] = { 0 };
 static S32 sCutTocMax;
+#endif
 #if DEBUG || RELEASE
 bool gCutsceneDrawBounds;
 bool gCutsceneDrawLineToOrigin;
 #endif
+#if RAT || ROTU
 static xModelInstance* sCutsceneFakeModel;
+#else
+static xModelInstance sCutsceneFakeModel[FAKE_MAX];
+#endif
 static xCutsceneModelHack* sCutsceneModelHackBuf;
 
+#if IN_JUL19
+void xCutscene_Init(void* toc)
+#else
 void xCutscene_InitBegin()
 {
     memset(&sActiveCutscene, 0, sizeof(xCutscene));
@@ -58,8 +74,10 @@ void xCutscene_InitBegin()
     memset(sCutTocInfo, 0, sizeof(sCutTocInfo));
     sCutTocMax = 0;
 
+#if RAT || ROTU
     xTWEAK_BOOL("Cutscene|Draw model bounds", &gCutsceneDrawBounds, NULL, NULL, 2);
     xTWEAK_BOOL("Cutscene|Draw line to origin", &gCutsceneDrawLineToOrigin, NULL, NULL, 2);
+#endif
 }
 
 void xCutscene_InitTOC(void* toc)
@@ -76,23 +94,42 @@ void xCutscene_InitTOC(void* toc)
 }
 
 void xCutscene_InitEnd()
+#endif
 {
+#if IN_JUL19
+    memset(&sActiveCutscene, 0, sizeof(xCutscene));
+    sCutTocCount = 0;
+    sCutTocInfo = NULL;
+    if (toc) {
+        sCutTocCount = *(U32*)toc;
+        sCutTocInfo = (xCutsceneInfo*)((U32*)toc + 1);
+    }
+#endif
+#if RAT || ROTU
     if (sCutTocMax) {
         sCutsceneFakeModel = (xModelInstance*)xMEMALLOC_L(FAKE_MAX * sizeof(xModelInstance), 0, eMemMgrTag_Model, 0, 158);
+#endif
         for (S32 i = 0; i < FAKE_MAX; i++) {
             sCutsceneFakeModel[i].Mat = (RwMatrix*)xMEMALLOC_L((IANIM_MAX_BONES + 1) * sizeof(RwMatrix), 0, eMemMgrTag_Model, 0, 161);
             sCutsceneFakeModel[i].Bucket = (xModelBucket**)xMEMALLOC_L(2 * sizeof(xModelBucket*), 0, eMemMgrTag_Model, 0, 162);
             sCutsceneFakeModel[i].Bucket[0] = (xModelBucket*)xMEMALLOC_L(sizeof(xModelBucket), 0, eMemMgrTag_Model, 0, 163);
             sCutsceneFakeModel[i].Bucket[1] = sCutsceneFakeModel[i].Bucket[0];
+#if IN_JUL19
+            sCutsceneFakeModel[i].Pipe.Flags =
+                ePIPECULL_BACKTHENFRONT | (ePIPEBLEND_SRCALPHA << eSRCBLEND_SHIFT) | (ePIPEBLEND_INVSRCALPHA << eDESTBLEND_SHIFT);
+#endif
             sCutsceneFakeModel[i].RedMultiplier = 1.0f;
             sCutsceneFakeModel[i].GreenMultiplier = 1.0f;
             sCutsceneFakeModel[i].BlueMultiplier = 1.0f;
             sCutsceneFakeModel[i].Alpha = 1.0f;
         }
+#if RAT || ROTU
     } else {
         sCutsceneFakeModel = NULL;
     }
+#endif
 
+#if !IN_JUL19
     S32 maxModels = 0;
     for (S32 tocnum = 0; tocnum < sCutTocMax; tocnum++) {
         xCutsceneInfo* cnfo = sCutTocInfo[tocnum];
@@ -101,24 +138,31 @@ void xCutscene_InitEnd()
             cnfo = (xCutsceneInfo*)((U8*)cnfo + cnfo->HeaderSize);
         }
     }
-
     if (maxModels) {
         sCutsceneModelHackBuf = (xCutsceneModelHack*)xMEMALLOC_L(maxModels * sizeof(xCutsceneModelHack), 0, eMemMgrTag_Model, 0, 189);
     }
-
+#endif
     init_cutscene_cam();
 }
 
 xCutscene* xCutscene_Create(U32 csnID, U32 subtitlesID)
 {
     xASSERT_L(246, sActiveCutscene.Info == 0);
+#if IN_JUL19
+    xSndMgrPauseSounds(xSndCat_ALL_BUT_MUSIC, true);
+#endif
     xCutscene* csn = &sActiveCutscene;
     memset(csn, 0, sizeof(xCutscene));
     csn->PlaybackSpeed = 1.0f;
 
+#if IN_JUL19
+    xCutsceneInfo* cnfo = sCutTocInfo;
+        for (U32 i = 0; i < sCutTocCount; i++) {
+#else
     for (S32 tocnum = 0; tocnum < sCutTocMax; tocnum++) {
         xCutsceneInfo* cnfo = sCutTocInfo[tocnum];
         for (U32 i = 0; i < sCutTocCount[tocnum]; i++) {
+#endif
             if (cnfo->AssetID == csnID) {
                 U32 maxload = cnfo->MaxBufEven + cnfo->MaxBufOdd;
                 if (cnfo->MaxModel > maxload) {
@@ -142,14 +186,18 @@ xCutscene* xCutscene_Create(U32 csnID, U32 subtitlesID)
                 csn->Play = (xCutsceneTime*)csn->AlignBuf;
                 csn->Stream = (xCutsceneTime*)((U8*)csn->AlignBuf + cnfo->MaxBufEven);
                 csn->started = false;
+#if !IN_JUL19
                 csn->ModelHack = sCutsceneModelHackBuf;
                 memset(csn->ModelHack, 0, cnfo->NumData * sizeof(xCutsceneModelHack));
+#endif
 
                 return csn;
             }
             cnfo = (xCutsceneInfo*)((U8*)cnfo + cnfo->HeaderSize);
         }
+#if !IN_JUL19
     }
+#endif
     return NULL;
 }
 
@@ -171,9 +219,17 @@ S32 xCutscene_Destroy(xCutscene* csn)
         csn->SndStarted = FALSE;
     }
 
+#if IN_JUL19
+    xSndMgrPauseSounds(xSndCat_ALL_BUT_MUSIC, false);
+#else
     xSndMgrCutscenePause(xSndCat_ALL, false, true);
+#endif
 
+#if RAT || ROTU
     xSndMgrUpdate(0.0f);
+#else
+    xSndMgrUpdate();
+#endif
 
     if (csn->Opened) {
         iCSFileClose(csn);
@@ -231,13 +287,17 @@ S32 xCutscene_Update(xCutscene* csn, F32 dt)
 {
     xASSERT_L(466, csn);
 
+#if RAT || ROTU
     static S32 sRepeatFrames = 0;
     static bool sLastFrame = true;
+#endif
 
     if (csn->Ready && !csn->started) {
         cutscene_started(csn);
+#if RAT || ROTU
         sRepeatFrames = 1;
         sLastFrame = true;
+#endif
     }
 
     if (!csn->SndStarted) {
@@ -247,24 +307,36 @@ S32 xCutscene_Update(xCutscene* csn, F32 dt)
         }
     }
 
+#if RAT || ROTU
     if (sRepeatFrames > 0)
         sRepeatFrames--;
     else
         csn->Time += csn->PlaybackSpeed * dt;
+#else
+    csn->Time += csn->PlaybackSpeed * dt;
+#endif
 
+#if !IN_JUL19
     if (gSoak && csn->Time > 2.0f) {
         csn->PlayIndex = csn->Info->NumTime - 1;
     }
+#endif
 
     csn->CamTime = xCutsceneConvertBreak(csn->Time, csn->BreakList, csn->Info->BreakCount, -1);
 
+#if RAT || ROTU
     if (csn->Time > EPSILON + csn->Play->EndTime || csn->BadReadPause) {
+#else
+    if (csn->Time > csn->Play->EndTime || csn->BadReadPause) {
+#endif
         if (csn->PlayIndex == csn->Info->NumTime - 1) {
             csn->Time = csn->Play->EndTime;
+#if RAT || ROTU
             if (sLastFrame) {
                 sLastFrame = false;
                 return TRUE;
             }
+#endif
             return FALSE;
         }
 
@@ -294,7 +366,8 @@ S32 xCutscene_Update(xCutscene* csn, F32 dt)
         csn->PlayIndex++;
 
         if (csn->PlayIndex + 1 < csn->Info->NumTime) {
-            iCSFileAsyncRead(csn, csn->Stream, csn->TimeChunkOffs[csn->PlayIndex + 2] - csn->TimeChunkOffs[csn->PlayIndex + 1]);
+            iCSFileAsyncRead(csn, csn->Stream,
+                             csn->TimeChunkOffs[csn->PlayIndex + 2] - csn->TimeChunkOffs[csn->PlayIndex + 1]);
         }
     }
 
@@ -312,7 +385,7 @@ void xCutscene_SetSpeed(xCutscene* csn, F32 speed)
     csn->PlaybackSpeed = speed;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xCutscene_SetCameraMatrix(xCutscene* csn, xMat4x3* mat)
 {
     xASSERT(csn);
@@ -362,7 +435,11 @@ void xCutscene_SetCameraMatrix(xCutscene* csn, xMat4x3* mat)
 
             tmpXap = keys[0].aperture[0] * invlerp + keys[1].aperture[0] * lerp;
             tmpFoc = keys[0].focal * invlerp + keys[1].focal * lerp;
+#if IN_JUL19
+            camFOV = 2.0 * std::atan(12.7f * tmpXap / tmpFoc);
+#else
             camFOV = 2.0f * std::atan(12.7f * tmpXap / tmpFoc);
+#endif
             camFOV *= (180.0f/M_PI);
         }
         data = (xCutsceneData*)((U8*)data + sizeof(xCutsceneData) + ((data->ChunkSize + 15) & ~15));
@@ -474,7 +551,8 @@ static void JDeltaEval(RpAtomic* model, void* deltaModel, void* deltaAnim, F32 t
     S32 i;
 
     xASSERT_L(851, ((char*)deltaAnim)[0] =='J' && ((char*)deltaAnim)[1] =='D' && ((char*)deltaAnim)[2] =='T' && ((char*)deltaAnim)[3] =='A');
-    xASSERT_L(855, ((char*)deltaModel)[0] =='J' && ((char*)deltaModel)[1] =='D' && ((char*)deltaModel)[2] =='T' && ((char*)deltaModel)[3] =='M');
+    xASSERT_L(855,
+              ((char*)deltaModel)[0] =='J' && ((char*)deltaModel)[1] =='D' && ((char*)deltaModel)[2] =='T' && ((char*)deltaModel)[3] =='M');
 
     S32 numFrames = ((S32*)deltaAnim)[1];
     S32 numWeights = ((S32*)deltaAnim)[2];
@@ -584,10 +662,13 @@ static void CutsceneShadowRender(CutsceneShadowModel* smod)
 {
     RpAtomic* model = smod->model;
     U32 bits = smod->shadowBits;
-
     while (model) {
         if (bits & 1) {
+#if RAT || ROTU
             xShadowModelFileRender(model, smod->animMat);
+#else
+            iModelRender(model, smod->animMat);
+#endif
         }
         model = iModelFile_RWMultiAtomic(model);
         bits >>= 1;
@@ -599,7 +680,7 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
     xASSERT_L(1020, csn);
 
     U32 i, dataIndex, animIndex, mphIndex, visFlags, visIdx, fakeCount;
-    U32 backface, localModel, tworoot, noshadow;
+    U32 backface, localModel, hasAlpha, tworoot, noshadow;
     xCutsceneData* data;
     xCutsceneData* mphdata;
     RpAtomic* model;
@@ -612,7 +693,8 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
 
     visFlags = 0xFFFFFFFF; fakeCount = 0;
 
-    xVec3* camVec = (xVec3*)RwMatrixGetPos(RwFrameGetMatrix(RwCameraGetFrame(RwCameraGetCurrentCamera())));
+    xVec3* camVec = (xVec3*)RwMatrixGetPos(
+        RwFrameGetMatrix(RwCameraGetFrame(RwCameraGetCurrentCamera())));
 
     xModelPipe* pipeCurr;
     U32 idx = 0;
@@ -625,7 +707,8 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
     dataIndex = 0;
     while (dataIndex < csn->Play->NumData) {
         if (data->DataType == 2) {
-            F32 breakTime = xCutsceneConvertBreak(csn->CamTime, csn->BreakList, csn->Info->BreakCount, animIndex);
+            F32 breakTime = xCutsceneConvertBreak(csn->CamTime, csn->BreakList,
+                                                  csn->Info->BreakCount, animIndex);
 
             model = NULL; backface = FALSE;
             localModel = 0;
@@ -638,7 +721,11 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                         model = (RpAtomic*)csn->Data[i].DataPtr;
                         tworoot = csn->Data[i].DataType & k_XCUTSCENEDATA_TWOROOT;
                         noshadow = csn->Data[i].DataType & k_XCUTSCENEDATA_NOSHADOW;
+#if RAT || ROTU
                         xModelGetPipe(data->AssetID, 0, &pipeCurr);
+#elif !IN_JUL19
+                        pipeCurr = csn->ModelHack[i].pipe;
+#endif
                         break;
                     }
                 }
@@ -646,17 +733,23 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
 
             xBox combinedAnimBound = { 0 };
             combinedAnimBound.upper.x = -HUGE;
+#if RAT || ROTU
             combinedAnimBound.upper.y = -HUGE;
             combinedAnimBound.upper.z = -HUGE;
-
+#endif
             U32 tempSize;
             if (!model) {
                 model = (RpAtomic*)xSTFindAsset(data->AssetID, &tempSize);
             }
-
             if (model) {
                 shadowModel = model;
                 xVec3* scaleVec = NULL;
+#if IN_JUL19
+                F32 maxRadius = model->boundingSphere.radius;
+                for (RpAtomic* tmpModel = iModelFile_RWMultiAtomic(model); tmpModel; tmpModel = iModelFile_RWMultiAtomic(tmpModel)) {
+                    maxRadius = MAX(maxRadius, tmpModel->boundingSphere.radius);
+                }
+#else
                 hacked_model = FALSE;
 
                 tableIdx = -1;
@@ -667,12 +760,16 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                     RpAtomic* tmpModel;
                     zCutsceneHack& cutsceneHackTableData = zCutsceneMgrGetHackTableDataByIdx(h);
 
+#if RAT || ROTU
                     if (cutsceneHackTableData.cinnameID == csn->Info->AssetID) {
                         if ((cutsceneHackTableData.flags & k_ZCUTSCENEHACK_SCALE) && cutsceneHackTableData.modelnameID == csn->Data[i].AssetID) {
                             scaleVec = &cutsceneHackTableData.scale;
                         }
 
                         if ((cutsceneHackTableData.flags & k_ZCUTSCENEHACK_ATOMICS) && model == cutsceneHackTableData.dataPtr) {
+#else
+                    if (model == cutsceneHackTableData.dataPtr && xStrHash(cutsceneHackTableData.cinname) == csn->Info->AssetID) {
+#endif
                             tableIdx = h; hacked_model = TRUE;
                             zCutsceneHack& cutsceneHackTableData2 = zCutsceneMgrGetHackTableDataByIdx(tableIdx);
                             tmpModel = (RpAtomic*)cutsceneHackTableData2.atomic_dataPtr[cutsceneHackTableData2.atomic_Idx[idx++]];
@@ -680,8 +777,11 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                             shadowModel = tmpModel;
                             break;
                         }
+#if RAT || ROTU
                     }
+#endif
                 }
+#endif
 
                 visFlags = 0xFFFFFFFF;
                 if (csn->Info->VisCount) {
@@ -709,7 +809,8 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                     }
                 }
 
-                xcsCalcAnimMatrices(animMat, model, (xCutsceneAnimHdr*)(data + 1), breakTime - csn->Play->StartTime, tworoot);
+                xcsCalcAnimMatrices(animMat, model, (xCutsceneAnimHdr*)(data + 1),
+                                    breakTime - csn->Play->StartTime, tworoot);
 
                 if (scaleVec) {
                     animMat[0].right.x *= scaleVec->x;
@@ -726,7 +827,11 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                 }
 
                 if (nosey && (nosey->flg_nosey & 0x2)) {
+#if IN_JUL19
+                    nosey->UpdatedAnimated(model, animMat, animIndex, dataIndex);
+#else
                     nosey->UpdatedAnimated(model, animMat, animIndex, dataIndex, visFlags);
+#endif
                 }
 
                 if (backface) {
@@ -744,16 +849,39 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                 U32 atomicNumber = 0;
                 while (model) {
                     if (visFlags & (1 << visIdx)) {
+#if IN_JUL19
+                        RpGeometry* geom = model->geometry;
+                        hasAlpha = FALSE;
+                        RwTexture* tex = geom->matList.materials[0]->texture;
+                        if (tex && (!xStricmp(tex->name, "tv_close") ||
+                                    (!xStricmp(tex->name, "robot_2a_tar-tar") && geom->numTriangles == 53))) {
+                            hasAlpha = TRUE;
+                        } else {
+                            for (S32 matnum = 0; matnum < geom->matList.numMaterials; matnum++) {
+                                if (geom->matList.materials[matnum]->color.alpha != 255) {
+                                    hasAlpha = TRUE;
+                                    break;
+                                }
+                            }
+                        }
+#endif
                         mphdata = (xCutsceneData*)(csn->Play + 1);
+#if !IN_JUL19
                         zCutsceneHack& cutsceneHackTableData2 = zCutsceneMgrGetHackTableDataByIdx(tableIdx);
+#endif
 
                         mphIndex = 0;
                         while (mphIndex < csn->Play->NumData) {
                             U32 morphAnimIndex = mphdata->AssetID & 0xFFFF;
                             U32 morphModelIndex = mphdata->AssetID >> 16;
+#if IN_JUL19
+                            if ((mphdata->DataType == 4 || mphdata->DataType == 7) && morphAnimIndex == animIndex &&
+                                morphModelIndex == visIdx) {
+#else
                             if ((mphdata->DataType == 4 || mphdata->DataType == 7) && morphAnimIndex == animIndex &&
                                 ((!hacked_model && morphModelIndex == visIdx) ||
                                  (hacked_model && morphModelIndex == cutsceneHackTableData2.atomic_Idx[visIdx]))) {
+#endif
                                 if (mphdata->DataType == 4) {
                                     U32 numFrame = ((U32*)(mphdata + 1))[0];
                                     U32 numRun = ((U32*)(mphdata + 1))[1];
@@ -761,7 +889,8 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                                     xCutsceneMphRun* mphRun = (xCutsceneMphRun*)(mphFrame + numFrame);
                                     xMorphTargetFile* mphFile = (xMorphTargetFile*)((U32*)(mphdata + 1) + ((2 + numFrame * 2 + numRun * 2 + 3) & ~3));
 
-                                    xASSERT_L(1297, mphRun[numRun-1].VertIdx + mphRun[numRun-1].VertCt - 1 < (S32)iModelVertCount(model));
+                                    xASSERT_L(1297,
+                                              mphRun[numRun-1].VertIdx + mphRun[numRun-1].VertCt - 1 < (S32)iModelVertCount(model));
 
                                     S16* v_array[MAX_MORPH_TARGETS] = { 0 };
                                     S16 weight[MAX_MORPH_TARGETS] = { 0 };
@@ -774,7 +903,6 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                                     if (mphFile->Flags & 0x1) {
                                         skipsize *= 2;
                                     }
-
                                     v_array[0] = (S16*)(mphFile + 1) + skipsize * (i - 1);
                                     v_array[1] = (S16*)(mphFile + 1) + skipsize * i;
                                     weight[1] = 16384.0f * (breakTime - mphFrame[i - 1].Time) / (mphFrame[i].Time - mphFrame[i - 1].Time);
@@ -812,7 +940,11 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                                     JDeltaEval(model, deltaModel, deltaAnim, breakTime);
                                 }
 
+#if IN_JUL19
+                                if (hasAlpha) {
+#else
                                 if (pipeCurr && (pipeCurr->Flags & (eSRCBLEND_MASK | eDESTBLEND_MASK))) {
+#endif
                                     if (fakeCount < FAKE_MAX) {
                                         sCutsceneFakeModel[fakeCount].Data = model;
                                         sCutsceneFakeModel[fakeCount].BoneCount = iModelNumBones(model);
@@ -822,13 +954,19 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                                         sCutsceneFakeModel[fakeCount].FadeEnd = 100.0f;
                                         sCutsceneFakeModel[fakeCount].Bucket[0]->Data = model;
                                         sCutsceneFakeModel[fakeCount].Alpha = model->geometry->matList.materials[0]->color.alpha / 255.0f;
+#if !IN_JUL19
                                         sCutsceneFakeModel[fakeCount].Pipe = *pipeCurr;
+#if RAT || ROTU
                                         if ((pipeCurr->Flags & eLIGHT_MASK) != ePIPELIGHT_PRELIGHTONLY)
                                             sCutsceneFakeModel[fakeCount].LightKit = gLastLightKit.lightKit;
                                         sCutsceneFakeModel[fakeCount].modelID = data->AssetID;
+#else
+                                        sCutsceneFakeModel[fakeCount].LightKit = gLastLightKit;
+#endif
                                         if (sCutsceneFakeModel[fakeCount].BoneCount) {
                                             iModelAnimBoundWorld(&sCutsceneFakeModel[fakeCount].animBound, &combinedAnimBound, model, animMat, &animMat[1]);
                                         }
+#endif
 
 #if DEBUG || RELEASE
                                         if (gCutsceneDrawBounds) {
@@ -845,13 +983,18 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                                         xModelBucket_Add(&sCutsceneFakeModel[fakeCount], false);
                                         fakeCount++;
                                     } else {
-                                        xASSERT_ONCE_L(1410, ("More than %d models being render.  Increase FAKE_MAX if you need to render more.", FAKE_MAX ));
+                                        xASSERT_ONCE_L(1410,
+                                                       ("More than %d models being render.  Increase FAKE_MAX if you need to render more.", FAKE_MAX ));
                                     }
                                 } else {
                                     S32 culled = FALSE;
                                     if (iModelNumBones(model)) {
                                         xBox worldbox;
+#if IN_JUL19
+                                        iModelAnimBoundWorld(&worldbox, NULL, model, animMat, &animMat[1]);
+#else
                                         iModelAnimBoundWorld(&worldbox, &combinedAnimBound, model, animMat, &animMat[1]);
+#endif
                                         culled = xModelBoxCull(&worldbox);
                                         iModelSetWorldBoundFromBox(model, &worldbox);
                                     } else {
@@ -869,7 +1012,12 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                                     }
 #endif
 
+#if IN_JUL19
+                                    model->worldBoundingSphere.radius = 1.5f * maxRadius;
+                                    if (iModelNumBones(model) >= 5) {
+#else
                                     if (iModelNumBones(model) >= 0 && !hacked_model) {
+#endif
                                         shadowBits |= 1 << visIdx;
                                     }
                                 }
@@ -880,23 +1028,39 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                             mphIndex++;
                         }
 
+#if IN_JUL19
+                        if (hasAlpha) {
+#else
                         if (pipeCurr && (pipeCurr->Flags & (eSRCBLEND_MASK | eDESTBLEND_MASK))) {
+#endif
                             if (fakeCount < FAKE_MAX) {
                                 sCutsceneFakeModel[fakeCount].Data = model;
                                 sCutsceneFakeModel[fakeCount].BoneCount = iModelNumBones(model);
                                 memcpy(sCutsceneFakeModel[fakeCount].Mat, animMat, sizeof(animMat));
                                 sCutsceneFakeModel[fakeCount].Flags = ModelInstance_Render;
+#if IN_JUL19
+                                sCutsceneFakeModel[fakeCount].FadeStart = 100.0f;
+                                sCutsceneFakeModel[fakeCount].FadeEnd = 100.0f;
+#else
                                 sCutsceneFakeModel[fakeCount].FadeStart = 1000.0f;
                                 sCutsceneFakeModel[fakeCount].FadeEnd = 1000.0f;
+#endif
                                 sCutsceneFakeModel[fakeCount].Bucket[0]->Data = model;
                                 sCutsceneFakeModel[fakeCount].Alpha = model->geometry->matList.materials[0]->color.alpha / 255.0f;
+#if !IN_JUL19
                                 sCutsceneFakeModel[fakeCount].Pipe = *pipeCurr;
+#if RAT || ROTU
                                 if ((pipeCurr->Flags & eLIGHT_MASK) != ePIPELIGHT_PRELIGHTONLY)
                                     sCutsceneFakeModel[fakeCount].LightKit = gLastLightKit.lightKit;
                                 sCutsceneFakeModel[fakeCount].modelID = data->AssetID;
+#else
+                                sCutsceneFakeModel[fakeCount].LightKit = gLastLightKit;
+#endif
                                 if (sCutsceneFakeModel[fakeCount].BoneCount) {
-                                    iModelAnimBoundWorld(&sCutsceneFakeModel[fakeCount].animBound, &combinedAnimBound, model, animMat, &animMat[1]);
+                                    iModelAnimBoundWorld(&sCutsceneFakeModel[fakeCount].animBound,
+                                                         &combinedAnimBound, model, animMat, &animMat[1]);
                                 }
+#endif
 
 #if DEBUG || RELEASE
                                 if (gCutsceneDrawBounds) {
@@ -909,27 +1073,29 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                                     xDrawLine((xVec3*)&animMat[0].pos, &xVec3::m_Null);
                                 }
 #endif
-
                                 xModelBucket_Add(&sCutsceneFakeModel[fakeCount], false);
                                 fakeCount++;
                             } else {
-                                xASSERT_ONCE_L(1509, ("More than %d models being render.  Increase FAKE_MAX if you need to render more.", FAKE_MAX ));
+                                xASSERT_ONCE_L(1509,
+                                               ("More than %d models being render.  Increase FAKE_MAX if you need to render more.", FAKE_MAX ));
                             }
                         } else {
                             S32 culled = FALSE;
                             if (iModelNumBones(model)) {
                                 xBox worldbox;
+#if IN_JUL19
+                                iModelAnimBoundWorld(&worldbox, NULL, model, animMat, &animMat[1]);
+#else
                                 iModelAnimBoundWorld(&worldbox, &combinedAnimBound, model, animMat, &animMat[1]);
+#endif
                                 culled = xModelBoxCull(&worldbox);
                                 iModelSetWorldBoundFromBox(model, &worldbox);
                             } else {
                                 iModelWorldBoundSphere(model, animMat);
                             }
-
                             if (!culled) {
                                 iModelRender(model, animMat);
                             }
-
 #if DEBUG || RELEASE
                             if (gCutsceneDrawBounds && iModelNumBones(model)) {
                                 xDrawSetColor(g_CYAN);
@@ -937,16 +1103,30 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                             }
 #endif
 
+#if IN_JUL19
+                            model->worldBoundingSphere.radius = 1.5f * maxRadius;
+                            if (iModelNumBones(model) >= 5) {
+#else
                             if (iModelNumBones(model) >= 0 && !hacked_model) {
+#endif
                                 shadowBits |= 1 << visIdx;
                             }
                         }
                     }
 
                 next_atomic:
+#if RAT || ROTU
                     atomicNumber++;
                     xModelGetPipe(data->AssetID, atomicNumber, &pipeCurr);
+#elif !IN_JUL19
+                    if (pipeCurr) {
+                        pipeCurr++;
+                    }
+#endif
                     visIdx++;
+#if IN_JUL19
+                    model = iModelFile_RWMultiAtomic(model);
+#else
                     if (hacked_model) {
                         xASSERT_L(1563, tableIdx != -1);
                         zCutsceneHack& cutsceneHackTableData2 = zCutsceneMgrGetHackTableDataByIdx(tableIdx);
@@ -956,15 +1136,24 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                             model = NULL;
                     } else
                         model = iModelFile_RWMultiAtomic(model);
+#endif
                 }
 
                 if (backface) {
                     RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLNONE);
                 }
 
+#if RAT || ROTU
                 if (shadowBits && !noshadow) {
+#else
+                if (shadowBits && xVec3Dist(camVec, (xVec3*)&animMat[0].pos) < 25.0f && !noshadow) {
+#endif
                     CutsceneShadowModel smod;
                     xShadowCache scache;
+#if IN_JUL19
+                    xVec3 center = *(xVec3*)&animMat[0].pos;
+                    F32 radius = 2.4f * maxRadius;
+#else
                     xVec3 center, radius;
 
                     scache.poly = (xShadowPoly*)xMEMPUSHTEMP_L(SHADOW_CACHE_POLY_MAX * sizeof(xShadowPoly), 0, 1597);
@@ -979,26 +1168,44 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                     radius.x = 0.5f * (combinedAnimBound.upper.x - combinedAnimBound.lower.x);
                     radius.y = 0.5f * (combinedAnimBound.upper.y - combinedAnimBound.lower.y);
                     radius.z = 0.5f * (combinedAnimBound.upper.z - combinedAnimBound.lower.z);
+#endif
 
                     smod.model = shadowModel;
                     smod.animMat = animMat;
                     smod.shadowBits = shadowBits;
 
+#if RAT || ROTU
                     xLightKitBlendInfo disabledLightKit;
                     disabledLightKit = gLastLightKit;
+#else
+                    xLightKit* disabledLightKit = gLastLightKit;
+#endif
                     xLightKit_Enable(NULL, xglobals->currWorld);
 
                     static xVec3 shadVec = { 0.0f, -1.0f, 0.0f };
                     xShadowSetLight(&center, &shadVec);
+#if RAT || ROTU
                     xShadowVertical_FillCache(&scache, &center, fillCacheRadius, 6.0f, 0.0871557f, true, true);
 
-                    xShadowCameraUpdate(&smod, (void (*)(void*))CutsceneShadowRender, &center, &radius, 0);
+                    xShadowCameraUpdate(&smod, (void (*)(void*))CutsceneShadowRender, &center,
+                                        &radius, 0);
+#elif IN_JUL19
+                    xShadowVertical_FillCache(&scache, &center, radius, 6.0f, 0.0871557f);
+
+                    xShadowCameraUpdate(&smod, (void (*)(void*))CutsceneShadowRender, &center, radius, 0);
+#else
+                    xShadowVertical_FillCache(&scache, &center, fillCacheRadius, 6.0f, 0.0871557f);
+
+                    xShadowCameraUpdate(&smod, (void (*)(void*))CutsceneShadowRender, &center, fillCacheRadius, 0);
+#endif
 
                     xShadowVertical_DrawCache(&scache, 0.3f, 0.0f, 0, NULL, NULL);
 
                     xLightKit_Enable(disabledLightKit, xglobals->currWorld);
 
+#if !IN_JUL19
                     xMEMPOPTEMP(scache.poly);
+#endif
                 }
             }
 
@@ -1012,7 +1219,6 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
     if (nosey && (nosey->flg_nosey & 0x1)) {
         nosey->CanRenderNow();
     }
-
     xSubTitlesRender(csn->SubTitlesID, csn->Time);
 }
 
@@ -1026,15 +1232,21 @@ namespace {
     struct xCamCutscene : xCam
     {
         xCutscene* csn;
+#if !IN_JUL19
         xMat4x3 original_mat;
+#endif
+#if RAT || ROTU
         xCam* previous_cam;
+#endif
 
         void create()
         {
             xCam::create();
             coord_type = XCAM_COORD_CART;
             orient_type = XCAM_ORIENT_QUAT;
+#if RAT || ROTU
             flags |= 0x4;
+#endif
             cfg_common.priority = 255;
             cfg_common.blend_time = 0.0f;
         }
@@ -1042,7 +1254,9 @@ namespace {
         void start()
         {
             xCam::start();
+#if !IN_JUL19
             original_mat = mat;
+#endif
             coord_to_local(spatial.coord.cart, mat.pos);
             orient_to_local(spatial.orient.quat, mat);
         }
@@ -1050,9 +1264,12 @@ namespace {
         void stop()
         {
             xCam::stop();
+#if !IN_JUL19
             mat = original_mat;
+#endif
         }
 
+#if RAT || ROTU
         xCam* get_next()
         {
             if (csn && (flags & 0x1)) {
@@ -1060,6 +1277,7 @@ namespace {
             }
             return previous_cam;
         }
+#endif
 
         void update(xScene&, F32)
         {
@@ -1089,7 +1307,6 @@ namespace {
                         keys = &keys[frame - keys[0].frame];
                     }
                     invlerp = 1.0f - lerp;
-
                     for (i = 0; i < 2; i++) {
                         tmpMat.right.x = -keys[i].matrix[0];
                         tmpMat.right.y = -keys[i].matrix[1];
@@ -1104,7 +1321,8 @@ namespace {
                     }
                     xQuatSlerp(&spatial.orient.quat, &quats[0], &quats[1], lerp);
                     xQuatToMat(&spatial.orient.quat, &mat);
-                    xVec3Lerp(&mat.pos, (xVec3*)&keys[0].matrix[9], (xVec3*)&keys[1].matrix[9], lerp);
+                    xVec3Lerp(&mat.pos, (xVec3*)&keys[0].matrix[9], (xVec3*)&keys[1].matrix[9],
+                              lerp);
 
                     tmpXap = keys[0].aperture[0] * invlerp + keys[1].aperture[0] * lerp;
                     tmpFoc = keys[0].focal * invlerp + keys[1].focal * lerp;
@@ -1130,9 +1348,13 @@ namespace {
     {
         csn->started = true;
         cutscene_cam->csn = csn;
+#if RAT || ROTU
         cutscene_cam->previous_cam = zCamGetPrimary();
+#endif
         zCamAdd(*cutscene_cam, true);
+#if !IN_JUL19
         zCutsceneMgr_Started();
+#endif
     }
 
     void cutscene_stopped(xCutscene* csn)

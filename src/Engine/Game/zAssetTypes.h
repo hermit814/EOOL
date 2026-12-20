@@ -10,7 +10,15 @@
 #include "zNPCTypes.h"
 #endif
 
+#if RAT || ROTU
 class xNurbs;
+#else
+namespace x
+{
+    class NURBS;
+}
+#define xNurbs x::NURBS // ALIAS (evilengine)
+#endif
 
 namespace zAsset
 {
@@ -48,7 +56,14 @@ struct spline_path : xBaseAsset
 extern U32 gModelReadAssetIDDebug;
 #endif
 
+#if RAT || ROTU
 void* Spline_Read(void*, U32, void* indata, U32 insize, U32* outsize);
+#else
+namespace x
+{
+    void* Spline_Read(void*, U32, void* indata, U32 insize, U32* outsize);
+} // namespace x
+#endif
 void* RWTX_Read(void*, U32, void* indata, U32 insize, U32* outsize);
 void TextureRW3_Unload(void* userdata, U32);
 

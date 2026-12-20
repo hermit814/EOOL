@@ -19,7 +19,7 @@ void zMeshPosition::Invalidate()
     currentTriangle = NO_TRIANGLE;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 const xVec3& zMeshPosition::GetVertex(S32 side) const
 {
     xFAIL_RETURN_VALUE_IF(Valid() == false, xVec3::m_Null);
@@ -79,7 +79,6 @@ bool zMeshPosition::IsMeshEnabled() const
     if (mesh != zNavigationMesh::GetActiveNavMeshAsset()) {
         return false;
     }
-
     return true;
 }
 
@@ -147,7 +146,6 @@ S32 zMeshPosition::GetPortal(const zMeshPosition& destination, xVec3* portal, F3
             portal[1].AddScale(direction, (1.0f + PORTAL_EDGE_EXTRA_AWAY) * (-radius * subMesh->edgeShift[i + next * 3]));
         }
     }
-
     xVec3 portalVec;
     portalVec.Sub(portal[1], portal[0]);
     if (portalVec.dot(direction) < 0.0f) {
@@ -168,6 +166,16 @@ void zMeshPosition::GetClosestPosition(const xVec3& pos, zMeshPosition& result)
 {
     result.mesh = zNavigationMesh::GetActiveNavMeshAsset();
     xVec3Copy(&result.currentPosition, &pos);
+#if ALLGAMES_SUPPORT
+    // ADDED (evilengine, --allgames): a scene without a navigation mesh (Ratatouille's own, played with Rise of the
+    // Underminer's players) has no closest position: it's left off the mesh, where it is (GetClosestPosition(result)
+    // would come back here for ever)
+    if (!result.mesh) {
+        result.currentSubMesh = 0;
+        result.currentTriangle = NO_TRIANGLE;
+        return;
+    }
+#endif
     result.GetClosestPosition(result);
 
     xASSERT_FMT_L(312, result.Valid(), "Something is wrong, closest position is returning an invalid position!");
@@ -210,7 +218,6 @@ void zMeshPosition::GetClosestPosition(zMeshPosition& result) const
                     const xVec3& vertex_b = sub_mesh->vertices[*b];
                     F32 portal_point_x, portal_point_y;
                     F32 line_t = xMath2NearestPointOnLine(portal_point_x, portal_point_y, Px, Pz, vertex_a.x, vertex_a.z, vertex_b.x, vertex_b.z);
-
                     F32 CPx = portal_point_x - Px;
                     F32 CPy = portal_point_y - Pz;
                     F32 line_dist2 = CPx * CPx + CPy * CPy;
@@ -279,7 +286,6 @@ bool zMeshPosition::UpdatePositionAutoY(const xVec3& newPos, const xEnt& ent)
     if (ent.baseType == eBaseTypePlayer) {
         return UpdatePositionAutoY(newPos, ePlayerJumpVolume);
     }
-
     return UpdatePositionAutoY(newPos);
 }
 
@@ -373,8 +379,12 @@ bool zMeshPosition::CheckInTriangle(const xVec3& position, S32 subMesh, S32 tria
 bool zMeshPosition::FindAnyValid(const xVec3& position, const F32* yLow, const F32* yHigh, bool findClosestValid)
 {
     bool found = FindAnyValid(position, yLow, yHigh);
-
     if (!found) {
+#if ALLGAMES_SUPPORT
+        if (!zNavigationMesh::GetActiveNavMeshAsset()) {
+            return false; // ADDED (evilengine, --allgames): no mesh, so nothing valid anywhere
+        }
+#endif
         if (findClosestValid) {
             mesh = zNavigationMesh::GetActiveNavMeshAsset();
             currentSubMesh = 0;
@@ -383,7 +393,6 @@ bool zMeshPosition::FindAnyValid(const xVec3& position, const F32* yLow, const F
             return true;
         }
     }
-
     return found;
 }
 
@@ -412,6 +421,11 @@ bool zMeshPosition::FindAnyValid(const xVec3& position, const F32* overrideYLow,
     S32 count = xSTAssetCountByType('NGMS');
 
     mesh = zNavigationMesh::GetActiveNavMeshAsset();
+#if ALLGAMES_SUPPORT
+    if (!mesh) {
+        return false; // ADDED (evilengine, --allgames): a scene without a navigation mesh
+    }
+#endif
 
     for (S32 subMesh = 0; subMesh < mesh->numSubMeshes; subMesh++) {
         for (S32 i = 0; i < mesh->subMeshes[subMesh].numTriangles; i++) {
@@ -429,7 +443,6 @@ bool zMeshPosition::FindAnyValid(const xVec3& position, const F32* overrideYLow,
     mesh = NULL;
     return false;
 }
-
 bool zMeshPosition::CheckCrossEdge(const xVec3* v0, const xVec3* v1, const xVec3& startPos, const xVec3& endPos)
 {
     F32 Ex = v1->x - v0->x, Ez = v1->z - v0->z;

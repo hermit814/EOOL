@@ -1,0 +1,166 @@
+## Settings for optimized pipes for various models:
+##
+##   Pipeline  --> type of rendering pipeline to use for this object
+##
+##      =Cull  --> Culling fast pipelines only.  Generally objects with relatively small
+##                 polys that appear frequently.  Or objects that are far away and don't
+##                 need true clipping (objects way in the distance).  Example objects
+##                 to use this pipe:
+##                     skydome, characters, shiny objects, tikis, alpha set dressing objects,
+##                     small set dressing objects (flowers, plants)
+##
+##      =Both -->  Objects that may need true clipping when they are close by.  Example
+##                 objects to use this pipe:
+##                      large platforms, larger set dressing objects (boulders, trees)
+##
+##      =Clip -->  Objects with MatFX applied to them.  Objects that always need true clipping
+##                 performed (SpongeBob bungee pants model).
+##
+##   ZBufferMode --> special modes for writing to Z-buffer
+##
+##      =Disable --> Z writes are disabled for this model (may make sense to turn off for
+##                   objects with additive transparency like light beams).
+##
+##   SRCBLEND
+##   DESTBLEND --> For alpha objects, controls blending mode (not all modes will
+##                 be supported on all platforms).  Possible modes and meanings:
+##       =ZERO          (0, 0, 0, 0 )
+##       =ONE           (1, 1, 1, 1 )
+##       =SRCCOLOR      (Rs, Gs, Bs, As )
+##       =INVSRCCOLOR   (1-Rs, 1-Gs, 1-Bs, 1-As)
+##       =SRCALPHA      (As, As, As, As )
+##       =INVSRCALPHA   (1-As, 1-As, 1-As, 1-As)
+##       =DESTALPHA     (Ad, Ad, Ad, Ad )
+##       =INVDESTALPHA  (1-Ad, 1-Ad, 1-Ad, 1-Ad)
+##       =DESTCOLOR     (Rd, Gd, Bd, Ad )
+##       =INVDESTCOLOR  (1-Rd, 1-Gd, 1-Bd, 1-Ad)
+##       =SRCALPHASAT   (f, f, f, 1 ) f = min (As, 1-Ad)
+##
+##   CULLMODE --> Backface culling information
+##       =DOUBLESIDED     Object has double sided faces, force backfacing OFF
+##       =FRONTONLY       Force culling of backfaces for this object
+##       =BACKTHENFRONT   Draw backfaces first, then front faces as a second pass
+##                        This should be used for ALPHA MODELS ONLY [convex preferred]
+##
+##   LIGHTING
+##       =PRELIGHTONLY    Object is prelit only, no light kits --> forces slow pipe
+##       =KITPRELIGHT     Object is lit by lightkits AND prelighting --> forces slow pipe
+##
+##   FOG
+##       =Disable         Object is not affected by fog, regardless of fog setting
+##
+##   LAYER  --> Specifies when to draw a transparent object
+##       =FIRST                Draw first
+##       =PREPICKUP            Draw before pickups
+##       =POSTPICKUP           Draw just after pickups
+##       =PREOOB               Draw before the OOB object
+##       =POSTOOB              Draw just after the OOB object
+##       =PRECUTSCENE          Draw before cutscene objects
+##       =POSTCUTSCENE         Draw just after cutscene objects
+##       =PRENPC               Draw before NPC objects
+##       =POSTNPC              Draw just after NPC objects
+##       =PRESHADOW            Draw before shadows
+##       =POSTSHADOW           Draw just after shadows
+##       =PREFX                Draw before lightning, glares, etc.
+##       =POSTFX               Draw after glares, etc.
+##       =PREPARTICLES         Draw before particles
+##       =POSTPARTICLES        Draw after particles
+##       =PRENORMAL4           Draw before normal transparencies (4 stages)
+##       =PRENORMAL3           Draw before normal transparencies (3 stages)
+##       =PRENORMAL2           Draw before normal transparencies (2 stages)
+##       =PRENORMAL            Draw before normal transparencies
+##       =NORMAL               Draw in the normal position
+##       =POSTNORMAL           Draw directly after transparencies
+##       =POSTNORMAL2          Draw directly after transparencies (2 stages)
+##       =POSTNORMAL3          Draw directly after transparencies (3 stages)
+##       =POSTNORMAL4          Draw directly after transparencies (4 stages)
+##       =PREPTANK             Draw before ptank effects
+##       =POSTPTANK            Draw after ptank effects
+##       =PREDECAL             Draw before decals
+##       =POSTDECAL            Draw after decals
+##       =PRELASTFX            Draw before lasers, etc.
+##       =POSTLASTFX           Draw directly after lasers, etc.
+##       =PRELAST              Draw before last
+##       =LAST                 Draw last
+
+##
+##
+##
+## For each object, it is also possible to select sub-objects to have different settings.  To
+## do this, add a list of numbers after the model name (up to 32 different subobjects).  If no
+## numbers are entered, it is assumed that the setting affects all sub-objects.
+##
+## DEFAULTS:
+##    All animated models by default use "Fast" pipeline
+##    All static models by default use "Both" pipeline
+##    Backface culling mode is platform dependent normally (PS2 off, XBox on, GC ???)
+##    Other things default to off (no blending, no special Z buffer modes)
+##    Default lighting is light kits only is present, otherwise prelight only.
+##    Default fog is fog enabled.
+##
+## UNSUPPORTED MODES THAT MAY BE SUPPORTED IN THE FUTURE:
+##    ZBufferMode=ZFirst          Draw two passes of object, first writing to Z-buffer only.  Useful for
+##                                    certain kinds of alpha objects to get them to render correctly.
+##
+
+
+## RATONBALL
+# Pipeline=Clone
+ball_mg
+ball_B_mg
+ball_C_mg
+ball_D_mg
+
+# Pipeline=Clone LIGHTING=PRELIGHTONLY 
+PU_life_mg
+PU_freeze_mg
+PU_accelerate_mg
+PU_turbo_mg
+PU_decelerate_mg
+PU_freeze_trap_mg
+PU_noturbo_mg
+
+# Pipeline=Clip LIGHTING=PRELIGHTONLY
+buildings_mg
+
+# Pipeline=Cull LIGHTING=PRELIGHTONLY
+skydome_mg
+onion_ring_A
+onion_ring_B
+onion_ring_C
+onion_ring_D
+onion_ring_E
+onion_ring_F
+onion_ring_G
+
+
+
+
+##Glows
+# Pipeline=Clip LIGHTING=PRELIGHTONLY SRCBLEND=ONE  DESTBLEND=ZERO ALPHADISCARD=0 BRIGHT
+
+apple_mg
+cabbage_mg
+can_mg
+olive_mg
+sunflower_mg
+buildings_windows_mg
+star_jack_mg
+
+
+##Glows
+# Pipeline=Clip LIGHTING=PRELIGHTONLY SRCBLEND=SRCALPHA  DESTBLEND=ONE ALPHADISCARD=0 ZBufferMode=Disable FOG=Disable BRIGHT
+
+moon_mg
+moon_rings_mg
+
+
+
+##Glows
+# Pipeline=Cull LIGHTING=PRELIGHTONLY SRCBLEND=SRCALPHA  DESTBLEND=ONE ALPHADISCARD=0  LAYER=POSTPTANK BRIGHT MATFX=UVANIM
+
+skydome_B_mg
+
+##Glows with texture animation
+# Pipeline=Clip LIGHTING=PRELIGHTONLY SRCBLEND=SRCALPHA DESTBLEND=INVSRCALPHA DESTBLEND=ONE ALPHADISCARD=0 ZBufferMode=Disable FOG=Disable BRIGHT MATFX=UVANIM
+candle_flame_mg

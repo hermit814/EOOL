@@ -68,8 +68,8 @@ eError xDebugLink::UpdateSceneObject(char* receivedBuffer)
     asset = (char*)xSTFindAsset(mAssetToUpdate, &oldAssetSize);
     if (asset) {
         if (oldAssetSize != mAssetDataReceivedSize) {
-            xDebugLinkPrintf("Asset size mismatch! Data received was (%d) and scene reports asset size as (%d).\n",
-                             mAssetDataReceivedSize, oldAssetSize);
+            xDebugLinkPrintf(
+                "Asset size mismatch! Data received was (%d) and scene reports asset size as (%d).\n", mAssetDataReceivedSize, oldAssetSize);
 
             xDebugLinkPrintf("Getting asset node...\n");
             assetNode = xSTFindAssetNode(mAssetToUpdate, NULL);
@@ -95,6 +95,7 @@ eError xDebugLink::UpdateSceneObject(char* receivedBuffer)
         switch (baseAsset->baseType) {
         case eBaseTypeSpline: {
             memcpy(asset, receivedBuffer, mAssetDataReceivedSize);
+#if RAT || ROTU
             asset = (char*)Spline_Read(NULL, 0, asset, mAssetDataReceivedSize, &mAssetDataReceivedSize);
 
             xDebugLinkPrintf("Updating Camera Curves. Searching for Curve: (0x%X)\n", mAssetToUpdate);
@@ -131,14 +132,19 @@ eError xDebugLink::UpdateSceneObject(char* receivedBuffer)
                     }
                 }
             }
+#else
+            asset = (char*)x::Spline_Read(NULL, 0, asset, mAssetDataReceivedSize, &mAssetDataReceivedSize);
+#endif
 
             break;
         }
+#if RAT || ROTU
         case eBaseTypeUnknown:
             if (zNPCAsset_IsNPC(*(xDynAsset*)asset)) {
                 xDebugLinkPrintf("Unable to update scene object (0x%X) because it's an NPC\n", mAssetToUpdate);
                 return eUnableToFindAsset;
             }
+#endif
 
         default:
             sceneObject = zSceneFindObject(mAssetToUpdate);
@@ -172,7 +178,6 @@ eError xDebugLink::UpdateSceneObject(char* receivedBuffer)
     } else {
         return eUnableToFindAsset;
     }
-
     return eSuccess;
 }
 
@@ -186,7 +191,6 @@ eError xDebugLink::SendEntEvent(char** argv, S32 argc, void*)
     if (argc < 2) {
         return eInsufficientArgs;
     }
-
     xDebugLinkPrintf("Argc = %d\n", argc);
     event = atoi(argv[1]);
     widgetID = atoi(argv[0]);
@@ -208,14 +212,12 @@ eError xDebugLink::SendEntEvent(char** argv, S32 argc, void*)
     sceneObject = zSceneFindObject(widgetID);
     if (sceneObject) {
         xDebugLinkPrintf("Sending Event (%d) event to %s (0x%X)\n", event, xSTAssetName(widgetID), widgetID);
-        xDebugLinkPrintf("Params: [ %8.4f %8.4f %8.4f %8.4f ] ParamWidgetID: [ 0x%X ]\n",
-                         params[0], params[1], params[2], params[3], paramWidgetID);
+        xDebugLinkPrintf("Params: [ %8.4f %8.4f %8.4f %8.4f ] ParamWidgetID: [ 0x%X ]\n", params[0], params[1], params[2], params[3], paramWidgetID);
         zEntEvent(NULL, sceneObject, event, params, zSceneFindObject(paramWidgetID), paramWidgetID);
     } else {
         xDebugLinkPrintf("Unable to find widget (0x%X)\n", widgetID);
         return eUnableToFindAsset;
     }
-
     return eSuccess;
 }
 
@@ -226,7 +228,6 @@ eError xDebugLink::Connect(char** argv, S32 argc, void*)
         xDebugLinkPrintf("Debug Commands will be accepted from [%s]\n", argv[0]);
         strcpy(mConnectedComputer, argv[0]);
     }
-
     return eSuccess;
 }
 
@@ -248,7 +249,6 @@ S32 xDebugLink::CmdToArgv(char* str, char** argv, S32 maxargs)
     S32 argcT = 0;
     char* strNil = str + strlen(str);
     xDebugLinkPrintf("[Args = %s]\n", str);
-
     while (argcT < maxargs) {
         while (*str && *str == ' ') {
             str++;
@@ -260,7 +260,6 @@ S32 xDebugLink::CmdToArgv(char* str, char** argv, S32 maxargs)
         } else {
             char chEnd = (*str == '"' || *str == '\'') ? *str++ : ' ';
             char* strArgEnd = str;
-
             while (*strArgEnd && *strArgEnd != chEnd) {
                 strArgEnd++;
             }
@@ -321,8 +320,8 @@ void xDebugLink::Update(F32)
         if (mConnected) {
             if (strcmpi(command, "__CONNECT__") == 0 && strlen(mConnectedComputer) != 0 &&
                 strcmpi(argv[0], mConnectedComputer) != 0) {
-                sprintf(responseString, "Already connected to [%s]. Can not accept connection from [%s]!",
-                        mConnectedComputer, argv[0]);
+                sprintf(responseString,
+                        "Already connected to [%s]. Can not accept connection from [%s]!", mConnectedComputer, argv[0]);
                 continue;
             }
 
@@ -359,7 +358,6 @@ void xDebugLink::Update(F32)
             }
         }
     }
-
     mNumCmd = 0;
     mProcessingCmds = false;
 }

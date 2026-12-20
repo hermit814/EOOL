@@ -81,7 +81,7 @@ public:
 
     void SceneSetup() {}
 
-#if ROTU
+#if ROTU || ALLGAMES_SUPPORT
     T* Get(S32 index) { return &projectiles[activeList[index]]; }
 
     S32 GetActiveCount() { return endIndex + 1; }
@@ -176,7 +176,6 @@ class zNPCProjectileBase : public zNPCProjectile
         }
         return system;
     }
-
 public:
     static zNPCProjectileSystem<T, maxProjectiles>* GetSystem()
     {

@@ -30,6 +30,10 @@
 #include "zScene.h"
 #include "zSurface.h"
 #include "zUIIncredibles.h"
+#if ALLGAMES_SUPPORT
+#include "allgames/zAllGames.h"
+#endif
+#line 33
 #if ROTU
 #include "zHelperAI.h"
 #include "zUICustomHUD.h"
@@ -54,16 +58,25 @@ enum
     MAX_SL = 4
 };
 
-#define MAX_VAR_TEXT_SIZE 0xFC00
+#define MAX_VAR_TEXT_SIZE 0xFC00 // GUESSED NAME
 
 namespace
 {
     const char* var_text_BadCard()
     {
+#if IN_JUL19
+        static char buffer[12];
+
+        S32 card = zMenuGetBadCard();
+        if (card > 0) {
+            sprintf(buffer, "%c", card + '@');
+        } else {
+            strcpy(buffer, "A or B");
+        }
+#else
         static char buffer[64];
 
         S32 card = zMenuGetBadCard();
-
         if (card == 1) {
             sprintf(buffer, "{i:UI TXT MC1}");
         }
@@ -72,6 +85,7 @@ namespace
         } else {
             sprintf(buffer, "{i:UI TXT MC12}");
         }
+#endif
 
         return buffer;
     }
@@ -116,7 +130,6 @@ namespace
                 hour = 12;
             }
         }
-
         sprintf(time, "%d:%c%c %s", hour, zSaveLoadGameTable[i].date[14], zSaveLoadGameTable[i].date[15], ampm);
         sprintf(date, "%s %s", date, time);
         xASSERT_L(173, strlen(time)<32);
@@ -124,6 +137,13 @@ namespace
         time[31] = '\0';
         date[31] = '\0';
 
+#if IN_JUL19
+        if (xStricmp(zSaveLoadGameTable[i].label, "Empty") == 0) {
+            sprintf(buffer, "Empty");
+        } else {
+            zSaveLoad_BuildName(buffer, i);
+        }
+#else
         const char* empty_string = xTextFindString(xStrHash("UI TXT SAVE EMPTY SAVE NAME"));
         const char* damaged_save_name = xTextFindString(xStrHash("UI TXT SAVE DAMAGED SAVE NAME"));
         if (xStricmp(zSaveLoadGameTable[i].label, empty_string) == 0) {
@@ -136,12 +156,14 @@ namespace
         } else {
             zSaveLoad_BuildName(buffer, max_len, i);
         }
+#endif
 
         return buffer;
     }
 
     char* zVarGameSlotInfo(S32 i); // UNUSED
 
+#if RAT || ROTU || IN_RETAIL
     const char* var_text_GameSlot0() { static char buffer[128]; return zVarGameSlotInfo(0, buffer, sizeof(buffer) - 1); }
     const char* var_text_GameSlot1() { static char buffer[128]; return zVarGameSlotInfo(1, buffer, sizeof(buffer) - 1); }
     const char* var_text_GameSlot2() { static char buffer[128]; return zVarGameSlotInfo(2, buffer, sizeof(buffer) - 1); }
@@ -150,9 +172,31 @@ namespace
     const char* var_text_GameSlot5() { static char buffer[128]; return zVarGameSlotInfo(5, buffer, sizeof(buffer) - 1); }
     const char* var_text_GameSlot6() { static char buffer[128]; return zVarGameSlotInfo(6, buffer, sizeof(buffer) - 1); }
     const char* var_text_GameSlot7() { static char buffer[128]; return zVarGameSlotInfo(7, buffer, sizeof(buffer) - 1); }
+#else
+    const char* var_text_GameSlot0() { static char buffer[64]; return zVarGameSlotInfo(0, buffer, sizeof(buffer) - 1); }
+    const char* var_text_GameSlot1() { static char buffer[64]; return zVarGameSlotInfo(1, buffer, sizeof(buffer) - 1); }
+    const char* var_text_GameSlot2() { static char buffer[64]; return zVarGameSlotInfo(2, buffer, sizeof(buffer) - 1); }
+    const char* var_text_GameSlot3() { static char buffer[64]; return zVarGameSlotInfo(3, buffer, sizeof(buffer) - 1); }
+    const char* var_text_GameSlot4() { static char buffer[64]; return zVarGameSlotInfo(4, buffer, sizeof(buffer) - 1); }
+    const char* var_text_GameSlot5() { static char buffer[64]; return zVarGameSlotInfo(5, buffer, sizeof(buffer) - 1); }
+    const char* var_text_GameSlot6() { static char buffer[64]; return zVarGameSlotInfo(6, buffer, sizeof(buffer) - 1); }
+    const char* var_text_GameSlot7() { static char buffer[64]; return zVarGameSlotInfo(7, buffer, sizeof(buffer) - 1); }
+#endif
 
     const char* var_text_MCAccessType()
     {
+#if IN_JUL19
+        static const char* state_text[MAX_SL] = {
+            "Accessing",
+            "Loading data",
+            "Saving data",
+            "Formatting memory card"
+        };
+
+        S32 i = zSaveLoad_getMCAccessType();
+        xASSERT_L(244, (i >= 0) && (i < MAX_SL));
+        return state_text[i];
+#else
         static const U32 state_text[MAX_SL] = {
             HASH_UI_TXT_MCACCESSING,
             HASH_UI_TXT_LOADINGDATA,
@@ -163,6 +207,7 @@ namespace
         S32 i = zSaveLoad_getMCAccessType();
         xASSERT_L(244, (i >= 0) && (i < MAX_SL));
         return xTextFindString(state_text[i]);
+#endif
     }
 
     const char* var_text_MCAutoSaveCard()
@@ -177,6 +222,13 @@ namespace
         static char buffer[32];
 
         S32 currCard = zSaveLoad_getcard();
+#if IN_JUL19
+        if (currCard == -1) {
+            sprintf(buffer, "slot %c or slot %c", 'A', 'B');
+        } else {
+            sprintf(buffer, "slot %c", currCard + 'A');
+        }
+#else
         const char* text = "";
 
         if (currCard == -1)
@@ -187,6 +239,7 @@ namespace
             text = xTextFindString(HASH_UI_TXT_MC2);
 
         strcpy(buffer, text);
+#endif
         return buffer;
     }
 
@@ -208,7 +261,6 @@ namespace
     {
         static char buffer[64];
         char spaceStr[32];
-
         S32 spaceAvailable = zSaveLoad_getMCavailable();
         memset(spaceStr, 0, sizeof(spaceStr));
         memset(buffer, 0, sizeof(buffer));
@@ -227,7 +279,6 @@ namespace
     const char* var_text_MCName()
     {
         static char buffer[32];
-
         switch (zSaveLoad_getcard()) {
         case 0:
             strcpy(buffer, "{i:LD MC1 TXT}");
@@ -248,7 +299,6 @@ namespace
         sprintf(buffer, "%d", 30);
         return buffer;
     }
-
     const char* var_text_MCMinSpace()
     {
         static char buffer[32];
@@ -259,8 +309,12 @@ namespace
     const char* var_text_ActivePad()
     {
         static char buffer[12]; S32 i = -1;
+#if RAT || ROTU
         xTRCPadGetPadPort(i, TRC_PadActive);
         sprintf(buffer, "%d", i + 1);
+#else
+        sprintf(buffer, "%d", globals.currentActivePad + 1);
+#endif
         return buffer;
     }
 
@@ -271,7 +325,6 @@ namespace
         if (!xTRCPadFindFirstPadState(startidx, TRC_PadStateMissingDuringGameplay)) {
             xASSERT_FMT_L(397, (0), "if we are here we should have missing pad");
         }
-
         sprintf(buffer, "%d", xTRCPadGetPadPort(startidx) + 1);
         return buffer;
     }
@@ -312,13 +365,16 @@ namespace
     const char* var_text_PlayerPosition()
     {
         static char buffer[48];
+#if RAT || ROTU
         const xVec3& v = CURPLAYERS[0]->frame->mat.pos;
+#else
+        const xVec3& v = ZPLAYER->frame->mat.pos;
+#endif
         sprintf(buffer, "%d,%d,%d", (S32)v.x, (S32)v.y, (S32)v.z);
         return buffer;
     }
 
     U32 selSceneID;
-
     const char* var_text_SelectedArea()
     {
         return zSceneGetAreaName(selSceneID);
@@ -352,6 +408,7 @@ namespace
         return buffer;
     }
 
+#if RAT || ROTU
     const char* var_text_UpgradePoints0()
     {
         static char buffer[5];
@@ -368,7 +425,6 @@ namespace
             }
         }
 #endif
-
         return buffer;
     }
 
@@ -395,14 +451,12 @@ namespace
 
         return buffer;
     }
-
     const char* var_text_Health0()
     {
         static char buffer[10];
         zCommonPlayer* play = (zCommonPlayer*)CURPLAYERS[0];
         if (play)
             sprintf(buffer, "%d/%d", play->GetCurrentHitPoints(), play->GetMaximumHitPoints());
-
         return buffer;
     }
 
@@ -412,7 +466,6 @@ namespace
         zCommonPlayer* play = (zCommonPlayer*)CURPLAYERS[1];
         if (play)
             sprintf(buffer, "%d/%d", play->GetCurrentHitPoints(), play->GetMaximumHitPoints());
-
         return buffer;
     }
 
@@ -423,7 +476,6 @@ namespace
         zCommonPlayer* play = (zCommonPlayer*)CURPLAYERS[0];
         if (play)
             sprintf(buffer, "%d", play->GetExperiencePoints());
-
         return buffer;
     }
 
@@ -435,7 +487,6 @@ namespace
             zCommonPlayer* play = (zCommonPlayer*)CURPLAYERS[0];
             if (play)
                 sprintf(buffer, "%d", play->GetExperiencePoints());
-
             return buffer;
         } else {
             return "Single player";
@@ -448,7 +499,6 @@ namespace
         zCommonPlayer* play = (zCommonPlayer*)CURPLAYERS[0];
         if (play)
             sprintf(buffer, "%d", play->GetExperiencePointsToUpgrade());
-
         return buffer;
     }
 
@@ -459,7 +509,6 @@ namespace
             zCommonPlayer* play = (zCommonPlayer*)CURPLAYERS[1];
             if (play)
                 sprintf(buffer, "%d", play->GetExperiencePointsToUpgrade());
-
             return buffer;
         } else {
             return "Single player";
@@ -533,7 +582,28 @@ namespace
         sprintf(buffer, "%d", globals.economics->GetLevelCompletionBonus());
         return buffer;
     }
+#endif
 
+#if ALLGAMES_SUPPORT
+    // ADDED (evilengine, --allgames): Rise of the Underminer's versions of the text variables whose names
+    // Ratatouille's share. The plain names read Mr. Incredible and Frozone when the scene has them (so its text works
+    // as it did there), Ratatouille's players otherwise; the _RAT and _ROTU names always read one game's.
+#define ALLGAMES_ROTU_TEXT(name)                                                                                     \
+    const char* var_text_##name##_ROTU() { return zAllGames_ROTUVarText(eAllGamesText_##name); }                   \
+    const char* var_text_##name##_Scene()                                                                           \
+    {                                                                                                               \
+        return zAllGames_ROTUTextWanted() ? var_text_##name##_ROTU() : var_text_##name();                           \
+    }
+    ALLGAMES_ROTU_TEXT(Experience0)
+    ALLGAMES_ROTU_TEXT(Experience1)
+    ALLGAMES_ROTU_TEXT(UpgradePoints0)
+    ALLGAMES_ROTU_TEXT(UpgradePoints1)
+    ALLGAMES_ROTU_TEXT(XPtoUpgrade0)
+    ALLGAMES_ROTU_TEXT(XPtoUpgrade1)
+#undef ALLGAMES_ROTU_TEXT
+#endif
+
+#line 583
     struct var_type
     {
         substr name;
@@ -550,8 +620,20 @@ namespace
         { { "CurrentLevel", 12 }, var_text_CurrentLevel },
         { { "CurrentScene", 12 }, var_text_CurrentScene },
         { { "CurrentTime", 11 }, var_text_CurrentTime },
+#if ALLGAMES_SUPPORT
+        // ADDED (evilengine, --allgames): kept in name order (find_var's binary search)
+        { { "Experience0", 11 }, var_text_Experience0_Scene },
+        { { "Experience0_RAT", 15 }, var_text_Experience0 },
+        { { "Experience0_ROTU", 16 }, var_text_Experience0_ROTU },
+        { { "Experience1", 11 }, var_text_Experience1_Scene },
+        { { "Experience1_RAT", 15 }, var_text_Experience1 },
+        { { "Experience1_ROTU", 16 }, var_text_Experience1_ROTU },
+#elif RAT || ROTU
+#line 600
         { { "Experience0", 11 }, var_text_Experience0 },
         { { "Experience1", 11 }, var_text_Experience1 },
+#endif
+#line 603
         { { "GameSlot0", 9 }, var_text_GameSlot0 },
         { { "GameSlot1", 9 }, var_text_GameSlot1 },
         { { "GameSlot2", 9 }, var_text_GameSlot2 },
@@ -560,19 +642,27 @@ namespace
         { { "GameSlot5", 9 }, var_text_GameSlot5 },
         { { "GameSlot6", 9 }, var_text_GameSlot6 },
         { { "GameSlot7", 9 }, var_text_GameSlot7 },
+#if RAT || ROTU
         { { "Health0", 7 }, var_text_Health0 },
         { { "Health1", 7 }, var_text_Health1 },
+#endif
         { { "HitCheckpoints", 14 }, var_text_HitCheckpoints },
         { { "MCAccessType", 12 }, var_text_MCAccessType },
+#if !IN_JUL19
         { { "MCAutoSaveCard", 14 }, var_text_MCAutoSaveCard },
+#endif
         { { "MCMaxSpace", 10 }, var_text_MCMaxSpace },
         { { "MCMinSpace", 10 }, var_text_MCMinSpace },
         { { "MCName", 6 }, var_text_MCName },
         { { "MCSelectedCard", 14 }, var_text_MCSelectedCard },
         { { "MCSelectedGame", 14 }, var_text_MCSelectedGame },
+#if RAT || ROTU
         { { "MissingPad", 10 }, var_text_MissingPad },
+#endif
         { { "PlayerPosition", 14 }, var_text_PlayerPosition },
+#if RAT || ROTU
         { { "SceneBonus", 10 }, var_text_SceneBonus },
+#endif
         { { "SelectedArea", 12 }, var_text_SelectedArea },
         { { "SoundFXVolume", 13 }, var_text_SoundFXVolume },
         { { "SoundMusicVolume", 16 }, var_text_SoundMusicVolume },
@@ -580,10 +670,27 @@ namespace
         { { "SpaceAvailableString", 20 }, var_text_SpaceAvailableString },
         { { "SpaceNeeded", 11 }, var_text_SpaceNeeded },
         { { "TotalCheckpoints", 16 }, var_text_TotalCheckpoints },
+#if ALLGAMES_SUPPORT
+        { { "UpgradePoints0", 14 }, var_text_UpgradePoints0_Scene },
+        { { "UpgradePoints0_RAT", 18 }, var_text_UpgradePoints0 },
+        { { "UpgradePoints0_ROTU", 19 }, var_text_UpgradePoints0_ROTU },
+        { { "UpgradePoints1", 14 }, var_text_UpgradePoints1_Scene },
+        { { "UpgradePoints1_RAT", 18 }, var_text_UpgradePoints1 },
+        { { "UpgradePoints1_ROTU", 19 }, var_text_UpgradePoints1_ROTU },
+        { { "XPtoUpgrade0", 12 }, var_text_XPtoUpgrade0_Scene },
+        { { "XPtoUpgrade0_RAT", 16 }, var_text_XPtoUpgrade0 },
+        { { "XPtoUpgrade0_ROTU", 17 }, var_text_XPtoUpgrade0_ROTU },
+        { { "XPtoUpgrade1", 12 }, var_text_XPtoUpgrade1_Scene },
+        { { "XPtoUpgrade1_RAT", 16 }, var_text_XPtoUpgrade1 },
+        { { "XPtoUpgrade1_ROTU", 17 }, var_text_XPtoUpgrade1_ROTU }
+#elif RAT || ROTU
+#line 640
         { { "UpgradePoints0", 14 }, var_text_UpgradePoints0 },
         { { "UpgradePoints1", 14 }, var_text_UpgradePoints1 },
         { { "XPtoUpgrade0", 12 }, var_text_XPtoUpgrade0 },
         { { "XPtoUpgrade1", 12 }, var_text_XPtoUpgrade1 }
+#endif
+#line 645
     };
 
     var_type* find_var(const substr& s)
@@ -597,7 +704,6 @@ namespace
             else if (c > 0) start = i + 1;
             else return &t;
         }
-
         return NULL;
     }
 
@@ -605,7 +711,6 @@ namespace
     {
         if (ti.action.size != 1 || ti.action.text[0] != ':' || ti.value.size <= 1)
             return;
-
         j.context = (void*)var_text(ti.value);
         j.context_size = 0;
         if (!j.context) return;
@@ -624,7 +729,6 @@ const char* var_text(const substr& name)
 {
     const var_type* var = find_var(name);
     if (var == NULL) return NULL;
-
     xASSERT_L(709, var->get_text != 0);
     return var->get_text();
 }
@@ -634,7 +738,11 @@ zVarEntry zVarEntryTable[] = {
     { eVarEntrySndMusicVol, 0, "Music Volume", zVarEntryCB_SndMusicVol },
     { eVarEntrySndFXVol, 0, "SFX Volume", zVarEntryCB_SndFXVol },
     { eVarEntryMCAvailable, 0, "Memory Card Available", zVarEntryCB_MCAvailable },
+#if RAT || ROTU
     { eVarEntryVibrationOnP1, 0, "Vibration is on Player1", zVarEntryCB_VibrationOnP1 },
+#else
+    { eVarEntryVibrationOn, 0, "Vibration is on", zVarEntryCB_VibrationOn },
+#endif
     { eVarEntrySubtitlesOn, 0, "Subtitles are enabled", zVarEntryCB_SubtitlesOn },
     { eVarEntryCurrentSceneLetter, 0, "Letter of scene", zVarEntryCB_CurrentSceneLetter },
     { eVarEntryCurrentRoom, 0, "Room", zVarEntryCB_CurrentRoom },
@@ -655,16 +763,20 @@ zVarEntry zVarEntryTable[] = {
     { eVarEntryUserSelectsYes, 0, "User press Yes/Ok", zVarEntryCB_UserSelectsYes },
     { eVarEntryUserSelectsNo, 0, "User press no", zVarEntryCB_UserSelectsNo },
     { eVarEntryUserSelectsBack, 0, "User press back", zVarEntryCB_UserSelectsBack },
+#if !IN_JUL19
     { eVarEntryStriaghtToMainMenuOnXbox, 0, "Go Straight to Main Menu", zVarEntryCB_StriaghtToMainMenuOnXbox },
     { eVarEntryPlayerType, 0, "Player Type", zVarEntryCB_PlayerType },
     { eVarEntryIsSignedIn, 0, "Is Signed In(0=No, 1=Yes)", zVarEntryCB_IsSignedIn },
     { eVarEntryPendingFriendRequest, 0, "Friend Request Received", zVarEntryCB_PendingFriendRequest },
     { eVarEntryPendingGameInvite, 0, "Game Invite Received", zVarEntryCB_PendingGameInvite },
     { eVarEntryShowEnglishVideos, 0, "Show English Videos", zVarEntryCB_ShowEnglishVideos },
+#endif
+#if RAT || ROTU
     { eVarEntryIsSceneUnlocked, 0, "Is Scene Unlocked?", zVarEntryCB_IsSceneUnlocked },
     { eVarEntryIsSceneCompleted, 0, "Is Scene Completed?", zVarEntryCB_IsSceneCompleted },
     { eVarEntryShowHints, 0, "Show Hints?", zVarEntryCB_ShowHints },
-#if ROTU
+#endif
+#if ROTU || ALLGAMES_SUPPORT
     { eVarEntryUpgradeMrIHealth, 0, "Upgrade MrI Health", zVarEntryCB_UpgradeMrIHealth },
     { eVarEntryUpgradeMrINuke, 0, "Upgrade MrI Nuke", zVarEntryCB_UpgradeMrINuke },
     { eVarEntryUpgradeMrIMelee, 0, "Upgrade MrI Melee", zVarEntryCB_UpgradeMrIMelee },
@@ -683,8 +795,10 @@ zVarEntry zVarEntryTable[] = {
     { eVarEntryIsHelperGuard, 0, "Is Helper Guard", zVarEntryCB_IsHelperGuard },
     { eVarEntryIsPAL, 0, "Is PAL", zVarEntryCB_IsPAL },
 #endif
+#if RAT || ROTU
     { eVarEntryVibrationOnP2, 0, "Vibration is on Player2", zVarEntryCB_VibrationOnP2 },
-#if ROTU
+#endif
+#if ROTU || ALLGAMES_SUPPORT
     { eVarEntryShouldShowBonus, 0, "Should Show Bonus Option", zVarEntryCB_ShouldShowBonus },
     { eVarEntryIsLanguageUS, 0, "Is Language US", zVarEntryCB_IsLanguageUS },
     { eVarEntryIsLanguageUK, 0, "Is Language UK", zVarEntryCB_IsLanguageUK },
@@ -696,6 +810,13 @@ zVarEntry zVarEntryTable[] = {
     { eVarEntryIsLanguageIT, 0, "Is Language IT", zVarEntryCB_IsLanguageIT },
     { eVarEntryIsLanguageFR, 0, "Is Language FR", zVarEntryCB_IsLanguageFR },
 #endif
+#if ALLGAMES_SUPPORT
+    { eVarEntryVibrationOn, 0, "Vibration is on", zVarEntryCB_VibrationOn },
+#define N100F_VAR(id, name, value) { eVarEntryN100F_##id, 0, name, zVarEntryCB_N100F_##id },
+    ALLGAMES_N100F_VARS
+#undef N100F_VAR
+#endif
+#line 764
     { 0, 0, NULL, NULL }
 };
 
@@ -722,6 +843,10 @@ void zVarInit(zVarEntry* table)
 
 void zVarNewGame()
 {
+#if ALLGAMES_SUPPORT
+    zAllGames_N100FNewGame();
+#endif
+#line 790
 }
 
 U32 zVarEntryCB_SndMode(void*)
@@ -732,7 +857,13 @@ U32 zVarEntryCB_SndMode(void*)
 U32 zVarEntryCB_SndMusicVol(void*)
 {
     U32 volume;
+#if RAT || ROTU
     F32 floatVol = xSndMixerGetVolume(xSndMixerFader_MUSIC_GROUP);
+#elif IN_JUL19
+    F32 floatVol = xSndMgrGetVolume(xSndCat_MUSIC);
+#else
+    F32 floatVol = xSndMgrGetUserVolume(xSndCat_MUSIC);
+#endif
     floatVol *= 10.0f;
     volume = (U32)(0.5f + floatVol);
     return volume;
@@ -741,7 +872,13 @@ U32 zVarEntryCB_SndMusicVol(void*)
 U32 zVarEntryCB_SndFXVol(void*)
 {
     U32 volume;
+#if RAT || ROTU
     F32 floatVol = xSndMixerGetVolume(xSndMixerFader_SFX_GROUP);
+#elif IN_JUL19
+    F32 floatVol = xSndMgrGetVolume(xSndCat_GAME_3D);
+#else
+    F32 floatVol = xSndMgrGetUserVolume(xSndCat_GAME_3D);
+#endif
     floatVol *= 10.0f;
     volume = (U32)(0.5f + floatVol);
     return volume;
@@ -767,6 +904,7 @@ U32 zVarEntryCB_MCAvailable(void*)
     return 0;
 }
 
+#if RAT || ROTU
 U32 zVarEntryCB_VibrationOnP1(void*)
 {
     return globals.option_vibration_p1 & 1;
@@ -776,18 +914,32 @@ U32 zVarEntryCB_VibrationOnP2(void*)
 {
     return globals.option_vibration_p2 & 1;
 }
+#else
+U32 zVarEntryCB_VibrationOn(void*)
+{
+    return globals.option_vibration & 1;
+}
+#endif
 
 U32 zVarEntryCB_SubtitlesOn(void*)
 {
     return globals.option_subtitles & 1;
 }
 
+#if RAT || ROTU
 DECOMP_FORCEACTIVE(
     "Accessing",
     "Saving data",
     "Loading data",
     "Formatting memory card.",
     (DEBUG || RELEASE) ? "*always*" : 0)
+#elif !IN_JUL19
+DECOMP_FORCEACTIVE(
+    "Accessing",
+    "Saving data",
+    "Loading data",
+    "Formatting memory card")
+#endif
 
 U32 zVarEntryCB_CurrentSceneLetter(void*)
 {
@@ -832,12 +984,14 @@ U32 zVarEntryCB_CounterValue(void* context)
     return counter->count;
 }
 
+#if RAT || ROTU
 U32 zVarEntryCB_ShowHints(void*)
 {
     return globals.enableHUD ? 1 : 0;
 }
+#endif
 
-#if RAT
+#if !ROTU
 U32 zVarEntryCB_IsSceneUnlocked(void*)
 {
     return 1;
@@ -889,33 +1043,40 @@ U32 zVarEntryCB_IsMNUS(void*)
 U32 zVarEntryCB_UserSelectsYes(void*)
 {
     U32 result = g_promptUserSelection == 0 ? 1U : 0U;
+#if !IN_JUL19
     if (result)
         g_promptUserSelection = -1;
-
+#endif
     return result;
 }
 
 U32 zVarEntryCB_UserSelectsNo(void*)
 {
     U32 result = g_promptUserSelection == 1 ? 1U : 0U;
+#if !IN_JUL19
     if (result)
         g_promptUserSelection = -1;
-
+#endif
     return result;
 }
 
 U32 zVarEntryCB_UserSelectsBack(void*)
 {
     U32 result = g_promptUserSelection == 2 ? 1U : 0U;
+#if !IN_JUL19
     if (result)
         g_promptUserSelection = -1;
-
+#endif
     return result;
 }
 
 U32 zVarEntryCB_PlayerType(void*)
 {
+#if RAT || ROTU
     return zConfig_getPlayerEnumIdx(globals.playerTag[0]);
+#else
+    return zConfig_getPlayerEnumIdx(globals.playerTag);
+#endif
 }
 
 U32 zVarEntryCB_DemoType(void*)
@@ -931,10 +1092,11 @@ U32 zVarEntryCB_IsReferenceNULL(void* context)
 
 U32 zVarEntryCB_StriaghtToMainMenuOnXbox(void*)
 {
+#if RAT || ROTU
     if (globals.demoType) {
         return 0;
     }
-
+#endif
     return !globals.sceneFirst;
 }
 
@@ -1107,4 +1269,57 @@ U32 zVarEntryCB_IsLanguageFR(void*)
 {
     return xSTGetLocalizationEnum() == eRegionFR;
 }
+#endif
+
+#if ALLGAMES_SUPPORT
+// ADDED (evilengine, --allgames): Rise of the Underminer's and The Incredibles' conditional variables in the
+// Ratatouille prototype. The ones about Mr. Incredible and Frozone ask zAllGames, which looks for Rise of the
+// Underminer's players among the scene's players (none there: 0). The rest are the same as in their own games.
+U32 zVarEntryCB_UpgradeMrIHealth(void*) { return zAllGames_ROTUUpgradeLevel(eBrainType_ROTU_Player_MrIncredibleOldFit, eAllGamesUpgrade_Health); }
+U32 zVarEntryCB_UpgradeMrINuke(void*) { return zAllGames_ROTUUpgradeLevel(eBrainType_ROTU_Player_MrIncredibleOldFit, eAllGamesUpgrade_NukeCnt); }
+U32 zVarEntryCB_UpgradeMrIMelee(void*) { return zAllGames_ROTUUpgradeLevel(eBrainType_ROTU_Player_MrIncredibleOldFit, eAllGamesUpgrade_Melee); }
+U32 zVarEntryCB_UpgradeMrIThrow(void*) { return zAllGames_ROTUUpgradeLevel(eBrainType_ROTU_Player_MrIncredibleOldFit, eAllGamesUpgrade_Distance); }
+U32 zVarEntryCB_UpgradeMrISlam(void*) { return zAllGames_ROTUUpgradeLevel(eBrainType_ROTU_Player_MrIncredibleOldFit, eAllGamesUpgrade_AirMelee); }
+U32 zVarEntryCB_UpgradeFroHealth(void*) { return zAllGames_ROTUUpgradeLevel(eBrainType_ROTU_Player_Frozone, eAllGamesUpgrade_Health); }
+U32 zVarEntryCB_UpgradeFroNuke(void*) { return zAllGames_ROTUUpgradeLevel(eBrainType_ROTU_Player_Frozone, eAllGamesUpgrade_NukeCnt); }
+U32 zVarEntryCB_UpgradeFroMelee(void*) { return zAllGames_ROTUUpgradeLevel(eBrainType_ROTU_Player_Frozone, eAllGamesUpgrade_Melee); }
+U32 zVarEntryCB_UpgradeFroFreeze(void*) { return zAllGames_ROTUUpgradeLevel(eBrainType_ROTU_Player_Frozone, eAllGamesUpgrade_Distance); }
+U32 zVarEntryCB_UpgradeFroGlide(void*) { return zAllGames_ROTUUpgradeLevel(eBrainType_ROTU_Player_Frozone, eAllGamesUpgrade_AirMelee); }
+U32 zVarEntryCB_IsOnePlayer(void*) { return zAllGames_HumanPlayerCount() < 2; }
+U32 zVarEntryCB_IsMrIAI(void*) { return zAllGames_ROTUIsAI(eBrainType_ROTU_Player_MrIncredibleOldFit); }
+U32 zVarEntryCB_IsFrozoneAI(void*) { return zAllGames_ROTUIsAI(eBrainType_ROTU_Player_Frozone); }
+U32 zVarEntryCB_IsHelperLooseFollow(void*) { return zAllGames_ROTUHelperState() == eAllGamesHelper_Follow; }
+U32 zVarEntryCB_IsHelperCloseFollow(void*) { return zAllGames_ROTUHelperState() == eAllGamesHelper_CloseFollow; }
+U32 zVarEntryCB_IsHelperGuard(void*) { return zAllGames_ROTUHelperState() == eAllGamesHelper_Guard; }
+U32 zVarEntryCB_IsPAL(void*) { return zMainIsPAL(); }
+
+U32 zVarEntryCB_ShouldShowBonus(void*)
+{
+    xRegion region = xSTGetLocalizationEnum();
+    return region == eRegionUS || region == eRegionUK || region == eRegionKR;
+}
+
+U32 zVarEntryCB_IsLanguageUS(void*) { return xSTGetLocalizationEnum() == eRegionUS; }
+U32 zVarEntryCB_IsLanguageUK(void*) { return xSTGetLocalizationEnum() == eRegionUK; }
+U32 zVarEntryCB_IsLanguageDE(void*) { return xSTGetLocalizationEnum() == eRegionDE; }
+U32 zVarEntryCB_IsLanguageJP(void*) { return xSTGetLocalizationEnum() == eRegionJP; }
+U32 zVarEntryCB_IsLanguageKR(void*) { return xSTGetLocalizationEnum() == eRegionKR; }
+U32 zVarEntryCB_IsLanguageRU(void*) { return xSTGetLocalizationEnum() == eRegionRU; }
+U32 zVarEntryCB_IsLanguageIT(void*) { return xSTGetLocalizationEnum() == eRegionIT; }
+U32 zVarEntryCB_IsLanguageES(void*) { return xSTGetLocalizationEnum() == eRegionES; }
+U32 zVarEntryCB_IsLanguageFR(void*) { return xSTGetLocalizationEnum() == eRegionFR; }
+
+// The Incredibles had one player, with one vibration setting
+U32 zVarEntryCB_VibrationOn(void*) { return globals.option_vibration_p1 & 1; }
+
+// Night of 100 Frights' (allgames/zAllGamesN100FVars.h), from the state its code keeps in gAllGamesN100F
+#define N100F_VAR(id, name, value)                  \
+    U32 zVarEntryCB_N100F_##id(void*)               \
+    {                                               \
+        const zAllGamesN100FState& s = gAllGamesN100F; \
+        (void)s;                                    \
+        return (value);                             \
+    }
+ALLGAMES_N100F_VARS
+#undef N100F_VAR
 #endif

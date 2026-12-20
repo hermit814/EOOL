@@ -26,7 +26,7 @@ static inline void GXSetTexCoordGen(GXTexCoordID dst_coord, GXTexGenType func, G
 void GXBegin(GXPrimitive type, GXVtxFmt vtxfmt, u16 nverts);
 
 static inline void GXEnd(void) {
-#if DEBUG
+#if DEBUG && !defined(GX_RELEASE)
     extern GXBool __GXinBegin;
     extern void OSPanic(char* file, int line, char* msg, ...);
     if (!__GXinBegin) {

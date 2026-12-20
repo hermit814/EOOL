@@ -77,7 +77,6 @@ bool zUICustomMissionCompleteManager::HandleEvent(xBase* from, U32 toEvent, cons
     default:
         break;
     }
-
     return zUICustom::HandleEvent(from, toEvent, toParam, toParamWidget, toParamWidgetID);
 }
 
@@ -87,9 +86,8 @@ void zUICustomMissionCompleteManager::start_autosave()
         saved = false;
         pSysMessageManager->Signal(ui, eEventUISysMessageWaitInfo);
         ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->SetInfoTimer(preupdatetimer);
-        ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
-            NULL, eEventUISysMessageWaitInfo, 0, NULL, NULL, NULL, 0,
-            xTextFindString(xStrHash("AUTO SAVE TXT")));
+        ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(NULL,
+                                                                                    eEventUISysMessageWaitInfo, 0, NULL, NULL, NULL, 0, xTextFindString(xStrHash("AUTO SAVE TXT")));
         zSaveLoadPreAutoSave(true);
     } else {
         saved = true;
@@ -101,9 +99,8 @@ void zUICustomMissionCompleteManager::end_autosave()
     if (globals.autoSaveFeature) {
         saved = true;
         pSysMessageManager->Signal(ui, eEventUISysMessageWaitInfo);
-        ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
-            NULL, eEventUISysMessageWaitInfo, 0, NULL, NULL, NULL, 0,
-            xTextFindString(xStrHash("UI TXT SAVE COMPLETED")));
+        ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(NULL,
+                                                                                    eEventUISysMessageWaitInfo, 0, NULL, NULL, NULL, 0, xTextFindString(xStrHash("UI TXT SAVE COMPLETED")));
         zSaveLoad_TriggerAutoSave();
     }
 }
@@ -155,7 +152,6 @@ void zUICustomMissionCompleteManager::PreUpdate(F32 dt)
         pSysMessageManager->Signal(ui, eEventUISysMessageWaitConfirm);
         ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->infoNoPressTriangle = false;
         ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
-            zSystemMessageCB, eEventUISysMessageWaitConfirm, eEventSys_Nope, NULL, NULL, NULL, 0,
-            xTextFindString(strHash));
+            zSystemMessageCB, eEventUISysMessageWaitConfirm, eEventSys_Nope, NULL, NULL, NULL, 0, xTextFindString(strHash));
     }
 }

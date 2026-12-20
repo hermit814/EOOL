@@ -26,7 +26,11 @@ void xFXHighDynamicRangeReset();
 void xFXHighDynamicRangeStartRender();
 void xFXHighDynamicRangeRender(RwCamera*);
 void xFXHighDynamicRangeRestoreSettings();
+#if IN_JUL19
+U32 xFXHighDynamicRangeBrightenPtank(RpAtomic* ptank, bool bright);
+#else
 U32 xFXHighDynamicRangeBrightenPtank(RpAtomic* ptank, bool bright, S32);
+#endif
 void xFXHighDynamicRangeRestorePtank(RpAtomic* ptank, U32 oldtest);
 void xFXHighDynamicRangeTunePalette(RwRaster*, F32, bool = true);
 void xFXHighDynamicRangeUpdate(F32 dt);

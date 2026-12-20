@@ -68,7 +68,11 @@ struct holder
 
 enum { MAGIC_ID = 'BKAR' };
 
+#if RAT || ROTU
 void block_allocator::create(S32 block_size, S32 max_blocks, U32 memtag)
+#else
+void block_allocator::create(S32 block_size, S32 max_blocks)
+#endif
 {
     xASSERT_L(64, max_blocks > 0);
     this->block_size = ((block_size + 3) & ~3) + sizeof(header);
@@ -103,14 +107,12 @@ void block_allocator::reset()
 {
     xASSERT_L(95, buffer != 0);
     U8* mem = (U8*)buffer, *end_mem = mem + (max_blocks - 1) * block_size;
-
     for (; mem != end_mem; mem += block_size) {
         ((holder*)mem)->h.next = (holder*)(mem + block_size);
 #if DEBUG
         ((holder*)mem)->h.magic = MAGIC_ID;
 #endif
     }
-
     ((holder*)mem)->h.next = NULL;
 #if DEBUG
     ((holder*)mem)->h.magic = MAGIC_ID;
@@ -141,7 +143,6 @@ void update(F32 dt)
 {
     widget::update_all(dt);
 }
-
 void render()
 {
     if (inited)
@@ -171,11 +172,6 @@ struct motive_node
     motive_node* next;
 };
 
-struct widget_chunk : xBase
-{
-    widget w;
-};
-
 void widget::init_base(xBase& data, const xBaseAsset& asset, size_t chunk_size)
 {
     widget_chunk& wc = (widget_chunk&)data;
@@ -197,7 +193,6 @@ void widget::updater(F32 dt)
     if (flag.active) {
         set_timer(dt + get_timer());
     }
-
     _motive_temp_tail = &_motive_temp;
 
     for (motive_node** itp = &_motive_top, *it = *itp; it;) {
@@ -212,13 +207,11 @@ void widget::updater(F32 dt)
         }
         it = *itp;
     }
-
     if (_motive_temp) {
         *_motive_temp_tail = _motive_top;
         _motive_top = _motive_temp;
         _motive_temp = NULL;
     }
-
     _motive_temp_tail = NULL;
 
     if (!_motive_top) activity = ACT_NONE;
@@ -252,7 +245,7 @@ void widget::dispatcher(xBase*, U32 event, const F32*, xBase*, U32)
 
 void widget::scene_enter()
 {
-    motive_allocator.create(sizeof(motive_node), 100, eMemMgrTag_HUD);
+    block_allocator_create(motive_allocator, sizeof(motive_node), 100, eMemMgrTag_HUD);
 }
 
 bool widget::valid_type(S32 base_type)
@@ -276,7 +269,6 @@ void widget::show(move_direction dir, bool clearmotives, bool bSkipShowMotive)
     if (clearmotives) {
         clear_motives();
     }
-
     activity = ACT_SHOW;
 
     F32 dx = start_rc.loc.x - rc.loc.x;
@@ -299,24 +291,22 @@ void widget::show(move_direction dir, bool clearmotives, bool bSkipShowMotive)
     switch (dir) {
     case LEFT:
     case RIGHT:
-        add_motive(motive(&rc.loc.x, vx, dx, ax, accelerate_motive_update, NULL, 1.0f, false, false, NULL));
+        add_motive(motive(&rc.loc.x, vx, dx, ax, accelerate_motive_update, NULL, 1.0f, false, false));
         break;
     case TOP:
     case BOTTOM:
-        add_motive(motive(&rc.loc.y, vy, dy, ay, accelerate_motive_update, NULL, 1.0f, true, false, NULL));
+        add_motive(motive(&rc.loc.y, vy, dy, ay, accelerate_motive_update, NULL, 1.0f, true, false));
         break;
     }
 
     F32 da = start_rc.a - rc.a;
-    add_motive(motive(&rc.a, 3.0f * da, da, 0.0f, linear_motive_update, NULL, 1.0f, false, false, NULL));
+    add_motive(motive(&rc.a, 3.0f * da, da, 0.0f, linear_motive_update, NULL, 1.0f, false, false));
 }
-
 void widget::hide(move_direction d, bool clearmotives, bool bSkipHideMotive)
 {
     if (clearmotives) {
         clear_motives();
     }
-
     activity = ACT_HIDE;
 
     F32 x = start_rc.loc.x - 0.5f;
@@ -328,12 +318,10 @@ void widget::hide(move_direction d, bool clearmotives, bool bSkipHideMotive)
     F32 tx, ty, tcx, tcy;
     F32 acx = xabs(cx), acy = xabs(cy);
     F32 dist, vx, vy, ex, ey;
-
     if (xabs(acx + acy) <= 0.0001f) {
         rc.a = 0.0f;
         return;
     }
-
     if (acx > acy) {
         tcx = cx >= 0.0f ? 0.5f + sx : -0.5f - sx;
         tcy = tcx * cy / cx;
@@ -357,14 +345,14 @@ void widget::hide(move_direction d, bool clearmotives, bool bSkipHideMotive)
         if (bSkipHideMotive)
             rc.loc.x = ex;
         else
-            add_motive(motive(&rc.loc.x, 0.0f, ex, 5.0f * vx, accelerate_motive_update, NULL, 2.0f, false, false, NULL));
+            add_motive(motive(&rc.loc.x, 0.0f, ex, 5.0f * vx, accelerate_motive_update, NULL, 2.0f, false, false));
         break;
     case TOP:
     case BOTTOM:
         if (bSkipHideMotive)
             rc.loc.y = ey;
         else
-            add_motive(motive(&rc.loc.y, 0.0f, ey, 5.0f * vy, accelerate_motive_update, NULL, 2.0f, false, false, NULL));
+            add_motive(motive(&rc.loc.y, 0.0f, ey, 5.0f * vy, accelerate_motive_update, NULL, 2.0f, false, false));
         break;
     }
 
@@ -372,7 +360,7 @@ void widget::hide(move_direction d, bool clearmotives, bool bSkipHideMotive)
         rc.a = 0.0f;
         update(0.0f);
     } else
-        add_motive(motive(&rc.a, -rc.a, -rc.a, 0.0f, linear_motive_update, NULL, 2.0f, false, false, NULL));
+        add_motive(motive(&rc.a, -rc.a, -rc.a, 0.0f, linear_motive_update, NULL, 2.0f, false, false));
 }
 
 namespace {
@@ -394,7 +382,6 @@ struct functor_disable
     bool destroy_widgets;
 
     functor_disable(bool destroy_widgets) : destroy_widgets(destroy_widgets) {}
-
     void operator()(widget& w)
     {
         w.disable();
@@ -410,12 +397,11 @@ struct functor_update
     void operator()(widget& w) { if (w.enabled()) w.update(dt); }
 };
 
-// UNUSED: needed to match (code from BFBB GC)
+// UNUSED (code from BFBB GC)
 void fp_setup(widget& w)
 {
     w.setup();
 }
-
 void fp_render(widget& w)
 {
     if (w.visible()) {
@@ -435,7 +421,7 @@ void widget::disable_all(bool destroy_widgets)
         for_each(known_types[i].type, known_types[i].size, f);
 }
 
-// UNUSED: needed to match (code from BFBB GC)
+// UNUSED (code from BFBB GC)
 void widget::setup_all()
 {
     for (size_t i = 0; i < ARRAY_LENGTH(known_types); i++) {
@@ -471,7 +457,6 @@ void widget::add_motive(const motive& m)
 {
     motive_node* n = (motive_node*)motive_allocator.alloc();
     new (&n->m) motive(m);
-
     if (!_motive_temp_tail) {
         n->next = _motive_top;
         _motive_top = n;
@@ -487,11 +472,40 @@ void widget::clear_motives()
     activity = ACT_NONE;
 
     for (motive_node** itp = &_motive_top, *it = *itp; it;) {
+#if IN_JUL19
+        it->m.finish();
+#else
         it->m.finish(*this);
+#endif
         *itp = it->next;
         motive_allocator.free(it);
         it = *itp;
     }
+}
+
+void widget::clear_motives(motive_update_callback fp_update, void* context)
+{
+    for (motive_node** itp = &_motive_top, *it = *itp; it;) {
+        if (it->m.fp_update == fp_update && it->m.context == context) {
+            *itp = it->next;
+            motive_allocator.free(it);
+        } else {
+            itp = &it->next;
+        }
+        it = *itp;
+    }
+
+    if (!_motive_top) activity = ACT_NONE;
+}
+
+bool widget::active()
+{
+    for (motive_node** itp = &_motive_top, *it = *itp; it;) {
+        if (it->m.active()) return true;
+        *itp = it->next;
+        it = *itp;
+    }
+    return false;
 }
 
 void widget::cb_dispatch(xBase* from, xBase* to, U32 event, const F32* argf, xBase* argw, U32 argwi)
@@ -557,7 +571,6 @@ void add_rc_tweaks(const char* prefix, render_context& rc)
 }
 
 }
-
 void widget::add_common_tweaks(const char*, const char* object_prefix)
 {
     char name[128];
@@ -611,15 +624,21 @@ xModelInstance* load_model(U32 id)
     if (minf) return zEntRecurseModelInfo(minf, NULL);
 
     RpAtomic* imodel = (RpAtomic*)xSTFindAsset(id, &bufsize);
+#if RAT || ROTU
     U32 modelID = xStrHashCat(id, ".dff");
     if (!imodel)
         imodel = (RpAtomic*)xSTFindAsset(modelID, &bufsize);
+#else
+    if (!imodel)
+        imodel = (RpAtomic*)xSTFindAsset(xStrHashCat(id, ".dff"), &bufsize);
+#endif
     if (!imodel)
         return NULL;
-
     xModelInstance* loaded_model = NULL;
     loaded_model = xModelInstanceAlloc(imodel, NULL, 0);
+#if RAT || ROTU
     xModelInstanceSetID_L(850, loaded_model, modelID);
+#endif
     return loaded_model;
 }
 
@@ -628,7 +647,11 @@ namespace {
 void render_one_model(xModelInstance& m, F32 alpha, const basic_rect<F32>& r, const xVec3& from, const xVec3& to, const xMat4x3& frame)
 {
     if (m.LightKit) {
+#if RAT || ROTU
         xLightKit_Enable(m, xglobals->currWorld);
+#else
+        xLightKit_Enable(m.LightKit, xglobals->currWorld);
+#endif
     }
 
     xModelSetMaterialAlpha(&m, (U8)(255.0f * alpha + 0.5f));
@@ -641,11 +664,12 @@ void render_one_model(xModelInstance& m, F32 alpha, const basic_rect<F32>& r, co
         xLightKit_Enable(NULL, xglobals->currWorld);
     }
 
+#if !IN_JUL19
     xModelSetMaterialAlpha(&m, 255);
+#endif
 }
 
 }
-
 void render_model(xModelInstance& m, const render_context& rc)
 {
     basic_rect<F32> r = { rc.loc.x, rc.loc.y, rc.size.x, rc.size.y };
@@ -669,23 +693,26 @@ bool linear_motive_update(widget& w, motive& m, F32 dt)
     if (!m.update_time(dt)) {
         return false;
     }
-
     xASSERT_L(932, m.value != 0);
     F32 diff = dt * m.delta;
     F32 remaining;
-
+#if !IN_JUL19
     if (!m.inverse) {
+#endif
         remaining = m.max_offset - m.offset;
         if ((diff >= 0.0f && diff >= remaining) || (diff < 0.0f && diff <= remaining)) {
             *m.value += remaining;
             m.offset = m.max_offset;
+#if !IN_JUL19
             if (m.fp_finish) {
                 m.fp_finish(w, m);
             }
+#endif
             return false;
         }
         *m.value += diff;
         m.offset += diff;
+#if !IN_JUL19
     } else {
         remaining = m.max_offset - m.offset;
         if (remaining <= 0.0f) {
@@ -699,6 +726,7 @@ bool linear_motive_update(widget& w, motive& m, F32 dt)
         *m.value -= diff;
         m.offset += diff;
     }
+#endif
 
     return true;
 }
@@ -708,18 +736,15 @@ bool accelerate_motive_update(widget&, motive& m, F32 dt)
     if (!m.update_time(dt)) {
         return false;
     }
-
     xASSERT_L(978, m.value != 0);
     F32 diff = dt * (0.5f * m.accel * dt) + m.delta * dt;
     m.delta += dt * m.accel;
     F32 remaining = m.max_offset - m.offset;
-
     if ((diff >= 0.0f && diff >= remaining) || (diff < 0.0f && diff <= remaining)) {
         *m.value += remaining;
         m.offset = m.max_offset;
         return false;
     }
-
     *m.value += diff;
     m.offset += diff;
     return true;

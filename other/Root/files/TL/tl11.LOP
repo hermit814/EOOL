@@ -1,0 +1,3286 @@
+
+Packer Library Information
+---------------------------
+Library Version        : 1
+
+General Package Information
+---------------------------
+Package File    : C:\RatsFPAutobuild\rt\BUILD_GC\TL\tl11.HOP
+Created         : Tue Jan 17 01:49:24 2006
+Modified        : Tue Jan 17 01:49:24 2006
+Package Version : HIPA
+Sub-Version     : 2
+Compatible      : 1
+Client Version  : 10.15 (655375)
+# of Layers     : 17
+# of Assets     : 91
+Package Settings:
+                   GameTime               Disabled
+                   Statistics Tracking    Enabled
+                   Extra Info             Available
+                   Layered Sorting        Enabled
+
+Type Totals
+-----------
+Following types are defined using indicated byte totals
+
+processing
+..
++++++++++++++++++
+  Type:  Count #DataBytes  #Pad(Raw)    #Loaded    #Dumped   #Ignored
+  ----:  ----- ----------  ---------    -------    -------   --------
+  TRWT:      0          0          0          0          0          0
+  RANM:      0          0          0          0          0          0
+  TPIK:      0          0          0          0          0          0
+  CSN :      0          0          0          0          0          0
+  CSNM:      0          0          0          0          0          0
+  CTOC:      0          0          0          0          0          0
+  BSP :      0          0          0          0          0          0
+  JSP :      2    1868804          0    1868804    1202864          0
+  TXD :      0          0          0          0          0          0
+  ANIM:      0          0          0          0          0          0
+  ATBL:      0          0          0          0          0          0
+  MINF:      0          0          0          0          0          0
+  MODL:     16     850342         82     850424     850424          0
+  RWTX:     70     323664        536     324200     324200          0
+  TEX :      0          0          0          0          0          0
+  PNG :      0          0          0          0          0          0
+  BMP :      0          0          0          0          0          0
+  TXT :      0          0          0          0          0          0
+  ENV :      0          0          0          0          0          0
+  GRUP:      0          0          0          0          0          0
+  SDF :      0          0          0          0          0          0
+  PORT:      0          0          0          0          0          0
+  TRIG:      0          0          0          0          0          0
+  DPAT:      0          0          0          0          0          0
+  NPC :      0          0          0          0          0          0
+  VIL :      0          0          0          0          0          0
+  VILP:      0          0          0          0          0          0
+  PKUP:      0          0          0          0          0          0
+  PLYR:      0          0          0          0          0          0
+  CAM :      0          0          0          0          0          0
+  CCRV:      0          0          0          0          0          0
+  DOOR:      0          0          0          0          0          0
+  TIMR:      0          0          0          0          0          0
+  TEXT:      0          0          0          0          0          0
+  PICK:      0          0          0          0          0          0
+  PLAT:      0          0          0          0          0          0
+  PEND:      0          0          0          0          0          0
+  MVPT:      0          0          0          0          0          0
+  MRKR:      0          0          0          0          0          0
+  SFX :      0          0          0          0          0          0
+  SND :      0          0          0          0          0          0
+  SNDS:      0          0          0          0          0          0
+  CSSS:      0          0          0          0          0          0
+  MPHT:      0          0          0          0          0          0
+  SPLN:      0          0          0          0          0          0
+  SIMP:      0          0          0          0          0          0
+  TRCK:      0          0          0          0          0          0
+  SLID:      0          0          0          0          0          0
+  SNDI:      0          0          0          0          0          0
+  CNTR:      0          0          0          0          0          0
+  HANG:      0          0          0          0          0          0
+  BUTN:      0          0          0          0          0          0
+  SURF:      0          0          0          0          0          0
+  DSTR:      0          0          0          0          0          0
+  BOUL:      0          0          0          0          0          0
+  MAPR:      1          8          0          8          0          0
+  GUST:      0          0          0          0          0          0
+  VOLU:      0          0          0          0          0          0
+  COND:      0          0          0          0          0          0
+  UI  :      0          0          0          0          0          0
+  UIFT:      0          0          0          0          0          0
+  PRJT:      0          0          0          0          0          0
+  LOBM:      0          0          0          0          0          0
+  FOG :      0          0          0          0          0          0
+  PARS:      0          0          0          0          0          0
+  PARE:      0          0          0          0          0          0
+  EGEN:      0          0          0          0          0          0
+  ALST:      0          0          0          0          0          0
+  LODT:      1         76          4         80          0          0
+  SHDW:      0          0          0          0          0          0
+  DYNA:      0          0          0          0          0          0
+  COLL:      0          0          0          0          0          0
+  PARP:      0          0          0          0          0          0
+  LKIT:      0          0          0          0          0          0
+  PIPT:      1        260         12        272          0          0
+  DSCO:      0          0          0          0          0          0
+  JAW :      0          0          0          0          0          0
+  SHRP:      0          0          0          0          0          0
+  FLY :      0          0          0          0          0          0
+  RAW :      0          0          0          0          0          0
+  ZLIN:      0          0          0          0          0          0
+  ARNA:      0          0          0          0          0          0
+  DUPC:      0          0          0          0          0          0
+  NGMS:      0          0          0          0          0          0
+  DTRK:      0          0          0          0          0          0
+  GRSM:      0          0          0          0          0          0
+  CRDT:      0          0          0          0          0          0
+  ONEL:      0          0          0          0          0          0
+  SGRP:      0          0          0          0          0          0
+  NPCS:      0          0          0          0          0          0
+  SDFX:      0          0          0          0          0          0
+  UIM :      0          0          0          0          0          0
+  DEST:      0          0          0          0          0          0
+  SSET:      0          0          0          0          0          0
+  SCRP:      0          0          0          0          0          0
+  PGRS:      0          0          0          0          0          0
+  TEXS:      0          0          0          0          0          0
+  SPLP:      0          0          0          0          0          0
+  SUBT:      0          0          0          0          0          0
+  WIRE:      0          0          0          0          0          0
+  BINK:      0          0          0          0          0          0
+
+  Sums:     91    3043154        634    3043788    2377488          0
+
+
+Supported Package Types:
+------------------------
+	TRWT::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RANM::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TPIK::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CSN ::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSNM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CTOC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	JSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXD ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ANIM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ATBL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MINF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MODL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	RWTX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	TEX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PNG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BMP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXT ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ENV ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	GRUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDF ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PORT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRIG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DPAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPC ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VIL ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VILP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PKUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLYR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CAM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CCRV::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DOOR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TIMR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PICK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PEND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MVPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MRKR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SFX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SND ::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SNDS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSSS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MPHT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SPLN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SIMP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRCK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SLID::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SNDI::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CNTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	HANG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BUTN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SURF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BOUL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MAPR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GUST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VOLU::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UI  ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIFT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PRJT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LOBM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FOG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARE::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	EGEN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ALST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LODT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHDW::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DYNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COLL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LKIT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PIPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSCO::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	JAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FLY ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ZLIN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ARNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DUPC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NGMS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DTRK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GRSM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CRDT::Flags00000000
+	{
+		Default Align: 4
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ONEL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SGRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPCS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDFX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DEST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SSET::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SCRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PGRS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXS::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SPLP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SUBT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	WIRE::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BINK::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+
+Layer Information
+-----------------
+Following layers are defined (ordering is load order)
+
+
+Layer #1 is Type 1    (TEXTURE)
+Referenced Assets:
+	0xA318FBCF  (RWTX)  window_shutter_rd.RW3             (        4792)
+	0xFF30AB38  (RWTX)  ground_leaves_paper_rd.RW3        (        4792)
+	0xDABB5D2C  (RWTX)  decal_dirt_rd.RW3                 (        4792)
+	0x7004493F  (RWTX)  debris_pile_rd.RW3                (        4792)
+	0xA2F85476  (RWTX)  window_plain_rd.RW3               (        2232)
+	0x0E1FFF88  (RWTX)  window_blinds_rd.RW3              (        2232)
+	0x79F0A371  (RWTX)  wall_white_rd.RW3                 (        2232)
+	0xBE5D3F64  (RWTX)  temp_grid_rd.RW3                  (        2232)
+	0x78D011A7  (RWTX)  sidewalk_sk.RW3                   (        2232)
+	0x57D9D937  (RWTX)  roof_wash_edge_rd.RW3             (        2232)
+	0x513ACEB9  (RWTX)  roof_shingles_large_rd.RW3        (        2232)
+	0x6C4CB314  (RWTX)  metal_red_tint_rd.RW3             (        2232)
+	0x2622C415  (RWTX)  glass_reflecting_rd.RW3           (        2232)
+	0xA2915FED  (RWTX)  building_c_rd.RW3                 (        2232)
+	0x5D393C9C  (RWTX)  brick_large_rd.RW3                (        2232)
+	0x8C564BCE  (RWTX)  metal_patina_sk.RW3               (         952)
+	0x868C2272  (RWTX)  borders_a_sk.RW3                  (         952)
+	0xDC8BBD9A  (RWTX)  window_b_rd.RW3                   (        2232)
+	0xE2B0FABE  (RWTX)  metal_red_tint_sk.RW3             (         952)
+	0xEB9F0937  (RWTX)  building_arched_windows_sk.RW3    (        2232)
+	0x3CD8B60F  (RWTX)  cement_outer_sk.RW3               (        2232)
+	0x06208BBC  (RWTX)  gradated_fog_sk.RW3               (        4792)
+	0x75CC8914  (RWTX)  glow_rect_yellow_rd.RW3           (        1720)
+	0x4E8787AF  (RWTX)  starscape_sk.RW3                  (        4792)
+	------------------------------------
+	Size (base/forLoad)...:        64760 / 64768
+	Size Expected (TOC)...:        65536
+	Amt Asset Data........:        64576
+	Amt Pad (total).......:          184
+	Amt Pad (used)........:          184
+	Amt Read Filler.......:            8
+	====================================
+
+Layer #2 is Type 1    (TEXTURE)
+Referenced Assets:
+	0xA8B6BEEC  (RWTX)  tar_flashing.RW3                  (        4792)
+	0xD5FD5748  (RWTX)  decal_wall_stains_rd.RW3          (        4792)
+	0x3B444106  (RWTX)  decal_concrete_water_rd.RW3       (        4792)
+	0xBCCE2F57  (RWTX)  brick_border_rd.RW3               (        4792)
+	0x2B797F4B  (RWTX)  window_ornamental_rd.RW3          (        2232)
+	0x4405B064  (RWTX)  window_arch_rd.RW3                (        2232)
+	0x9764689D  (RWTX)  wall_wash_rd.RW3                  (        2232)
+	0x1E3D8D63  (RWTX)  street_stones_rd.RW3              (        2232)
+	0x026BC9FD  (RWTX)  sidewalk_rd.RW3                   (        2232)
+	0x2A8BCDE1  (RWTX)  roof_shingles_small_rd.RW3        (        2232)
+	0xA4F785B8  (RWTX)  rock_grey_rd.RW3                  (        2232)
+	0x6EFCC303  (RWTX)  metal_dark_rd.RW3                 (        2232)
+	0xE1C576D8  (RWTX)  concrete_rd.RW3                   (        2232)
+	0x2B2B9FE2  (RWTX)  building_b_rd.RW3                 (        2232)
+	0xC18B6DD6  (RWTX)  brick_chimney_rd.RW3              (        2232)
+	0x1D94A004  (RWTX)  chimney_metal_rd.RW3              (        2232)
+	0xBA69F80E  (RWTX)  window_arch_sk.RW3                (         952)
+	0x2A2A2781  (RWTX)  building_a_sk.RW3                 (        2232)
+	0xE44E687E  (RWTX)  building_x_sk.RW3                 (        2232)
+	0x341418F1  (RWTX)  treecard_rowoftrees.RW3           (        4792)
+	0x7A1E932A  (RWTX)  skydome_clouds_large_sk.RW3       (       65720)
+	0x2F721E6A  (RWTX)  moon_sk.RW3                       (        4792)
+	0x2392C63D  (RWTX)  eiffeltower_glow_sk.RW3           (        1720)
+	------------------------------------
+	Size (base/forLoad)...:       128568 / 128576
+	Size Expected (TOC)...:       129024
+	Amt Asset Data........:       128392
+	Amt Pad (total).......:          176
+	Amt Pad (used)........:          176
+	Amt Read Filler.......:            8
+	====================================
+
+Layer #3 is Type 1    (TEXTURE)
+Referenced Assets:
+	0x04CDEA0C  (RWTX)  ironwork_rd.RW3                   (        4792)
+	0x2FFE54BE  (RWTX)  decal_peeling_paint_rd.RW3        (        4792)
+	0x92CE5D8C  (RWTX)  decal_concrete_spots_rd.RW3       (        4792)
+	0x11412585  (RWTX)  awning_red_rd.RW3                 (        4792)
+	0xD236576B  (RWTX)  window_drapes_rd.RW3              (        2232)
+	0x6525FD8F  (RWTX)  window_a_rd.RW3                   (        2232)
+	0xF57D7AF6  (RWTX)  tile_floor_rd.RW3                 (        2232)
+	0xC032E516  (RWTX)  sidewalk_trans_sk.RW3             (        2232)
+	0x210F1CF7  (RWTX)  roof_wash_rd.RW3                  (        2232)
+	0xB6E3B7A7  (RWTX)  roof_shingles_red_rd.RW3          (        2232)
+	0xFD7DC884  (RWTX)  rock_grey_lines_rd.RW3            (        2232)
+	0xE85B3B7B  (RWTX)  grass_rd.RW3                      (        2232)
+	0x6996C7A8  (RWTX)  clotheshorse_rd.RW3               (        2232)
+	0xB3C5DFD7  (RWTX)  building_a_rd.RW3                 (        2232)
+	0x1027DAC8  (RWTX)  borders_a_rd.RW3                  (        2232)
+	0xB7522460  (RWTX)  metal_greenrust_sk.RW3            (         952)
+	0xFE2E7E74  (RWTX)  brick_cobble_sk.RW3               (        2232)
+	0xA18FE78C  (RWTX)  building_b_sk.RW3                 (         952)
+	0xA0F0158B  (RWTX)  roof_shingles_small_sk.RW3        (        2232)
+	0xD370699A  (RWTX)  skydome_blue_sk.RW3               (        8376)
+	0x25C93D77  (RWTX)  eiffeltowe_sk.RW3                 (        4792)
+	0x2ECD5D64  (RWTX)  moon_glow_sk.RW3                  (        1720)
+	0xD1609268  (RWTX)  bg_cityscape_rd.RW3               (       65720)
+	------------------------------------
+	Size (base/forLoad)...:       130872 / 130880
+	Size Expected (TOC)...:       131072
+	Amt Asset Data........:       130696
+	Amt Pad (total).......:          176
+	Amt Pad (used)........:          176
+	Amt Read Filler.......:            8
+	====================================
+
+Layer #4 is Type 2    (TEXTURE_STRM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #5 is Type 3    (BSP)
+Referenced Assets:
+	0xE93E938B  (JSP )  rooftop_jsp0                      (     1202864)
+	------------------------------------
+	Size (base/forLoad)...:      1202864 / 1202880
+	Size Expected (TOC)...:      1204224
+	Amt Asset Data........:      1202864
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:           16
+	====================================
+
+Layer #6 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #7 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #8 is Type 11   (JSPINFO)
+Referenced Assets:
+	0x23007A49  (JSP )  rooftop_jsp                       (      665940)
+	------------------------------------
+	Size (base/forLoad)...:       665940 / 665952
+	Size Expected (TOC)...:       667648
+	Amt Asset Data........:       665940
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:           12
+	====================================
+
+Layer #9 is Type 4    (MODEL)
+Referenced Assets:
+	0x36864E5C  (MODL)  damage_surf_bm                    (        6848)
+	0xA9A80F01  (MODL)  tree_skybox_comb                  (       19062)
+	0x3F046ABE  (MODL)  eiffel_tower_sk                   (       13240)
+	0x0E7CBAF0  (MODL)  moon_glow_sk                      (        1726)
+	0x67FBAAB4  (MODL)  bg_cityscape_rd                   (        3118)
+	0x6CC4FECB  (MODL)  starscape_sk                      (        3186)
+	------------------------------------
+	Size (base/forLoad)...:        47202 / 47232
+	Size Expected (TOC)...:        49152
+	Amt Asset Data........:        47180
+	Amt Pad (total).......:           22
+	Amt Pad (used)........:           22
+	Amt Read Filler.......:           30
+	====================================
+
+Layer #10 is Type 4    (MODEL)
+Referenced Assets:
+	0x704E5BE4  (MODL)  skybox_rooftop                    (      442952)
+	0x7741F777  (MODL)  skydome_sk                        (        6270)
+	0x5F747C2C  (MODL)  skydome_fog_sk                    (        1650)
+	0xA91EAAB1  (MODL)  glows_jsp_sk                      (       22130)
+	0x9C7E4FA7  (MODL)  cityscapeband_sk                  (        3114)
+	------------------------------------
+	Size (base/forLoad)...:       476154 / 476160
+	Size Expected (TOC)...:       477184
+	Amt Asset Data........:       476116
+	Amt Pad (total).......:           38
+	Amt Pad (used)........:           38
+	Amt Read Filler.......:            6
+	====================================
+
+Layer #11 is Type 4    (MODEL)
+Referenced Assets:
+	0x6BC23E81  (MODL)  skybox_rooftop_outeredge          (      189836)
+	0x965A3FA2  (MODL)  skydome_outerclouds               (       20862)
+	0x6CD41C16  (MODL)  moon_sk                           (        1718)
+	0x5D7C4337  (MODL)  eiffel_tower_glow                 (       12234)
+	0x34BC44B1  (MODL)  glows_bg_sk                       (      102396)
+	------------------------------------
+	Size (base/forLoad)...:       327068 / 327072
+	Size Expected (TOC)...:       327680
+	Amt Asset Data........:       327046
+	Amt Pad (total).......:           22
+	Amt Pad (used)........:           22
+	Amt Read Filler.......:            4
+	====================================
+
+Layer #12 is Type 5    (ANIMATION)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #13 is Type 0    (DEFAULT)
+Referenced Assets:
+	0x3916025F  (LODT)  TL11.lod.table                    (          76)
+	0xAD8E1424  (PIPT)  TL11.pipe info table              (         260)
+	0xA4D4654E  (MAPR)  ENV Material Map                  (           8)
+	------------------------------------
+	Size (base/forLoad)...:          360 / 384
+	Size Expected (TOC)...:         2048
+	Amt Asset Data........:          344
+	Amt Pad (total).......:           16
+	Amt Pad (used)........:           16
+	Amt Read Filler.......:           24
+	====================================
+
+Layer #14 is Type 9    (CUTSCENE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #15 is Type 7    (SRAM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #16 is Type 8    (SNDTOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #17 is Type 10   (CUTSCENETOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Asset Details
+-------------
+AID: 0x026BC9FD  (sidewalk_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      100992
+	    Plus:           8
+	   Check:  0xC5DC773B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x04CDEA0C  (ironwork_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:      201408
+	    Plus:           8
+	   Check:  0xE8C14CD9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x06208BBC  (gradated_fog_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:       61504
+	    Plus:           8
+	   Check:  0xB3E387FE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x0E1FFF88  (window_blinds_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       29504
+	    Plus:           8
+	   Check:  0x5708C089
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x0E7CBAF0  (moon_glow_sk)
+{
+	    Type:        MODL
+	    Size:        1726
+	  Offset:     2240288
+	    Plus:           2
+	   Check:  0xA936F6FD
+	Filename:  \\Job\rats\CG\dff\tl\moon_glow_sk.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0x1027DAC8  (borders_a_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      243008
+	    Plus:           8
+	   Check:  0x98F5C1BF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x11412585  (awning_red_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:      215808
+	    Plus:           8
+	   Check:  0x3803059D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x1D94A004  (chimney_metal_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      116672
+	    Plus:           8
+	   Check:  0x259A8BF6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x1E3D8D63  (street_stones_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       98752
+	    Plus:           8
+	   Check:  0x215C2993
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x210F1CF7  (roof_wash_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      229568
+	    Plus:           8
+	   Check:  0x9516963E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x23007A49  (rooftop_jsp)
+{
+	    Type:        JSP 
+	    Size:      665940
+	  Offset:     1535168
+	    Plus:           0
+	   Check:  0xECFED7EA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x2392C63D  (eiffeltower_glow_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:        1720
+	  Offset:      199680
+	    Plus:           0
+	   Check:  0x24F00156
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x25C93D77  (eiffeltowe_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:      260032
+	    Plus:           8
+	   Check:  0xE3591455
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x2622C415  (glass_reflecting_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       45184
+	    Plus:           8
+	   Check:  0x5BDC8074
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x2A2A2781  (building_a_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      119872
+	    Plus:           8
+	   Check:  0x9E454E16
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x2A8BCDE1  (roof_shingles_small_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      103232
+	    Plus:           8
+	   Check:  0x033E08C3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x2B2B9FE2  (building_b_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      112192
+	    Plus:           8
+	   Check:  0xD39A9586
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x2B797F4B  (window_ornamental_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       92032
+	    Plus:           8
+	   Check:  0x0678E507
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x2ECD5D64  (moon_glow_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:        1720
+	  Offset:      264832
+	    Plus:           8
+	   Check:  0xF2ACE282
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x2F721E6A  (moon_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:      194880
+	    Plus:           8
+	   Check:  0xAE53BE07
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x2FFE54BE  (decal_peeling_paint_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:      206208
+	    Plus:           8
+	   Check:  0x9858A0D2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x341418F1  (treecard_rowoftrees.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:      124352
+	    Plus:           8
+	   Check:  0x6A313104
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x34BC44B1  (glows_bg_sk)
+{
+	    Type:        MODL
+	    Size:      102396
+	  Offset:     2949184
+	    Plus:           0
+	   Check:  0xF80A8881
+	Filename:  \\Job\rats\CG\dff\tl\glows_bg_sk.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0x36864E5C  (damage_surf_bm)
+{
+	    Type:        MODL
+	    Size:        6848
+	  Offset:     2201120
+	    Plus:           0
+	   Check:  0x0B6E90AF
+	Filename:  \\Job\in\cg\dff\BM_Battle_Arena\damage_surf_bm.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0x3916025F  (TL11.lod.table)
+{
+	    Type:        LODT
+	    Size:          76
+	  Offset:     3051584
+	    Plus:           4
+	   Check:  0x4877A6C9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3B444106  (decal_concrete_water_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:       82432
+	    Plus:           8
+	   Check:  0x8C0454DC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x3CD8B60F  (cement_outer_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       59264
+	    Plus:           8
+	   Check:  0x57070EEB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x3F046ABE  (eiffel_tower_sk)
+{
+	    Type:        MODL
+	    Size:       13240
+	  Offset:     2227040
+	    Plus:           8
+	   Check:  0xF5533E16
+	Filename:  \\Job\rats\CG\dff\tl\eiffel_tower_sk.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0x4405B064  (window_arch_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       94272
+	    Plus:           8
+	   Check:  0x80D596C4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x4E8787AF  (starscape_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:       68032
+	    Plus:           0
+	   Check:  0x99AA75DC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x513ACEB9  (roof_shingles_large_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       40704
+	    Plus:           8
+	   Check:  0xFD8C1EE0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x57D9D937  (roof_wash_edge_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       38464
+	    Plus:           8
+	   Check:  0xEA82470F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x5D393C9C  (brick_large_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       49664
+	    Plus:           8
+	   Check:  0x1D0BE201
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x5D7C4337  (eiffel_tower_glow)
+{
+	    Type:        MODL
+	    Size:       12234
+	  Offset:     2936944
+	    Plus:           6
+	   Check:  0x3896D3ED
+	Filename:  \\Job\rats\CG\dff\tl\eiffel_tower_glow.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0x5F747C2C  (skydome_fog_sk)
+{
+	    Type:        MODL
+	    Size:        1650
+	  Offset:     2697584
+	    Plus:          14
+	   Check:  0xCB52CA03
+	Filename:  \\Job\rats\CG\dff\tl\skydome_fog_sk.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0x6525FD8F  (window_a_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      222848
+	    Plus:           8
+	   Check:  0xAE939AB0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x67FBAAB4  (bg_cityscape_rd)
+{
+	    Type:        MODL
+	    Size:        3118
+	  Offset:     2242016
+	    Plus:           2
+	   Check:  0xC6A40DB5
+	Filename:  \\Job\rats\CG\dff\tl\bg_cityscape_rd.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0x6996C7A8  (clotheshorse_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      238528
+	    Plus:           8
+	   Check:  0x67DD6CDB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x6BC23E81  (skybox_rooftop_outeredge)
+{
+	    Type:        MODL
+	    Size:      189836
+	  Offset:     2724512
+	    Plus:           4
+	   Check:  0x83D7A43D
+	Filename:  \\job\rats\CG\dff\tl\skybox_rooftop_outeredge.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0x6C4CB314  (metal_red_tint_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       42944
+	    Plus:           8
+	   Check:  0xAA7DF538
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x6CC4FECB  (starscape_sk)
+{
+	    Type:        MODL
+	    Size:        3186
+	  Offset:     2245136
+	    Plus:           0
+	   Check:  0x1355D4E2
+	Filename:  \\Job\rats\CG\dff\tl\starscape_sk.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0x6CD41C16  (moon_sk)
+{
+	    Type:        MODL
+	    Size:        1718
+	  Offset:     2935216
+	    Plus:          10
+	   Check:  0x7ACB7066
+	Filename:  \\Job\rats\CG\dff\tl\moon_sk.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0x6EFCC303  (metal_dark_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      107712
+	    Plus:           8
+	   Check:  0x09430386
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x7004493F  (debris_pile_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:       22464
+	    Plus:           8
+	   Check:  0xDB2231DE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x704E5BE4  (skybox_rooftop)
+{
+	    Type:        MODL
+	    Size:      442952
+	  Offset:     2248352
+	    Plus:           8
+	   Check:  0x53C8C614
+	Filename:  \\Job\rats\CG\dff\tl\skybox_rooftop.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0x75CC8914  (glow_rect_yellow_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        1720
+	  Offset:       66304
+	    Plus:           8
+	   Check:  0x7B6DFDF1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x7741F777  (skydome_sk)
+{
+	    Type:        MODL
+	    Size:        6270
+	  Offset:     2691312
+	    Plus:           2
+	   Check:  0x547E068F
+	Filename:  \\Job\rats\CG\dff\tl\skydome_sk.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0x78D011A7  (sidewalk_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       36224
+	    Plus:           8
+	   Check:  0xE9CCB594
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x79F0A371  (wall_white_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       31744
+	    Plus:           8
+	   Check:  0x4735CB99
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x7A1E932A  (skydome_clouds_large_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:       65720
+	  Offset:      129152
+	    Plus:           8
+	   Check:  0x443A211F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x868C2272  (borders_a_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:         952
+	  Offset:       52864
+	    Plus:           8
+	   Check:  0xE0C57E85
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x8C564BCE  (metal_patina_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:         952
+	  Offset:       51904
+	    Plus:           8
+	   Check:  0x75E067B2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x92CE5D8C  (decal_concrete_spots_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:      211008
+	    Plus:           8
+	   Check:  0x1197FB72
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x965A3FA2  (skydome_outerclouds)
+{
+	    Type:        MODL
+	    Size:       20862
+	  Offset:     2914352
+	    Plus:           2
+	   Check:  0x3139407E
+	Filename:  \\Job\rats\CG\dff\tl\skydome_outerclouds.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0x9764689D  (wall_wash_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       96512
+	    Plus:           8
+	   Check:  0x5EFFA9D8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x9C7E4FA7  (cityscapeband_sk)
+{
+	    Type:        MODL
+	    Size:        3114
+	  Offset:     2721392
+	    Plus:           0
+	   Check:  0x9C4FD599
+	Filename:  \\Job\rats\CG\dff\tl\cityscapeband_sk.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0xA0F0158B  (roof_shingles_small_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      249408
+	    Plus:           8
+	   Check:  0xCF989696
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xA18FE78C  (building_b_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:         952
+	  Offset:      248448
+	    Plus:           8
+	   Check:  0xCF9AA9BB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xA2915FED  (building_c_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       47424
+	    Plus:           8
+	   Check:  0x08E83728
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xA2F85476  (window_plain_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       27264
+	    Plus:           8
+	   Check:  0xB9047CF3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xA318FBCF  (window_shutter_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:        8064
+	    Plus:           8
+	   Check:  0x51D05208
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xA4D4654E  (ENV Material Map)
+{
+	    Type:        MAPR
+	    Size:           8
+	  Offset:     3051936
+	    Plus:           0
+	   Check:  0x79066555
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA4F785B8  (rock_grey_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      105472
+	    Plus:           8
+	   Check:  0x03E3B738
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xA8B6BEEC  (tar_flashing.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:       72832
+	    Plus:           8
+	   Check:  0xD409F710
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xA91EAAB1  (glows_jsp_sk)
+{
+	    Type:        MODL
+	    Size:       22130
+	  Offset:     2699248
+	    Plus:          14
+	   Check:  0x2218DD8E
+	Filename:  \\Job\rats\CG\dff\tl\glows_jsp_sk.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0xA9A80F01  (tree_skybox_comb)
+{
+	    Type:        MODL
+	    Size:       19062
+	  Offset:     2207968
+	    Plus:          10
+	   Check:  0x9BB8B498
+	Filename:  \\Job\rats\CG\dff\tl\tree_skybox_comb.dff
+	   Flags:  SOURCE_FILE; READ_TRANSFORM; 
+}
+
+AID: 0xAD8E1424  (TL11.pipe info table)
+{
+	    Type:        PIPT
+	    Size:         260
+	  Offset:     3051664
+	    Plus:          12
+	   Check:  0x0ACBAC0D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB3C5DFD7  (building_a_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      240768
+	    Plus:           8
+	   Check:  0x4F9E1CB0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xB6E3B7A7  (roof_shingles_red_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      231808
+	    Plus:           8
+	   Check:  0x953D8228
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xB7522460  (metal_greenrust_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:         952
+	  Offset:      245248
+	    Plus:           8
+	   Check:  0xB18F4045
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xBA69F80E  (window_arch_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:         952
+	  Offset:      118912
+	    Plus:           8
+	   Check:  0x2F5E7FB9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xBCCE2F57  (brick_border_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:       87232
+	    Plus:           8
+	   Check:  0x9B70DB98
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xBE5D3F64  (temp_grid_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       33984
+	    Plus:           8
+	   Check:  0x71CFD7D1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xC032E516  (sidewalk_trans_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      227328
+	    Plus:           8
+	   Check:  0xB741049B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xC18B6DD6  (brick_chimney_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      114432
+	    Plus:           8
+	   Check:  0x38E447F9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xD1609268  (bg_cityscape_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:       65720
+	  Offset:      266560
+	    Plus:           0
+	   Check:  0x9A4906F5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xD236576B  (window_drapes_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      220608
+	    Plus:           8
+	   Check:  0x67B4ABC0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xD370699A  (skydome_blue_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:        8376
+	  Offset:      251648
+	    Plus:           8
+	   Check:  0xBC421D2A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xD5FD5748  (decal_wall_stains_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:       77632
+	    Plus:           8
+	   Check:  0xBF54E251
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xDABB5D2C  (decal_dirt_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:       17664
+	    Plus:           8
+	   Check:  0x60107B5E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xDC8BBD9A  (window_b_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       53824
+	    Plus:           8
+	   Check:  0x0678E507
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xE1C576D8  (concrete_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      109952
+	    Plus:           8
+	   Check:  0x1F0DB933
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xE2B0FABE  (metal_red_tint_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:         952
+	  Offset:       56064
+	    Plus:           8
+	   Check:  0xB493FBED
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xE44E687E  (building_x_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      122112
+	    Plus:           8
+	   Check:  0xC98556C9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xE85B3B7B  (grass_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      236288
+	    Plus:           8
+	   Check:  0x9F45C607
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xE93E938B  (rooftop_jsp0)
+{
+	    Type:        JSP 
+	    Size:     1202864
+	  Offset:      332288
+	    Plus:           0
+	   Check:  0xB0B5CEB4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xEB9F0937  (building_arched_windows_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:       57024
+	    Plus:           8
+	   Check:  0x03F54B45
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xF57D7AF6  (tile_floor_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      225088
+	    Plus:           8
+	   Check:  0xAF507327
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xFD7DC884  (rock_grey_lines_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      234048
+	    Plus:           8
+	   Check:  0xC84F8533
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xFE2E7E74  (brick_cobble_sk.RW3)
+{
+	    Type:        RWTX
+	    Size:        2232
+	  Offset:      246208
+	    Plus:           8
+	   Check:  0x488B2B5D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0xFF30AB38  (ground_leaves_paper_rd.RW3)
+{
+	    Type:        RWTX
+	    Size:        4792
+	  Offset:       12864
+	    Plus:           8
+	   Check:  0x54BFD802
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+
+Layer Alignment
+---------------
+Index   Type   SectorSize   Aligned?  HIPPosition
+-----   ----   ----------   --------  -----------
+0          1           32        Yes         8064
+1          1           32        Yes        72832
+2          1           32        Yes       201408
+3          2           32        N/A          N/A
+4          3           32        Yes       332288
+5          3           32        N/A          N/A
+6          3           32        N/A          N/A
+7         11           32        Yes      1535168
+8          4           32        Yes      2201120
+9          4           32        Yes      2248352
+10         4           32        Yes      2724512
+11         5           32        N/A          N/A
+12         0           32        Yes      3051584
+13         9           32        N/A          N/A
+14         7           32        N/A          N/A
+15         8           32        N/A          N/A
+16        10           32        N/A          N/A
+
+Asset Alignment
+---------------
+AssetID    Name                                Requested   Aligned?
+-------    ----                                ---------   --------
+0x026BC9FD sidewalk_rd.RW3                            16        Yes
+0x04CDEA0C ironwork_rd.RW3                            16        Yes
+0x06208BBC gradated_fog_sk.RW3                        16        Yes
+0x0E1FFF88 window_blinds_rd.RW3                       16        Yes
+0x0E7CBAF0 moon_glow_sk                               16        Yes
+0x1027DAC8 borders_a_rd.RW3                           16        Yes
+0x11412585 awning_red_rd.RW3                          16        Yes
+0x1D94A004 chimney_metal_rd.RW3                       16        Yes
+0x1E3D8D63 street_stones_rd.RW3                       16        Yes
+0x210F1CF7 roof_wash_rd.RW3                           16        Yes
+0x23007A49 rooftop_jsp                                16        Yes
+0x2392C63D eiffeltower_glow_sk.RW3                    16        Yes
+0x25C93D77 eiffeltowe_sk.RW3                          16        Yes
+0x2622C415 glass_reflecting_rd.RW3                    16        Yes
+0x2A2A2781 building_a_sk.RW3                          16        Yes
+0x2A8BCDE1 roof_shingles_small_rd.RW3                 16        Yes
+0x2B2B9FE2 building_b_rd.RW3                          16        Yes
+0x2B797F4B window_ornamental_rd.RW3                   16        Yes
+0x2ECD5D64 moon_glow_sk.RW3                           16        Yes
+0x2F721E6A moon_sk.RW3                                16        Yes
+0x2FFE54BE decal_peeling_paint_rd.RW3                 16        Yes
+0x341418F1 treecard_rowoftrees.RW3                    16        Yes
+0x34BC44B1 glows_bg_sk                                16        Yes
+0x36864E5C damage_surf_bm                             16        Yes
+0x3916025F TL11.lod.table                             16        Yes
+0x3B444106 decal_concrete_water_rd.RW3                16        Yes
+0x3CD8B60F cement_outer_sk.RW3                        16        Yes
+0x3F046ABE eiffel_tower_sk                            16        Yes
+0x4405B064 window_arch_rd.RW3                         16        Yes
+0x4E8787AF starscape_sk.RW3                           16        Yes
+0x513ACEB9 roof_shingles_large_rd.RW3                 16        Yes
+0x57D9D937 roof_wash_edge_rd.RW3                      16        Yes
+0x5D393C9C brick_large_rd.RW3                         16        Yes
+0x5D7C4337 eiffel_tower_glow                          16        Yes
+0x5F747C2C skydome_fog_sk                             16        Yes
+0x6525FD8F window_a_rd.RW3                            16        Yes
+0x67FBAAB4 bg_cityscape_rd                            16        Yes
+0x6996C7A8 clotheshorse_rd.RW3                        16        Yes
+0x6BC23E81 skybox_rooftop_outeredge                   16        Yes
+0x6C4CB314 metal_red_tint_rd.RW3                      16        Yes
+0x6CC4FECB starscape_sk                               16        Yes
+0x6CD41C16 moon_sk                                    16        Yes
+0x6EFCC303 metal_dark_rd.RW3                          16        Yes
+0x7004493F debris_pile_rd.RW3                         16        Yes
+0x704E5BE4 skybox_rooftop                             16        Yes
+0x75CC8914 glow_rect_yellow_rd.RW3                    16        Yes
+0x7741F777 skydome_sk                                 16        Yes
+0x78D011A7 sidewalk_sk.RW3                            16        Yes
+0x79F0A371 wall_white_rd.RW3                          16        Yes
+0x7A1E932A skydome_clouds_large_sk.RW3                16        Yes
+0x868C2272 borders_a_sk.RW3                           16        Yes
+0x8C564BCE metal_patina_sk.RW3                        16        Yes
+0x92CE5D8C decal_concrete_spots_rd.RW3                16        Yes
+0x965A3FA2 skydome_outerclouds                        16        Yes
+0x9764689D wall_wash_rd.RW3                           16        Yes
+0x9C7E4FA7 cityscapeband_sk                           16        Yes
+0xA0F0158B roof_shingles_small_sk.RW3                 16        Yes
+0xA18FE78C building_b_sk.RW3                          16        Yes
+0xA2915FED building_c_rd.RW3                          16        Yes
+0xA2F85476 window_plain_rd.RW3                        16        Yes
+0xA318FBCF window_shutter_rd.RW3                      16        Yes
+0xA4D4654E ENV Material Map                           16        Yes
+0xA4F785B8 rock_grey_rd.RW3                           16        Yes
+0xA8B6BEEC tar_flashing.RW3                           16        Yes
+0xA91EAAB1 glows_jsp_sk                               16        Yes
+0xA9A80F01 tree_skybox_comb                           16        Yes
+0xAD8E1424 TL11.pipe info table                       16        Yes
+0xB3C5DFD7 building_a_rd.RW3                          16        Yes
+0xB6E3B7A7 roof_shingles_red_rd.RW3                   16        Yes
+0xB7522460 metal_greenrust_sk.RW3                     16        Yes
+0xBA69F80E window_arch_sk.RW3                         16        Yes
+0xBCCE2F57 brick_border_rd.RW3                        16        Yes
+0xBE5D3F64 temp_grid_rd.RW3                           16        Yes
+0xC032E516 sidewalk_trans_sk.RW3                      16        Yes
+0xC18B6DD6 brick_chimney_rd.RW3                       16        Yes
+0xD1609268 bg_cityscape_rd.RW3                        16        Yes
+0xD236576B window_drapes_rd.RW3                       16        Yes
+0xD370699A skydome_blue_sk.RW3                        16        Yes
+0xD5FD5748 decal_wall_stains_rd.RW3                   16        Yes
+0xDABB5D2C decal_dirt_rd.RW3                          16        Yes
+0xDC8BBD9A window_b_rd.RW3                            16        Yes
+0xE1C576D8 concrete_rd.RW3                            16        Yes
+0xE2B0FABE metal_red_tint_sk.RW3                      16        Yes
+0xE44E687E building_x_sk.RW3                          16        Yes
+0xE85B3B7B grass_rd.RW3                               16        Yes
+0xE93E938B rooftop_jsp0                               16        Yes
+0xEB9F0937 building_arched_windows_sk.RW3             16        Yes
+0xF57D7AF6 tile_floor_rd.RW3                          16        Yes
+0xFD7DC884 rock_grey_lines_rd.RW3                     16        Yes
+0xFE2E7E74 brick_cobble_sk.RW3                        16        Yes
+0xFF30AB38 ground_leaves_paper_rd.RW3                 16        Yes
+
+Checksum Validation
+-------------------
+AssetID     Name                             Packed      UnPacked    Status  
+-------     ----                             ------      --------    ------  
+0x026BC9FD  sidewalk_rd.RW3                  0xC5DC773B  0xC5DC773B  ok      
+0x04CDEA0C  ironwork_rd.RW3                  0xE8C14CD9  0xE8C14CD9  ok      
+0x06208BBC  gradated_fog_sk.RW3              0xB3E387FE  0xB3E387FE  ok      
+0x0E1FFF88  window_blinds_rd.RW3             0x5708C089  0x5708C089  ok      
+0x0E7CBAF0  moon_glow_sk                     0xA936F6FD  0xA936F6FD  ok      
+0x1027DAC8  borders_a_rd.RW3                 0x98F5C1BF  0x98F5C1BF  ok      
+0x11412585  awning_red_rd.RW3                0x3803059D  0x3803059D  ok      
+0x1D94A004  chimney_metal_rd.RW3             0x259A8BF6  0x259A8BF6  ok      
+0x1E3D8D63  street_stones_rd.RW3             0x215C2993  0x215C2993  ok      
+0x210F1CF7  roof_wash_rd.RW3                 0x9516963E  0x9516963E  ok      
+0x23007A49  rooftop_jsp                      0xECFED7EA  0xECFED7EA  ok      
+0x2392C63D  eiffeltower_glow_sk.RW3          0x24F00156  0x24F00156  ok      
+0x25C93D77  eiffeltowe_sk.RW3                0xE3591455  0xE3591455  ok      
+0x2622C415  glass_reflecting_rd.RW3          0x5BDC8074  0x5BDC8074  ok      
+0x2A2A2781  building_a_sk.RW3                0x9E454E16  0x9E454E16  ok      
+0x2A8BCDE1  roof_shingles_small_rd.RW3       0x033E08C3  0x033E08C3  ok      
+0x2B2B9FE2  building_b_rd.RW3                0xD39A9586  0xD39A9586  ok      
+0x2B797F4B  window_ornamental_rd.RW3         0x0678E507  0x0678E507  ok      
+0x2ECD5D64  moon_glow_sk.RW3                 0xF2ACE282  0xF2ACE282  ok      
+0x2F721E6A  moon_sk.RW3                      0xAE53BE07  0xAE53BE07  ok      
+0x2FFE54BE  decal_peeling_paint_rd.RW3       0x9858A0D2  0x9858A0D2  ok      
+0x341418F1  treecard_rowoftrees.RW3          0x6A313104  0x6A313104  ok      
+0x34BC44B1  glows_bg_sk                      0xF80A8881  0xF80A8881  ok      
+0x36864E5C  damage_surf_bm                   0x0B6E90AF  0x0B6E90AF  ok      
+0x3916025F  TL11.lod.table                   0x4877A6C9  0x4877A6C9  ok      
+0x3B444106  decal_concrete_water_rd.RW3      0x8C0454DC  0x8C0454DC  ok      
+0x3CD8B60F  cement_outer_sk.RW3              0x57070EEB  0x57070EEB  ok      
+0x3F046ABE  eiffel_tower_sk                  0xF5533E16  0xF5533E16  ok      
+0x4405B064  window_arch_rd.RW3               0x80D596C4  0x80D596C4  ok      
+0x4E8787AF  starscape_sk.RW3                 0x99AA75DC  0x99AA75DC  ok      
+0x513ACEB9  roof_shingles_large_rd.RW3       0xFD8C1EE0  0xFD8C1EE0  ok      
+0x57D9D937  roof_wash_edge_rd.RW3            0xEA82470F  0xEA82470F  ok      
+0x5D393C9C  brick_large_rd.RW3               0x1D0BE201  0x1D0BE201  ok      
+0x5D7C4337  eiffel_tower_glow                0x3896D3ED  0x3896D3ED  ok      
+0x5F747C2C  skydome_fog_sk                   0xCB52CA03  0xCB52CA03  ok      
+0x6525FD8F  window_a_rd.RW3                  0xAE939AB0  0xAE939AB0  ok      
+0x67FBAAB4  bg_cityscape_rd                  0xC6A40DB5  0xC6A40DB5  ok      
+0x6996C7A8  clotheshorse_rd.RW3              0x67DD6CDB  0x67DD6CDB  ok      
+0x6BC23E81  skybox_rooftop_outeredge         0x83D7A43D  0x83D7A43D  ok      
+0x6C4CB314  metal_red_tint_rd.RW3            0xAA7DF538  0xAA7DF538  ok      
+0x6CC4FECB  starscape_sk                     0x1355D4E2  0x1355D4E2  ok      
+0x6CD41C16  moon_sk                          0x7ACB7066  0x7ACB7066  ok      
+0x6EFCC303  metal_dark_rd.RW3                0x09430386  0x09430386  ok      
+0x7004493F  debris_pile_rd.RW3               0xDB2231DE  0xDB2231DE  ok      
+0x704E5BE4  skybox_rooftop                   0x53C8C614  0x53C8C614  ok      
+0x75CC8914  glow_rect_yellow_rd.RW3          0x7B6DFDF1  0x7B6DFDF1  ok      
+0x7741F777  skydome_sk                       0x547E068F  0x547E068F  ok      
+0x78D011A7  sidewalk_sk.RW3                  0xE9CCB594  0xE9CCB594  ok      
+0x79F0A371  wall_white_rd.RW3                0x4735CB99  0x4735CB99  ok      
+0x7A1E932A  skydome_clouds_large_sk.RW3      0x443A211F  0x443A211F  ok      
+0x868C2272  borders_a_sk.RW3                 0xE0C57E85  0xE0C57E85  ok      
+0x8C564BCE  metal_patina_sk.RW3              0x75E067B2  0x75E067B2  ok      
+0x92CE5D8C  decal_concrete_spots_rd.RW3      0x1197FB72  0x1197FB72  ok      
+0x965A3FA2  skydome_outerclouds              0x3139407E  0x3139407E  ok      
+0x9764689D  wall_wash_rd.RW3                 0x5EFFA9D8  0x5EFFA9D8  ok      
+0x9C7E4FA7  cityscapeband_sk                 0x9C4FD599  0x9C4FD599  ok      
+0xA0F0158B  roof_shingles_small_sk.RW3       0xCF989696  0xCF989696  ok      
+0xA18FE78C  building_b_sk.RW3                0xCF9AA9BB  0xCF9AA9BB  ok      
+0xA2915FED  building_c_rd.RW3                0x08E83728  0x08E83728  ok      
+0xA2F85476  window_plain_rd.RW3              0xB9047CF3  0xB9047CF3  ok      
+0xA318FBCF  window_shutter_rd.RW3            0x51D05208  0x51D05208  ok      
+0xA4D4654E  ENV Material Map                 0x79066555  0x79066555  ok      
+0xA4F785B8  rock_grey_rd.RW3                 0x03E3B738  0x03E3B738  ok      
+0xA8B6BEEC  tar_flashing.RW3                 0xD409F710  0xD409F710  ok      
+0xA91EAAB1  glows_jsp_sk                     0x2218DD8E  0x2218DD8E  ok      
+0xA9A80F01  tree_skybox_comb                 0x9BB8B498  0x9BB8B498  ok      
+0xAD8E1424  TL11.pipe info table             0x0ACBAC0D  0x0ACBAC0D  ok      
+0xB3C5DFD7  building_a_rd.RW3                0x4F9E1CB0  0x4F9E1CB0  ok      
+0xB6E3B7A7  roof_shingles_red_rd.RW3         0x953D8228  0x953D8228  ok      
+0xB7522460  metal_greenrust_sk.RW3           0xB18F4045  0xB18F4045  ok      
+0xBA69F80E  window_arch_sk.RW3               0x2F5E7FB9  0x2F5E7FB9  ok      
+0xBCCE2F57  brick_border_rd.RW3              0x9B70DB98  0x9B70DB98  ok      
+0xBE5D3F64  temp_grid_rd.RW3                 0x71CFD7D1  0x71CFD7D1  ok      
+0xC032E516  sidewalk_trans_sk.RW3            0xB741049B  0xB741049B  ok      
+0xC18B6DD6  brick_chimney_rd.RW3             0x38E447F9  0x38E447F9  ok      
+0xD1609268  bg_cityscape_rd.RW3              0x9A4906F5  0x9A4906F5  ok      
+0xD236576B  window_drapes_rd.RW3             0x67B4ABC0  0x67B4ABC0  ok      
+0xD370699A  skydome_blue_sk.RW3              0xBC421D2A  0xBC421D2A  ok      
+0xD5FD5748  decal_wall_stains_rd.RW3         0xBF54E251  0xBF54E251  ok      
+0xDABB5D2C  decal_dirt_rd.RW3                0x60107B5E  0x60107B5E  ok      
+0xDC8BBD9A  window_b_rd.RW3                  0x0678E507  0x0678E507  ok      
+0xE1C576D8  concrete_rd.RW3                  0x1F0DB933  0x1F0DB933  ok      
+0xE2B0FABE  metal_red_tint_sk.RW3            0xB493FBED  0xB493FBED  ok      
+0xE44E687E  building_x_sk.RW3                0xC98556C9  0xC98556C9  ok      
+0xE85B3B7B  grass_rd.RW3                     0x9F45C607  0x9F45C607  ok      
+0xE93E938B  rooftop_jsp0                     0xB0B5CEB4  0xB0B5CEB4  ok      
+0xEB9F0937  building_arched_windows_sk.RW3   0x03F54B45  0x03F54B45  ok      
+0xF57D7AF6  tile_floor_rd.RW3                0xAF507327  0xAF507327  ok      
+0xFD7DC884  rock_grey_lines_rd.RW3           0xC84F8533  0xC84F8533  ok      
+0xFE2E7E74  brick_cobble_sk.RW3              0x488B2B5D  0x488B2B5D  ok      
+0xFF30AB38  ground_leaves_paper_rd.RW3       0x54BFD802  0x54BFD802  ok      
+
+
+------MISSING FROM LODSPEC------
+skybox_rooftop_outeredge.dff
+tree_skybox_comb.dff
+skydome_sk.dff
+skydome_outerclouds.dff
+eiffel_tower_sk.dff
+skydome_fog_sk.dff
+moon_sk.dff
+moon_glow_sk.dff
+glows_jsp_sk.dff
+eiffel_tower_glow.dff
+bg_cityscape_rd.dff
+cityscapeband_sk.dff
+glows_bg_sk.dff
+starscape_sk.dff
+
+
+------MISSING FROM PIPESPEC------
+
+
+------UNUSED MODELS------
+damage_surf_bm
+bg_cityscape_rd
+
+
+------PERSISTENT DATA------
+
+
+#### End of HIP Log Report ####

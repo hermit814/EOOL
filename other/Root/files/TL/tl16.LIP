@@ -1,0 +1,3869 @@
+
+Packer Library Information
+---------------------------
+Library Version        : 1
+
+General Package Information
+---------------------------
+Package File    : C:\RatsFPAutobuild\rt\BUILD_GC\TL\tl16.HIP
+Created         : Tue Jan 17 01:49:49 2006
+Modified        : Tue Jan 17 01:49:49 2006
+Package Version : HIPA
+Sub-Version     : 2
+Compatible      : 1
+Client Version  : 10.15 (655375)
+# of Layers     : 17
+# of Assets     : 134
+Package Settings:
+                   GameTime               Disabled
+                   Statistics Tracking    Enabled
+                   Extra Info             Available
+                   Layered Sorting        Enabled
+
+Type Totals
+-----------
+Following types are defined using indicated byte totals
+
+processing
+....
++++++++++++++++++
+  Type:  Count #DataBytes  #Pad(Raw)    #Loaded    #Dumped   #Ignored
+  ----:  ----- ----------  ---------    -------    -------   --------
+  TRWT:      0          0          0          0          0          0
+  RANM:      0          0          0          0          0          0
+  TPIK:      0          0          0          0          0          0
+  CSN :      0          0          0          0          0          0
+  CSNM:      0          0          0          0          0          0
+  CTOC:      0          0          0          0          0          0
+  BSP :      0          0          0          0          0          0
+  JSP :      0          0          0          0          0          0
+  TXD :      0          0          0          0          0          0
+  ANIM:      0          0          0          0          0          0
+  ATBL:      0          0          0          0          0          0
+  MINF:      0          0          0          0          0          0
+  MODL:      0          0          0          0          0          0
+  RWTX:      0          0          0          0          0          0
+  TEX :      0          0          0          0          0          0
+  PNG :      0          0          0          0          0          0
+  BMP :      0          0          0          0          0          0
+  TXT :      0          0          0          0          0          0
+  ENV :      1         92          4         96          0          0
+  GRUP:      2         40         24         64          0          0
+  SDF :      0          0          0          0          0          0
+  PORT:      0          0          0          0          0          0
+  TRIG:      1        176          0        176          0          0
+  DPAT:      1         72          8         80          0          0
+  NPC :      0          0          0          0          0          0
+  VIL :      0          0          0          0          0          0
+  VILP:      0          0          0          0          0          0
+  PKUP:      0          0          0          0          0          0
+  PLYR:      1         84         12         96          0          0
+  CAM :      1        136          8        144          0          0
+  CCRV:      0          0          0          0          0          0
+  DOOR:      0          0          0          0          0          0
+  TIMR:      0          0          0          0          0          0
+  TEXT:      0          0          0          0          0          0
+  PICK:      0          0          0          0          0          0
+  PLAT:      0          0          0          0          0          0
+  PEND:      0          0          0          0          0          0
+  MVPT:      0          0          0          0          0          0
+  MRKR:      0          0          0          0          0          0
+  SFX :      0          0          0          0          0          0
+  SND :      0          0          0          0          0          0
+  SNDS:      0          0          0          0          0          0
+  CSSS:      0          0          0          0          0          0
+  MPHT:      0          0          0          0          0          0
+  SPLN:      0          0          0          0          0          0
+  SIMP:     49       4508        196       4704          0          0
+  TRCK:      0          0          0          0          0          0
+  SLID:      0          0          0          0          0          0
+  SNDI:      0          0          0          0          0          0
+  CNTR:      0          0          0          0          0          0
+  HANG:      0          0          0          0          0          0
+  BUTN:      0          0          0          0          0          0
+  SURF:      7       3080         56       3136          0          0
+  DSTR:      0          0          0          0          0          0
+  BOUL:      0          0          0          0          0          0
+  MAPR:      0          0          0          0          0          0
+  GUST:      0          0          0          0          0          0
+  VOLU:      0          0          0          0          0          0
+  COND:      0          0          0          0          0          0
+  UI  :      0          0          0          0          0          0
+  UIFT:      0          0          0          0          0          0
+  PRJT:      0          0          0          0          0          0
+  LOBM:      0          0          0          0          0          0
+  FOG :      1         68         12         80          0          0
+  PARS:      0          0          0          0          0          0
+  PARE:      0          0          0          0          0          0
+  EGEN:      0          0          0          0          0          0
+  ALST:      0          0          0          0          0          0
+  LODT:      0          0          0          0          0          0
+  SHDW:      0          0          0          0          0          0
+  DYNA:     23       2168         72       2240          0          0
+  COLL:      0          0          0          0          0          0
+  PARP:      0          0          0          0          0          0
+  LKIT:      4       2000         48       2048          0          0
+  PIPT:      0          0          0          0          0          0
+  DSCO:      0          0          0          0          0          0
+  JAW :      0          0          0          0          0          0
+  SHRP:      0          0          0          0          0          0
+  FLY :      0          0          0          0          0          0
+  RAW :      0          0          0          0          0          0
+  ZLIN:      0          0          0          0          0          0
+  ARNA:      0          0          0          0          0          0
+  DUPC:      0          0          0          0          0          0
+  NGMS:      0          0          0          0          0          0
+  DTRK:      0          0          0          0          0          0
+  GRSM:      0          0          0          0          0          0
+  CRDT:      0          0          0          0          0          0
+  ONEL:      0          0          0          0          0          0
+  SGRP:     13        624          0        624          0          0
+  NPCS:      0          0          0          0          0          0
+  SDFX:     29       1792          0       1792          0          0
+  UIM :      0          0          0          0          0          0
+  DEST:      0          0          0          0          0          0
+  SSET:      0          0          0          0          0          0
+  SCRP:      1        232          8        240          0          0
+  PGRS:      0          0          0          0          0          0
+  TEXS:      0          0          0          0          0          0
+  SPLP:      0          0          0          0          0          0
+  SUBT:      0          0          0          0          0          0
+  WIRE:      0          0          0          0          0          0
+  BINK:      0          0          0          0          0          0
+
+  Sums:    134      15072        448      15520          0          0
+
+
+Supported Package Types:
+------------------------
+	TRWT::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RANM::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TPIK::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CSN ::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSNM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CTOC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	JSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXD ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ANIM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ATBL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MINF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MODL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	RWTX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	TEX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PNG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BMP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXT ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ENV ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	GRUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDF ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PORT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRIG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DPAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPC ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VIL ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VILP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PKUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLYR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CAM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CCRV::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DOOR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TIMR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PICK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PEND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MVPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MRKR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SFX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SND ::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SNDS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSSS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MPHT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SPLN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SIMP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRCK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SLID::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SNDI::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CNTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	HANG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BUTN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SURF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BOUL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MAPR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GUST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VOLU::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UI  ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIFT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PRJT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LOBM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FOG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARE::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	EGEN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ALST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LODT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHDW::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DYNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COLL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LKIT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PIPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSCO::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	JAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FLY ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ZLIN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ARNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DUPC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NGMS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DTRK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GRSM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CRDT::Flags00000000
+	{
+		Default Align: 4
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ONEL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SGRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPCS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDFX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DEST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SSET::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SCRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PGRS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXS::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SPLP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SUBT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	WIRE::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BINK::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+
+Layer Information
+-----------------
+Following layers are defined (ordering is load order)
+
+
+Layer #1 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #2 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #3 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #4 is Type 2    (TEXTURE_STRM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #5 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #6 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #7 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #8 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #9 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #10 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #11 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #12 is Type 5    (ANIMATION)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #13 is Type 0    (DEFAULT)
+Referenced Assets:
+	0xC84AC490  (PLYR)  PLAYER_START                      (          84)
+	0xD7C75625  (TRIG)  DEATH_TRIG_01                     (         176)
+	0x87E718B1  (CAM )  STARTCAM                          (         136)
+	0xD324E1F0  (ENV )  ENVIRONMENT_WIDGET                (          92)
+	0x8C4E67CB  (GRUP)  REFLECTION_GROUP                  (          20)
+	0x95070585  (GRUP)  REFRACTION_GROUP                  (          20)
+	0x11A573A6  (SDFX)  SEWER_SEWAGE_FALLS_SFX            (          64)
+	0xD01FA1E4  (SDFX)  SEWER_WATER_MAIN_SFX              (          64)
+	0x9BA93342  (SDFX)  SEWER_WATER_DRIP_LG_SFX           (          64)
+	0x1E886819  (SDFX)  SEWER_WATER_PIPE_SFX              (          64)
+	0xE599894D  (SDFX)  SEWER_WATER_DRIP_SM_SFX           (          64)
+	0x1FACDCBC  (SDFX)  SEWER_AMB_WIND_01_SFX             (          64)
+	0xC6A151BF  (SDFX)  SEWER_AMB_STREET_SFX              (          64)
+	0x9615FC68  (SDFX)  SEWER_WATER_PIPE_02_SFX           (          64)
+	0x0C39DA5A  (SDFX)  SEWER_LIGHT_SM_01_SFX             (          64)
+	0x1DC790AB  (SDFX)  SEWER_LIGHT_SM_02_SFX             (          64)
+	0x2F5546FC  (SDFX)  SEWER_LIGHT_SM_03_SFX             (          64)
+	0x40E2FD4D  (SDFX)  SEWER_LIGHT_SM_04_SFX             (          64)
+	0x5270B39E  (SDFX)  SEWER_LIGHT_SM_05_SFX             (          64)
+	0x63FE69EF  (SDFX)  SEWER_LIGHT_SM_06_SFX             (          64)
+	0x758C2040  (SDFX)  SEWER_LIGHT_SM_07_SFX             (          64)
+	0x8719D691  (SDFX)  SEWER_LIGHT_SM_08_SFX             (          64)
+	0x98A78CE2  (SDFX)  SEWER_LIGHT_SM_09_SFX             (          64)
+	0xF6306F7C  (SDFX)  SEWER_LIGHT_SM_10_SFX             (          64)
+	0x07BE25CD  (SDFX)  SEWER_LIGHT_SM_11_SFX             (          64)
+	0x194BDC1E  (SDFX)  SEWER_LIGHT_SM_12_SFX             (          64)
+	0x2AD9926F  (SDFX)  SEWER_LIGHT_SM_13_SFX             (          64)
+	0x3C6748C0  (SDFX)  SEWER_LIGHT_SM_14_SFX             (          64)
+	0x4DF4FF11  (SDFX)  SEWER_LIGHT_SM_15_SFX             (          64)
+	0x5F82B562  (SDFX)  SEWER_LIGHT_SM_16_SFX             (          64)
+	0x71106BB3  (SDFX)  SEWER_LIGHT_SM_17_SFX             (          64)
+	0x829E2204  (SDFX)  SEWER_LIGHT_SM_18_SFX             (          64)
+	0x942BD855  (SDFX)  SEWER_LIGHT_SM_19_SFX             (          64)
+	0xA6C924D3  (SDFX)  SEWER_TRAIN_01_SFX                (          32)
+	0xB856DB24  (SDFX)  SEWER_TRAIN_02_SFX                (          32)
+	0xAF03E2FF  (SIMP)  WATER_PLANE_SEWER                 (          92)
+	0x45F94812  (SIMP)  WINDOWS_HDR_SIMP                  (          92)
+	0xCD5A625F  (SIMP)  SUNLIGHT_HDR_SIMP                 (          92)
+	0x074ED0A0  (SIMP)  CEILING_LIGHT_SIMP                (          92)
+	0xFD51797A  (SIMP)  GLOW_YELLOW                       (          92)
+	0xA0B1299E  (SIMP)  GLOW_YELLOW0                      (          92)
+	0xA0B1299F  (SIMP)  GLOW_YELLOW1                      (          92)
+	0x23511E23  (SIMP)  LIGHTBULB                         (          92)
+	0x12826C19  (SIMP)  LIGHTBULB0                        (          92)
+	0x12826C1A  (SIMP)  LIGHTBULB1                        (          92)
+	0x12826C1B  (SIMP)  LIGHTBULB2                        (          92)
+	0x12826C1C  (SIMP)  LIGHTBULB3                        (          92)
+	0x12826C1D  (SIMP)  LIGHTBULB4                        (          92)
+	0x12826C1E  (SIMP)  LIGHTBULB5                        (          92)
+	0x12826C1F  (SIMP)  LIGHTBULB6                        (          92)
+	0x12826C20  (SIMP)  LIGHTBULB7                        (          92)
+	0x12826C21  (SIMP)  LIGHTBULB8                        (          92)
+	0x12826C22  (SIMP)  LIGHTBULB9                        (          92)
+	0x78BD517E  (SIMP)  LIGHTBULB10                       (          92)
+	0xCDF60080  (SIMP)  LIGHTBULBGLOW                     (          92)
+	0x64E241B0  (SIMP)  LIGHTBULBGLOW0                    (          92)
+	0x64E241B1  (SIMP)  LIGHTBULBGLOW1                    (          92)
+	0x64E241B2  (SIMP)  LIGHTBULBGLOW2                    (          92)
+	0x64E241B3  (SIMP)  LIGHTBULBGLOW3                    (          92)
+	0x64E241B4  (SIMP)  LIGHTBULBGLOW4                    (          92)
+	0x64E241B5  (SIMP)  LIGHTBULBGLOW5                    (          92)
+	0x64E241B6  (SIMP)  LIGHTBULBGLOW6                    (          92)
+	0x64E241B7  (SIMP)  LIGHTBULBGLOW7                    (          92)
+	0x64E241B8  (SIMP)  LIGHTBULBGLOW8                    (          92)
+	0x64E241B9  (SIMP)  LIGHTBULBGLOW9                    (          92)
+	0x9FC79DC3  (SIMP)  LIGHTBULBGLOW10                   (          92)
+	0x78BD517F  (SIMP)  LIGHTBULB11                       (          92)
+	0x78BD5180  (SIMP)  LIGHTBULB12                       (          92)
+	0x78BD5181  (SIMP)  LIGHTBULB13                       (          92)
+	0x78BD5182  (SIMP)  LIGHTBULB14                       (          92)
+	0x78BD5183  (SIMP)  LIGHTBULB15                       (          92)
+	0x78BD5184  (SIMP)  LIGHTBULB16                       (          92)
+	0x78BD5185  (SIMP)  LIGHTBULB17                       (          92)
+	0x78BD5186  (SIMP)  LIGHTBULB18                       (          92)
+	0x78BD5187  (SIMP)  LIGHTBULB19                       (          92)
+	0x9FC79DC4  (SIMP)  LIGHTBULBGLOW11                   (          92)
+	0x9FC79DC5  (SIMP)  LIGHTBULBGLOW12                   (          92)
+	0x9FC79DC6  (SIMP)  LIGHTBULBGLOW13                   (          92)
+	0x9FC79DC7  (SIMP)  LIGHTBULBGLOW14                   (          92)
+	0x9FC79DC8  (SIMP)  LIGHTBULBGLOW15                   (          92)
+	0x9FC79DC9  (SIMP)  LIGHTBULBGLOW16                   (          92)
+	0x9FC79DCA  (SIMP)  LIGHTBULBGLOW17                   (          92)
+	0x9FC79DCB  (SIMP)  LIGHTBULBGLOW18                   (          92)
+	0x9FC79DCC  (SIMP)  LIGHTBULBGLOW19                   (          92)
+	0xBE9771F2  (SURF)  LIGHT_BEAMS_SURF                  (         440)
+	0xFA7B81F9  (SURF)  FOOTSTEP_DIRT_SURF                (         440)
+	0xE8932DEF  (SURF)  FOOTSTEP_METAL_SURF               (         440)
+	0x921B60CA  (SURF)  FOOTSTEP_PLAS_SURF                (         440)
+	0xB7B20847  (SURF)  FOOTSTEP_ROCK_SURF                (         440)
+	0x75C306A8  (SURF)  FOOTSTEP_SQUISHY_SURF             (         440)
+	0xCCC9A273  (SURF)  FOOTSTEP_WOOD_SURF                (         440)
+	0x395791C0  (DPAT)  TL16_DISP_01                      (          72)
+	0x00127D2A  (FOG )  FOG                               (          68)
+	0x2F0CA617  (LKIT)  rf01_lights                       (         500)
+	0xDB652526  (LKIT)  b3_lights_blue                    (         500)
+	0xDF0B0239  (LKIT)  mm01_lights_CHR                   (         500)
+	0x7ED979CC  (LKIT)  lightkit_A2                       (         500)
+	0x97A87A62  (SCRP)  TRAIN_SCRIPT                      (         232)
+	0x80D7C670  (DYNA)  FIRE_LIGHT1                       (          76)
+	0x80D7C671  (DYNA)  FIRE_LIGHT2                       (          76)
+	0x0BDA8035  (DYNA)  FIRE_LIGHT_FX_FLICKER             (          48)
+	0x658C1885  (DYNA)  S02_WFALL_VFX_02A                 (         184)
+	0x42AD42CB  (DYNA)  S02_WFALL_VFX_02A_MIST            (         184)
+	0xF725B2BC  (DYNA)  TRAIN_01                          (          56)
+	0xF725B2BD  (DYNA)  TRAIN_02                          (          56)
+	0xF725B2BE  (DYNA)  TRAIN_03                          (          56)
+	0xD76DA540  (DYNA)  TRAIN_RUMBLE                      (          40)
+	0x561D69A2  (DYNA)  TEST_SMOKE                        (         128)
+	0x110D0E16  (DYNA)  TEST_SMOKE0                       (         128)
+	0x110D0E17  (DYNA)  TEST_SMOKE1                       (         128)
+	0x110D0E18  (DYNA)  TEST_SMOKE2                       (         128)
+	0x110D0E19  (DYNA)  TEST_SMOKE3                       (         128)
+	0x110D0E1A  (DYNA)  TEST_SMOKE4                       (         128)
+	0x5A5429CE  (DYNA)  SEWER_WATER                       (          40)
+	0x9D14194A  (DYNA)  FLAME_ONE                         (          80)
+	0x6148F10E  (DYNA)  FLAME_ONE0                        (          80)
+	0x6148F10F  (DYNA)  FLAME_ONE1                        (          80)
+	0x6148F110  (DYNA)  FLAME_ONE2                        (          80)
+	0x6148F111  (DYNA)  FLAME_ONE3                        (          80)
+	0x6148F112  (DYNA)  FLAME_ONE4                        (          80)
+	0xB9FEA570  (DYNA)  SCENE                             (         104)
+	0x7D9182AE  (SGRP)  SEWER_WATER_DRIP_SM_SGRP          (          48)
+	0xA7957B0D  (SGRP)  SEWER_WATER_DRIP_LG_SGRP          (          48)
+	0x803017F3  (SGRP)  SEWER_WATER_MAIN_SGRP             (          48)
+	0x9FCD8512  (SGRP)  SEWER_WATER_PIPE_SGRP             (          48)
+	0x07AA6E39  (SGRP)  SEWER_SEWAGE_FALLS_SGRP           (          48)
+	0xBB44AC70  (SGRP)  SEWER_BARREL_BOBING_SGRP          (          48)
+	0x212CF8FD  (SGRP)  SEWER_LIGHT_SM_SGRP               (          48)
+	0x208A55C7  (SGRP)  SEWER_FIRE_SM_SGRP                (          48)
+	0xA48D1504  (SGRP)  SEWER_AMB_STREET_SGRP             (          48)
+	0x3575347B  (SGRP)  SEWER_AMB_WIND_01_SGRP            (          48)
+	0xCD40697F  (SGRP)  SEWER_WATER_PIPE_02_SGRP          (          48)
+	0x58EE1840  (SGRP)  SEWER_TRAIN_01_SGRP               (          48)
+	0x547263B3  (SGRP)  SEWER_TRAIN_02_SGRP               (          48)
+	------------------------------------
+	Size (base/forLoad)...:        15520 / 15520
+	Size Expected (TOC)...:        16384
+	Amt Asset Data........:        15072
+	Amt Pad (total).......:          448
+	Amt Pad (used)........:          448
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #14 is Type 9    (CUTSCENE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #15 is Type 7    (SRAM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #16 is Type 8    (SNDTOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #17 is Type 10   (CUTSCENETOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Asset Details
+-------------
+AID: 0x00127D2A  (FOG)
+{
+	    Type:        FOG 
+	    Size:          68
+	  Offset:       20720
+	    Plus:          12
+	   Check:  0xE35C187F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x074ED0A0  (CEILING_LIGHT_SIMP)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       13088
+	    Plus:           4
+	   Check:  0x4A8DFE58
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x07AA6E39  (SEWER_SEWAGE_FALLS_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       25520
+	    Plus:           0
+	   Check:  0x9614A555
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x07BE25CD  (SEWER_LIGHT_SM_11_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       12160
+	    Plus:           0
+	   Check:  0x5318A35E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0BDA8035  (FIRE_LIGHT_FX_FLICKER)
+{
+	    Type:        DYNA
+	    Size:          48
+	  Offset:       23248
+	    Plus:           0
+	   Check:  0xEB56CD0F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0C39DA5A  (SEWER_LIGHT_SM_01_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       11520
+	    Plus:           0
+	   Check:  0x89AB3E38
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x110D0E16  (TEST_SMOKE0)
+{
+	    Type:        DYNA
+	    Size:         128
+	  Offset:       24048
+	    Plus:           0
+	   Check:  0xE3420C99
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x110D0E17  (TEST_SMOKE1)
+{
+	    Type:        DYNA
+	    Size:         128
+	  Offset:       24176
+	    Plus:           0
+	   Check:  0x12832A5E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x110D0E18  (TEST_SMOKE2)
+{
+	    Type:        DYNA
+	    Size:         128
+	  Offset:       24304
+	    Plus:           0
+	   Check:  0xAB77799F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x110D0E19  (TEST_SMOKE3)
+{
+	    Type:        DYNA
+	    Size:         128
+	  Offset:       24432
+	    Plus:           0
+	   Check:  0x3BB9F61E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x110D0E1A  (TEST_SMOKE4)
+{
+	    Type:        DYNA
+	    Size:         128
+	  Offset:       24560
+	    Plus:           0
+	   Check:  0x11B5AFF6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x11A573A6  (SEWER_SEWAGE_FALLS_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       11008
+	    Plus:           0
+	   Check:  0x0EE5BAB1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x12826C19  (LIGHTBULB0)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       13568
+	    Plus:           4
+	   Check:  0x39D79306
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x12826C1A  (LIGHTBULB1)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       13664
+	    Plus:           4
+	   Check:  0x277F66CD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x12826C1B  (LIGHTBULB2)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       13760
+	    Plus:           4
+	   Check:  0x459C8297
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x12826C1C  (LIGHTBULB3)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       13856
+	    Plus:           4
+	   Check:  0xE05CA924
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x12826C1D  (LIGHTBULB4)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       13952
+	    Plus:           4
+	   Check:  0x53584560
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x12826C1E  (LIGHTBULB5)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       14048
+	    Plus:           4
+	   Check:  0x89F4D094
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x12826C1F  (LIGHTBULB6)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       14144
+	    Plus:           4
+	   Check:  0xB7F59D52
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x12826C20  (LIGHTBULB7)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       14240
+	    Plus:           4
+	   Check:  0x4E6C72B8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x12826C21  (LIGHTBULB8)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       14336
+	    Plus:           4
+	   Check:  0xE7BD2194
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x12826C22  (LIGHTBULB9)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       14432
+	    Plus:           4
+	   Check:  0xC82FA3D4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x194BDC1E  (SEWER_LIGHT_SM_12_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       12224
+	    Plus:           0
+	   Check:  0xBD96E36D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1DC790AB  (SEWER_LIGHT_SM_02_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       11584
+	    Plus:           0
+	   Check:  0xA34CFBE7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1E886819  (SEWER_WATER_PIPE_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       11200
+	    Plus:           0
+	   Check:  0xDE899A84
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1FACDCBC  (SEWER_AMB_WIND_01_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       11328
+	    Plus:           0
+	   Check:  0x12A917E2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x208A55C7  (SEWER_FIRE_SM_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       25664
+	    Plus:           0
+	   Check:  0x8C54169C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x212CF8FD  (SEWER_LIGHT_SM_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       25616
+	    Plus:           0
+	   Check:  0xA163656A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x23511E23  (LIGHTBULB)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       13472
+	    Plus:           4
+	   Check:  0xE07CDD07
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2AD9926F  (SEWER_LIGHT_SM_13_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       12288
+	    Plus:           0
+	   Check:  0x4BB770F3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2F0CA617  (rf01_lights)
+{
+	    Type:        LKIT
+	    Size:         500
+	  Offset:       20800
+	    Plus:          12
+	   Check:  0x12E35327
+	Filename:  \\Job\rats\CG\Levels\Dioramas\Sewer\lights\rf01_lights.lkt
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; READ_TRANSFORM; 
+}
+
+AID: 0x2F5546FC  (SEWER_LIGHT_SM_03_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       11648
+	    Plus:           0
+	   Check:  0x05376539
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3575347B  (SEWER_AMB_WIND_01_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       25760
+	    Plus:           0
+	   Check:  0x422A0CBD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x395791C0  (TL16_DISP_01)
+{
+	    Type:        DPAT
+	    Size:          72
+	  Offset:       20640
+	    Plus:           8
+	   Check:  0xD1A3E82F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3C6748C0  (SEWER_LIGHT_SM_14_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       12352
+	    Plus:           0
+	   Check:  0x4C425746
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x40E2FD4D  (SEWER_LIGHT_SM_04_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       11712
+	    Plus:           0
+	   Check:  0x444BC0F4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x42AD42CB  (S02_WFALL_VFX_02A_MIST)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       23488
+	    Plus:           8
+	   Check:  0xB17A3E0A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x45F94812  (WINDOWS_HDR_SIMP)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       12896
+	    Plus:           4
+	   Check:  0x2DE976C2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4DF4FF11  (SEWER_LIGHT_SM_15_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       12416
+	    Plus:           0
+	   Check:  0xFB555B08
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5270B39E  (SEWER_LIGHT_SM_05_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       11776
+	    Plus:           0
+	   Check:  0xE1E33B10
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x547263B3  (SEWER_TRAIN_02_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       25904
+	    Plus:           0
+	   Check:  0xA1849701
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x561D69A2  (TEST_SMOKE)
+{
+	    Type:        DYNA
+	    Size:         128
+	  Offset:       23920
+	    Plus:           0
+	   Check:  0x2F78CC3D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x58EE1840  (SEWER_TRAIN_01_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       25856
+	    Plus:           0
+	   Check:  0xFE8157B9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5A5429CE  (SEWER_WATER)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       24688
+	    Plus:           8
+	   Check:  0x537152AB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5F82B562  (SEWER_LIGHT_SM_16_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       12480
+	    Plus:           0
+	   Check:  0xC9AEE7D1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6148F10E  (FLAME_ONE0)
+{
+	    Type:        DYNA
+	    Size:          80
+	  Offset:       24816
+	    Plus:           0
+	   Check:  0x6018B8DC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6148F10F  (FLAME_ONE1)
+{
+	    Type:        DYNA
+	    Size:          80
+	  Offset:       24896
+	    Plus:           0
+	   Check:  0x50FD4520
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6148F110  (FLAME_ONE2)
+{
+	    Type:        DYNA
+	    Size:          80
+	  Offset:       24976
+	    Plus:           0
+	   Check:  0xE06B683E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6148F111  (FLAME_ONE3)
+{
+	    Type:        DYNA
+	    Size:          80
+	  Offset:       25056
+	    Plus:           0
+	   Check:  0x08B7414C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x6148F112  (FLAME_ONE4)
+{
+	    Type:        DYNA
+	    Size:          80
+	  Offset:       25136
+	    Plus:           0
+	   Check:  0xC8B5880D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x63FE69EF  (SEWER_LIGHT_SM_06_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       11840
+	    Plus:           0
+	   Check:  0x5281BB45
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64E241B0  (LIGHTBULBGLOW0)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       14720
+	    Plus:           4
+	   Check:  0x972B52A8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64E241B1  (LIGHTBULBGLOW1)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       14816
+	    Plus:           4
+	   Check:  0x0AB7367A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64E241B2  (LIGHTBULBGLOW2)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       14912
+	    Plus:           4
+	   Check:  0x44C0CA9F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64E241B3  (LIGHTBULBGLOW3)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       15008
+	    Plus:           4
+	   Check:  0x6DCB8254
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64E241B4  (LIGHTBULBGLOW4)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       15104
+	    Plus:           4
+	   Check:  0xF34968FA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64E241B5  (LIGHTBULBGLOW5)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       15200
+	    Plus:           4
+	   Check:  0xCC7CD493
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64E241B6  (LIGHTBULBGLOW6)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       15296
+	    Plus:           4
+	   Check:  0xEF044E11
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64E241B7  (LIGHTBULBGLOW7)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       15392
+	    Plus:           4
+	   Check:  0x4E5F3701
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64E241B8  (LIGHTBULBGLOW8)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       15488
+	    Plus:           4
+	   Check:  0xA35BEB5E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x64E241B9  (LIGHTBULBGLOW9)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       15584
+	    Plus:           4
+	   Check:  0x7303E164
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x658C1885  (S02_WFALL_VFX_02A)
+{
+	    Type:        DYNA
+	    Size:         184
+	  Offset:       23296
+	    Plus:           8
+	   Check:  0x1783D412
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x71106BB3  (SEWER_LIGHT_SM_17_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       12544
+	    Plus:           0
+	   Check:  0x8480FC93
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x758C2040  (SEWER_LIGHT_SM_07_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       11904
+	    Plus:           0
+	   Check:  0x9DB25531
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x75C306A8  (FOOTSTEP_SQUISHY_SURF)
+{
+	    Type:        SURF
+	    Size:         440
+	  Offset:       19744
+	    Plus:           8
+	   Check:  0xD3A80848
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x78BD517E  (LIGHTBULB10)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       14528
+	    Plus:           4
+	   Check:  0x579FA0F2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x78BD517F  (LIGHTBULB11)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       15776
+	    Plus:           4
+	   Check:  0x8169E30D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x78BD5180  (LIGHTBULB12)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       15872
+	    Plus:           4
+	   Check:  0xB1BFE91D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x78BD5181  (LIGHTBULB13)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       15968
+	    Plus:           4
+	   Check:  0xA138792D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x78BD5182  (LIGHTBULB14)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       16064
+	    Plus:           4
+	   Check:  0x69D0FD97
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x78BD5183  (LIGHTBULB15)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       16160
+	    Plus:           4
+	   Check:  0xCD83B2F0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x78BD5184  (LIGHTBULB16)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       16256
+	    Plus:           4
+	   Check:  0x47B18DCD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x78BD5185  (LIGHTBULB17)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       16352
+	    Plus:           4
+	   Check:  0x4D2D21AA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x78BD5186  (LIGHTBULB18)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       16448
+	    Plus:           4
+	   Check:  0x088D07FE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x78BD5187  (LIGHTBULB19)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       16544
+	    Plus:           4
+	   Check:  0x9FF95BE6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7D9182AE  (SEWER_WATER_DRIP_SM_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       25328
+	    Plus:           0
+	   Check:  0x2CB02D28
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x7ED979CC  (lightkit_A2)
+{
+	    Type:        LKIT
+	    Size:         500
+	  Offset:       22336
+	    Plus:          12
+	   Check:  0x6D241778
+	Filename:  \\Job\in2\cg\Levels\a2\lights\lightkit_A2.lkt
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; READ_TRANSFORM; 
+}
+
+AID: 0x803017F3  (SEWER_WATER_MAIN_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       25424
+	    Plus:           0
+	   Check:  0x7BF54ABC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x80D7C670  (FIRE_LIGHT1)
+{
+	    Type:        DYNA
+	    Size:          76
+	  Offset:       23088
+	    Plus:           4
+	   Check:  0xDD7CEFFB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x80D7C671  (FIRE_LIGHT2)
+{
+	    Type:        DYNA
+	    Size:          76
+	  Offset:       23168
+	    Plus:           4
+	   Check:  0x67D83F02
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x829E2204  (SEWER_LIGHT_SM_18_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       12608
+	    Plus:           0
+	   Check:  0x5B11E216
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8719D691  (SEWER_LIGHT_SM_08_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       11968
+	    Plus:           0
+	   Check:  0x8ABC419D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x87E718B1  (STARTCAM)
+{
+	    Type:        CAM 
+	    Size:         136
+	  Offset:       10704
+	    Plus:           8
+	   Check:  0xA5ABE717
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8C4E67CB  (REFLECTION_GROUP)
+{
+	    Type:        GRUP
+	    Size:          20
+	  Offset:       10944
+	    Plus:          12
+	   Check:  0x2AC165F3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x921B60CA  (FOOTSTEP_PLAS_SURF)
+{
+	    Type:        SURF
+	    Size:         440
+	  Offset:       18848
+	    Plus:           8
+	   Check:  0x852601EF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x942BD855  (SEWER_LIGHT_SM_19_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       12672
+	    Plus:           0
+	   Check:  0x8E6E2A06
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x95070585  (REFRACTION_GROUP)
+{
+	    Type:        GRUP
+	    Size:          20
+	  Offset:       10976
+	    Plus:          12
+	   Check:  0xC0A66A32
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9615FC68  (SEWER_WATER_PIPE_02_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       11456
+	    Plus:           0
+	   Check:  0x4E1650A5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x97A87A62  (TRAIN_SCRIPT)
+{
+	    Type:        SCRP
+	    Size:         232
+	  Offset:       22848
+	    Plus:           8
+	   Check:  0x410CCF23
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x98A78CE2  (SEWER_LIGHT_SM_09_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       12032
+	    Plus:           0
+	   Check:  0xB8E5021E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9BA93342  (SEWER_WATER_DRIP_LG_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       11136
+	    Plus:           0
+	   Check:  0x099F18E2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9D14194A  (FLAME_ONE)
+{
+	    Type:        DYNA
+	    Size:          80
+	  Offset:       24736
+	    Plus:           0
+	   Check:  0xABEFFFC7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9FC79DC3  (LIGHTBULBGLOW10)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       15680
+	    Plus:           4
+	   Check:  0x6829C3C7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9FC79DC4  (LIGHTBULBGLOW11)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       16640
+	    Plus:           4
+	   Check:  0xB331BAC6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9FC79DC5  (LIGHTBULBGLOW12)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       16736
+	    Plus:           4
+	   Check:  0x3099E20C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9FC79DC6  (LIGHTBULBGLOW13)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       16832
+	    Plus:           4
+	   Check:  0x93A715EA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9FC79DC7  (LIGHTBULBGLOW14)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       16928
+	    Plus:           4
+	   Check:  0xB52A0A03
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9FC79DC8  (LIGHTBULBGLOW15)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       17024
+	    Plus:           4
+	   Check:  0xAABCCF78
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9FC79DC9  (LIGHTBULBGLOW16)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       17120
+	    Plus:           4
+	   Check:  0x3E718FA8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9FC79DCA  (LIGHTBULBGLOW17)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       17216
+	    Plus:           4
+	   Check:  0x115008B6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9FC79DCB  (LIGHTBULBGLOW18)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       17312
+	    Plus:           4
+	   Check:  0x20B9970F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9FC79DCC  (LIGHTBULBGLOW19)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       17408
+	    Plus:           4
+	   Check:  0x7FB9E4E0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9FCD8512  (SEWER_WATER_PIPE_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       25472
+	    Plus:           0
+	   Check:  0xDFFD465D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA0B1299E  (GLOW_YELLOW0)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       13280
+	    Plus:           4
+	   Check:  0xF5401391
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA0B1299F  (GLOW_YELLOW1)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       13376
+	    Plus:           4
+	   Check:  0xCE5F0B8B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA48D1504  (SEWER_AMB_STREET_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       25712
+	    Plus:           0
+	   Check:  0x4373B2D7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA6C924D3  (SEWER_TRAIN_01_SFX)
+{
+	    Type:        SDFX
+	    Size:          32
+	  Offset:       12736
+	    Plus:           0
+	   Check:  0x6C4A4B30
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA7957B0D  (SEWER_WATER_DRIP_LG_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       25376
+	    Plus:           0
+	   Check:  0xE62622C7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xAF03E2FF  (WATER_PLANE_SEWER)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       12800
+	    Plus:           4
+	   Check:  0xF4526A75
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB7B20847  (FOOTSTEP_ROCK_SURF)
+{
+	    Type:        SURF
+	    Size:         440
+	  Offset:       19296
+	    Plus:           8
+	   Check:  0xEE165238
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB856DB24  (SEWER_TRAIN_02_SFX)
+{
+	    Type:        SDFX
+	    Size:          32
+	  Offset:       12768
+	    Plus:           0
+	   Check:  0x71D30536
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB9FEA570  (SCENE)
+{
+	    Type:        DYNA
+	    Size:         104
+	  Offset:       25216
+	    Plus:           8
+	   Check:  0xC330E567
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBB44AC70  (SEWER_BARREL_BOBING_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       25568
+	    Plus:           0
+	   Check:  0xA5FA6654
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xBE9771F2  (LIGHT_BEAMS_SURF)
+{
+	    Type:        SURF
+	    Size:         440
+	  Offset:       17504
+	    Plus:           8
+	   Check:  0xA0A20DB5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC6A151BF  (SEWER_AMB_STREET_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       11392
+	    Plus:           0
+	   Check:  0xAD30CFE4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC84AC490  (PLAYER_START)
+{
+	    Type:        PLYR
+	    Size:          84
+	  Offset:       10432
+	    Plus:          12
+	   Check:  0xF067692B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCCC9A273  (FOOTSTEP_WOOD_SURF)
+{
+	    Type:        SURF
+	    Size:         440
+	  Offset:       20192
+	    Plus:           8
+	   Check:  0xE57F1B75
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD40697F  (SEWER_WATER_PIPE_02_SGRP)
+{
+	    Type:        SGRP
+	    Size:          48
+	  Offset:       25808
+	    Plus:           0
+	   Check:  0xB590BEA9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCD5A625F  (SUNLIGHT_HDR_SIMP)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       12992
+	    Plus:           4
+	   Check:  0xC8A38A9D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCDF60080  (LIGHTBULBGLOW)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       14624
+	    Plus:           4
+	   Check:  0xDF4A516E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD01FA1E4  (SEWER_WATER_MAIN_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       11072
+	    Plus:           0
+	   Check:  0xA344D93C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD324E1F0  (ENVIRONMENT_WIDGET)
+{
+	    Type:        ENV 
+	    Size:          92
+	  Offset:       10848
+	    Plus:           4
+	   Check:  0x7A8BE62C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD76DA540  (TRAIN_RUMBLE)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       23872
+	    Plus:           8
+	   Check:  0x8F9AA79E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD7C75625  (DEATH_TRIG_01)
+{
+	    Type:        TRIG
+	    Size:         176
+	  Offset:       10528
+	    Plus:           0
+	   Check:  0xF4A335EE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB652526  (b3_lights_blue)
+{
+	    Type:        LKIT
+	    Size:         500
+	  Offset:       21312
+	    Plus:          12
+	   Check:  0x67BD1906
+	Filename:  \\Job\rats\CG\Levels\Dioramas\Sewer\lights\b3_lights_blue.lkt
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; READ_TRANSFORM; 
+}
+
+AID: 0xDF0B0239  (mm01_lights_CHR)
+{
+	    Type:        LKIT
+	    Size:         500
+	  Offset:       21824
+	    Plus:          12
+	   Check:  0xEC102159
+	Filename:  \\Job\rats\CG\Levels\Dioramas\Sewer\lights\mm01_lights_CHR.lkt
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; READ_TRANSFORM; 
+}
+
+AID: 0xE599894D  (SEWER_WATER_DRIP_SM_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       11264
+	    Plus:           0
+	   Check:  0x2AB8680A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE8932DEF  (FOOTSTEP_METAL_SURF)
+{
+	    Type:        SURF
+	    Size:         440
+	  Offset:       18400
+	    Plus:           8
+	   Check:  0x28DACBEE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF6306F7C  (SEWER_LIGHT_SM_10_SFX)
+{
+	    Type:        SDFX
+	    Size:          64
+	  Offset:       12096
+	    Plus:           0
+	   Check:  0xD450761A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF725B2BC  (TRAIN_01)
+{
+	    Type:        DYNA
+	    Size:          56
+	  Offset:       23680
+	    Plus:           8
+	   Check:  0x013792B3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF725B2BD  (TRAIN_02)
+{
+	    Type:        DYNA
+	    Size:          56
+	  Offset:       23744
+	    Plus:           8
+	   Check:  0x77A95E18
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF725B2BE  (TRAIN_03)
+{
+	    Type:        DYNA
+	    Size:          56
+	  Offset:       23808
+	    Plus:           8
+	   Check:  0x9BD02AC8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFA7B81F9  (FOOTSTEP_DIRT_SURF)
+{
+	    Type:        SURF
+	    Size:         440
+	  Offset:       17952
+	    Plus:           8
+	   Check:  0x138177FF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFD51797A  (GLOW_YELLOW)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       13184
+	    Plus:           4
+	   Check:  0xF6C3D55A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+
+Layer Alignment
+---------------
+Index   Type   SectorSize   Aligned?  HIPPosition
+-----   ----   ----------   --------  -----------
+0          1           32        N/A          N/A
+1          1           32        N/A          N/A
+2          1           32        N/A          N/A
+3          2           32        N/A          N/A
+4          3           32        N/A          N/A
+5          3           32        N/A          N/A
+6          3           32        N/A          N/A
+7         11           32        N/A          N/A
+8          4           32        N/A          N/A
+9          4           32        N/A          N/A
+10         4           32        N/A          N/A
+11         5           32        N/A          N/A
+12         0           32        Yes        10432
+13         9           32        N/A          N/A
+14         7           32        N/A          N/A
+15         8           32        N/A          N/A
+16        10           32        N/A          N/A
+
+Asset Alignment
+---------------
+AssetID    Name                                Requested   Aligned?
+-------    ----                                ---------   --------
+0x00127D2A FOG                                        16        Yes
+0x074ED0A0 CEILING_LIGHT_SIMP                         16        Yes
+0x07AA6E39 SEWER_SEWAGE_FALLS_SGRP                    16        Yes
+0x07BE25CD SEWER_LIGHT_SM_11_SFX                      16        Yes
+0x0BDA8035 FIRE_LIGHT_FX_FLICKER                      16        Yes
+0x0C39DA5A SEWER_LIGHT_SM_01_SFX                      16        Yes
+0x110D0E16 TEST_SMOKE0                                16        Yes
+0x110D0E17 TEST_SMOKE1                                16        Yes
+0x110D0E18 TEST_SMOKE2                                16        Yes
+0x110D0E19 TEST_SMOKE3                                16        Yes
+0x110D0E1A TEST_SMOKE4                                16        Yes
+0x11A573A6 SEWER_SEWAGE_FALLS_SFX                     16        Yes
+0x12826C19 LIGHTBULB0                                 16        Yes
+0x12826C1A LIGHTBULB1                                 16        Yes
+0x12826C1B LIGHTBULB2                                 16        Yes
+0x12826C1C LIGHTBULB3                                 16        Yes
+0x12826C1D LIGHTBULB4                                 16        Yes
+0x12826C1E LIGHTBULB5                                 16        Yes
+0x12826C1F LIGHTBULB6                                 16        Yes
+0x12826C20 LIGHTBULB7                                 16        Yes
+0x12826C21 LIGHTBULB8                                 16        Yes
+0x12826C22 LIGHTBULB9                                 16        Yes
+0x194BDC1E SEWER_LIGHT_SM_12_SFX                      16        Yes
+0x1DC790AB SEWER_LIGHT_SM_02_SFX                      16        Yes
+0x1E886819 SEWER_WATER_PIPE_SFX                       16        Yes
+0x1FACDCBC SEWER_AMB_WIND_01_SFX                      16        Yes
+0x208A55C7 SEWER_FIRE_SM_SGRP                         16        Yes
+0x212CF8FD SEWER_LIGHT_SM_SGRP                        16        Yes
+0x23511E23 LIGHTBULB                                  16        Yes
+0x2AD9926F SEWER_LIGHT_SM_13_SFX                      16        Yes
+0x2F0CA617 rf01_lights                                16        Yes
+0x2F5546FC SEWER_LIGHT_SM_03_SFX                      16        Yes
+0x3575347B SEWER_AMB_WIND_01_SGRP                     16        Yes
+0x395791C0 TL16_DISP_01                               16        Yes
+0x3C6748C0 SEWER_LIGHT_SM_14_SFX                      16        Yes
+0x40E2FD4D SEWER_LIGHT_SM_04_SFX                      16        Yes
+0x42AD42CB S02_WFALL_VFX_02A_MIST                     16        Yes
+0x45F94812 WINDOWS_HDR_SIMP                           16        Yes
+0x4DF4FF11 SEWER_LIGHT_SM_15_SFX                      16        Yes
+0x5270B39E SEWER_LIGHT_SM_05_SFX                      16        Yes
+0x547263B3 SEWER_TRAIN_02_SGRP                        16        Yes
+0x561D69A2 TEST_SMOKE                                 16        Yes
+0x58EE1840 SEWER_TRAIN_01_SGRP                        16        Yes
+0x5A5429CE SEWER_WATER                                16        Yes
+0x5F82B562 SEWER_LIGHT_SM_16_SFX                      16        Yes
+0x6148F10E FLAME_ONE0                                 16        Yes
+0x6148F10F FLAME_ONE1                                 16        Yes
+0x6148F110 FLAME_ONE2                                 16        Yes
+0x6148F111 FLAME_ONE3                                 16        Yes
+0x6148F112 FLAME_ONE4                                 16        Yes
+0x63FE69EF SEWER_LIGHT_SM_06_SFX                      16        Yes
+0x64E241B0 LIGHTBULBGLOW0                             16        Yes
+0x64E241B1 LIGHTBULBGLOW1                             16        Yes
+0x64E241B2 LIGHTBULBGLOW2                             16        Yes
+0x64E241B3 LIGHTBULBGLOW3                             16        Yes
+0x64E241B4 LIGHTBULBGLOW4                             16        Yes
+0x64E241B5 LIGHTBULBGLOW5                             16        Yes
+0x64E241B6 LIGHTBULBGLOW6                             16        Yes
+0x64E241B7 LIGHTBULBGLOW7                             16        Yes
+0x64E241B8 LIGHTBULBGLOW8                             16        Yes
+0x64E241B9 LIGHTBULBGLOW9                             16        Yes
+0x658C1885 S02_WFALL_VFX_02A                          16        Yes
+0x71106BB3 SEWER_LIGHT_SM_17_SFX                      16        Yes
+0x758C2040 SEWER_LIGHT_SM_07_SFX                      16        Yes
+0x75C306A8 FOOTSTEP_SQUISHY_SURF                      16        Yes
+0x78BD517E LIGHTBULB10                                16        Yes
+0x78BD517F LIGHTBULB11                                16        Yes
+0x78BD5180 LIGHTBULB12                                16        Yes
+0x78BD5181 LIGHTBULB13                                16        Yes
+0x78BD5182 LIGHTBULB14                                16        Yes
+0x78BD5183 LIGHTBULB15                                16        Yes
+0x78BD5184 LIGHTBULB16                                16        Yes
+0x78BD5185 LIGHTBULB17                                16        Yes
+0x78BD5186 LIGHTBULB18                                16        Yes
+0x78BD5187 LIGHTBULB19                                16        Yes
+0x7D9182AE SEWER_WATER_DRIP_SM_SGRP                   16        Yes
+0x7ED979CC lightkit_A2                                16        Yes
+0x803017F3 SEWER_WATER_MAIN_SGRP                      16        Yes
+0x80D7C670 FIRE_LIGHT1                                16        Yes
+0x80D7C671 FIRE_LIGHT2                                16        Yes
+0x829E2204 SEWER_LIGHT_SM_18_SFX                      16        Yes
+0x8719D691 SEWER_LIGHT_SM_08_SFX                      16        Yes
+0x87E718B1 STARTCAM                                   16        Yes
+0x8C4E67CB REFLECTION_GROUP                           16        Yes
+0x921B60CA FOOTSTEP_PLAS_SURF                         16        Yes
+0x942BD855 SEWER_LIGHT_SM_19_SFX                      16        Yes
+0x95070585 REFRACTION_GROUP                           16        Yes
+0x9615FC68 SEWER_WATER_PIPE_02_SFX                    16        Yes
+0x97A87A62 TRAIN_SCRIPT                               16        Yes
+0x98A78CE2 SEWER_LIGHT_SM_09_SFX                      16        Yes
+0x9BA93342 SEWER_WATER_DRIP_LG_SFX                    16        Yes
+0x9D14194A FLAME_ONE                                  16        Yes
+0x9FC79DC3 LIGHTBULBGLOW10                            16        Yes
+0x9FC79DC4 LIGHTBULBGLOW11                            16        Yes
+0x9FC79DC5 LIGHTBULBGLOW12                            16        Yes
+0x9FC79DC6 LIGHTBULBGLOW13                            16        Yes
+0x9FC79DC7 LIGHTBULBGLOW14                            16        Yes
+0x9FC79DC8 LIGHTBULBGLOW15                            16        Yes
+0x9FC79DC9 LIGHTBULBGLOW16                            16        Yes
+0x9FC79DCA LIGHTBULBGLOW17                            16        Yes
+0x9FC79DCB LIGHTBULBGLOW18                            16        Yes
+0x9FC79DCC LIGHTBULBGLOW19                            16        Yes
+0x9FCD8512 SEWER_WATER_PIPE_SGRP                      16        Yes
+0xA0B1299E GLOW_YELLOW0                               16        Yes
+0xA0B1299F GLOW_YELLOW1                               16        Yes
+0xA48D1504 SEWER_AMB_STREET_SGRP                      16        Yes
+0xA6C924D3 SEWER_TRAIN_01_SFX                         16        Yes
+0xA7957B0D SEWER_WATER_DRIP_LG_SGRP                   16        Yes
+0xAF03E2FF WATER_PLANE_SEWER                          16        Yes
+0xB7B20847 FOOTSTEP_ROCK_SURF                         16        Yes
+0xB856DB24 SEWER_TRAIN_02_SFX                         16        Yes
+0xB9FEA570 SCENE                                      16        Yes
+0xBB44AC70 SEWER_BARREL_BOBING_SGRP                   16        Yes
+0xBE9771F2 LIGHT_BEAMS_SURF                           16        Yes
+0xC6A151BF SEWER_AMB_STREET_SFX                       16        Yes
+0xC84AC490 PLAYER_START                               16        Yes
+0xCCC9A273 FOOTSTEP_WOOD_SURF                         16        Yes
+0xCD40697F SEWER_WATER_PIPE_02_SGRP                   16        Yes
+0xCD5A625F SUNLIGHT_HDR_SIMP                          16        Yes
+0xCDF60080 LIGHTBULBGLOW                              16        Yes
+0xD01FA1E4 SEWER_WATER_MAIN_SFX                       16        Yes
+0xD324E1F0 ENVIRONMENT_WIDGET                         16        Yes
+0xD76DA540 TRAIN_RUMBLE                               16        Yes
+0xD7C75625 DEATH_TRIG_01                              16        Yes
+0xDB652526 b3_lights_blue                             16        Yes
+0xDF0B0239 mm01_lights_CHR                            16        Yes
+0xE599894D SEWER_WATER_DRIP_SM_SFX                    16        Yes
+0xE8932DEF FOOTSTEP_METAL_SURF                        16        Yes
+0xF6306F7C SEWER_LIGHT_SM_10_SFX                      16        Yes
+0xF725B2BC TRAIN_01                                   16        Yes
+0xF725B2BD TRAIN_02                                   16        Yes
+0xF725B2BE TRAIN_03                                   16        Yes
+0xFA7B81F9 FOOTSTEP_DIRT_SURF                         16        Yes
+0xFD51797A GLOW_YELLOW                                16        Yes
+
+Checksum Validation
+-------------------
+AssetID     Name                             Packed      UnPacked    Status  
+-------     ----                             ------      --------    ------  
+0x00127D2A  FOG                              0xE35C187F  0xE35C187F  ok      
+0x074ED0A0  CEILING_LIGHT_SIMP               0x4A8DFE58  0x4A8DFE58  ok      
+0x07AA6E39  SEWER_SEWAGE_FALLS_SGRP          0x9614A555  0x9614A555  ok      
+0x07BE25CD  SEWER_LIGHT_SM_11_SFX            0x5318A35E  0x5318A35E  ok      
+0x0BDA8035  FIRE_LIGHT_FX_FLICKER            0xEB56CD0F  0xEB56CD0F  ok      
+0x0C39DA5A  SEWER_LIGHT_SM_01_SFX            0x89AB3E38  0x89AB3E38  ok      
+0x110D0E16  TEST_SMOKE0                      0xE3420C99  0xE3420C99  ok      
+0x110D0E17  TEST_SMOKE1                      0x12832A5E  0x12832A5E  ok      
+0x110D0E18  TEST_SMOKE2                      0xAB77799F  0xAB77799F  ok      
+0x110D0E19  TEST_SMOKE3                      0x3BB9F61E  0x3BB9F61E  ok      
+0x110D0E1A  TEST_SMOKE4                      0x11B5AFF6  0x11B5AFF6  ok      
+0x11A573A6  SEWER_SEWAGE_FALLS_SFX           0x0EE5BAB1  0x0EE5BAB1  ok      
+0x12826C19  LIGHTBULB0                       0x39D79306  0x39D79306  ok      
+0x12826C1A  LIGHTBULB1                       0x277F66CD  0x277F66CD  ok      
+0x12826C1B  LIGHTBULB2                       0x459C8297  0x459C8297  ok      
+0x12826C1C  LIGHTBULB3                       0xE05CA924  0xE05CA924  ok      
+0x12826C1D  LIGHTBULB4                       0x53584560  0x53584560  ok      
+0x12826C1E  LIGHTBULB5                       0x89F4D094  0x89F4D094  ok      
+0x12826C1F  LIGHTBULB6                       0xB7F59D52  0xB7F59D52  ok      
+0x12826C20  LIGHTBULB7                       0x4E6C72B8  0x4E6C72B8  ok      
+0x12826C21  LIGHTBULB8                       0xE7BD2194  0xE7BD2194  ok      
+0x12826C22  LIGHTBULB9                       0xC82FA3D4  0xC82FA3D4  ok      
+0x194BDC1E  SEWER_LIGHT_SM_12_SFX            0xBD96E36D  0xBD96E36D  ok      
+0x1DC790AB  SEWER_LIGHT_SM_02_SFX            0xA34CFBE7  0xA34CFBE7  ok      
+0x1E886819  SEWER_WATER_PIPE_SFX             0xDE899A84  0xDE899A84  ok      
+0x1FACDCBC  SEWER_AMB_WIND_01_SFX            0x12A917E2  0x12A917E2  ok      
+0x208A55C7  SEWER_FIRE_SM_SGRP               0x8C54169C  0x8C54169C  ok      
+0x212CF8FD  SEWER_LIGHT_SM_SGRP              0xA163656A  0xA163656A  ok      
+0x23511E23  LIGHTBULB                        0xE07CDD07  0xE07CDD07  ok      
+0x2AD9926F  SEWER_LIGHT_SM_13_SFX            0x4BB770F3  0x4BB770F3  ok      
+0x2F0CA617  rf01_lights                      0x12E35327  0x12E35327  ok      
+0x2F5546FC  SEWER_LIGHT_SM_03_SFX            0x05376539  0x05376539  ok      
+0x3575347B  SEWER_AMB_WIND_01_SGRP           0x422A0CBD  0x422A0CBD  ok      
+0x395791C0  TL16_DISP_01                     0xD1A3E82F  0xD1A3E82F  ok      
+0x3C6748C0  SEWER_LIGHT_SM_14_SFX            0x4C425746  0x4C425746  ok      
+0x40E2FD4D  SEWER_LIGHT_SM_04_SFX            0x444BC0F4  0x444BC0F4  ok      
+0x42AD42CB  S02_WFALL_VFX_02A_MIST           0xB17A3E0A  0xB17A3E0A  ok      
+0x45F94812  WINDOWS_HDR_SIMP                 0x2DE976C2  0x2DE976C2  ok      
+0x4DF4FF11  SEWER_LIGHT_SM_15_SFX            0xFB555B08  0xFB555B08  ok      
+0x5270B39E  SEWER_LIGHT_SM_05_SFX            0xE1E33B10  0xE1E33B10  ok      
+0x547263B3  SEWER_TRAIN_02_SGRP              0xA1849701  0xA1849701  ok      
+0x561D69A2  TEST_SMOKE                       0x2F78CC3D  0x2F78CC3D  ok      
+0x58EE1840  SEWER_TRAIN_01_SGRP              0xFE8157B9  0xFE8157B9  ok      
+0x5A5429CE  SEWER_WATER                      0x537152AB  0x537152AB  ok      
+0x5F82B562  SEWER_LIGHT_SM_16_SFX            0xC9AEE7D1  0xC9AEE7D1  ok      
+0x6148F10E  FLAME_ONE0                       0x6018B8DC  0x6018B8DC  ok      
+0x6148F10F  FLAME_ONE1                       0x50FD4520  0x50FD4520  ok      
+0x6148F110  FLAME_ONE2                       0xE06B683E  0xE06B683E  ok      
+0x6148F111  FLAME_ONE3                       0x08B7414C  0x08B7414C  ok      
+0x6148F112  FLAME_ONE4                       0xC8B5880D  0xC8B5880D  ok      
+0x63FE69EF  SEWER_LIGHT_SM_06_SFX            0x5281BB45  0x5281BB45  ok      
+0x64E241B0  LIGHTBULBGLOW0                   0x972B52A8  0x972B52A8  ok      
+0x64E241B1  LIGHTBULBGLOW1                   0x0AB7367A  0x0AB7367A  ok      
+0x64E241B2  LIGHTBULBGLOW2                   0x44C0CA9F  0x44C0CA9F  ok      
+0x64E241B3  LIGHTBULBGLOW3                   0x6DCB8254  0x6DCB8254  ok      
+0x64E241B4  LIGHTBULBGLOW4                   0xF34968FA  0xF34968FA  ok      
+0x64E241B5  LIGHTBULBGLOW5                   0xCC7CD493  0xCC7CD493  ok      
+0x64E241B6  LIGHTBULBGLOW6                   0xEF044E11  0xEF044E11  ok      
+0x64E241B7  LIGHTBULBGLOW7                   0x4E5F3701  0x4E5F3701  ok      
+0x64E241B8  LIGHTBULBGLOW8                   0xA35BEB5E  0xA35BEB5E  ok      
+0x64E241B9  LIGHTBULBGLOW9                   0x7303E164  0x7303E164  ok      
+0x658C1885  S02_WFALL_VFX_02A                0x1783D412  0x1783D412  ok      
+0x71106BB3  SEWER_LIGHT_SM_17_SFX            0x8480FC93  0x8480FC93  ok      
+0x758C2040  SEWER_LIGHT_SM_07_SFX            0x9DB25531  0x9DB25531  ok      
+0x75C306A8  FOOTSTEP_SQUISHY_SURF            0xD3A80848  0xD3A80848  ok      
+0x78BD517E  LIGHTBULB10                      0x579FA0F2  0x579FA0F2  ok      
+0x78BD517F  LIGHTBULB11                      0x8169E30D  0x8169E30D  ok      
+0x78BD5180  LIGHTBULB12                      0xB1BFE91D  0xB1BFE91D  ok      
+0x78BD5181  LIGHTBULB13                      0xA138792D  0xA138792D  ok      
+0x78BD5182  LIGHTBULB14                      0x69D0FD97  0x69D0FD97  ok      
+0x78BD5183  LIGHTBULB15                      0xCD83B2F0  0xCD83B2F0  ok      
+0x78BD5184  LIGHTBULB16                      0x47B18DCD  0x47B18DCD  ok      
+0x78BD5185  LIGHTBULB17                      0x4D2D21AA  0x4D2D21AA  ok      
+0x78BD5186  LIGHTBULB18                      0x088D07FE  0x088D07FE  ok      
+0x78BD5187  LIGHTBULB19                      0x9FF95BE6  0x9FF95BE6  ok      
+0x7D9182AE  SEWER_WATER_DRIP_SM_SGRP         0x2CB02D28  0x2CB02D28  ok      
+0x7ED979CC  lightkit_A2                      0x6D241778  0x6D241778  ok      
+0x803017F3  SEWER_WATER_MAIN_SGRP            0x7BF54ABC  0x7BF54ABC  ok      
+0x80D7C670  FIRE_LIGHT1                      0xDD7CEFFB  0xDD7CEFFB  ok      
+0x80D7C671  FIRE_LIGHT2                      0x67D83F02  0x67D83F02  ok      
+0x829E2204  SEWER_LIGHT_SM_18_SFX            0x5B11E216  0x5B11E216  ok      
+0x8719D691  SEWER_LIGHT_SM_08_SFX            0x8ABC419D  0x8ABC419D  ok      
+0x87E718B1  STARTCAM                         0xA5ABE717  0xA5ABE717  ok      
+0x8C4E67CB  REFLECTION_GROUP                 0x2AC165F3  0x2AC165F3  ok      
+0x921B60CA  FOOTSTEP_PLAS_SURF               0x852601EF  0x852601EF  ok      
+0x942BD855  SEWER_LIGHT_SM_19_SFX            0x8E6E2A06  0x8E6E2A06  ok      
+0x95070585  REFRACTION_GROUP                 0xC0A66A32  0xC0A66A32  ok      
+0x9615FC68  SEWER_WATER_PIPE_02_SFX          0x4E1650A5  0x4E1650A5  ok      
+0x97A87A62  TRAIN_SCRIPT                     0x410CCF23  0x410CCF23  ok      
+0x98A78CE2  SEWER_LIGHT_SM_09_SFX            0xB8E5021E  0xB8E5021E  ok      
+0x9BA93342  SEWER_WATER_DRIP_LG_SFX          0x099F18E2  0x099F18E2  ok      
+0x9D14194A  FLAME_ONE                        0xABEFFFC7  0xABEFFFC7  ok      
+0x9FC79DC3  LIGHTBULBGLOW10                  0x6829C3C7  0x6829C3C7  ok      
+0x9FC79DC4  LIGHTBULBGLOW11                  0xB331BAC6  0xB331BAC6  ok      
+0x9FC79DC5  LIGHTBULBGLOW12                  0x3099E20C  0x3099E20C  ok      
+0x9FC79DC6  LIGHTBULBGLOW13                  0x93A715EA  0x93A715EA  ok      
+0x9FC79DC7  LIGHTBULBGLOW14                  0xB52A0A03  0xB52A0A03  ok      
+0x9FC79DC8  LIGHTBULBGLOW15                  0xAABCCF78  0xAABCCF78  ok      
+0x9FC79DC9  LIGHTBULBGLOW16                  0x3E718FA8  0x3E718FA8  ok      
+0x9FC79DCA  LIGHTBULBGLOW17                  0x115008B6  0x115008B6  ok      
+0x9FC79DCB  LIGHTBULBGLOW18                  0x20B9970F  0x20B9970F  ok      
+0x9FC79DCC  LIGHTBULBGLOW19                  0x7FB9E4E0  0x7FB9E4E0  ok      
+0x9FCD8512  SEWER_WATER_PIPE_SGRP            0xDFFD465D  0xDFFD465D  ok      
+0xA0B1299E  GLOW_YELLOW0                     0xF5401391  0xF5401391  ok      
+0xA0B1299F  GLOW_YELLOW1                     0xCE5F0B8B  0xCE5F0B8B  ok      
+0xA48D1504  SEWER_AMB_STREET_SGRP            0x4373B2D7  0x4373B2D7  ok      
+0xA6C924D3  SEWER_TRAIN_01_SFX               0x6C4A4B30  0x6C4A4B30  ok      
+0xA7957B0D  SEWER_WATER_DRIP_LG_SGRP         0xE62622C7  0xE62622C7  ok      
+0xAF03E2FF  WATER_PLANE_SEWER                0xF4526A75  0xF4526A75  ok      
+0xB7B20847  FOOTSTEP_ROCK_SURF               0xEE165238  0xEE165238  ok      
+0xB856DB24  SEWER_TRAIN_02_SFX               0x71D30536  0x71D30536  ok      
+0xB9FEA570  SCENE                            0xC330E567  0xC330E567  ok      
+0xBB44AC70  SEWER_BARREL_BOBING_SGRP         0xA5FA6654  0xA5FA6654  ok      
+0xBE9771F2  LIGHT_BEAMS_SURF                 0xA0A20DB5  0xA0A20DB5  ok      
+0xC6A151BF  SEWER_AMB_STREET_SFX             0xAD30CFE4  0xAD30CFE4  ok      
+0xC84AC490  PLAYER_START                     0xF067692B  0xF067692B  ok      
+0xCCC9A273  FOOTSTEP_WOOD_SURF               0xE57F1B75  0xE57F1B75  ok      
+0xCD40697F  SEWER_WATER_PIPE_02_SGRP         0xB590BEA9  0xB590BEA9  ok      
+0xCD5A625F  SUNLIGHT_HDR_SIMP                0xC8A38A9D  0xC8A38A9D  ok      
+0xCDF60080  LIGHTBULBGLOW                    0xDF4A516E  0xDF4A516E  ok      
+0xD01FA1E4  SEWER_WATER_MAIN_SFX             0xA344D93C  0xA344D93C  ok      
+0xD324E1F0  ENVIRONMENT_WIDGET               0x7A8BE62C  0x7A8BE62C  ok      
+0xD76DA540  TRAIN_RUMBLE                     0x8F9AA79E  0x8F9AA79E  ok      
+0xD7C75625  DEATH_TRIG_01                    0xF4A335EE  0xF4A335EE  ok      
+0xDB652526  b3_lights_blue                   0x67BD1906  0x67BD1906  ok      
+0xDF0B0239  mm01_lights_CHR                  0xEC102159  0xEC102159  ok      
+0xE599894D  SEWER_WATER_DRIP_SM_SFX          0x2AB8680A  0x2AB8680A  ok      
+0xE8932DEF  FOOTSTEP_METAL_SURF              0x28DACBEE  0x28DACBEE  ok      
+0xF6306F7C  SEWER_LIGHT_SM_10_SFX            0xD450761A  0xD450761A  ok      
+0xF725B2BC  TRAIN_01                         0x013792B3  0x013792B3  ok      
+0xF725B2BD  TRAIN_02                         0x77A95E18  0x77A95E18  ok      
+0xF725B2BE  TRAIN_03                         0x9BD02AC8  0x9BD02AC8  ok      
+0xFA7B81F9  FOOTSTEP_DIRT_SURF               0x138177FF  0x138177FF  ok      
+0xFD51797A  GLOW_YELLOW                      0xF6C3D55A  0xF6C3D55A  ok      
+
+
+------MISSING FROM LODSPEC------
+
+
+------MISSING FROM PIPESPEC------
+
+
+------PERSISTENT DATA------
+
+
+#### End of HIP Log Report ####

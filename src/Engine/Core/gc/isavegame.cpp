@@ -1,6 +1,10 @@
 #include "xCommon.h"
 #include "isavegame.h"
 
+#if IN_JUL19
+static char* ISG_GC_GAMENAME = "GICE";
+#endif
+
 #include "containers.h"
 #include "xFile.h"
 #include "xMath.h"
@@ -21,9 +25,11 @@
 #include <string.h>
 
 #define ISG_MAXSTR_SAVENAME 32
+// GUESSED NAMES
 #define ISG_MAX_TARGET 2
 #define ISG_MAX_SAVEGAME 3
 
+// GUESSED NAMES
 #define ISG_ROUNDUP(n, a) (((n) + (a) - 1) & -(a))
 #define ISG_TRACE(what, rc) DBprintf(_g_mlvl, "ISG: -- %s (%d)\n", what, rc)
 
@@ -139,7 +145,9 @@ enum en_ISG_IOMODE
 };
 
 static en_VERBOSE_MSGLEVEL _g_mlvl = DBML_VDBG;
+#if !IN_JUL19
 static char* ISG_GC_GAMENAME = "GICE";
+#endif
 static S32 g_isginit;
 static st_ISGSESSION g_isgdata_MAIN = { 0 };
 static char cardwork[ISG_MAX_TARGET][CARD_WORKAREA_SIZE] ATTRIBUTE_ALIGN(32);
@@ -265,8 +273,16 @@ char* iSGMakeName(en_NAMEGEN_TYPE type, const char* base, S32 idx)
 
     switch (type) {
     case ISG_NGTYP_GAMEFILE:
+#if RAT || ROTU
         if (base) sprintf(use_buf, fmt_sd, base, idx + 1);
         else sprintf(use_buf, fmt_sd, "IncrediblesRoU", idx + 1);
+#elif IN_JUL19
+        if (base) sprintf(use_buf, fmt_sd, base, idx);
+        else sprintf(use_buf, fmt_sd, "Incredibles", idx);
+#else
+        if (base) sprintf(use_buf, fmt_sd, base, idx + 1);
+        else sprintf(use_buf, fmt_sd, "Incredibles", idx + 1);
+#endif
         break;
     case ISG_NGTYP_GAMEDIR:
     case ISG_NGTYP_CONFIG:
@@ -322,7 +338,9 @@ void iSGSessionEnd(st_ISGSESSION* isgdata)
     }
 
     memset(isgdata, 0, sizeof(st_ISGSESSION));
+#if RAT || ROTU
     isgdata->idx_actvcard = -1;
+#endif
 }
 
 S32 iSGMaxSaveGame(st_ISGSESSION*)
@@ -364,7 +382,6 @@ S32 iSGTgtPhysSlotIdx(st_ISGSESSION*, S32 tidx)
 {
     S32 physslot = -1;
     S32 rc = 0;
-
     rc = iSG_mcidx2slot(tidx, &physslot);
     xVALIDATE_L(392, rc);
     if (rc) return physslot;
@@ -372,10 +389,10 @@ S32 iSGTgtPhysSlotIdx(st_ISGSESSION*, S32 tidx)
 }
 
 #if DEBUG
-DECOMP_FORCEACTIVE("%s(%d) : (rc||(form==ISG_TNAM_FMTNOSLOT)) in '%s'\n");
+DECOMP_FORCEACTIVE("%s(%d) : (rc||(form==ISG_TNAM_FMTNOSLOT)) in '%s'\n")
 #endif
 DECOMP_FORCEACTIVE("Slot %c", "Memory Card Slot %c", "Nintendo GameCube Memory Card in Slot %c",
-                   "Nintendo GameCube%s Memory Card in Slot %c", "^", "Nintendo GameCube%s Memory Card");
+                   "Nintendo GameCube%s Memory Card in Slot %c", "^", "Nintendo GameCube%s Memory Card")
 
 S32 iSGTgtFormat(st_ISGSESSION* isgdata, S32 tgtidx, S32, S32* canRecover)
 {
@@ -494,7 +511,7 @@ U32 iSGTgtState(st_ISGSESSION* isgdata, S32 tgtidx, const char*)
 }
 
 DECOMP_FORCEACTIVE("is damaged and cannot be used", "unsupprted sector size", "is formatted for another market",
-                   "encountered unexpected error (%d)");
+                   "encountered unexpected error (%d)")
 
 S32 iSGTgtFreeSpace(st_ISGSESSION* isgdata, S32 tgtidx, S32* clustsize, S32* availFile)
 {
@@ -544,6 +561,9 @@ S32 iSGTgtSetActive(st_ISGSESSION* isgdata, S32 tgtidx)
 
     rc = iSG_mcidx2slot(tgtidx, &slot);
     xVALIDATE_L(819, rc);
+#if IN_RETAIL && !IN_SEP16
+    if (!rc) return result;
+#endif
 
     mcdata = &isgdata->physcard[slot];
 
@@ -631,14 +651,27 @@ S32 iSGTgtHaveRoomStartup(st_ISGSESSION* isgdata, S32, S32 fsize, const char*, c
     st_ISG_MEMCARD_DATA* mcdata = NULL;
     S32 i = 0;
 
-    if (isgdata->idx_actvcard < 0) return result;
+    if (isgdata->idx_actvcard < 0) {
+#if IN_SEP13
+        printf("Early out: if ( isgdata->idx_actvcard < 0\n");
+#endif
+        return result;
+    }
 
     mcdata = &isgdata->physcard[isgdata->idx_actvcard];
 
-    if (!mcdata->ismounted) return result;
+    if (!mcdata->ismounted) {
+#if IN_SEP13
+        printf("Early out: if ( !mcdata->ismounted\n");
+#endif
+        return result;
+    }
 
     S32 gameFileCount = 0;
     if (!fname) {
+#if IN_SEP13
+        printf("fname is NULL this is correct\n");
+#endif
         for (i = 0; i < ISG_MAX_SAVEGAME; i++) {
             iTRC_CHECK();
 
@@ -649,8 +682,36 @@ S32 iSGTgtHaveRoomStartup(st_ISGSESSION* isgdata, S32, S32 fsize, const char*, c
         }
     }
 
+#if IN_SEP13
+    printf("calling iSG_isSpaceForFile\n");
+#endif
     result = iSG_isSpaceForFile(mcdata, fsize, fname, needbyte, availbyte, needFile);
+#if IN_SEP13
+    printf("Result is %i\n", result);
+#endif
 
+#if IN_SEP12 || IN_SEP13
+    if (gameFileCount >= ISG_MAX_SAVEGAME) {
+        return 0;
+    }
+
+    if (gameFileCount != 0 && needFile != 0) {
+#if IN_SEP13
+        printf("GameFileCount != 0 && needFile != 0\n");
+#endif
+        *needFile = 0;
+#if IN_SEP13
+        if (*needbyte <= *availbyte) {
+            printf("*needbyte %i <= *availbyte %i", *needbyte, *availbyte);
+        }
+        return 1;
+#else
+        if (*needbyte <= *availbyte) {
+            return 1;
+        }
+#endif
+    }
+#else
     if (gameFileCount > 0 && *needbyte > *availbyte) {
         if (needFile && *needbyte > *availbyte) {
             *needFile = 0;
@@ -687,16 +748,17 @@ S32 iSGTgtHaveRoomStartup(st_ISGSESSION* isgdata, S32, S32 fsize, const char*, c
     if (gameFileCount >= ISG_MAX_SAVEGAME) {
         return 0;
     }
+#endif
 
     return result;
 }
 
 #if DEBUG
 DECOMP_FORCEACTIVE("%s(%d) : (isgdata->idx_actvcard>=0) in '%s'\n",
-                   "%s(%d) : (mcdata->myphys == isgdata->idx_actvcard) in '%s'\n");
+                   "%s(%d) : (mcdata->myphys == isgdata->idx_actvcard) in '%s'\n")
 #endif
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("ISG: FileCount Query - MemCard not mounted\n");
+DECOMP_FORCEACTIVE("ISG: FileCount Query - MemCard not mounted\n")
 #endif
 
 S32 iSGFileSize(st_ISGSESSION* isgdata, const char* fname)
@@ -734,7 +796,11 @@ const char* iSGFileModDate(st_ISGSESSION* isgdata, const char* fname)
 char* iSGFileModDate(st_ISGSESSION* isgdata, const char* fname, S32* usr_sec, S32* usr_min, S32* usr_hr,
                      S32* usr_mon, S32* usr_day, S32* usr_yr)
 {
+#if RAT || ROTU
     static char datestr[256] = { 0 };
+#else
+    static char datestr[64] = { 0 };
+#endif
     S32 rc = 0;
     st_ISG_MEMCARD_DATA* mcdata = NULL;
     S32 sec = 0, min = 0, hr = 0, mon = 0, day = 0, yr = 0;
@@ -758,7 +824,6 @@ char* iSGFileModDate(st_ISGSESSION* isgdata, const char* fname, S32* usr_sec, S3
     } else {
         sprintf(datestr, "<Unknown Modification>");
     }
-
     return datestr;
 }
 
@@ -771,15 +836,15 @@ void iSGMakeTimeStamp(char* str)
     OSTicksToCalendarTime(OSGetTime(), &caltym);
 
     if (zMainIsPAL())
-        sprintf(str, "%02d.%02d.%04d %02d:%02d:%02d", caltym.mday, caltym.mon + 1, caltym.year, caltym.hour,
-                caltym.min, caltym.sec);
+        sprintf(str, "%02d.%02d.%04d %02d:%02d:%02d", caltym.mday, caltym.mon + 1, caltym.year,
+                caltym.hour, caltym.min, caltym.sec);
     else
-        sprintf(str, "%02d/%02d/%04d %02d:%02d:%02d", caltym.mon + 1, caltym.mday, caltym.year, caltym.hour,
-                caltym.min, caltym.sec);
+        sprintf(str, "%02d/%02d/%04d %02d:%02d:%02d", caltym.mon + 1, caltym.mday, caltym.year,
+                caltym.hour, caltym.min, caltym.sec);
 }
 
 #if DEBUG
-DECOMP_FORCEACTIVE("%s(%d) : (fname) in '%s'\n", "%s(%d) : (didDel) in '%s'\n");
+DECOMP_FORCEACTIVE("%s(%d) : (fname) in '%s'\n", "%s(%d) : (didDel) in '%s'\n")
 #endif
 
 S32 iSGSelectGameDir(st_ISGSESSION* isgdata, const char*)
@@ -811,7 +876,6 @@ S32 iSGSelectGameDir(st_ISGSESSION* isgdata, const char*)
     if (!fileCount) {
         return 0;
     }
-
     return 1;
 }
 
@@ -862,7 +926,6 @@ S32 iSGSaveFile(st_ISGSESSION* isgdata, const char* fname, char* data, S32 n, S3
     sizemult = ISG_ROUNDUP(512, mcdata->sectsize);
     bufsiz = iconpart + ISG_ROUNDUP(n, sizemult);
     fulsiz = bufsiz + 31;
-
     fulbuf = (char*)xMEMPUSHTEMP_L(fulsiz, 'ISGT', 1587);
     xASSERT_L(1588, fulbuf);
     memset(fulbuf, 0, fulsiz);
@@ -910,7 +973,8 @@ S32 iSGSaveFile(st_ISGSESSION* isgdata, const char* fname, char* data, S32 n, S3
             } while (rc == CARD_RESULT_BUSY);
             xVALIDATE_L(1677, rc == CARD_RESULT_READY);
             if (rc != CARD_RESULT_READY) {
-                DBprintf(DBML_DBG, "ISG: File Attrib (hide) failed %s - %s\n", fname, iSGDB_tlate_cardres(rc));
+                DBprintf(DBML_DBG, "ISG: File Attrib (hide) failed %s - %s\n", fname,
+                         iSGDB_tlate_cardres(rc));
             }
         }
 
@@ -1094,7 +1158,6 @@ en_ASYNC_OPERR iSGOpError(st_ISGSESSION* isgdata, char* errbuf)
         "Operation encountered unknown error",
         NULL
     };
-
 #if DEBUG
     DBprintf(DBML_DBG, "ISG: Async Error %s\n", codenames[isgdata->as_operr]);
 #endif
@@ -1106,7 +1169,6 @@ en_ASYNC_OPERR iSGOpError(st_ISGSESSION* isgdata, char* errbuf)
     } else {
         strncpy(errbuf, errmsgs[ISG_OPERR_UNKNOWN], 128);
     }
-
     errbuf[127] = '\0';
 
     return isgdata->as_operr;
@@ -1230,7 +1292,11 @@ static S32 iSG_mc_tryRepair(st_ISG_MEMCARD_DATA* mcdata)
     if (mcdata->cardIsIll) return result;
 
     do {
+#if IN_JUL19
+        rc = CARDCheckEx(mcdata->myphys, &repaired);
+#else
         rc = iSG_CARDCheckEx(mcdata->myphys, &repaired);
+#endif
         ISG_TRACE("CARDCheckExAsync", rc);
         xVALIDATE_L(2185, sanity<6000);
     } while (rc == CARD_RESULT_BUSY);
@@ -1247,14 +1313,12 @@ static S32 iSG_mc_tryRepair(st_ISG_MEMCARD_DATA* mcdata)
     }
 
     if (repaired) {
-        DBprintf(DBML_WARN, "ISG: Repaired %d bytes of MemCard slot %d (%s)\n", repaired, mcdata->myphys,
-                 result ? "seems well now" : "still ill");
+        DBprintf(DBML_WARN, "ISG: Repaired %d bytes of MemCard slot %d (%s)\n", repaired, mcdata->myphys, result ? "seems well now" : "still ill");
     } else {
         if (!result) {
             DBprintf(DBML_WARN, "ISG: Unable to repair MemCard slot %d\n", mcdata->myphys);
         }
     }
-
     return result;
 }
 
@@ -1319,7 +1383,8 @@ static S32 iSG_mc_isGCcard(st_ISG_MEMCARD_DATA* mcdata, S32* badencode, S32* wor
 
     if (rc == CARD_RESULT_READY) is_gc = 1;
     else {
-        DBprintf(DBML_DBG, "ISG: Card in slot %d not ready - %s\n", mcdata->myphys, iSGDB_tlate_cardres(rc));
+        DBprintf(DBML_DBG, "ISG: Card in slot %d not ready - %s\n", mcdata->myphys,
+                 iSGDB_tlate_cardres(rc));
     }
 
     if (is_gc) {
@@ -1332,7 +1397,8 @@ static S32 iSG_mc_isGCcard(st_ISG_MEMCARD_DATA* mcdata, S32* badencode, S32* wor
         } while (rc == CARD_RESULT_BUSY);
 
         if (repaired) {
-            DBprintf(DBML_WARN, "ISG: Repaired %d bytes of MemCard phys %d\n", repaired, mcdata->myphys);
+            DBprintf(DBML_WARN, "ISG: Repaired %d bytes of MemCard phys %d\n", repaired,
+                     mcdata->myphys);
         }
 
         if (rc == CARD_RESULT_READY) is_gc = 1;
@@ -1347,7 +1413,8 @@ static S32 iSG_mc_isGCcard(st_ISG_MEMCARD_DATA* mcdata, S32* badencode, S32* wor
             if (rc == CARD_RESULT_ENCODING && badencode) *badencode = 1;
             if (rc == CARD_RESULT_IOERROR && wornout) *wornout = 1;
 
-            DBprintf(DBML_VDBG, "ISG: Card in slot %d not ready - %s\n", mcdata->myphys, iSGDB_tlate_cardres(rc));
+            DBprintf(DBML_VDBG, "ISG: Card in slot %d not ready - %s\n", mcdata->myphys,
+                     iSGDB_tlate_cardres(rc));
         }
     }
 
@@ -1358,16 +1425,18 @@ static S32 iSG_mc_isGCcard(st_ISG_MEMCARD_DATA* mcdata, S32* badencode, S32* wor
         } while (rc == CARD_RESULT_BUSY);
         xVALIDATE_L(2351, (rc==CARD_RESULT_READY) &&"Really strange");
         if (rc == CARD_RESULT_READY) {
+#if IN_JUL19
+            if (typ_enc != CARD_ENCODE_ANSI) {
+#else
             u16 target_enc = CARD_ENCODE_ANSI;
             if (xSTGetLocalizationEnum() == eRegionJP) {
                 target_enc = CARD_ENCODE_SJIS;
             }
-
             if (typ_enc != target_enc) {
+#endif
                 if (badencode) *badencode = 1;
 
-                DBprintf(DBML_DBG, "ISG: MemCard phys %d using %s encoding\n", mcdata->myphys,
-                         typ_enc == CARD_ENCODE_ANSI ? "ANSI" : typ_enc == CARD_ENCODE_SJIS ? "SJIS" : "Unknown");
+                DBprintf(DBML_DBG, "ISG: MemCard phys %d using %s encoding\n", mcdata->myphys, typ_enc == CARD_ENCODE_ANSI ? "ANSI" : typ_enc == CARD_ENCODE_SJIS ? "SJIS" : "Unknown");
             }
         } else {
             DBprintf(DBML_WARN, "ISG: Unable to determine encoding - %s\n", iSGDB_tlate_cardres(rc));
@@ -1391,11 +1460,13 @@ static S32 iSG_isSpaceForFile(st_ISG_MEMCARD_DATA* mcdata, S32 fsize, const char
 
     xVALIDATE_L(2390, mcdata->ismounted);
     if (!mcdata->ismounted) {
+#if IN_SEP13
+        printf("returning early because it's not mounted\n");
+#endif
         return haveroom;
     }
 
     needamt = iSG_cubeicon_size(mcdata->myphys, mcdata->sectsize);
-
     needamt += fsize;
     needamt = ISG_ROUNDUP(needamt, mcdata->sectsize);
 
@@ -1403,6 +1474,9 @@ static S32 iSG_isSpaceForFile(st_ISG_MEMCARD_DATA* mcdata, S32 fsize, const char
         rc = CARDFreeBlocks(mcdata->myphys, &freebyte, &freefile);
         ISG_TRACE("CARDFreeBlocks", rc);
     } while (rc == CARD_RESULT_BUSY);
+#if IN_SEP13
+    printf("CARDFreeBlocks result=%i, freebytes =%i freefile=%i\n", rc, freebyte, freefile);
+#endif
 
     if (rc == CARD_RESULT_READY) {
         if (amtfree) {
@@ -1413,6 +1487,9 @@ static S32 iSG_isSpaceForFile(st_ISG_MEMCARD_DATA* mcdata, S32 fsize, const char
         }
     } else {
         DBprintf(DBML_WARN, "ISG: Unable to determine free file count - %s\n", iSGDB_tlate_cardres(rc));
+#if IN_SEP13
+        printf("Failing early because the card isn't ready\n");
+#endif
         return haveroom;
     }
 
@@ -1420,6 +1497,9 @@ static S32 iSG_isSpaceForFile(st_ISG_MEMCARD_DATA* mcdata, S32 fsize, const char
 
     rc = iSG_get_finfo(mcdata, fname);
     if (rc) {
+#if IN_SEP13
+        printf("File exists that we can reuse\n");
+#endif
         if (needFiles) *needFiles = MAX(0, *needFiles - 1);
 
         xVALIDATE_L(2464, needamt<=mcdata->statcache.length);
@@ -1427,7 +1507,13 @@ static S32 iSG_isSpaceForFile(st_ISG_MEMCARD_DATA* mcdata, S32 fsize, const char
             haveroom = 1;
         }
     } else {
+#if IN_SEP13
+        printf("File does NOT exist\n");
+#endif
         if (needamt <= freebyte && freefile > 0) {
+#if IN_SEP13
+            printf("WE HAVE ROOM!! needamnt (%i) <= freebyte (%i) && freefile (%i) > 0\n", needamt, freebyte, freefile);
+#endif
             haveroom = 1;
         }
     }
@@ -1455,14 +1541,13 @@ static S32 iSG_mc_settgt(st_ISG_MEMCARD_DATA* mcdata, S32 cardslot)
     } else {
         mcdata->ismounted = 0;
     }
-
     return mcdata->ismounted ? 1 : 0;
 }
 
 static S32 iSG_find_nthfile(st_ISG_MEMCARD_DATA* mcdata, S32 nth, char* namebuf, S32* tot); // UNUSED
 
 #if DEBUG
-DECOMP_FORCEACTIVE("%s(%d) : (namebuf || tot) in '%s'\n");
+DECOMP_FORCEACTIVE("%s(%d) : (namebuf || tot) in '%s'\n")
 #endif
 
 static S32 iSG_get_fcnt(st_ISG_MEMCARD_DATA* mcdata); // UNUSED
@@ -1515,7 +1600,11 @@ static S32 iSG_curKosher(CARDStat* stat, CARDFileInfo* finf)
         char tb[512] = { 0 };
         S32 rc, ak;
 
+#if RAT || ROTU
         sprintf(tb, "IncrediblesRoU");
+#else
+        sprintf(tb, "The Incredibles");
+#endif
 
         bs = sizeof(st_ISG_CARD_ICONBLOCK);
         bs = ISG_ROUNDUP(bs, 512);
@@ -1535,20 +1624,38 @@ static S32 iSG_curKosher(CARDStat* stat, CARDFileInfo* finf)
                 isok = 0;
             }
 
+#if RAT || ROTU || (INCREDIBLES && FRENCH) || (INCREDIBLES && JAPANESE && IN_RETAIL)
             U8 game_name[32] = { 0 };
+#if RAT || ROTU
             if (xSTGetLocalizationEnum() == eRegionFR)
                 strcpy((char*)game_name, "Les Indestructibles : LTADD");
             else if (xSTGetLocalizationEnum() == eRegionDE)
                 strcpy((char*)game_name, "Die Unglaublichen: DADT");
+#else
+            if (xSTGetLocalizationEnum() == eRegionFR)
+                strcpy((char*)game_name, "Les Indestructibles");
+            else if (xSTGetLocalizationEnum() == eRegionDE)
+                strcpy((char*)game_name, "Die Unglaublichen");
+#endif
             else if (xSTGetLocalizationEnum() == eRegionJP) {
                 U8 mister[32] = "Mr.";
                 U8 incredibles_sjis[32] = "\x83\x43\x83\x93\x83\x4E\x83\x8C\x83\x66\x83\x42\x83\x75\x83\x8B";
                 strtosjis(mister, game_name);
                 strcpy((char*)&game_name[6], (char*)incredibles_sjis);
+#if ROTU && JAPANESE
+                U8 underminer_sjis[32] = { 0 };
+                U8 underminer[32] = "UM";
+                strtosjis(underminer, underminer_sjis);
+                strcpy((char*)&game_name[22], (char*)underminer_sjis);
+#endif
             } else
+#if RAT || ROTU
                 strcpy((char*)game_name, "The Incredibles: RotU");
+#else
+                strcpy((char*)game_name, "The Incredibles");
+#endif
 
-#if RAT || (ROTU && PAL)
+#if RAT || IN2_SEP15
             U32 langConfig = xSTGetDiscLanguageConfig();
             if (langConfig == 0x110 || langConfig == 0x100100) {
                 strcpy((char*)game_name, "Les Indestructibles : LTADD");
@@ -1564,15 +1671,19 @@ static S32 iSG_curKosher(CARDStat* stat, CARDFileInfo* finf)
             } else {
 #endif
                 ak = memcmp(blkmap->Title, game_name, strlen((char*)game_name) - 1);
-#if RAT || (ROTU && PAL)
+#if RAT || IN2_SEP15
             }
+#endif
+#else
+            ak = memcmp(blkmap->Title, "The Incredibles", strlen("The Incredibles") - 1);
 #endif
 
             if (ak) {
                 isok = 0;
             }
         } else {
-            DBprintf(DBML_WARN, "ISG: IntegChk Failed '%s' - %s\n", stat->fileName, iSGDB_tlate_cardres(ik));
+            DBprintf(DBML_WARN, "ISG: IntegChk Failed '%s' - %s\n", stat->fileName,
+                     iSGDB_tlate_cardres(ik));
         }
 
         xMEMPOPTEMP(b);
@@ -1581,7 +1692,6 @@ static S32 iSG_curKosher(CARDStat* stat, CARDFileInfo* finf)
     if (!isok) {
         DBprintf(DBML_WARN, "ISG: '%s' appears to be corrupt!\n", stat->fileName);
     }
-
     return isok;
 }
 
@@ -1611,7 +1721,6 @@ static S32 iSG_fileKosher(st_ISG_MEMCARD_DATA* mcdata, const char* fname, S32 to
     } else {
         result = 1;
     }
-
     return result;
 }
 
@@ -1705,10 +1814,17 @@ static S32 iSG_load_icondata()
 {
     S32 rc = 0;
 
+#if IN_JUL19
+    g_rawicon = (char*)iFileLoad("/INGCIcon.tpl", NULL, (U32*)&g_iconsize);
+    xVALIDATE_L(2978, g_rawicon); xVALIDATE_L(2978, g_iconsize);
+
+    g_rawbanr = (char*)iFileLoad("/INGCBanner.tpl", NULL, (U32*)&g_banrsize);
+#else
     g_rawicon = (char*)iFileLoad("/ICON.TPL", NULL, (U32*)&g_iconsize);
     xVALIDATE_L(2978, g_rawicon); xVALIDATE_L(2978, g_iconsize);
 
     g_rawbanr = (char*)iFileLoad("/BANNER.TPL", NULL, (U32*)&g_banrsize);
+#endif
     xVALIDATE_L(2981, g_rawbanr); xVALIDATE_L(2981, g_banrsize);
 
     xASSERT_L(2983, g_rawicon && g_iconsize && g_rawbanr && g_banrsize);
@@ -1754,21 +1870,46 @@ static char* iSG_bfr_icondata(char* buffer, CARDStat*, char* label, S32 sectsize
     S32 runsum = 0;
     static u32 i = 0;
 
+#if RAT || ROTU
     sprintf(block.integchk, "IncrediblesRoU");
+#else
+    sprintf(block.integchk, "The Incredibles");
+#endif
 
+#if RAT || ROTU || (INCREDIBLES && FRENCH) || (INCREDIBLES && JAPANESE && IN_RETAIL)
     U8 game_name[32] = { 0 };
+#if RAT || ROTU
     if (xSTGetLocalizationEnum() == eRegionFR)
         strcpy((char*)game_name, "Les Indestructibles : LTADD");
     else if (xSTGetLocalizationEnum() == eRegionDE)
         strcpy((char*)game_name, "Die Unglaublichen: DADT");
+#else
+    if (xSTGetLocalizationEnum() == eRegionFR)
+        strcpy((char*)game_name, "Les Indestructibles");
+    else if (xSTGetLocalizationEnum() == eRegionDE)
+        strcpy((char*)game_name, "Die Unglaublichen");
+#endif
     else if (xSTGetLocalizationEnum() == eRegionJP) {
         U8 mister[32] = "Mr.";
         U8 incredibles_sjis[32] = "\x83\x43\x83\x93\x83\x4E\x83\x8C\x83\x66\x83\x42\x83\x75\x83\x8B";
         strtosjis(mister, game_name);
         strcpy((char*)&game_name[6], (char*)incredibles_sjis);
+#if ROTU && JAPANESE
+        U8 underminer_sjis[32] = { 0 };
+        U8 underminer[32] = "UM";
+        strtosjis(underminer, underminer_sjis);
+        strcpy((char*)&game_name[22], (char*)underminer_sjis);
+#endif
     } else
+#if RAT || ROTU
         strcpy((char*)game_name, "The Incredibles: RotU");
+#else
+        strcpy((char*)game_name, "The Incredibles");
+#endif
     strncpy((char*)block.Title, (char*)game_name, sizeof(block.Title));
+#else
+    strncpy((char*)block.Title, "The Incredibles", sizeof(block.Title));
+#endif
 
     block.Title[sizeof(block.Title) - 1] = '\0';
     if (label) strncpy((char*)block.Description, label, sizeof(block.Description));
@@ -1879,7 +2020,6 @@ static S32 iSG_mc_mount(S32 cardslot)
 {
     S32 result = 0;
     volatile S32 rc = 0;
-
     do {
         rc = CARDMount(cardslot, cardwork[cardslot], iSG_cb_unmount);
         isMounted = true;
@@ -1902,7 +2042,6 @@ static S32 iSG_mc_unmount(S32 cardslot)
     S32 result = 0;
     S32 rc = 0;
     S32 sanity = 0;
-
     do {
         rc = CARDUnmount(cardslot);
         ISG_TRACE("CARDUnmount", rc);
@@ -1957,7 +2096,6 @@ static S32 iSG_mc_format(st_ISG_MEMCARD_DATA* mcdata, S32 force, S32* canRecover
                             "         with force enabled.\n");
     }
 #endif
-
     do {
         rc = CARDFormat(mcdata->myphys);
         ISG_TRACE("CARDFormat", rc);
@@ -1981,7 +2119,6 @@ static S32 iSG_mc_format(st_ISG_MEMCARD_DATA* mcdata, S32 force, S32* canRecover
             }
             result = -1;
             break;
-
         case CARD_RESULT_NOFILE:
         case CARD_RESULT_FATAL_ERROR:
             rc = 0;
@@ -1989,7 +2126,6 @@ static S32 iSG_mc_format(st_ISG_MEMCARD_DATA* mcdata, S32 force, S32* canRecover
         case CARD_RESULT_READY: case CARD_RESULT_BUSY: break;
         }
     }
-
     if (!result) DBprintf(DBML_WARN, "Formatting Failed\n");
     else DBprintf(DBML_VDBG, "Format Operation Completed OK\n");
 
@@ -2028,6 +2164,9 @@ static S32 iSG_mc_fopen(st_ISG_MEMCARD_DATA* mcdata, const char* fname, S32 fsiz
 
     xVALIDATE_L(3507, fname);
 
+#if IN_SEP13
+    printf("Trying to open \"%s\" (%i) mode %i\n", fname, fsize, mode);
+#endif
     if (whyFail) *whyFail = ISG_OPERR_NONE;
 
     xASSERT_L(3511, mcdata->ismounted);
@@ -2036,12 +2175,17 @@ static S32 iSG_mc_fopen(st_ISG_MEMCARD_DATA* mcdata, const char* fname, S32 fsiz
             rc = CARDOpen(mcdata->myphys, fname, finf);
             ISG_TRACE("CARDOpen", rc);
         } while (rc == CARD_RESULT_BUSY);
+#if IN_SEP13
+        printf("CardOpen returned %i\n", rc);
+#endif
 
         if (rc == CARD_RESULT_READY) {
+#if IN_SEP13
+            printf("Open is successful\n");
+#endif
             result = 1;
         } else {
-            DBprintf(rc == CARD_RESULT_NOFILE ? DBML_VDBG : DBML_DBG, "ISG: Open for Read Failed '%s' - %s\n", fname,
-                     iSGDB_tlate_cardres(rc));
+            DBprintf(rc == CARD_RESULT_NOFILE ? DBML_VDBG : DBML_DBG, "ISG: Open for Read Failed '%s' - %s\n", fname, iSGDB_tlate_cardres(rc));
         }
     } else {
         xVALIDATE_L(3536, mode==ISG_IOMODE_WRITE);
@@ -2051,14 +2195,19 @@ static S32 iSG_mc_fopen(st_ISG_MEMCARD_DATA* mcdata, const char* fname, S32 fsiz
 
         if (!mcdata->cardIsIll && rc > 0) {
             do {
+#if IN_JUL19
+                rc = CARDCreate(mcdata->myphys, fname, fsize, finf);
+#else
                 rc = iSG_CARDCreate(mcdata->myphys, fname, fsize, finf);
+#endif
                 ISG_TRACE("CARDCreate", rc);
             } while (rc == CARD_RESULT_BUSY);
 
             if (rc == CARD_RESULT_READY) {
                 mcdata->off_nextwrite = 0; result = 1;
             } else {
-                DBprintf(DBML_WARN, "ISG: Open for Write Failed '%s' - %s\n", fname, iSGDB_tlate_cardres(rc));
+                DBprintf(DBML_WARN, "ISG: Open for Write Failed '%s' - %s\n", fname,
+                         iSGDB_tlate_cardres(rc));
 
                 if (whyFail) {
                     switch (rc) {
@@ -2101,6 +2250,9 @@ static S32 iSG_mc_fopen(st_ISG_MEMCARD_DATA* mcdata, const char* fname, S32 fsiz
             rc = CARDGetStatus(mcdata->myphys, finf->fileNo, stat);
             ISG_TRACE("CARDGetStatus", rc);
         } while (rc == CARD_RESULT_BUSY);
+#if IN_SEP13
+        printf("CardGetStatus returned %i\n", rc);
+#endif
 
         if (rc == CARD_RESULT_READY) {
             result = 1;
@@ -2110,6 +2262,7 @@ static S32 iSG_mc_fopen(st_ISG_MEMCARD_DATA* mcdata, const char* fname, S32 fsiz
         }
     }
 
+#if RAT || ROTU
     U32 langConfig = xSTGetDiscLanguageConfig();
     switch (langConfig) {
     case 0x1:
@@ -2124,8 +2277,25 @@ static S32 iSG_mc_fopen(st_ISG_MEMCARD_DATA* mcdata, const char* fname, S32 fsiz
     case 0x400:
         ISG_GC_GAMENAME = "GIQE";
         break;
+#if ROTU && JAPANESE
+    case 0x100000:
+        ISG_GC_GAMENAME = "GIQP";
+        break;
+#endif
     }
+#elif IN_JUL19
+    if (zMainIsNTSC() == true)
+        ISG_GC_GAMENAME = "GICE";
+    else if (zMainIsPAL() == true)
+        ISG_GC_GAMENAME = "GICE";
+#else
+    if (zMainIsNTSC())
+        ISG_GC_GAMENAME = "GICE";
+    else if (zMainIsPAL())
+        ISG_GC_GAMENAME = "GICE";
+#endif
 
+    // FAKEMATCH: dead store
     finf = &mcdata->cur_finf;
     stat = &mcdata->cur_stat;
     stat = NULL;
@@ -2161,7 +2331,8 @@ static S32 iSG_mc_fclose(st_ISG_MEMCARD_DATA* mcdata, CARDStat* statcopy)
 
     if (rc == CARD_RESULT_READY) result = 1;
     else {
-        DBprintf(DBML_WARN, "ISG: FileClose Failed '%s' - %s\n", mcdata->cur_stat.fileName, iSGDB_tlate_cardres(rc));
+        DBprintf(DBML_WARN, "ISG: FileClose Failed '%s' - %s\n", mcdata->cur_stat.fileName,
+                 iSGDB_tlate_cardres(rc));
     }
 
     if (statcopy) memcpy(statcopy, &mcdata->cur_stat, sizeof(CARDStat));
@@ -2213,7 +2384,11 @@ static S32 iSG_mc_fdel(st_ISG_MEMCARD_DATA* mcdata, const char* fname)
     }
 
     do {
+#if IN_JUL19
+        rc = CARDDelete(mcdata->myphys, fname);
+#else
         rc = iSG_CARDDelete(mcdata->myphys, fname);
+#endif
         ISG_TRACE("CARDDelete", rc);
     } while (rc == CARD_RESULT_BUSY);
 
@@ -2226,11 +2401,11 @@ static S32 iSG_mc_fdel(st_ISG_MEMCARD_DATA* mcdata, const char* fname)
         en_ASYNC_OPERR whyFail;
         switch (rc) {
         case CARD_RESULT_NOFILE:
-            whyFail = ISG_OPERR_NOCARD;
+            whyFail = ISG_OPERR_NOCARD; // FAKEMATCH: invented values
         case CARD_RESULT_NOCARD:
             whyFail = ISG_OPERR_NOCARD;
         case CARD_RESULT_NOPERM:
-            whyFail = ISG_OPERR_OTHER;
+            whyFail = ISG_OPERR_OTHER; // FAKEMATCH: invented values
             break;
 
         case CARD_RESULT_IOERROR:
@@ -2243,11 +2418,10 @@ static S32 iSG_mc_fdel(st_ISG_MEMCARD_DATA* mcdata, const char* fname)
             break;
         case CARD_RESULT_READY:
         case CARD_RESULT_BUSY:
-            whyFail = ISG_OPERR_NONE;
+            whyFail = ISG_OPERR_NONE; // FAKEMATCH: invented values
             break;
         }
     }
-
     if (!result) DBprintf(DBML_VDBG, "Delete Failed '%s'\n", fname);
     else DBprintf(DBML_VDBG, "Delete Operation Completed OK '%s'\n", fname);
 
@@ -2257,7 +2431,7 @@ static S32 iSG_mc_fdel(st_ISG_MEMCARD_DATA* mcdata, const char* fname)
 static S32 iSG_mc_frename(st_ISG_MEMCARD_DATA* mcdata, const char* oldname, const char* newname); // UNUSED
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("CARDRename", "ISG: Rename Failed '%s' -> '%s' - %s\n", "Rename OK ('%s' --> '%s')\n");
+DECOMP_FORCEACTIVE("CARDRename", "ISG: Rename Failed '%s' -> '%s' - %s\n", "Rename OK ('%s' --> '%s')\n")
 #endif
 
 static void iSG_cb_asyndone(s32, s32 retcode)
@@ -2275,6 +2449,7 @@ static S32 iSG_mc_fread(st_ISG_MEMCARD_DATA* mcdata, char* buf, S32 bufsize, S32
 
     return iSG_mcqa_fread(mcdata, buf, bufsize, skipbyte);
 
+    // FAKEMATCH: dead code after return
     DECOMP_FORCEREGISTER(rc);
     DECOMP_FORCEREGISTER(rc);
     DECOMP_FORCEREGISTER(rc);
@@ -2332,12 +2507,17 @@ static S32 iSG_mcqa_fread(st_ISG_MEMCARD_DATA* mcdata, char* buf, S32 bufsize, S
     do {
         if (updintv++ > 500) {
             DBprintf(DBML_VDBG, "ISG: updating sound system\n");
+#if RAT || ROTU
             xSndMgrUpdate(0.0f);
+#else
+            xSndMgrUpdate();
+#endif
 
             amt = CARDGetXferredBytes(mcdata->myphys);
             ISG_TRACE("CARDGetXferredBytes", rc);
 
-            DBprintf(DBML_VDBG, "ISG: Read %d of %d [system: 0?] [prior: %d]\n", amt - amt_start, bufsize, skipbyte);
+            DBprintf(DBML_VDBG, "ISG: Read %d of %d [system: 0?] [prior: %d]\n", amt - amt_start,
+                     bufsize, skipbyte);
 
             rc = CARDGetResultCode(mcdata->myphys);
 
@@ -2356,7 +2536,7 @@ static S32 iSG_mcqa_fread(st_ISG_MEMCARD_DATA* mcdata, char* buf, S32 bufsize, S
         switch (rc) {
         case CARD_RESULT_NOPERM:
         case CARD_RESULT_CANCELED:
-        case CARD_RESULT_NOFILE: whyFail = ISG_OPERR_LDREAD;
+        case CARD_RESULT_NOFILE: whyFail = ISG_OPERR_LDREAD; // FAKEMATCH: invented values
         case CARD_RESULT_NOCARD: whyFail = ISG_OPERR_NOCARD;
             break;
 
@@ -2367,7 +2547,7 @@ static S32 iSG_mcqa_fread(st_ISG_MEMCARD_DATA* mcdata, char* buf, S32 bufsize, S
 
         case CARD_RESULT_READY:
         case CARD_RESULT_BUSY:
-            whyFail = ISG_OPERR_NONE;
+            whyFail = ISG_OPERR_NONE; // FAKEMATCH: invented values
             break;
         }
     }
@@ -2384,6 +2564,7 @@ static S32 iSG_mc_fwrite(st_ISG_MEMCARD_DATA* mcdata, char* data, S32 n)
 
     return iSG_mcqa_fwrite(mcdata, data, n);
 
+    // FAKEMATCH: dead code after return
     DECOMP_FORCEREGISTER(mcdata);
     DECOMP_FORCEREGISTER(mcdata);
     DECOMP_FORCEVREGS(mcdata);
@@ -2447,17 +2628,20 @@ static S32 iSG_mcqa_fwrite(st_ISG_MEMCARD_DATA* mcdata, char* data, S32 n)
             ISG_TRACE("CARDGetResultCode", asynpoll);
 
             DBprintf(DBML_VDBG, "ISG: updating sound system\n");
+#if RAT || ROTU
             xSndMgrUpdate(0.0f);
+#else
+            xSndMgrUpdate();
+#endif
 
             amt = CARDGetXferredBytes(mcdata->myphys);
             ISG_TRACE("CARDGetXferredBytes", amt - amt_start);
 
-            DBprintf(DBML_VDBG, "ISG: Saved %d of %d [system: %d] [prior: %d]\n", amt - amt_start, n + 8192, 8192,
-                     mcdata->off_nextwrite);
+            DBprintf(DBML_VDBG, "ISG: Saved %d of %d [system: %d] [prior: %d]\n", amt - amt_start,
+                     n + 8192, 8192, mcdata->off_nextwrite);
 
             updintv = 0;
         }
-
         iTRC_CHECK_L(4178);
     } while (asynpoll == CARD_RESULT_BUSY);
 
@@ -2484,7 +2668,7 @@ static S32 iSG_is_MCOP_realerr(S32 mcop, S32 que_rc); // UNUSED
 
 #if DEBUG || RELEASE
 DECOMP_FORCEACTIVE("Operation '%s' Queued Successfully\n", "Operation '%s' Failed - reason unkown (%d)\n",
-                   "Operation '%s' Failed -  '%s' is in progress\n", "MemCard: Unknown SCE MCOP code (%d)\n");
+                   "Operation '%s' Failed -  '%s' is in progress\n", "MemCard: Unknown SCE MCOP code (%d)\n")
 #endif
 
 S32 iSGCheckForWrongDevice()
@@ -2515,7 +2699,11 @@ S32 iSGCheckForWrongDevice()
     return badCard;
 }
 
+#if IN_JUL19
+bool iSGCheckForCorruptFiles(st_ISGSESSION* isgdata, char (*fileName)[64])
+#else
 S32 iSGCheckForCorruptFiles(st_ISGSESSION* isgdata, char (*fileName)[64])
+#endif
 {
     S32 result = 1, i = 0, rc = 0;
     const char* fname = NULL;
@@ -2540,7 +2728,11 @@ S32 iSGCheckForCorruptFiles(st_ISGSESSION* isgdata, char (*fileName)[64])
         }
     }
 
+#if IN_JUL19
+    return fileCount > 0;
+#else
     return fileCount;
+#endif
 }
 
 bool iSGIsGameCorrupt(st_ISGSESSION* sess, S32 gidx)
@@ -2591,14 +2783,12 @@ st_ISGSESSION* iSGAutoSave_Connect(S32 idx_target, void* cltdata, ISGChangeCallb
     if (!isg) {
         return isg;
     }
-
     S32 rc = iSGTgtSetActive(isg, idx_target);
     xASSERT_L(4634, rc);
     if (!rc) {
         iSGSessionEnd(isg);
         isg = NULL;
     }
-
     return isg;
 }
 
@@ -2682,13 +2872,13 @@ DECOMP_FORCEACTIVE("ISG_EXEC_NONE", "ISG_EXEC_CARDCancel", "ISG_EXEC_CARDCheck",
                    "ISG_EXEC_CARDSetCommentAddress", "ISG_EXEC_CARDSetIconAddress", "ISG_EXEC_CARDSetIconAnim",
                    "ISG_EXEC_CARDSetIconFormat", "ISG_EXEC_CARDSetIconSpeed", "ISG_EXEC_CARDSetStatus",
                    "ISG_EXEC_CARDSetStatusAsync", "ISG_EXEC_CARDUnmount", "ISG_EXEC_CARDWrite",
-                   "ISG_EXEC_CARDWriteAsync");
+                   "ISG_EXEC_CARDWriteAsync")
 #endif
 #if DEBUG
-DECOMP_FORCEACTIVE("%s(%d) : (id>=ISG_EXEC_NONE) in '%s'\n", "%s(%d) : (id<ISG_EXEC_NOMORE) in '%s'\n");
+DECOMP_FORCEACTIVE("%s(%d) : (id>=ISG_EXEC_NONE) in '%s'\n", "%s(%d) : (id<ISG_EXEC_NOMORE) in '%s'\n")
 #endif
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("<ERROR:EXECIDOutOfRange>");
+DECOMP_FORCEACTIVE("<ERROR:EXECIDOutOfRange>")
 #endif
 
 #if DEBUG
@@ -2707,7 +2897,7 @@ void iSGDB_TgtForceFormat(st_ISGSESSION* session, S32 tgtidx)
 
 static S32 iSGDB_mc_contents(st_ISG_MEMCARD_DATA*, const char*, S32); // UNUSED
 
-DECOMP_FORCEACTIVE("%s(%d) : (result) in '%s'\n");
+DECOMP_FORCEACTIVE("%s(%d) : (result) in '%s'\n")
 
 static S32 iSGDB_mc_fill(st_ISG_MEMCARD_DATA* mcdata, char* fname, char* data, S32 datasize, S32 fillamt)
 {
@@ -2757,7 +2947,6 @@ static S32 iSGDB_mc_fill(st_ISG_MEMCARD_DATA* mcdata, char* fname, char* data, S
     } else {
         DBprintf(DBML_DBG, "MC: Filler write failed\n");
     }
-
     return result;
 }
 
@@ -2767,7 +2956,6 @@ static S32 iSGDB_mc_formatforce(st_ISG_MEMCARD_DATA* mcdata)
 {
     S32 result = 1;
     S32 canRecover = 0;
-
     result = iSG_mc_format(mcdata, 1, &canRecover);
     xVALIDATE_L(5073, result);
     return result;
@@ -2813,7 +3001,6 @@ static void FilaDaCarda()
     S32 availHandle = 0;
     char sample[53] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     S32 j;
-
     for (i = 0; i < 3; i++) _keepblok[i] = 1;
 
     session = iSGSessionBegin(NULL, NULL, 0);
@@ -2875,8 +3062,8 @@ static void iSGDB_dump_curstat(CARDStat* stat, S32 doWarn)
     DBprintf(mlvl, "\tlength           %d\n", stat->length);
     DBprintf(mlvl, "\ttime             %d\n", stat->time);
 
-    DBprintf(mlvl, "\tgameName         %c%c%c%c\n", stat->gameName[0], stat->gameName[1], stat->gameName[2],
-             stat->gameName[3]);
+    DBprintf(mlvl, "\tgameName         %c%c%c%c\n", stat->gameName[0], stat->gameName[1],
+             stat->gameName[2], stat->gameName[3]);
     DBprintf(mlvl, "\tCompany          %c%c\n", stat->company[0], stat->company[1]);
     DBprintf(mlvl, "\tbannerFormat     %d\n", stat->bannerFormat);
     DBprintf(mlvl, "\ticonAddr         %d\n", stat->iconAddr);
@@ -2894,7 +3081,6 @@ static void iSGDB_dump_curfinf(CARDFileInfo* finf, S32)
 {
     static S32 ignoreme = 1;
     en_VERBOSE_MSGLEVEL mlvl = DBML_DBG;
-
     if (!ignoreme) {
         DBprintf(mlvl, "\tChan             %d\n", finf->chan);
         DBprintf(mlvl, "\tfileNo           %d\n", finf->fileNo);

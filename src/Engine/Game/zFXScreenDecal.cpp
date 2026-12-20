@@ -10,7 +10,7 @@
 
 #include "decomp.h"
 
-#define MAX_DECALS 8
+#define MAX_DECALS 8 // GUESSED NAME
 
 namespace {
 
@@ -24,20 +24,16 @@ public:
     {
         U32 alpha = config->alpha;
         F32 fadeInTime = config->lifetime - config->fadeInTime;
-
         if (timer >= fadeInTime && !xfeq0(config->fadeInTime)) {
             alpha = alpha * (1.0f + (fadeInTime - timer) / config->fadeInTime);
         }
         else if (timer <= config->fadeOutTime && !xfeq0(config->fadeOutTime)) {
             alpha = alpha * timer / config->fadeOutTime;
         }
-
         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, config->raster);
 #if RAT
         xIM2DRenderQuad(config->screenSpace.x * FB_XRES, config->screenSpace.y * FB_YRES,
-                        (config->screenSpace.x + config->screenSpace.w) * FB_XRES,
-                        (config->screenSpace.y + config->screenSpace.h) * FB_YRES,
-                        1.0f, 1.0f, alpha, 255, 255, 255);
+                        (config->screenSpace.x + config->screenSpace.w) * FB_XRES, (config->screenSpace.y + config->screenSpace.h) * FB_YRES, 1.0f, 1.0f, alpha, 255, 255, 255);
 #else
         xIM2DRenderQuad(config->screenSpace.x * FB_XRES, config->screenSpace.y * FB_YRES,
                         (config->screenSpace.x + config->screenSpace.w) * FB_XRES,
@@ -53,13 +49,13 @@ Decal decals[MAX_DECALS];
 } // namespace
 
 #if DEBUG || RELEASE
-DECOMP_FORCEFLOAT(0.0f);
-DECOMP_FORCEFLOAT(1.0f);
+DECOMP_FORCEFLOAT(0.0f)
+DECOMP_FORCEFLOAT(1.0f)
 #endif
 
 void zFXScreenDecalConfig::SetRasterFromID()
 {
-    RwTexture* texture = (RwTexture*)xSTFindAsset(textureID, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(textureID);
     if (texture) {
         raster = texture->raster;
     } else {

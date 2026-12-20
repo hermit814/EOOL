@@ -13,6 +13,7 @@
 
 namespace {
 
+// GUESSED NAMES
 enum SkiState
 {
     SKI_FADE_IN,
@@ -40,7 +41,7 @@ void zFXFrozoneSkis::SetPowerupLevel(S32 level)
 
 void zFXFrozoneSkis::Init(zFrozonePlayer* player)
 {
-    RpAtomic* atomic = (RpAtomic*)xSTFindAsset(HASH_fx_frozone_disc, NULL);
+    RpAtomic* atomic = (RpAtomic*)xSTFindAsset(HASH_fx_frozone_disc);
     if (atomic) {
         skiModel = xModelInstanceAlloc(atomic, NULL, 0);
         skiModel->modelID = HASH_fx_frozone_disc;
@@ -51,7 +52,7 @@ void zFXFrozoneSkis::Init(zFrozonePlayer* player)
         skiModel = NULL;
     }
 
-    collideShrap = (zShrapnelAsset*)xSTFindAsset(HASH_ice_glide_collide_shrap, NULL);
+    collideShrap = (zShrapnelAsset*)xSTFindAsset(HASH_ice_glide_collide_shrap);
     Reset();
 }
 

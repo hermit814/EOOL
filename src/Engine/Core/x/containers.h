@@ -93,7 +93,11 @@ public:
         static_queue* _owner;
     };
 
+#if RAT || ROTU
     void init(size_t size, U32 memtag)
+#else
+    void init(size_t size)
+#endif
     {
         xASSERT_L(167, size > 0);
         size_t power = 0;
@@ -136,7 +140,6 @@ public:
     void erase(const iterator& first, const iterator& last)
     {
         xASSERT_L(220, (first == begin()) || (last == end()));
-
         if (first._it == _first) {
             size_t tail = _first + _size;
             _first = last._it;
@@ -162,6 +165,12 @@ public:
 
     friend class iterator;
 };
+
+#if RAT || ROTU
+#define static_queue_init(queue, size, memtag) (queue).init(size, memtag) // ALIAS (evilengine)
+#else
+#define static_queue_init(queue, size, memtag) (queue).init(size) // ALIAS (evilengine)
+#endif
 
 template <class T, size_t SIZE>
 class fixed_stack_list
@@ -203,10 +212,8 @@ public:
         tail.prev = (node_type*)&head;
         tail.next = 0;
         stack = buffer;
-
         for (node_type* it = buffer, *end = it + (SIZE-1); it != end; it++)
             it->next = it + 1;
-
         buffer[SIZE-1].next = 0;
     }
 
@@ -249,7 +256,6 @@ public:
         _size--;
         return create_iterator(next);
     }
-
     iterator erase(iterator first, iterator last)
     {
         node_type* n = first.n, *end = last.n;
@@ -264,7 +270,6 @@ public:
         }
         return last;
     }
-
     void clear()
     {
         erase(begin(), end());
@@ -294,7 +299,6 @@ private:
         stack = ret->next;
         return ret;
     }
-
     void free(node_type* n)
     {
         xASSERT_L(455, n != 0);
@@ -330,7 +334,11 @@ protected:
     void pop_front(); // UNUSED
     void push_back();
     void pop_back(); // UNUSED
-    void create(S32 node_size, S32 max_size, xMEMTAG(U32 memtag,) void* buffer);
+#if RAT || ROTU
+    void create(S32 node_size, S32 max_size, U32 memtag, void* buffer);
+#else
+    void create(S32 node_size, S32 max_size, void* buffer);
+#endif
     void reset(S32 node_size);
     node_base* insert(node_base* it);
     node_base* erase(node_base* it);
@@ -353,7 +361,6 @@ protected:
         n->next = stack;
         stack = n;
     }
-
     void link(node_base* it, node_base* at)
     {
         it->next = at;
@@ -390,10 +397,17 @@ public:
 
     enum { NODE_SIZE = sizeof(node_type) };
 
-    void create(S32 max_size, xMEMTAG(U32 memtag,) void* buffer)
+#if RAT || ROTU
+    void create(S32 max_size, U32 memtag, void* buffer)
     {
-        pool_list_base::create(NODE_SIZE, max_size, xMEMTAG(memtag,) buffer);
+        pool_list_base::create(NODE_SIZE, max_size, memtag, buffer);
     }
+#else
+    void create(S32 max_size, void* buffer)
+    {
+        pool_list_base::create(NODE_SIZE, max_size, buffer);
+    }
+#endif
 
     void reset()
     {
@@ -401,6 +415,7 @@ public:
     }
 
     node_type* get_buffer() const { return (node_type*)buffer; }
+    S32 get_buffer_index(node_type* it) const { return it - (node_type*)buffer; }
     node_type* begin() const { return (node_type*)head.next; }
     node_type* end() const { return (node_type*)&tail; }
     T& front() { xASSERT_L(579, !empty()); return ((node_type*)head.next)->value; }
@@ -427,7 +442,11 @@ public:
     {
         xASSERT_L(624, (void*)value >= (void*)buffer);
         xASSERT_L(625, (void*)value < (void*)((U8*)buffer + _max_size*NODE_SIZE));
+#if INCREDIBLES
+        U8* p = ((U8*)value - offsetof(node_type, value));
+#else
         U8* p = ((U8*)value - sizeof(node_base));
+#endif
         xASSERT_L(627, ((p - (U8*)buffer) % NODE_SIZE) == 0);
         return (node_type*)p;
     }
@@ -435,6 +454,12 @@ public:
     void push_front() { pool_list_base::push_front(); }
     void push_back() { pool_list_base::push_back(); }
 };
+
+#if RAT || ROTU
+#define pool_list_create(list, max_size, memtag, buffer) (list).create(max_size, memtag, buffer) // ALIAS (evilengine)
+#else
+#define pool_list_create(list, max_size, memtag, buffer) (list).create(max_size, buffer) // ALIAS (evilengine)
+#endif
 
 template <class T>
 class linear_pool
@@ -446,8 +471,11 @@ public:
         _max_size = max_size;
         _buffer = buffer;
     }
-
+#if RAT || ROTU
     void create(S32 max_size, U32 memtag) { create(max_size, xMEMNEW(memtag, 0) T[max_size]); }
+#else
+    void create(S32 max_size) { create(max_size, xMEMNEW(memtag, 0) T[max_size]); }
+#endif
     S32 size() const { return _size; }
     S32 max_size() const { return _max_size; }
     bool empty() const { return _size == 0; }
@@ -473,6 +501,14 @@ private:
     T* _buffer;
 };
 
+#if RAT || ROTU
+#define linear_pool_create(pool, max_size, memtag) (pool).create(max_size, memtag) // ALIAS (evilengine)
+#else
+#define linear_pool_create(pool, max_size, memtag) (pool).create(max_size) // ALIAS (evilengine)
+#define alloc_block(memtag) alloc_block() // ALIAS (evilengine)
+#define alloc_block_data(memtag) alloc_block_data() // ALIAS (evilengine)
+#endif
+
 class tier_queue_allocator
 {
     struct block_data
@@ -486,7 +522,11 @@ class tier_queue_allocator
 public:
     enum { MAX_BLOCKS = 32, FLAG_TAKEN = (1<<0) };
 
+#if RAT || ROTU
     void init(size_t unit_size, size_t block_size, size_t max_blocks, U32 memtag)
+#else
+    void init(size_t unit_size, size_t block_size, size_t max_blocks)
+#endif
     {
         xASSERT_L(778, (unit_size > 0) && (block_size > 0) && (max_blocks > 0) && (max_blocks <= MAX_BLOCKS));
 
@@ -495,9 +535,7 @@ public:
         _block_size = 1 << _block_size_shift;
         _max_blocks_shift = log2_ceil(max_blocks);
         _max_blocks = 1 << _max_blocks_shift;
-
         blocks = (block_data*)xMEMALLOC_L(_max_blocks * sizeof(block_data), 0, memtag, 0, 784);
-
         for (size_t i = 0, end = _max_blocks; i < end; i++)
             blocks[i].data = 0;
         clear();
@@ -548,12 +586,9 @@ public:
 
         U8 index = head;
         block_data& block = blocks[index];
-
         head = block.next;
-
         blocks[block.prev].next = block.next;
         blocks[block.next].prev = block.prev;
-
         if (!block.data) block.data = alloc_block_data(memtag);
 
 #if DEBUG
@@ -578,7 +613,6 @@ public:
 
         block.next = head;
         block.prev = blocks[head].prev;
-
         blocks[block.prev].next = index;
         blocks[block.next].prev = index;
 
@@ -629,6 +663,12 @@ private:
     U32 size;
 #endif
 };
+
+#if RAT || ROTU
+#define tier_queue_allocator_init(alloc, unit_size, block_size, max_blocks, memtag) (alloc).init(unit_size, block_size, max_blocks, memtag) // ALIAS (evilengine)
+#else
+#define tier_queue_allocator_init(alloc, unit_size, block_size, max_blocks, memtag) (alloc).init(unit_size, block_size, max_blocks) // ALIAS (evilengine)
+#endif
 
 template <class T>
 class tier_queue
@@ -681,16 +721,16 @@ public:
             alloc->free_block(blocks[i]);
         first = _size = 0;
     }
-
+#if RAT || ROTU
     void push_front(U32 memtag)
+#else
+    void push_front()
+#endif
     {
         xASSERT_L(1002, !front_full());
-
         _size++;
-
         size_t oldfirst = first;
         first = wrap_index(first-1);
-
         if (!alloc->mod_block_size(oldfirst)) {
             size_t block_index = get_block(first);
             blocks[block_index] = alloc->alloc_block(memtag);
@@ -700,18 +740,14 @@ public:
     void pop_back()
     {
         xASSERT_L(1040, !empty());
-
         if (_size <= 1) { clear(); return; }
-
         _size--;
-
         size_t last = wrap_index(first + _size);
         if (alloc->mod_block_size(last) == 0) {
             size_t block_index = get_block(last);
             alloc->free_block(blocks[block_index]);
         }
     }
-
     iterator begin() const { return create_iterator(first); }
     iterator end() const { return create_iterator(wrap_index(first + _size)); }
     T& front() { xASSERT_L(1053, !empty()); return *begin(); }
@@ -730,7 +766,6 @@ private:
     T& get_at(size_t i) const
     {
         size_t block_index = blocks[get_block(i)];
-
         T* data = (T*)alloc->get_block(block_index);
         xASSERT_L(1110, data != 0);
 
@@ -758,6 +793,12 @@ private:
 
     friend class iterator;
 };
+
+#if RAT || ROTU
+#define tier_queue_push_front(queue, memtag) (queue).push_front(memtag) // ALIAS (evilengine)
+#else
+#define tier_queue_push_front(queue, memtag) (queue).push_front() // ALIAS (evilengine)
+#endif
 
 template <S32 count>
 class bit_array

@@ -10,10 +10,15 @@
 #include "xGlobals.h"
 #include "xMath.h"
 #include "xRand.h"
-#include "zCameraTweak.h"
 #include "zGlobals.h"
 #include "zPlayer.h"
 #include "zScene.h"
+#if RAT
+#include "zCameraTweak.h"
+#endif
+#if INCREDIBLES
+#include "zMain.h"
+#endif
 
 #include <stdio.h>
 #include <string.h>
@@ -22,12 +27,20 @@ static F32 sCamPlayerTweakMountMinOffset;
 
 namespace {
     namespace tweak {
+#if RAT
         xTWEAKABLE F32 pivot_height = 2.2f;
+#else
+        xTWEAKABLE F32 pivot_height = 1.0f;
+#endif
         xTWEAKABLE F32 rest_dist_accel = 1.0f;
         xTWEAKABLE F32 rest_dist_max_vel = 2.0f;
         xTWEAKABLE F32 rest_phi_accel = DEG2RAD(100);
         xTWEAKABLE F32 rest_phi_max_vel = DEG2RAD(100);
+#if RAT
         xTWEAKABLE F32 pitch_offset = 0.0f;
+#else
+        xTWEAKABLE F32 pitch_offset = DEG2RAD(10);
+#endif
         xTWEAKABLE F32 look_offset_min = -2.0f;
         xTWEAKABLE F32 look_offset_max = 0.9f;
         xTWEAKABLE F32 pitch_clamp_min = DEG2RAD(-50);
@@ -43,8 +56,13 @@ namespace {
         } // namespace target
 
         namespace mount {
+#if RAT
             xTWEAKABLE F32 min_offset = -3.2f;
             xTWEAKABLE F32 max_offset = 0.0f;
+#else
+            xTWEAKABLE F32 min_offset = -3.0f;
+            xTWEAKABLE F32 max_offset = 0.5f;
+#endif
         } // namespace mount
 
         namespace zone_above {
@@ -62,7 +80,11 @@ namespace {
         namespace zone_rest {
             xTWEAKABLE F32 phi = DEG2RAD(15);
             xTWEAKABLE F32 pitch_offset = 0.0f;
+#if RAT
             xTWEAKABLE F32 dist = 4.5f;
+#else
+            xTWEAKABLE F32 dist = 5.0f;
+#endif
         } // namespace zone_rest
 
         namespace input {
@@ -79,14 +101,24 @@ namespace {
 
         namespace blend_speed {
             xTWEAKABLE F32 rest_phi = 5.0f;
+#if RAT
             xTWEAKABLE F32 rest_dist = 1000.0f;
             xTWEAKABLE F32 look_xz = 1000.0f;
+#else
+            xTWEAKABLE F32 rest_dist = 10.0f;
+            xTWEAKABLE F32 look_xz = 10.0f;
+#endif
             xTWEAKABLE F32 input_theta = 10.0f;
             xTWEAKABLE F32 input_phi = 10.0f;
             xTWEAKABLE F32 input_pitch_offset = 3.0f;
             xTWEAKABLE F32 collide_dist = 15.0f;
+#if RAT
             xTWEAKABLE F32 target_y = 1000.0f;
             xTWEAKABLE F32 target_xz = 1000.0f;
+#else
+            xTWEAKABLE F32 target_y = 20.0f;
+            xTWEAKABLE F32 target_xz = 40.0f;
+#endif
             xTWEAKABLE F32 pitch = 5.0f;
             xTWEAKABLE F32 pitch_rest = 15.0f;
             xTWEAKABLE F32 pitch_clamp = 5.0f;
@@ -227,7 +259,11 @@ void zCamPlayer::create()
 {
     xCam::create();
     flags |= 0x2;
+#if RAT
     coord_type = XCAM_COORD_SPHERE;
+#else
+    coord_type = XCAM_COORD_CART;
+#endif
     orient_type = XCAM_ORIENT_QUAT;
 
     cfg_common.priority = 0;
@@ -259,7 +295,9 @@ void zCamPlayer::start()
         snap_reset(snap_mat);
     else
         reset();
+#if RAT
     fov = defaultFOV;
+#endif
 }
 
 void zCamPlayer::update(xScene&, F32 dt)
@@ -279,15 +317,21 @@ void zCamPlayer::update(xScene&, F32 dt)
     update_input_theta(dt);
     update_aggression(dt);
     collide_compress();
+#if !IN_JUL19
     if (first_frame) {
         last_basis = basis;
     }
+#endif
     update_path(dt);
     update_result(dt);
     update_pitch(dt);
+#if RAT
     update_fov(dt);
+#endif
     apply_basis();
+#if !IN_JUL19
     first_frame = false;
+#endif
     debug_update(dt);
 }
 
@@ -306,6 +350,7 @@ void zCamPlayer::get_rest_default(rest_config& cfg) const
 
 void zCamPlayer::set_rest(const rest_config& cfg, bool lazy, F32 blend_time)
 {
+#if RAT
     if (!lazy && blend_time <= 0.0f) {
         rest_dist += cfg.dist - zone.cur.dist;
         zone.cur.dist = cfg.dist;
@@ -321,6 +366,24 @@ void zCamPlayer::set_rest(const rest_config& cfg, bool lazy, F32 blend_time)
     zone.start.input_center_phi = zone.cur.input_center_phi;
     zone.start.yaw_offset = zone.cur.yaw_offset;
     zone.start.pitch_offset = zone.cur.pitch_offset;
+#else
+    if (lazy) {
+        zone.vel.dist = 0.0f;
+        zone.start.dist = zone.cur.dist;
+        zone.start.input_center_phi = zone.cur.input_center_phi;
+        zone.start.yaw_offset = zone.cur.yaw_offset;
+        zone.start.pitch_offset = zone.cur.pitch_offset;
+    } else if (blend_time <= 0.0f) {
+        zone.vel.dist = 0.0f;
+        rest_dist += cfg.dist - zone.cur.dist;
+        zone.start.dist = cfg.dist;
+        zone.start.input_center_phi = cfg.input_center_phi;
+        zone.start.yaw_offset = cfg.yaw_offset;
+        zone.start.pitch_offset = cfg.pitch_offset;
+    } else {
+        zone.vel.dist = (cfg.dist - zone.cur.dist) / blend_time;
+    }
+#endif
 
     zone.end.dist = cfg.dist;
     zone.end.input_center_phi = cfg.input_center_phi;
@@ -330,6 +393,7 @@ void zCamPlayer::set_rest(const rest_config& cfg, bool lazy, F32 blend_time)
 
 void zCamPlayer::set_rest_dist(F32 dist, bool lazy, F32 blend_time)
 {
+#if RAT
     if (!lazy && blend_time <= 0.0f) {
         rest_dist += dist - zone.cur.dist;
         zone.cur.dist = dist;
@@ -340,8 +404,22 @@ void zCamPlayer::set_rest_dist(F32 dist, bool lazy, F32 blend_time)
         zone.vel.dist = (dist - zone.cur.dist) / blend_time;
     zone.start.dist = zone.cur.dist;
     zone.end.dist = dist;
+#else
+    if (lazy) {
+        zone.dist_vel = 0.0f;
+        zone.dist_goal = dist;
+    } else if (blend_time <= 0.0f) {
+        zone.dist_vel = 0.0f;
+        rest_dist += dist - zone.dist;
+        zone.dist = zone.dist_goal = dist;
+    } else {
+        zone.dist_goal = dist;
+        zone.dist_vel = (zone.dist_goal - zone.dist) / blend_time;
+    }
+#endif
 }
 
+#if RAT
 void zCamPlayer::set_speed_input_theta(F32 new_speed)
 {
     speed_input_theta = new_speed;
@@ -351,6 +429,7 @@ F32 zCamPlayer::get_speed_input_theta_default() const
 {
     return tweak::blend_speed::input_theta;
 }
+#endif
 
 void zCamPlayer::set_pitch_offset(F32 pitch_offset, F32 blend_speed)
 {
@@ -358,7 +437,6 @@ void zCamPlayer::set_pitch_offset(F32 pitch_offset, F32 blend_speed)
     zone.pitch_offset_speed = blend_speed;
 }
 
-// UNUSED: needed to match (speculative code)
 void zCamPlayer::snap_to(const xMat4x3& mat)
 {
     if (started()) {
@@ -367,6 +445,14 @@ void zCamPlayer::snap_to(const xMat4x3& mat)
         snap_mat = mat;
         flags |= 0x40000;
     }
+}
+
+void zCamPlayer::set_secondary_target(const xEnt& ent, F32 radius, F32 margin_angle)
+{
+    flags |= 0x20000;
+    secondary.ent = &ent;
+    secondary.radius = radius;
+    secondary.margin_angle = margin_angle;
 }
 
 void zCamPlayer::set_secondary_target(const xVec3& center, F32 radius, F32 margin_angle)
@@ -378,6 +464,7 @@ void zCamPlayer::set_secondary_target(const xVec3& center, F32 radius, F32 margi
     secondary.margin_angle = margin_angle;
 }
 
+#if RAT
 F32 zCamPlayer::get_current_default_height()
 {
     return pivot_height + zCameraTweakGlobal_GetPivotHeight();
@@ -428,7 +515,7 @@ F32 zCamPlayer::get_currDef_mount_min_offset()
 {
     return sCamPlayerTweakMountMinOffset + tweak::mount::min_offset;
 }
-
+#endif
 void zCamPlayer::set_mount_min_offset_tweak(F32 tweak)
 {
     sCamPlayerTweakMountMinOffset = tweak;
@@ -440,10 +527,13 @@ void zCamPlayer::snap_reset(const xMat4x3& mat)
     rest_config restore_cfg = zone.end;
 
     reset_target();
+#if RAT
     xVec3 mount_origin = { target_goal.loc.x, target_goal.loc.y + pivot_height, target_goal.loc.z };
+#else
+    xVec3 mount_origin = { target_goal.loc.x, target_goal.loc.y + tweak::pivot_height, target_goal.loc.z };
+#endif
     F32 start_theta, start_phi, start_dist;
     cart_to_polar(mat.pos, mount_origin, start_theta, start_phi, start_dist);
-
     xVec3 start_euler;
     xMat3x3GetEuler(&mat, &start_euler);
     F32 start_yaw_offset = xrmod(start_euler.x - start_theta) - M_PI;
@@ -466,6 +556,7 @@ void zCamPlayer::snap_reset(const xMat4x3& mat)
 void zCamPlayer::reset()
 {
     memset(&blend_vel, 0, sizeof(blend_vel));
+#if RAT
     speed_input_theta = tweak::blend_speed::input_theta;
     pivot_height = tweak::pivot_height;
     pitch_offset = tweak::pitch_offset;
@@ -473,6 +564,7 @@ void zCamPlayer::reset()
     blend_speed.collide_dist = tweak::blend_speed::collide_dist;
     look_xz = tweak::blend_speed::look_xz;
     defaultFOV = tweak::defaultFOV;
+#endif
     reset_zone();
     reset_target();
     reset_mount();
@@ -480,14 +572,22 @@ void zCamPlayer::reset()
     reset_aggression();
     reset_basis();
     reset_drift();
+#if RAT
     xVec3 origin = { basis.origin.x, basis.origin.y + get_current_default_height(), basis.origin.z };
+#else
+    xVec3 origin = { basis.origin.x, basis.origin.y + tweak::pivot_height, basis.origin.z };
+#endif
     losbar.reset(origin, basis.loc);
     path.reset(basis.loc);
     reset_pitch();
 
     start_zone.which = 0;
+#if !IN_JUL19
     first_frame = true;
+#endif
+#if RAT
     sCamPlayerTweakMountMinOffset = 0.0f;
+#endif
 }
 
 void zCamPlayer::reset_zone()
@@ -520,7 +620,11 @@ void zCamPlayer::reset_basis()
     else
         basis.theta = M_PI + xatan2(mat.at.x, mat.at.z);
 
+#if RAT
     xVec3 mount_origin = { basis.origin.x, basis.origin.y + mount_offset + get_current_default_height(), basis.origin.z };
+#else
+    xVec3 mount_origin = { basis.origin.x, basis.origin.y + mount_offset + tweak::pivot_height, basis.origin.z };
+#endif
     polar_to_cart(basis.loc, mount_origin, basis.theta, basis.phi, basis.dist);
 
     last_basis = basis;
@@ -529,14 +633,18 @@ void zCamPlayer::reset_basis()
 
     rest_dist = basis.dist;
     rest_dist_vel = 0.0f;
-
     rest_phi = basis.phi;
     rest_phi_vel = 0.0f;
 }
 
 void zCamPlayer::reset_target()
 {
+#if RAT
     target_goal.loc = globals.cameraLookAt;
+#else
+    const xVec3& player_loc = xEntGetFrame(ZPLAYER)->pos;
+    target_goal.loc = player_loc;
+#endif
     target_goal.motion = target_goal.vel = target_goal.extra_motion = 0.0f;
     target = target_goal;
     look_loc = target.loc;
@@ -544,12 +652,16 @@ void zCamPlayer::reset_target()
 
 void zCamPlayer::reset_mount()
 {
+#if RAT
     if (!tweak::debug::track_in_y && !(flags & 0x10000) && CURPLAYERS[0]->IsFloorColliding()) {
         floor_height = CURPLAYERS[0]->GetFloorPosition()->y;
+#else
+    if (!tweak::debug::track_in_y && !(flags & 0x10000) && ZPLAYER->IsFloorColliding()) {
+        floor_height = ZPLAYER->GetFloorPosition()->y;
+#endif
     } else {
         floor_height = target_goal.loc.y;
     }
-
     mount_height = floor_height;
     mount_offset = mount_height - target_goal.loc.y;
 }
@@ -573,20 +685,32 @@ void zCamPlayer::reset_aggression()
 
 void zCamPlayer::reset_pitch()
 {
+#if RAT
     pitch_rest = get_current_default_pitch();
+#else
+    pitch_rest = input.pitch_offset + tweak::pitch_offset - basis.phi;
+#endif
     pitch_clamp = 0.0f;
     result_pitch = pitch_rest;
 }
 
 void zCamPlayer::update_target(F32 dt)
 {
+#if RAT
     const xVec3& player_loc = xEntGetFrame(CURPLAYERS[0])->pos;
+#else
+    const xVec3& player_loc = xEntGetFrame(ZPLAYER)->pos;
+#endif
     target_goal.motion = player_loc;
     target_goal.motion -= target_goal.loc;
     target_goal.loc = player_loc;
     target_goal.extra_motion = 0.0f;
 
+#if RAT
     xEntDrive* driver = CURPLAYERS[0]->GetDrive();
+#else
+    xEntDrive* driver = ZPLAYER->GetDrive();
+#endif
     if (driver && driver->influenceOfDriver > 0.0f) {
         target_goal.motion -= driver->dLoc;
         target_goal.extra_motion += driver->dLoc;
@@ -595,7 +719,13 @@ void zCamPlayer::update_target(F32 dt)
     target_goal.vel = target_goal.motion;
     target_goal.vel /= dt;
 
+#if IN_JUL19
+    {
+#elif RAT
     if (!zPlayer::IsAnyCheating()) {
+#else
+    if (!globals.player.bCheatMode) {
+#endif
         if (xabs(target_goal.vel.y) > tweak::target::max_vel_y) {
             target_goal.vel.y = tweak::target::max_vel_y;
             xMATCH_SIGN(target_goal.vel.y, target_goal.motion.y);
@@ -633,14 +763,21 @@ void zCamPlayer::update_target(F32 dt)
     target.vel /= dt;
 
     look_loc.y = target.loc.y;
+#if RAT
     spring_interp_xz(look_loc, blend_vel.look_xz, look_loc, target_goal.loc, dt, look_xz);
+#else
+    spring_interp_xz(look_loc, blend_vel.look_xz, look_loc, target_goal.loc, dt, tweak::blend_speed::look_xz);
+#endif
 }
 
 void zCamPlayer::update_mount(F32 dt)
 {
+#if RAT
     if (zPlayer::IsAnyCheating()) {
+#else
+    if (globals.player.bCheatMode) {
+#endif
         mount_height = floor_height = target.loc.y;
-
         mount_offset = 0.0f;
         grounded = false;
         return;
@@ -650,18 +787,28 @@ void zCamPlayer::update_mount(F32 dt)
         floor_height = target.loc.y;
         mount_height += target.motion.y;
     }
-
+#if RAT
     if (CURPLAYERS[0]->IsFloorColliding()) {
         floor_height = CURPLAYERS[0]->GetFloorPosition()->y;
     }
-
+#else
+    if (ZPLAYER->IsFloorColliding()) {
+        floor_height = ZPLAYER->GetFloorPosition()->y;
+    }
+#endif
     F32 prev_mount_height = mount_height;
     spring_interp(mount_height, blend_vel.mount, mount_height, floor_height, dt, tweak::blend_speed::mount);
 
     mount_offset = mount_height - target.loc.y;
+#if RAT
     if (mount_offset < get_currDef_mount_min_offset()) {
         blend_vel.mount = (get_currDef_mount_min_offset() - mount_offset) / dt;
         mount_offset = get_currDef_mount_min_offset();
+#else
+    if (mount_offset < tweak::mount::min_offset) {
+        blend_vel.mount = (tweak::mount::min_offset - mount_offset) / dt;
+        mount_offset = tweak::mount::min_offset;
+#endif
         mount_height = target.loc.y + mount_offset;
     }
     else if (mount_offset > tweak::mount::max_offset) {
@@ -680,7 +827,11 @@ void zCamPlayer::update_drift(F32)
 {
     basis.origin = target.loc;
 
+#if RAT
     xVec3 origin = { basis.origin.x, basis.origin.y + mount_offset + get_current_default_height(), basis.origin.z };
+#else
+    xVec3 origin = { basis.origin.x, basis.origin.y + mount_offset + tweak::pivot_height, basis.origin.z };
+#endif
     polar_to_cart(basis.loc, origin, basis.theta, basis.phi, basis.dist);
 
     if (target.motion.length2() < xsqr(0.001f)) {
@@ -740,7 +891,11 @@ void zCamPlayer::update_input(F32 dt)
     blend3(goal_pitch_offset, tweak::zone_above::pitch_offset, tweak::zone_rest::pitch_offset, tweak::zone_below::pitch_offset, analog.offset.y);
     spring_interp(input.pitch_offset, blend_vel.input_pitch_offset, input.pitch_offset, goal_pitch_offset, dt, tweak::blend_speed::input_pitch_offset);
 
+#if RAT
     xVec3 mount_origin = { basis.origin.x, basis.origin.y + mount_offset + get_current_default_height(), basis.origin.z };
+#else
+    xVec3 mount_origin = { basis.origin.x, basis.origin.y + mount_offset + tweak::pivot_height, basis.origin.z };
+#endif
     polar_to_cart(basis.loc, mount_origin, basis.theta, basis.phi, basis.dist);
 }
 
@@ -785,7 +940,6 @@ void zCamPlayer::update_zone_dist(F32 dt)
     if (xabs(ddist) >= xabs(dist_away)) {
         ddist = dist_away;
     }
-
     zone.cur.dist += ddist;
 
     if (xsamesign(ddist, vel_drift.ddist) && xabs(ddist) > xabs(vel_drift.ddist)) {
@@ -822,8 +976,14 @@ void zCamPlayer::update_zone_pitch_offset(F32 dt)
 
 void zCamPlayer::update_input_theta(F32 dt)
 {
+#if RAT
     if (0) {
         const xVec3& dir = xEntGetFrame(CURPLAYERS[0])->at;
+#else
+    bool snap_behind = !globals.player.ControlOff && (globals.pad0->on & 0x200);
+    if (snap_behind) {
+        const xVec3& dir = xEntGetFrame(ZPLAYER)->at;
+#endif
         F32 end_theta = xatan2(dir.x, dir.z) + M_PI;
         F32 dtheta = xrmod(M_PI + (end_theta - basis.theta)) - M_PI;
         spring_interp(basis.theta, blend_vel.input_theta, basis.theta, basis.theta + dtheta, dt, 10.0f);
@@ -837,11 +997,19 @@ void zCamPlayer::update_input_theta(F32 dt)
         if (xabs(input.vel_theta) > xabs(max_vel_theta))
             input.vel_theta = max_vel_theta;
         F32 dtheta = input.vel_theta * dt;
+#if RAT
         spring_interp(basis.theta, blend_vel.input_theta, basis.theta, basis.theta + dtheta, dt, speed_input_theta);
+#else
+        spring_interp(basis.theta, blend_vel.input_theta, basis.theta, basis.theta + dtheta, dt, tweak::blend_speed::input_theta);
+#endif
         update_secondary_clamping(dt);
     }
 
+#if RAT
     xVec3 mount_origin = { basis.origin.x, basis.origin.y + mount_offset + get_current_default_height(), basis.origin.z };
+#else
+    xVec3 mount_origin = { basis.origin.x, basis.origin.y + mount_offset + tweak::pivot_height, basis.origin.z };
+#endif
     polar_to_cart(basis.loc, mount_origin, basis.theta, basis.phi, basis.dist);
 }
 
@@ -849,9 +1017,15 @@ void zCamPlayer::update_secondary_clamping(F32 dt)
 {
     if (tweak::debug::disable_secondary) return;
 
+#if RAT
     if (zPlayer::IsAnyCheating()) {
         return;
     }
+#elif !IN_JUL19
+    if (globals.player.bCheatMode) {
+        return;
+    }
+#endif
 
     bool have_secondary = (flags & 0x20000) != 0;
     const xEnt* ent = secondary.ent;
@@ -869,7 +1043,6 @@ void zCamPlayer::update_secondary_clamping(F32 dt)
         if (ent && (ent->baseFlags & k_XBASE_IS_ENTITY) && ent->model && ent->model->Mat) {
             have_secondary = true;
             xBoundGetSphere(test_sphere, ent->bound);
-
             center = &test_sphere.center;
             radius = (tweak::debug::test_secondary::radius < 0.0f) ? test_sphere.r : tweak::debug::test_secondary::radius;
 
@@ -892,7 +1065,11 @@ void zCamPlayer::update_secondary_clamping(F32 dt)
     F32 Vscale = 1.0f / CAmag;
     F32 Vx = CAx * Vscale;
     F32 Vz = CAz * Vscale;
+#if IN_JUL19
+    F32 yaw_start = M_PI + basis.theta;
+#else
     F32 yaw_start = M_PI + basis.theta + zone.cur.yaw_offset;
+#endif
     F32 yaw_end;
     if (CAmag > radius) {
         F32 Px, Pz, Qx, Qz;
@@ -903,10 +1080,18 @@ void zCamPlayer::update_secondary_clamping(F32 dt)
         F32 dyaw2 = xrmod(M_PI + (yaw_Q - yaw_start)) - M_PI;
         F32 max_dyaw = range_limit(0.5f * fov + margin_angle, 0.0f, M_PI);
         if (0.5f * xabs(dyaw2 - dyaw1) > max_dyaw) {
+#if IN_JUL19
+            yaw_end = xatan2(Cx - Bx, Cz - Bz);
+#else
             yaw_end = zone.cur.yaw_offset + xatan2(Cx - Bx, Cz - Bz);
+#endif
         }
         else if (dyaw1 >= dyaw2) {
+#if IN_JUL19
+            yaw_end = xatan2(Cx - Bx, Cz - Bz);
+#else
             yaw_end = zone.cur.yaw_offset + xatan2(Cx - Bx, Cz - Bz);
+#endif
         }
         else if (dyaw1 >= -max_dyaw) {
             if (dyaw2 <= max_dyaw)
@@ -917,7 +1102,11 @@ void zCamPlayer::update_secondary_clamping(F32 dt)
             yaw_end = yaw_start + (dyaw1 + max_dyaw);
         }
     } else {
+#if IN_JUL19
+        yaw_end = xatan2(Cx - Bx, Cz - Bz);
+#else
         yaw_end = zone.cur.yaw_offset + xatan2(Cx - Bx, Cz - Bz);
+#endif
     }
 
     if (yaw_start == yaw_end) return;
@@ -931,7 +1120,11 @@ void zCamPlayer::update_secondary_clamping(F32 dt)
         dtheta *= scale;
     }
 
+#if RAT
     spring_interp(basis.theta, blend_vel.input_theta, basis.theta, basis.theta + dtheta, dt, speed_input_theta);
+#else
+    spring_interp(basis.theta, blend_vel.input_theta, basis.theta, basis.theta + dtheta, dt, tweak::blend_speed::input_theta);
+#endif
 }
 
 void zCamPlayer::update_aggression(F32 dt)
@@ -983,7 +1176,11 @@ void zCamPlayer::update_aggression(F32 dt)
     rest_phi = input.phi;
     rest_phi_vel = 0.0f;
 
+#if RAT
     xVec3 mount_origin = { basis.origin.x, basis.origin.y + mount_offset + get_current_default_height(), basis.origin.z };
+#else
+    xVec3 mount_origin = { basis.origin.x, basis.origin.y + mount_offset + tweak::pivot_height, basis.origin.z };
+#endif
     polar_to_cart(basis.loc, mount_origin, basis.theta, basis.phi, basis.dist);
 }
 
@@ -1013,9 +1210,11 @@ void zCamPlayer::update_restoration(F32 dt)
 
     if (tweak::rest_phi_max_vel <= 0.0f) {
         rest_phi = input.phi;
-        spring_interp(basis.phi, blend_vel.restore_phi, basis.phi, rest_phi, dt, tweak::blend_speed::rest_phi);
+        spring_interp(basis.phi, blend_vel.restore_phi, basis.phi, rest_phi, dt,
+                      tweak::blend_speed::rest_phi);
     } else {
-        spring_interp(basis.phi, blend_vel.restore_phi, basis.phi, rest_phi, dt, tweak::blend_speed::rest_phi);
+        spring_interp(basis.phi, blend_vel.restore_phi, basis.phi, rest_phi, dt,
+                      tweak::blend_speed::rest_phi);
         if (tweak::rest_phi_accel <= 0.0f) {
             F32 max_dphi = input.phi - rest_phi;
             F32 dphi = tweak::rest_phi_max_vel * dt;
@@ -1025,11 +1224,16 @@ void zCamPlayer::update_restoration(F32 dt)
             else
                 rest_phi += dphi;
         } else {
-            xAccelMove(rest_phi, rest_phi_vel, tweak::rest_phi_accel, dt, input.phi, tweak::rest_phi_max_vel);
+            xAccelMove(rest_phi, rest_phi_vel, tweak::rest_phi_accel, dt, input.phi,
+                       tweak::rest_phi_max_vel);
         }
     }
 
+#if RAT
     xVec3 mount_origin = { basis.origin.x, basis.origin.y + mount_offset + get_current_default_height(), basis.origin.z };
+#else
+    xVec3 mount_origin = { basis.origin.x, basis.origin.y + mount_offset + tweak::pivot_height, basis.origin.z };
+#endif
     polar_to_cart(basis.loc, mount_origin, basis.theta, basis.phi, basis.dist);
 }
 
@@ -1045,19 +1249,32 @@ void zCamPlayer::update_dist_restoration(F32 dt)
         }
     }
 
+#if RAT
     spring_interp(basis.dist, blend_vel.restore_dist, basis.dist, rest_dist, dt, blend_speed.rest_dist);
+#else
+    spring_interp(basis.dist, blend_vel.restore_dist, basis.dist, rest_dist, dt, tweak::blend_speed::rest_dist);
+#endif
 
     xAccelMove(rest_dist, rest_dist_vel, tweak::rest_dist_accel, dt, zone.cur.dist, tweak::rest_dist_max_vel);
 
+#if RAT
     xVec3 mount_origin = { basis.origin.x, basis.origin.y + mount_offset + get_current_default_height(), basis.origin.z };
+#else
+    xVec3 mount_origin = { basis.origin.x, basis.origin.y + mount_offset + tweak::pivot_height, basis.origin.z };
+#endif
     polar_to_cart(basis.loc, mount_origin, basis.theta, basis.phi, basis.dist);
 }
 
 void zCamPlayer::update_path(F32)
 {
     xCamCoordPolar start = last_basis, end = basis;
+#if RAT
     start.origin.y += last_mount_offset + get_current_default_height();
     end.origin.y += mount_offset + get_current_default_height();
+#else
+    start.origin.y += last_mount_offset + tweak::pivot_height;
+    end.origin.y += mount_offset + tweak::pivot_height;
+#endif
     path.polar_subdivide(start, end);
 
     path.prune(1, path.size() - 1);
@@ -1076,7 +1293,11 @@ void zCamPlayer::update_result(F32 dt)
     }
 
     F32 start_dist = path.total_distance(), end_dist = start_dist;
+#if RAT
     xDampSpring(end_dist, blend_vel.collide_dist, dt, blend_speed.collide_dist);
+#else
+    xDampSpring(end_dist, blend_vel.collide_dist, dt, tweak::blend_speed::collide_dist);
+#endif
     end_dist = range_limit(end_dist, 0.0f, start_dist);
 
     F32 velmag = (end_dist - start_dist) / dt;
@@ -1091,7 +1312,11 @@ void zCamPlayer::update_result(F32 dt)
 
 void zCamPlayer::update_pitch(F32 dt)
 {
+#if RAT
     F32 goal_pitch_rest = get_current_default_pitch();
+#else
+    F32 goal_pitch_rest = input.pitch_offset + tweak::pitch_offset - basis.phi;
+#endif
     F32 goal_pitch_clamp0;
     F32 dx = target_goal.loc.x - result.loc.x, dz = target_goal.loc.z - result.loc.z;
     F32 xzdist = xsqrt(xsqr(dx) + xsqr(dz));
@@ -1107,7 +1332,11 @@ void zCamPlayer::update_pitch(F32 dt)
     F32 pitch_clamp_center = basis.phi;
     F32 pitch_min = pitch_clamp_center + tweak::pitch_clamp_min;
     F32 pitch_max = pitch_clamp_center + tweak::pitch_clamp_max;
+#if RAT
     xVec3 mount_origin = { target_goal.loc.x, target_goal.loc.y + get_current_default_height(), target_goal.loc.z };
+#else
+    xVec3 mount_origin = { target_goal.loc.x, target_goal.loc.y + tweak::pivot_height, target_goal.loc.z };
+#endif
     xVec3 offset = { mount_origin.x - result.loc.x, mount_origin.y - result.loc.y, mount_origin.z - result.loc.z };
     offset.safe_normalize(mat.at);
     F32 pitch = -xasin(offset.y);
@@ -1133,15 +1362,21 @@ void zCamPlayer::update_pitch(F32 dt)
     result_pitch = CLAMP(result_pitch, -M_PI_2, M_PI_2);
 }
 
+#if RAT
 void zCamPlayer::update_fov(F32)
 {
     fov = defaultFOV + zCameraTweakGlobal_GetFOV();
 }
+#endif
 
 void zCamPlayer::apply_basis()
 {
+#if RAT
     mat.pos = result.loc;
     coord_to_local(spatial.coord.sphere, result.loc, look_loc);
+#else
+    mat.pos = spatial.coord.cart = result.loc;
+#endif
 
     xVec3 heading = { look_loc.x - mat.pos.x, 0.0f, look_loc.z - mat.pos.z };
     F32 xzdist2 = xsqr(heading.x) + xsqr(heading.z);
@@ -1161,7 +1396,11 @@ void zCamPlayer::precollide()
         return;
     }
 
+#if RAT
     xVec3 origin = { basis.origin.x, basis.origin.y + get_current_default_height(), basis.origin.z };
+#else
+    xVec3 origin = { basis.origin.x, basis.origin.y + tweak::pivot_height, basis.origin.z };
+#endif
 
     if (!was_colliding) {
         losbar.reset(origin, basis.loc);
@@ -1179,14 +1418,17 @@ void zCamPlayer::collide_pivot()
     if (flags & 0x40) {
         return;
     }
-
     losbar.stern_loc = basis.loc;
     if (!losbar.collide_pivot()) return;
 
     basis.loc = losbar.stern_loc;
 
     F32 old_phi = basis.phi;
+#if RAT
     xVec3 mount_origin = { basis.origin.x, basis.origin.y + mount_offset + get_current_default_height(), basis.origin.z };
+#else
+    xVec3 mount_origin = { basis.origin.x, basis.origin.y + mount_offset + tweak::pivot_height, basis.origin.z };
+#endif
     cart_to_polar(basis.loc, mount_origin, basis.theta, basis.phi, basis.dist);
     F32 dphi = basis.phi - old_phi;
 
@@ -1215,7 +1457,11 @@ void zCamPlayer::collide_compress()
 
     basis.loc = losbar.stern_loc;
 
+#if RAT
     xVec3 mount_origin = { basis.origin.x, basis.origin.y + mount_offset + get_current_default_height(), basis.origin.z };
+#else
+    xVec3 mount_origin = { basis.origin.x, basis.origin.y + mount_offset + tweak::pivot_height, basis.origin.z };
+#endif
     cart_to_polar(basis.loc, mount_origin, basis.theta, basis.phi, basis.dist);
 
     if (basis.dist < rest_dist) {
@@ -1242,7 +1488,11 @@ static F32 graph_path_dist;
 void zCamPlayer::debug_update(F32)
 {
     graph_ydelta = last_result.loc.y - result.loc.y;
+#if RAT
     graph_height = result.loc.y - result.origin.y - (get_current_default_height() + zone.cur.dist * isin(tweak::zone_rest::phi));
+#else
+    graph_height = result.loc.y - result.origin.y - (tweak::pivot_height + zone.cur.dist * isin(tweak::zone_rest::phi));
+#endif
     graph_path_dist = path.total_distance();
 }
 
@@ -1253,11 +1503,19 @@ void zCamPlayer::debug_render()
     losbar.debug_render();
 
     if (xCam::debug.flags & 0x1) {
+#if RAT
         xVec3 origin = { result.origin.x, result.origin.y + get_current_default_height(), result.origin.z };
         xDrawSetColor(xCam::debug.color[2]);
         xDrawSphere2(&origin, 0.25f, 7);
 
         xVec3 mount_loc = { result.origin.x, result.origin.y + mount_offset + get_current_default_height(), result.origin.z };
+#else
+        xVec3 origin = { result.origin.x, result.origin.y + tweak::pivot_height, result.origin.z };
+        xDrawSetColor(xCam::debug.color[2]);
+        xDrawSphere2(&origin, 0.25f, 7);
+
+        xVec3 mount_loc = { result.origin.x, result.origin.y + mount_offset + tweak::pivot_height, result.origin.z };
+#endif
         xDrawSetColor(xCam::debug.color[0]);
         xDrawSphere(&mount_loc, 0.2f);
     }
@@ -1300,6 +1558,7 @@ void zCamPlayer::debug_render()
 void zCamPlayer::add_tweaks(const char* prefix)
 {
     tweak::add_tweaks(prefix);
+#if RAT
     xAUTOTWEAK_VAR(prefix, speed_input_theta, 0.0f, 1e9f, NULL, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, pivot_height, -10.0f, 10.0f, NULL, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, blend_speed.rest_dist, 0.0f, 1e9f, NULL, NULL, 0, true);
@@ -1307,8 +1566,8 @@ void zCamPlayer::add_tweaks(const char* prefix)
     xAUTOTWEAK_VAR(prefix, pitch_offset, -1e9f, 1e9f, &cb_tweak_convert_degrees, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, look_xz, 0.0f, 1e9f, NULL, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, defaultFOV, 0.0f, 1e9f, &cb_tweak_convert_degrees, NULL, 0, true);
+#endif
     add_tweaks_common(prefix);
-
     char object_prefix[128], debug_prefix[128];
     sprintf(debug_prefix, "%s\001debug|", prefix);
     add_instance_tweaks(prefix);
@@ -1369,7 +1628,6 @@ void zCamPlayer::on_test_dist_set(const tweak_info& info)
     zCamPlayer& cam = *(zCamPlayer*)info.context;
     cam.set_rest_dist(cam.debug->test_dist_change.move_to, cam.debug->test_dist_change.lazy, cam.debug->test_dist_change.blend_time);
 }
-
 void zCamPlayer::on_test_dist_reset(const tweak_info& info)
 {
     zCamPlayer& cam = *(zCamPlayer*)info.context;
@@ -1381,7 +1639,6 @@ void zCamPlayer::on_test_pitch_offset_set(const tweak_info& info)
     zCamPlayer& cam = *(zCamPlayer*)info.context;
     cam.set_pitch_offset(cam.debug->test_pitch_offset.move_to, cam.debug->test_pitch_offset.blend_speed);
 }
-
 void zCamPlayer::on_test_pitch_offset_reset(const tweak_info& info)
 {
     zCamPlayer& cam = *(zCamPlayer*)info.context;

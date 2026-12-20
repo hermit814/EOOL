@@ -127,7 +127,12 @@ void zUIBox::DoRender() const
         xCenter = (x1 + x2) / 2.0f;
         yCenter = (y1 + y2) / 2.0f;
     }
+#if RAT || ROTU
     xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
+#else
+    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void*)rwBLENDSRCALPHA);
+    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void*)rwBLENDINVSRCALPHA);
+#endif
     RwRenderStateSet(rwRENDERSTATESHADEMODE, (void*)rwSHADEMODEFLAT);
     RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void*)rwFILTERLINEAR);
     RenderPart(0, x1, y1, x1i, y1i, 1.0f, 1.0f, curRotation, xCenter, yCenter);
@@ -150,7 +155,6 @@ void zUIBox::DoRender() const
         yScale = 1.0f;
         xScale = 1.0f;
     }
-
     RenderPart(8, x1i, y1i, x2i, y2i, xScale, yScale, curRotation, xCenter, yCenter);
 }
 
@@ -258,7 +262,6 @@ void zUIBox::RenderPart(S32 p, F32 x1, F32 y1, F32 x2, F32 y2, F32 uScale, F32 v
         RwTexture* pTexture = textures[p].GetTexture();
         if (pTexture) {
             static RwIm2DVertex vertex[4];
-
             RwRaster* raster = RwTextureGetRaster(pTexture);
             RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void*)raster);
             RwRenderStateSet(rwRENDERSTATETEXTUREADDRESSU, (void*)(uScale == 1.0f ? rwTEXTUREADDRESSCLAMP : rwTEXTUREADDRESSWRAP));
@@ -325,6 +328,7 @@ void zUIBox::RenderPart(S32 p, F32 x1, F32 y1, F32 x2, F32 y2, F32 uScale, F32 v
 
             RwImVertexIndex indexes[4] = { 0, 2, 1, 3 };
 
+#if RAT || ROTU
             const zUIBoxAsset* asset = GetAsset();
             U32 enableMask = iDrawGetFBMSK();
             RwBlendFunction srcblend, dstblend;
@@ -332,9 +336,11 @@ void zUIBox::RenderPart(S32 p, F32 x1, F32 y1, F32 x2, F32 y2, F32 uScale, F32 v
                 iDrawSetFBMSK(0xFF000000);
                 xRenderStateBlendModesGet(&srcblend, &dstblend);
             }
+#endif
 
             RwIm2DRenderIndexedPrimitive(rwPRIMTYPETRISTRIP, vertex, 4, indexes, 4);
 
+#if RAT || ROTU
             if (asset->forceAlphaWrite) {
                 iDrawSetFBMSK(0xFFFFFF);
                 RwIm2DRenderIndexedPrimitive(rwPRIMTYPETRISTRIP, vertex, 4, indexes, 4);
@@ -346,6 +352,7 @@ void zUIBox::RenderPart(S32 p, F32 x1, F32 y1, F32 x2, F32 y2, F32 uScale, F32 v
                 iDrawSetFBMSK(enableMask);
                 xRenderStateBlendModesSet(srcblend, dstblend);
             }
+#endif
         }
     }
 }

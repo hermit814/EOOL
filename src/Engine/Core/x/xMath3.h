@@ -54,7 +54,7 @@ struct xCapsule
 };
 
 // xRay3::flags
-#define XRAY3_USE_MIN (1<<10)
+#define XRAY3_USE_MIN (1<<10) // GUESSED NAME
 #define XRAY3_USE_MAX (1<<11)
 
 struct xRay3
@@ -67,6 +67,7 @@ struct xRay3
 };
 
 // xIsect::flags
+// GUESSED NAMES
 #define XISECT_YCODE_SHIFT 4
 #define XISECT_ZCODE_SHIFT 8
 #define XISECT_REGION_SHIFT 24
@@ -163,7 +164,7 @@ public:
 
     void Project(xVec3& proj, const xVec3& pt, F32 dist_above) const
     {
-        proj.AddScale(pt, norm, -dist_above);
+        xVEC3ADDSCALEDFN(proj, pt, norm, -dist_above);
     }
 
     bool RayHitsPlane(xRay3& ray, F32 distanceToCheck) const
@@ -207,7 +208,6 @@ public:
             prevPoint = currentPoint;
             pointsSum.Add(*currentPoint);
         }
-
         norm.normalize();
 
         d = pointsSum.dot(norm) / count;
@@ -295,7 +295,7 @@ inline void xBoxUnion(xBox& box, const xBox& a, const xBox& b)
     box.lower.z = MIN(a.lower.z, b.lower.z);
 }
 
-// UNUSED: needed to match (code from BFBB GC)
+// UNUSED (code from BFBB GC)
 inline void xBoxFromCircle(xBox& box, const xVec3& center, const xVec3& dir, F32 radius)
 {
     xVec3 offset = { radius * xsqrt(1.0f - dir.x * dir.x), radius * xsqrt(1.0f - dir.y * dir.y),
@@ -304,6 +304,7 @@ inline void xBoxFromCircle(xBox& box, const xVec3& center, const xVec3& dir, F32
     xVec3Sub(&box.lower, &center, &offset);
 }
 
+// GUESSED NAME
 #define xBoxCenter(o, b)                        \
 do {                                            \
     xVec3Add((o), &(b)->lower, &(b)->upper);    \
@@ -317,6 +318,7 @@ inline void xRay3Eval(xVec3* o, const xRay3* r, F32 t)
     xVec3AddTo(o, &r->origin);
 }
 
+// GUESSED NAME
 #define xLine3FromRay(ln, r)                                                                                                                        \
 do {                                                                                                                                                \
     if ((r)->flags & XRAY3_USE_MIN) {                                                                                                               \
@@ -353,9 +355,7 @@ inline void xBoxFromLine(xBox& box, const xLine3& line)
 inline void xBoxFromRay(xBox& box, const xRay3& ray)
 {
     xLine3 line;
-
     xLine3FromRay(line, &ray);
-
     xBoxFromLine(box, line);
 }
 
@@ -363,7 +363,6 @@ inline void xBoxFromCapsule(xBox& box, const xVec3& s, const xVec3& e, F32 r)
 {
     xVec3& l = box.lower;
     xVec3& u = box.upper;
-
     if (s.x < e.x) { l.x = s.x; u.x = e.x; }
     else { l.x = e.x; u.x = s.x; }
     if (s.y < e.y) { l.y = s.y; u.y = e.y; }
@@ -373,7 +372,6 @@ inline void xBoxFromCapsule(xBox& box, const xVec3& s, const xVec3& e, F32 r)
     l -= r;
     u += r;
 }
-
 inline void xBoxFromCapsule(xBox& box, const xCapsule& capsule)
 {
     xBoxFromCapsule(box, capsule.start, capsule.end, capsule.r);
@@ -421,7 +419,11 @@ inline F32 xMat3x3LookVec3(xMat3x3& mat, const xVec3& at)
     else mat.right.assign(mat.at.y, -mat.at.x, 0.0f);
 
     mat.right.normalize();
+#if RAT || ROTU
     mat.up.cross(mat.right, mat.at);
+#else
+    mat.up = mat.right.cross(mat.at);
+#endif
 
     return mag;
 }
@@ -430,7 +432,6 @@ inline F32 xMat3x3LookVec4(xMat3x3& mat, const xVec3& at, const xVec3& hint_righ
 {
     return xMat3x3LookVec4(mat, at.x, at.y, at.z, hint_right);
 }
-
 inline F32 xMat3x3LookAt4(xMat3x3& mat, const xVec3& from, const xVec3& to, const xVec3& hint_right)
 {
     return xMat3x3LookVec4(mat, to.x - from.x, to.y - from.y, to.z - from.z, hint_right);
@@ -453,6 +454,17 @@ inline void xMat3x3LookVec(const xVec3& at, xVec3& right, xVec3& up)
 
     up.cross(at, right);
 }
+
+#if IN_JUL19
+inline void xMat3x3RotateVec(xVec3& o, const xVec3& dir, const xVec3& v)
+{
+    o.x = dir.x * v.z;
+    o.z = dir.z * v.z;
+    o.x += dir.z * v.x;
+    o.z -= dir.x * v.z; // BUG: v.x intended
+    o.y = v.y;
+}
+#endif
 
 inline F32 xMat3x3LookAt(xMat3x3* m, const xVec3* from, const xVec3* to)
 {
@@ -596,12 +608,7 @@ inline void xMat4x3ToLocal(xVec3* o, const xMat4x3* m, const xVec3* v)
     xMat3x3Tolocal(o, m, o);
 }
 
-// UNUSED: needed to match (speculative code)
-inline void xMat4x3ToLocal(xVec3* o, const xMat3x3* m, const xVec3* pos, const xVec3* v)
-{
-    xVec3SubMacro(o, v, pos);
-    xMat3x3Tolocal(o, m, o);
-}
+inline void xMat4x3ToLocal(xVec3* o, const xMat3x3* m, const xVec3* pos, const xVec3* v); // UNUSED
 
 inline void xQuatIdent(xQuat* q)
 {
@@ -615,6 +622,11 @@ inline void xQuatCopy(xQuat* o, const xQuat* q)
     o->v.x = q->v.x;
     o->v.y = q->v.y;
     o->v.z = q->v.z;
+}
+
+inline void xQuatFromRot(xQuat* q, const xRot* r)
+{
+    xQuatFromAxisAngle(q, &r->axis, r->angle);
 }
 
 inline U32 xQuatEquals(const xQuat* a, const xQuat* b)
@@ -640,7 +652,18 @@ inline void xQuatToLookVec(const xQuat* q, xVec3* v)
     v->z = 1.0f - txx - tyy;
 }
 
-inline F32 xQuatGetAngle(const xQuat* q); // UNUSED
+inline F32 xQuatGetAngle(const xQuat* q)
+{
+    if (q->s > 0.99999f) {
+        return 0.0f;
+    }
+
+    if (q->s < -0.99999f) {
+        return 2.0f * M_PI;
+    }
+
+    return 2.0f * xacos(q->s);
+}
 
 inline F32 xQuatGetAngleDiff(const xQuat* q0, const xQuat* q1)
 {

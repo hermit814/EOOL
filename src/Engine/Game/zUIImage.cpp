@@ -29,11 +29,14 @@ void zUIImage::SetTexture(U32 id, bool clearPrev)
 {
     if (!id) {
         texture = xTextureHandle();
+#if !IN_JUL19
         currentID = 0;
+#endif
         return;
     }
-
+#if !IN_JUL19
     if (currentID != id) {
+#endif
         PKRAssetTOCInfo info;
         bool isMovie = xSTGetAssetInfo(id, &info) && info.typeref->typetag == 'BINK';
         if (isMovie) {
@@ -41,9 +44,10 @@ void zUIImage::SetTexture(U32 id, bool clearPrev)
         } else {
             texture.Reference(id, clearPrev);
         }
-
+#if !IN_JUL19
         currentID = id;
     }
+#endif
 }
 
 void zUIImage::DoInit()
@@ -55,7 +59,9 @@ void zUIImage::DoInit()
 void zUIImage::DoReset()
 {
     zUI::DoReset();
+#if !IN_JUL19
     currentID = 0;
+#endif
     SetTexture(GetAsset()->image);
 }
 
@@ -84,6 +90,7 @@ void zUIImage::DoHandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase
         PlayMovie(toParamWidgetID, toParam[0] != 0.0f, toParam[1] != 0.0f, toParam[2], toParam[3]);
         break;
 
+#if !IN_JUL19
     case eEventUISetBoxMapping:
     {
         xASSERT_L(135, toParam);
@@ -102,6 +109,7 @@ void zUIImage::DoHandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase
         pAsset->v4 = v1;
         break;
     }
+#endif
     default:
         zUI::DoHandleEvent(from, toEvent, toParam, toParamWidget, toParamWidgetID);
         break;
@@ -110,17 +118,24 @@ void zUIImage::DoHandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase
 
 void zUIImage::PlayMovie(U32 id, bool loop, bool stopFrame, U32 startFrame, U32 endFrame)
 {
+#if !IN_JUL19
+#if !RAT && !ROTU
+    if (globals.demoType == zDT_PUBLICITY)
+        return;
+#endif
     if (currentID == id)
         return;
-
     currentID = id;
+#endif
     texture.PlayMovie(id, loop, stopFrame, startFrame, endFrame);
 }
 
 void zUIImage::StopMovie()
 {
     texture.StopMovie();
+#if !IN_JUL19
     currentID = 0;
+#endif
 }
 
 void zUIImage::DoRender() const
@@ -129,7 +144,6 @@ void zUIImage::DoRender() const
     if (!pTexture) {
         return;
     }
-
     xASSERT_L(193, ( pTexture != NULL ));
 
     RwRaster* raster = RwTextureGetRaster(pTexture);
@@ -140,6 +154,7 @@ void zUIImage::DoRender() const
     void* oldAlphaFunction = NULL;
     RwBlendFunction srcBlend, destBlend;
     RwIm2DVertex vertex[4];
+#if RAT || ROTU
     xRenderStateBlendModesGet(&srcBlend, &destBlend);
 
     if (bBlendROP) {
@@ -149,6 +164,17 @@ void zUIImage::DoRender() const
         RwRenderStateGet(rwRENDERSTATEALPHATESTFUNCTION, &oldAlphaFunction);
         RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void*)rwALPHATESTFUNCTIONALWAYS);
     }
+#else
+    if (bBlendROP) {
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void*)rwBLENDSRCALPHA);
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void*)rwBLENDINVSRCALPHA);
+    } else {
+        RwRenderStateGet(rwRENDERSTATEALPHATESTFUNCTION, &oldAlphaFunction);
+        RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void*)rwALPHATESTFUNCTIONALWAYS);
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void*)rwBLENDONE);
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void*)rwBLENDZERO);
+    }
+#endif
 
     RwRenderStateSet(rwRENDERSTATESHADEMODE, (void*)rwSHADEMODEGOURAUD);
     RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void*)rwFILTERLINEAR);
@@ -166,7 +192,11 @@ void zUIImage::DoRender() const
     F32 x1 = current.x;
     F32 y1 = current.y;
     F32 x2 = current.x + current.width;
+#if IN_JUL19
+    F32 y2 = current.y + current.height;
+#else
     F32 y2 = y1 + current.height;
+#endif
 
     F32 ulx, uly, urx, ury, llx, lly, lrx, lry;
 
@@ -231,7 +261,6 @@ void zUIImage::DoRender() const
     }
 
     F32 u1, v1, u2, v2, u3, v3, u4, v4;
-
     if ((asset->iflags & 0x1) && raster) {
         F32 texwidth = RwRasterGetWidth(raster);
         F32 texheight = RwRasterGetHeight(raster);
@@ -260,7 +289,6 @@ void zUIImage::DoRender() const
         u3 += currentImage.offsetU;
         u4 += currentImage.offsetU;
     }
-
     if (currentImage.offsetV != 0.0f) {
         v1 += currentImage.offsetV;
         v2 += currentImage.offsetV;
@@ -288,7 +316,11 @@ void zUIImage::DoRender() const
     RwIm2DVertexSetRecipCameraZ(&vertex[0], cooz);
     RwIm2DVertexSetU(&vertex[0], u1, cooz);
     RwIm2DVertexSetV(&vertex[0], v1, cooz);
+#if RAT || ROTU
     RwIm2DVertexSetIntRGBA(&vertex[0], color->r * asset->color1.r / 255, color->g * asset->color1.g / 255, color->b * asset->color1.b / 255, asset->color1.a * (colorAlphaMulti * color->a) / 255.0f);
+#else
+    RwIm2DVertexSetIntRGBA(&vertex[0], color->r * asset->color1.r / 255, color->g * asset->color1.g / 255, color->b * asset->color1.b / 255, color->a * asset->color1.a / 255);
+#endif
 
     x_sign = (llx < g_center_x) ? 1.0f : -1.0f;
     y_sign = (lly < g_center_y) ? 1.0f : -1.0f;
@@ -300,7 +332,11 @@ void zUIImage::DoRender() const
     RwIm2DVertexSetRecipCameraZ(&vertex[1], cooz);
     RwIm2DVertexSetU(&vertex[1], u3, cooz);
     RwIm2DVertexSetV(&vertex[1], v3, cooz);
+#if RAT || ROTU
     RwIm2DVertexSetIntRGBA(&vertex[1], color->r * asset->color3.r / 255, color->g * asset->color3.g / 255, color->b * asset->color3.b / 255, asset->color3.a * (colorAlphaMulti * color->a) / 255.0f);
+#else
+    RwIm2DVertexSetIntRGBA(&vertex[1], color->r * asset->color3.r / 255, color->g * asset->color3.g / 255, color->b * asset->color3.b / 255, color->a * asset->color3.a / 255);
+#endif
 
     x_sign = (urx < g_center_x) ? 1.0f : -1.0f;
     y_sign = (ury < g_center_y) ? 1.0f : -1.0f;
@@ -312,7 +348,11 @@ void zUIImage::DoRender() const
     RwIm2DVertexSetRecipCameraZ(&vertex[2], cooz);
     RwIm2DVertexSetU(&vertex[2], u2, cooz);
     RwIm2DVertexSetV(&vertex[2], v2, cooz);
+#if RAT || ROTU
     RwIm2DVertexSetIntRGBA(&vertex[2], color->r * asset->color2.r / 255, color->g * asset->color2.g / 255, color->b * asset->color2.b / 255, asset->color2.a * (colorAlphaMulti * color->a) / 255.0f);
+#else
+    RwIm2DVertexSetIntRGBA(&vertex[2], color->r * asset->color2.r / 255, color->g * asset->color2.g / 255, color->b * asset->color2.b / 255, color->a * asset->color2.a / 255);
+#endif
 
     x_sign = (lrx < g_center_x) ? 1.0f : -1.0f;
     y_sign = (lry < g_center_y) ? 1.0f : -1.0f;
@@ -324,16 +364,27 @@ void zUIImage::DoRender() const
     RwIm2DVertexSetRecipCameraZ(&vertex[3], cooz);
     RwIm2DVertexSetU(&vertex[3], u4, cooz);
     RwIm2DVertexSetV(&vertex[3], v4, cooz);
+#if RAT || ROTU
     RwIm2DVertexSetIntRGBA(&vertex[3], color->r * asset->color4.r / 255, color->g * asset->color4.g / 255, color->b * asset->color4.b / 255, asset->color4.a * (colorAlphaMulti * color->a) / 255.0f);
+#else
+    RwIm2DVertexSetIntRGBA(&vertex[3], color->r * asset->color4.r / 255, color->g * asset->color4.g / 255, color->b * asset->color4.b / 255, color->a * asset->color4.a / 255);
+#endif
 
     RwIm2DRenderPrimitive(rwPRIMTYPETRISTRIP, vertex, 4);
 
     if (!bBlendROP) {
+#if IN_JUL19
+        if (oldAlphaFunction)
+            RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, oldAlphaFunction);
+#else
         if (!oldAlphaFunction)
             RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void*)rwALPHATESTFUNCTIONGREATEREQUAL);
         else
             RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, oldAlphaFunction);
+#endif
+#if RAT || ROTU
         xRenderStateBlendModesSet(srcBlend, destBlend);
+#endif
     }
 }
 
@@ -397,7 +448,6 @@ void zUIImage::DoApplyMotionFrame(const zUIMotionFrame* frame)
         else if (currentImage.offsetU < 0.0f)
             currentImage.offsetU += 1 - (S32)currentImage.offsetU;
     }
-
     currentImage.offsetV = startMovementImage.offsetV + frame->offsetV;
     if (GetAsset()->addressModeV != 1) {
         // BUG: truncates offsetU instead of offsetV
@@ -417,9 +467,10 @@ void zUIImage::Invisible()
 {
     if (texture.IsMoviePlaying()) {
         texture.Reference((RwTexture*)NULL);
+#if !IN_JUL19
         currentID = 0;
+#endif
     }
-
     zUI::Invisible();
 }
 

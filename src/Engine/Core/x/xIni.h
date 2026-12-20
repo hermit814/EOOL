@@ -22,6 +22,9 @@ struct xIniFile
     S32 NumSections;
     xIniValue* Values;
     xIniSection* Sections;
+#if !RAT && !ROTU
+    void* mem;
+#endif
     char name[256];
     char pathname[256];
 };

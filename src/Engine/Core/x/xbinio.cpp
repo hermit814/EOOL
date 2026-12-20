@@ -7,7 +7,7 @@
 
 #include <string.h>
 
-#define MAX_LOADINST 8
+#define MAX_LOADINST 8 // GUESSED NAME
 #define FIOIO_GUESS_ALIGN 2
 
 struct st_BINIO_XTRADATA
@@ -79,7 +79,6 @@ st_FILELOADINFO* xBinioLoadCreate(const char* filename, S32 fileflags)
             break;
         }
     }
-
     xVALIDATE_L(439, fli);
 
     if (fli) {
@@ -407,7 +406,6 @@ static xFile* BFD_open(const char* filename, const char* mode, U32 lockid, S32, 
         DBprintf(DBML_WARN, "Unknown/Unsupported file open state request (%s)\n", mode);
         bffp = NULL;
     }
-
     xVALIDATE_L(1606, bffp);
 
     if (bffp) {

@@ -71,9 +71,6 @@ class zForceFieldEffect
     void impact_surface(const xVec2& grid_center, const xVec3& dir, F32 radius, F32 mag, bool depress);
     void shade_sphere(xVec3* verts, xColor* colors, const xMat4x3&, const xFColor* shieldColor);
     void Setup();
-#if RAT
-    void FadeOutShield();
-#endif
     void updateColor(F32 dt);
     void updateDestroyEffects(F32 dt);
     void RenderBack();
@@ -90,17 +87,29 @@ public:
     void FreeForceField();
     void Move(const xMat4x3& mat);
     static F32 GetShieldFadeOutTime();
-#if !RAT
     void FadeOutShield();
-#endif
     void Update(F32 dt);
     void DestroyShield(F32 dt, xModelInstance* model);
     static void RenderAll();
     void ImpactSimple(const xVec3& loc, F32 force);
     void Impact(const xVec3& loc, F32 radius, F32 amount, bool depress);
 #if RAT
+#if !ALLGAMES_SUPPORT
+#line 97
     inline void SetShieldColor(const xFColor& color); // UNUSED
 #else
+    // ADDED (evilengine, --allgames): as Rise of the Underminer has them
+    void SetShieldColor(const xFColor& color)
+    {
+        baseShieldColor = color;
+        currentColor = color;
+        overrideColor = true;
+    }
+    void SetShieldDistortion(bool distort) { distortShield = distort; }
+    void SetShieldStrength(F32 strength) { shieldStrength = strength; }
+#endif
+#else
+#line 99
     void SetShieldColor(const xFColor& color)
     {
         baseShieldColor = color;
@@ -118,6 +127,8 @@ public:
         shieldStrength = strength;
     }
 #endif
+#line 116
 };
 
 #endif
+#line 119

@@ -144,13 +144,12 @@ bool zConversationManager::Play(xSndGroupHandle groupHandle, const xBase* otherS
                                 )
 {
     if (groupHandle == ISND_INVALID_SND_GROUP_HANDLE) {
-        xASSERT_FMT_L(189, false, "Something is trying to play a conversation with an invalid sound group");
+        xASSERT_FMT_L(189, false,
+                      "Something is trying to play a conversation with an invalid sound group");
         return false;
     }
-
     xASSERT_FMT_L(193, xSndMgr_GetGroup( groupHandle )->header.eSoundCategory == xSndCat_DIALOG_3D,
-                  "All conversations should be in the DIALOG_3D sound catagory. Sound group %s is not",
-                  xSceneID2Name(xglobals->sceneCur, xSndMgr_GetGroup(groupHandle)->header.id));
+                  "All conversations should be in the DIALOG_3D sound catagory. Sound group %s is not", xSceneID2Name(xglobals->sceneCur, xSndMgr_GetGroup(groupHandle)->header.id));
     xASSERT_FMT_L(195, soundHandle == XSNDMGR_INVALID_SND_HANDLE,
                   "Conversations no longer interrupt each other, so you shouldn't queue one up when the previous one is playing");
 
@@ -164,9 +163,7 @@ bool zConversationManager::Play(xSndGroupHandle groupHandle, const xBase* otherS
         otherSpeaker = otherSpeakerBase;
 
         xASSERT_FMT_L(217, currentJawData,
-                      "SOUND DEPARTMENT BUG: Conversation %s should have jaw data. Sound file %s does not. This error MUST be fixed.",
-                      conversation ? xSceneID2Name(xglobals->sceneCur, conversation->id) : "",
-                      xSceneID2Name(xglobals->sceneCur, soundID));
+                      "SOUND DEPARTMENT BUG: Conversation %s should have jaw data. Sound file %s does not. This error MUST be fixed.", conversation ? xSceneID2Name(xglobals->sceneCur, conversation->id) : "", xSceneID2Name(xglobals->sceneCur, soundID));
 
         conversationTime = 0.0f;
         curVolumeDamp = 0.0f;
@@ -193,12 +190,10 @@ void zConversationManager::UpdateConversation()
             if (!asserted) {
                 if (currentConversation) {
                     xASSERT_FMT_L(282, false,
-                                  "SOUND DEPARTMENT BUG: Conversation \"%s\" has a third speaker and it was not provided in the play event to the converation",
-                                  xSceneID2Name(xglobals->sceneCur, currentConversation->id));
+                                  "SOUND DEPARTMENT BUG: Conversation \"%s\" has a third speaker and it was not provided in the play event to the converation", xSceneID2Name(xglobals->sceneCur, currentConversation->id));
                 } else {
                     xASSERT_FMT_L(287, false,
-                                  "SOUND DEPARTMENT BUG: Sound \"%s\" has a third speaker, but it was not provided in the function call",
-                                  xSceneID2Name(xglobals->sceneCur, badSoundID));
+                                  "SOUND DEPARTMENT BUG: Sound \"%s\" has a third speaker, but it was not provided in the function call", xSceneID2Name(xglobals->sceneCur, badSoundID));
                 }
                 asserted = true;
             }
@@ -230,8 +225,8 @@ void zConversationManager::UpdateConversation()
     }
     else if (currentSpeaker == exJawSpeaker_Count) {
         if (!asserted) {
-            xASSERT_FMT_L(321, false, "Sound \"%s\" is using the old jaw format. Please re-generate its jaw data.",
-                          xSceneID2Name(xglobals->sceneCur, badSoundID));
+            xASSERT_FMT_L(321, false,
+                          "Sound \"%s\" is using the old jaw format. Please re-generate its jaw data.", xSceneID2Name(xglobals->sceneCur, badSoundID));
             asserted = true;
         }
     } else {
@@ -246,7 +241,6 @@ void zConversationManager::Update(F32 dt)
     if (soundHandle == XSNDMGR_INVALID_SND_HANDLE) {
         return;
     }
-
     switch (state) {
     case eConversationNone:
         break;
@@ -354,8 +348,8 @@ void zConversation::HandleEvent(xBase*, U32 toEvent, const F32*, xBase* toParamW
 {
     switch (toEvent) {
     case eEventPlay:
-        xASSERT_FMT_L(506, !toParamWidget || xBaseIsEntity( toParamWidget ) || toParamWidget->baseType == eBaseTypeNPC,
-                      "The last parameter to a Conversation Play event must be an entity, NPC or nothing at all");
+        xASSERT_FMT_L(506,
+                      !toParamWidget || xBaseIsEntity( toParamWidget ) || toParamWidget->baseType == eBaseTypeNPC, "The last parameter to a Conversation Play event must be an entity, NPC or nothing at all");
         manager.Play(this, toParamWidget);
         break;
     case eEventStop:

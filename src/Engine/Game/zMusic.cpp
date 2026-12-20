@@ -9,6 +9,9 @@
 #include "zGameState.h"
 #include "zScene.h"
 #include "iTime.h"
+#if INCREDIBLES
+#include "zHashes.h"
+#endif
 
 enum eTrackReason
 {
@@ -50,7 +53,11 @@ static void _zMusicStart(U32 uWhichSlot, U32 uTune)
 {
     xASSERT_L(53, uWhichSlot < sSimulTracks);
 
+#if IN_JUL19
+    S32 uPlayFlags = xSnd_LOOP | 0x400;
+#else
     S32 uPlayFlags = xSnd_LOOP | 0x100000;
+#endif
     spMusicGroup->aSndGroupInfo[0].uSoundNameHash = uTune;
     xSndGroupHandle hSoundGroup = xSndMgr_GetHandle(spMusicGroup);
 
@@ -72,7 +79,6 @@ static void _zMusicStop(U32 uWhichSlot)
     if (sMusicTrack[uWhichSlot].sndHandle != XSNDMGR_INVALID_SND_HANDLE) {
         xSndMgrStop(sMusicTrack[uWhichSlot].sndHandle);
     }
-
     sMusicTrack[uWhichSlot].sndAssetID = 0;
 }
 
@@ -85,11 +91,18 @@ void zMusicInit()
         sMusicTrack[i].sndHandle = XSNDMGR_INVALID_SND_HANDLE;
     }
     spMusicGroup = xSndMgr_AllocGroup(1);
+#if !IN_JUL19
     spMusicGroup->header.uPriority = 0xFF;
+#endif
     spMusicGroup->header.eSoundCategory = xSndCat_MUSIC;
 
     if (xglobals->sceneCur->parameters->uDefaultMusicHash) {
         sMusic.uMusicDefault = xglobals->sceneCur->parameters->uDefaultMusicHash;
+#if IN_RETAIL
+        if (xglobals->sceneCur->sceneID == IDTAG('M','N','U','S') && sMusic.uMusicDefault == HASH_MUSIC_Menu_WAV) {
+            sMusic.uMusicDefault = HASH_MUSIC_Menu_ARAM_WAV;
+        }
+#endif
     } else {
         xSndGroupHandle hMusicDefGroup = xSndMgrGetSoundGroup("music");
         if (hMusicDefGroup != ISND_INVALID_SND_GROUP_HANDLE) {
@@ -99,7 +112,9 @@ void zMusicInit()
         }
     }
 
+#if !IN_JUL19
     xTWEAK("Sound|Conversation Music Dampening", &gDialogueMusicLevel, 0.2f, 0.8f, NULL, NULL, 0);
+#endif
 }
 
 void zMusicUpdate(F32)
@@ -110,7 +125,9 @@ void zMusicUpdate(F32)
 
     if ((gGameMode == eGameMode_Game || gGameMode == eGameMode_Title) && sMusicTrack[0].sndHandle == XSNDMGR_INVALID_SND_HANDLE) {
         if (sMusicTrack[1].sndHandle == XSNDMGR_INVALID_SND_HANDLE) {
+#if RAT || ROTU
             if (sMusic.uMusicDefault) {
+#endif
                 sMusicTrack[0].volume = 1.0f;
                 sMusicTrack[0].targetVolume = 1.0f;
                 sMusicTrack[0].targetVolumeTime = 0.0f;
@@ -118,7 +135,9 @@ void zMusicUpdate(F32)
                 sMusicTrack[0].trackDesc = eMusic;
                 _zMusicStart(0, sMusic.uMusicDefault);
                 xASSERT_L(135, sMusicTrack[0].sndHandle != XSNDMGR_INVALID_SND_HANDLE);
+#if RAT || ROTU
             }
+#endif
         }
         else if (sMusicTrack[1].trackDesc == eNewMusic) {
             sMusicTrack[0] = sMusicTrack[1];
@@ -130,7 +149,6 @@ void zMusicUpdate(F32)
     else if (!xSndMgrIsPlaying(sMusicTrack[0].sndHandle)) {
         sMusicTrack[0].sndHandle = XSNDMGR_INVALID_SND_HANDLE;
     }
-
     F32 fNowTime = iTimeGetGame();
 
     for (U32 i = 0; i < sSimulTracks; i++) {
@@ -145,16 +163,28 @@ void zMusicUpdate(F32)
                     if (xfeq0(sMusicTrack[i].volume)) {
                         if (sMusicTrack[i].trackDesc == eMusic && sMusicTrack[1].trackDesc == eTempMusic) {
                             xASSERT_L(171, i==0);
+#if IN_JUL19
+                            xSndMgrSetVolume(sMusicTrack[i].sndHandle, 0.0f);
+#else
                             xSndMgrSetVolume(sMusicTrack[i].sndHandle, 0.0f, false);
+#endif
                             _zMusicPause(i, true);
                         } else
                             _zMusicStop(i);
                     } else {
+#if IN_JUL19
+                        xSndMgrSetVolume(sMusicTrack[i].sndHandle, sMusicTrack[i].volume);
+#else
                         xSndMgrSetVolume(sMusicTrack[i].sndHandle, sMusicTrack[i].volume, false);
+#endif
                     }
                 } else {
                     sMusicTrack[i].volume = fPercentTime * sMusicTrack[i].targetVolume + (1.0f - fPercentTime) * sMusicTrack[i].startVolume;
+#if IN_JUL19
+                    xSndMgrSetVolume(sMusicTrack[i].sndHandle, sMusicTrack[i].volume);
+#else
                     xSndMgrSetVolume(sMusicTrack[i].sndHandle, sMusicTrack[i].volume, false);
+#endif
                 }
             }
 
@@ -213,6 +243,7 @@ void zMusicSetVolume(F32 vol, F32 delay)
 
 static U32 _zMusicCrossFade(F32, F32, F32 fNewVolume, F32 fNewVolTime, U32 newTrack, eTrackReason eReason)
 {
+#if RAT || ROTU
     struct ZeroVolumeHack
     {
         static void StopZeroVolume(U32 slot)
@@ -222,6 +253,7 @@ static U32 _zMusicCrossFade(F32, F32, F32 fNewVolume, F32 fNewVolTime, U32 newTr
             }
         }
     };
+#endif
 
     for (U32 i = 0; i < sSimulTracks; i++) {
         if (sMusicTrack[i].sndHandle != XSNDMGR_INVALID_SND_HANDLE) {
@@ -230,7 +262,9 @@ static U32 _zMusicCrossFade(F32, F32, F32 fNewVolume, F32 fNewVolTime, U32 newTr
                 sMusicTrack[i].startVolume = sMusicTrack[i].volume;
                 sMusicTrack[i].targetVolume = fNewVolume;
                 sMusicTrack[i].targetVolumeTime = fNewVolTime;
+#if RAT || ROTU
                 ZeroVolumeHack::StopZeroVolume(1 - i);
+#endif
                 return i;
             }
         }
@@ -243,7 +277,6 @@ static U32 _zMusicCrossFade(F32, F32, F32 fNewVolume, F32 fNewVolTime, U32 newTr
                 nFadeInSlot = j;
                 break;
             }
-
             if (sMusicTrack[j].volume < sMusicTrack[nFadeInSlot].targetVolume) {
                 nFadeInSlot = j;
             }
@@ -285,17 +318,20 @@ static U32 _zMusicCrossFade(F32, F32, F32 fNewVolume, F32 fNewVolTime, U32 newTr
         iprintf("zMusicNotifyEvent() : %X sound group id not found\n", newTrack);
     }
 
+#if RAT || ROTU
     ZeroVolumeHack::StopZeroVolume(1 - nFadeInSlot);
+#endif
 
     return nFadeInSlot;
 }
 
 void zMusicNewSongEvent(const F32* toParam, U32 toParamWidgetID)
 {
+#if !IN_JUL19
     if (xglobals->NoMusic) {
         return;
     }
-
+#endif
     F32 fFadeVolTime = std::fabs(toParam[0]);
     F32 fNewVolTime = std::fabs(toParam[1]);
     F32 fFadeVolume = std::fabs(toParam[2]);

@@ -12,8 +12,10 @@
 void zConditionalInit(void* b, void* asset)
 {
     zConditionalInit((xBase*)b, (zCondAsset*)asset);
+#if IN_JUL19
+    zVarInit(zVarEntryTable);
+#endif
 }
-
 void zConditionalInit(xBase* b, zCondAsset* asset)
 {
     zConditional* c = (zConditional*)b;
@@ -30,20 +32,20 @@ void zConditionalInit(xBase* b, zCondAsset* asset)
 
     xASSERT_FMT_L(63, (c->asset->expr1), "asset '%s' is invalid condition(al)", xSTAssetName(c->asset->id));
 
+#if !IN_JUL19
     for (S32 i = 0; i < eVarEntryCount; i++)
         if (c->asset->expr1 == zVarEntryTable[i].varNameID) {
             c->varEntry = &zVarEntryTable[i];
             break;
         }
-
     xASSERT_L(74, c->varEntry);
+#endif
 }
 
 void zConditionalReset(zConditional* ent)
 {
     xASSERT_L(80, ent);
     xASSERT_L(81, ent->asset);
-
     xBaseReset(ent, ent->asset);
 }
 
@@ -102,18 +104,41 @@ U32 zConditional_Evaluate(zConditional* c)
     U32 temp;
     void* context = NULL;
 
+#if IN_JUL19
+    zVarEntry* v = NULL;
+
+    for (S32 i = 0; i < eVarEntryCount; i++)
+        if (c->asset->expr1 == zVarEntryTable[i].varNameID) {
+            v = &zVarEntryTable[i];
+            if (i == eVarEntryCounterValue || i == eVarEntryIsEnabled || i == eVarEntryIsVisible ||
+                i == eVarEntryIsReferenceNULL) {
+                U32 id = c->asset->value_asset;
+                if (id) context = zSceneFindObject(id);
+            }
+        }
+
+    if (!v)
+        return FALSE;
+
+    temp = v->varCB(context);
+#else
     if (!c->varEntry)
         return FALSE;
 
+#if RAT || ROTU
     if (c->varEntry->entry == eVarEntryCounterValue || c->varEntry->entry == eVarEntryIsEnabled ||
         c->varEntry->entry == eVarEntryIsVisible || c->varEntry->entry == eVarEntryIsReferenceNULL ||
         c->varEntry->entry == eVarEntryIsSceneUnlocked) {
+#else
+    if (c->varEntry->entry == eVarEntryCounterValue || c->varEntry->entry == eVarEntryIsEnabled ||
+        c->varEntry->entry == eVarEntryIsVisible || c->varEntry->entry == eVarEntryIsReferenceNULL) {
+#endif
         U32 id = c->asset->value_asset;
         if (id) context = zSceneFindObject(id);
     }
 
     temp = c->varEntry->varCB(context);
-
+#endif
     switch (c->asset->op) {
     case k_ZCONDASSET_OP_EQ:
         if (temp == c->asset->constNum)
@@ -180,13 +205,22 @@ void zConditionalEventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32
         break;
     }
 
+#if RAT || ROTU
     case eEventTrue:
     case eEventFalse:
         break;
+#endif
 
     case eEventReset:
+#if RAT || ROTU
     case eEventDebugReset:
+#endif
         zConditionalReset(t);
         break;
+
+#if !RAT && !ROTU
+    case eEventMusicTempSong: // ???
+        break;
+#endif
     }
 }

@@ -1,0 +1,5313 @@
+
+Packer Library Information
+---------------------------
+Library Version        : 1
+
+General Package Information
+---------------------------
+Package File    : C:\RatsFPAutobuild\rt\BUILD_GC\TL\tl32.HIP
+Created         : Tue Jan 17 01:51:00 2006
+Modified        : Tue Jan 17 01:51:00 2006
+Package Version : HIPA
+Sub-Version     : 2
+Compatible      : 1
+Client Version  : 10.15 (655375)
+# of Layers     : 29
+# of Assets     : 224
+Package Settings:
+                   GameTime               Disabled
+                   Statistics Tracking    Enabled
+                   Extra Info             Available
+                   Layered Sorting        Enabled
+
+Type Totals
+-----------
+Following types are defined using indicated byte totals
+
+processing
+......
++++++++++++++++++++++++++++++
+  Type:  Count #DataBytes  #Pad(Raw)    #Loaded    #Dumped   #Ignored
+  ----:  ----- ----------  ---------    -------    -------   --------
+  TRWT:      0          0          0          0          0          0
+  RANM:      0          0          0          0          0          0
+  TPIK:      0          0          0          0          0          0
+  CSN :      0          0          0          0          0          0
+  CSNM:      0          0          0          0          0          0
+  CTOC:      0          0          0          0          0          0
+  BSP :      0          0          0          0          0          0
+  JSP :      0          0          0          0          0          0
+  TXD :      0          0          0          0          0          0
+  ANIM:      0          0          0          0          0          0
+  ATBL:      1        292          0        292          0          0
+  MINF:      3        228          8        236          0          0
+  MODL:      0          0          0          0          0          0
+  RWTX:      0          0          0          0          0          0
+  TEX :      0          0          0          0          0          0
+  PNG :      0          0          0          0          0          0
+  BMP :      0          0          0          0          0          0
+  TXT :      0          0          0          0          0          0
+  ENV :      1         92          4         96          0          0
+  GRUP:      2         84         12         96          0          0
+  SDF :      0          0          0          0          0          0
+  PORT:      0          0          0          0          0          0
+  TRIG:     19       4976          0       4976          0          0
+  DPAT:      1        136          8        144          0          0
+  NPC :      0          0          0          0          0          0
+  VIL :      0          0          0          0          0          0
+  VILP:      0          0          0          0          0          0
+  PKUP:      0          0          0          0          0          0
+  PLYR:      1         84         12         96          0          0
+  CAM :      1        136          8        144          0          0
+  CCRV:      2        280          8        288          0          0
+  DOOR:      0          0          0          0          0          0
+  TIMR:      1        112          0        112          0          0
+  TEXT:      0          0          0          0          0          0
+  PICK:      0          0          0          0          0          0
+  PLAT:      0          0          0          0          0          0
+  PEND:      0          0          0          0          0          0
+  MVPT:      0          0          0          0          0          0
+  MRKR:      0          0          0          0          0          0
+  SFX :      0          0          0          0          0          0
+  SND :      0          0          0          0          0          0
+  SNDS:      0          0          0          0          0          0
+  CSSS:      0          0          0          0          0          0
+  MPHT:      0          0          0          0          0          0
+  SPLN:      2        280          8        288          0          0
+  SIMP:    150      13800        600      14400          0          0
+  TRCK:      0          0          0          0          0          0
+  SLID:      0          0          0          0          0          0
+  SNDI:      0          0          0          0          0          0
+  CNTR:      0          0          0          0          0          0
+  HANG:      0          0          0          0          0          0
+  BUTN:      0          0          0          0          0          0
+  SURF:      0          0          0          0          0          0
+  DSTR:      0          0          0          0          0          0
+  BOUL:      0          0          0          0          0          0
+  MAPR:      0          0          0          0          0          0
+  GUST:      0          0          0          0          0          0
+  VOLU:      0          0          0          0          0          0
+  COND:      0          0          0          0          0          0
+  UI  :      0          0          0          0          0          0
+  UIFT:      0          0          0          0          0          0
+  PRJT:      0          0          0          0          0          0
+  LOBM:      0          0          0          0          0          0
+  FOG :      0          0          0          0          0          0
+  PARS:      0          0          0          0          0          0
+  PARE:      0          0          0          0          0          0
+  EGEN:      0          0          0          0          0          0
+  ALST:      0          0          0          0          0          0
+  LODT:      0          0          0          0          0          0
+  SHDW:      0          0          0          0          0          0
+  DYNA:     39       3404        308       3712          0          0
+  COLL:      0          0          0          0          0          0
+  PARP:      0          0          0          0          0          0
+  LKIT:      1        500         12        512          0          0
+  PIPT:      0          0          0          0          0          0
+  DSCO:      0          0          0          0          0          0
+  JAW :      0          0          0          0          0          0
+  SHRP:      0          0          0          0          0          0
+  FLY :      0          0          0          0          0          0
+  RAW :      0          0          0          0          0          0
+  ZLIN:      0          0          0          0          0          0
+  ARNA:      0          0          0          0          0          0
+  DUPC:      0          0          0          0          0          0
+  NGMS:      0          0          0          0          0          0
+  DTRK:      0          0          0          0          0          0
+  GRSM:      0          0          0          0          0          0
+  CRDT:      0          0          0          0          0          0
+  ONEL:      0          0          0          0          0          0
+  SGRP:      0          0          0          0          0          0
+  NPCS:      0          0          0          0          0          0
+  SDFX:      0          0          0          0          0          0
+  UIM :      0          0          0          0          0          0
+  DEST:      0          0          0          0          0          0
+  SSET:      0          0          0          0          0          0
+  SCRP:      0          0          0          0          0          0
+  PGRS:      0          0          0          0          0          0
+  TEXS:      0          0          0          0          0          0
+  SPLP:      0          0          0          0          0          0
+  SUBT:      0          0          0          0          0          0
+  WIRE:      0          0          0          0          0          0
+  BINK:      0          0          0          0          0          0
+
+  Sums:    224      24404        988      25392          0          0
+
+
+Supported Package Types:
+------------------------
+	TRWT::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RANM::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TPIK::Flags00000000
+	{
+		Default Align: -1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CSN ::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSNM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CTOC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	JSP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXD ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ANIM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	ATBL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MINF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MODL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	RWTX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	TEX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PNG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BMP ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TXT ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ENV ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	GRUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDF ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PORT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRIG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DPAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPC ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VIL ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VILP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PKUP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLYR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CAM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CCRV::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DOOR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TIMR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PICK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PLAT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PEND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MVPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MRKR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SFX ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SND ::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SNDS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	CSSS::Flags00000000
+	{
+		Default Align: 1
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	MPHT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SPLN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SIMP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TRCK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SLID::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SNDI::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CNTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	HANG::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BUTN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SURF::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSTR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BOUL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	MAPR::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GUST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	VOLU::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COND::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UI  ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIFT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PRJT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LOBM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FOG ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARE::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	EGEN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ALST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LODT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHDW::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DYNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	COLL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PARP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	LKIT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PIPT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DSCO::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	JAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SHRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	FLY ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	RAW ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ZLIN::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ARNA::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DUPC::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NGMS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DTRK::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	GRSM::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	CRDT::Flags00000000
+	{
+		Default Align: 4
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: yes;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	ONEL::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SGRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	NPCS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SDFX::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	UIM ::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	DEST::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SSET::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SCRP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	PGRS::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	TEXS::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: yes;
+	}
+
+	SPLP::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	SUBT::Flags00000000
+	{
+		Default Align: 16
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	WIRE::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: yes;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+	BINK::Flags00000000
+	{
+		Default Align: 32
+		Callbacks:
+		(Reading)
+			    ReadXForm: no;
+			  AssetLoaded: no;
+			AssetUnLoaded: no;
+
+		(Writing)
+			   WriteXForm: no;
+			     MakeData: no;
+			 WriteCleanup: no;
+			    WritePeek: no;
+	}
+
+
+Layer Information
+-----------------
+Following layers are defined (ordering is load order)
+
+
+Layer #1 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #2 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #3 is Type 1    (TEXTURE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #4 is Type 2    (TEXTURE_STRM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #5 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #6 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #7 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #8 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #9 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #10 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #11 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #12 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #13 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #14 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #15 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #16 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #17 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #18 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #19 is Type 3    (BSP)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #20 is Type 11   (JSPINFO)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #21 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #22 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #23 is Type 4    (MODEL)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #24 is Type 5    (ANIMATION)
+Referenced Assets:
+	0x0819DE1D  (ATBL)  springboard_4x4_bind.ATBL         (         292)
+	------------------------------------
+	Size (base/forLoad)...:          292 / 320
+	Size Expected (TOC)...:         2048
+	Amt Asset Data........:          292
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:           28
+	====================================
+
+Layer #25 is Type 0    (DEFAULT)
+Referenced Assets:
+	0xC84AC490  (PLYR)  PLAYER_START                      (          84)
+	0xD33ADA7D  (TRIG)  DISTANCE_INTRO_TEXT_TRIG          (         208)
+	0x82DAE6A9  (TRIG)  DISTANCE_40_TEXT_TRIG             (         272)
+	0x21A37C24  (TRIG)  DISTANCE_50_TEXT_TRIG             (         272)
+	0xC06C119F  (TRIG)  DISTANCE_60_TEXT_TRIG             (         272)
+	0x5F34A71A  (TRIG)  DISTANCE_70_TEXT_TRIG             (         272)
+	0xFDFD3C95  (TRIG)  DISTANCE_80_TEXT_TRIG             (         272)
+	0x3A5C7565  (TRIG)  FOV_110_TEXT_TRIG                 (         272)
+	0x535AFA1E  (TRIG)  FOV_085_TEXT_TRIG                 (         272)
+	0xEFFCA34C  (TRIG)  FOV_090_TEXT_TRIG                 (         272)
+	0xF2238F99  (TRIG)  FOV_095_TEXT_TRIG                 (         272)
+	0x9B93DFEA  (TRIG)  FOV_100_TEXT_TRIG                 (         272)
+	0x9DBACC37  (TRIG)  FOV_105_TEXT_TRIG                 (         272)
+	0x3C8361B2  (TRIG)  FOV_115_TEXT_TRIG                 (         272)
+	0xD9250AE0  (TRIG)  FOV_120_TEXT_TRIG                 (         272)
+	0xDB4BF72D  (TRIG)  FOV_125_TEXT_TRIG                 (         272)
+	0x77EDA05B  (TRIG)  FOV_130_TEXT_TRIG                 (         272)
+	0x3516498E  (TRIG)  HEIGHT_TEXT_TRIG                  (         272)
+	0x820A9C76  (TRIG)  STAIRS_CAMERA_START_TRIG_01       (         208)
+	0x912A779F  (TRIG)  TUNNEL_TEXT_TRIG                  (         208)
+	0x87E718B1  (CAM )  STARTCAM                          (         136)
+	0x9ACD3506  (CCRV)  STAIRS_CAMERA_CURVE_01            (           0)
+	0x9ACD3507  (CCRV)  STAIRS_CAMERA_CURVE_02            (         280)
+	0xEBB93B0A  (SPLN)  STAIRS_CURVE_PLAYER_01            (         140)
+	0xCF0A1775  (SPLN)  STAIRS_CURVE_CAMERA_LOOKAT_01     (         140)
+	0xD324E1F0  (ENV )  ENVIRONMENT_WIDGET                (          92)
+	0x2324A3F6  (TIMR)  ROOM_INTRO_TEXT_TIMER             (         112)
+	0x14421101  (GRUP)  DISTANCE_TWEAKS_GROUP             (          32)
+	0x8B13E039  (GRUP)  FOV_TWEAKS_GROUP                  (          52)
+	0xA957BD32  (SIMP)  ARCH_01_SIMP_01                   (          92)
+	0xA957BD33  (SIMP)  ARCH_01_SIMP_02                   (          92)
+	0xA957BD34  (SIMP)  ARCH_01_SIMP_03                   (          92)
+	0xA957BD35  (SIMP)  ARCH_01_SIMP_04                   (          92)
+	0xA957BD36  (SIMP)  ARCH_01_SIMP_05                   (          92)
+	0xA957BD37  (SIMP)  ARCH_01_SIMP_06                   (          92)
+	0xC26902D3  (SIMP)  ARCH_02_SIMP_01                   (          92)
+	0xC26902D4  (SIMP)  ARCH_02_SIMP_02                   (          92)
+	0xC26902D5  (SIMP)  ARCH_02_SIMP_03                   (          92)
+	0xC26902D6  (SIMP)  ARCH_02_SIMP_04                   (          92)
+	0xC26902D7  (SIMP)  ARCH_02_SIMP_05                   (          92)
+	0xC26902D8  (SIMP)  ARCH_02_SIMP_06                   (          92)
+	0xC26902D9  (SIMP)  ARCH_02_SIMP_07                   (          92)
+	0xC26902DA  (SIMP)  ARCH_02_SIMP_08                   (          92)
+	0xC26902DB  (SIMP)  ARCH_02_SIMP_09                   (          92)
+	0xC2690355  (SIMP)  ARCH_02_SIMP_10                   (          92)
+	0xC2690356  (SIMP)  ARCH_02_SIMP_11                   (          92)
+	0xC2690357  (SIMP)  ARCH_02_SIMP_12                   (          92)
+	0xC2690358  (SIMP)  ARCH_02_SIMP_13                   (          92)
+	0xC2690359  (SIMP)  ARCH_02_SIMP_14                   (          92)
+	0xC269035A  (SIMP)  ARCH_02_SIMP_15                   (          92)
+	0xC269035B  (SIMP)  ARCH_02_SIMP_16                   (          92)
+	0xC269035C  (SIMP)  ARCH_02_SIMP_17                   (          92)
+	0xC269035D  (SIMP)  ARCH_02_SIMP_18                   (          92)
+	0xC269035E  (SIMP)  ARCH_02_SIMP_19                   (          92)
+	0xC26903D8  (SIMP)  ARCH_02_SIMP_20                   (          92)
+	0xC26903D9  (SIMP)  ARCH_02_SIMP_21                   (          92)
+	0xC26903DA  (SIMP)  ARCH_02_SIMP_22                   (          92)
+	0xC26903DB  (SIMP)  ARCH_02_SIMP_23                   (          92)
+	0xC26903DC  (SIMP)  ARCH_02_SIMP_24                   (          92)
+	0xC26903DD  (SIMP)  ARCH_02_SIMP_25                   (          92)
+	0xC26903DE  (SIMP)  ARCH_02_SIMP_26                   (          92)
+	0xC26903DF  (SIMP)  ARCH_02_SIMP_27                   (          92)
+	0xC26903E0  (SIMP)  ARCH_02_SIMP_28                   (          92)
+	0xC26903E1  (SIMP)  ARCH_02_SIMP_29                   (          92)
+	0xC269045B  (SIMP)  ARCH_02_SIMP_30                   (          92)
+	0x28BC3042  (SIMP)  DISTANCE_40_SIMP                  (          92)
+	0xDD6ECC1B  (SIMP)  DISTANCE_50_SIMP                  (          92)
+	0x922167F4  (SIMP)  DISTANCE_60_SIMP                  (          92)
+	0x46D403CD  (SIMP)  DISTANCE_70_SIMP                  (          92)
+	0xFB869FA6  (SIMP)  DISTANCE_80_SIMP                  (          92)
+	0xDB7A4874  (SIMP)  ARCH_03_SIMP_01                   (          92)
+	0xDB7A4875  (SIMP)  ARCH_03_SIMP_02                   (          92)
+	0xDB7A4876  (SIMP)  ARCH_03_SIMP_03                   (          92)
+	0xDB7A4877  (SIMP)  ARCH_03_SIMP_04                   (          92)
+	0xDB7A4878  (SIMP)  ARCH_03_SIMP_05                   (          92)
+	0xDB7A4879  (SIMP)  ARCH_03_SIMP_06                   (          92)
+	0xDB7A487A  (SIMP)  ARCH_03_SIMP_07                   (          92)
+	0xDB7A487B  (SIMP)  ARCH_03_SIMP_08                   (          92)
+	0xDB7A487C  (SIMP)  ARCH_03_SIMP_09                   (          92)
+	0xDB7A48F6  (SIMP)  ARCH_03_SIMP_10                   (          92)
+	0xDB7A48F7  (SIMP)  ARCH_03_SIMP_11                   (          92)
+	0xDB7A48F8  (SIMP)  ARCH_03_SIMP_12                   (          92)
+	0xDB7A48F9  (SIMP)  ARCH_03_SIMP_13                   (          92)
+	0xDB7A48FA  (SIMP)  ARCH_03_SIMP_14                   (          92)
+	0xDB7A48FB  (SIMP)  ARCH_03_SIMP_15                   (          92)
+	0xDB7A48FC  (SIMP)  ARCH_03_SIMP_16                   (          92)
+	0xDB7A48FD  (SIMP)  ARCH_03_SIMP_17                   (          92)
+	0xDB7A48FE  (SIMP)  ARCH_03_SIMP_18                   (          92)
+	0xDB7A48FF  (SIMP)  ARCH_03_SIMP_19                   (          92)
+	0xDB7A4979  (SIMP)  ARCH_03_SIMP_20                   (          92)
+	0xDB7A497A  (SIMP)  ARCH_03_SIMP_21                   (          92)
+	0xDB7A497B  (SIMP)  ARCH_03_SIMP_22                   (          92)
+	0xDB7A497C  (SIMP)  ARCH_03_SIMP_23                   (          92)
+	0xDB7A497D  (SIMP)  ARCH_03_SIMP_24                   (          92)
+	0xDB7A497E  (SIMP)  ARCH_03_SIMP_25                   (          92)
+	0xDB7A497F  (SIMP)  ARCH_03_SIMP_26                   (          92)
+	0xDB7A4980  (SIMP)  ARCH_03_SIMP_27                   (          92)
+	0xDB7A4981  (SIMP)  ARCH_03_SIMP_28                   (          92)
+	0xDB7A4982  (SIMP)  ARCH_03_SIMP_29                   (          92)
+	0xDB7A49FC  (SIMP)  ARCH_03_SIMP_30                   (          92)
+	0xDB7A49FD  (SIMP)  ARCH_03_SIMP_31                   (          92)
+	0xDB7A49FE  (SIMP)  ARCH_03_SIMP_32                   (          92)
+	0xDB7A49FF  (SIMP)  ARCH_03_SIMP_33                   (          92)
+	0xDB7A4A00  (SIMP)  ARCH_03_SIMP_34                   (          92)
+	0xDB7A4A01  (SIMP)  ARCH_03_SIMP_35                   (          92)
+	0xDB7A4A02  (SIMP)  ARCH_03_SIMP_36                   (          92)
+	0xDB7A4A03  (SIMP)  ARCH_03_SIMP_37                   (          92)
+	0xDB7A4A04  (SIMP)  ARCH_03_SIMP_38                   (          92)
+	0xDB7A4A05  (SIMP)  ARCH_03_SIMP_39                   (          92)
+	0xDB7A4A7F  (SIMP)  ARCH_03_SIMP_40                   (          92)
+	0xDB7A4A80  (SIMP)  ARCH_03_SIMP_41                   (          92)
+	0xDB7A4A81  (SIMP)  ARCH_03_SIMP_42                   (          92)
+	0xDB7A4A82  (SIMP)  ARCH_03_SIMP_43                   (          92)
+	0xDB7A4A83  (SIMP)  ARCH_03_SIMP_44                   (          92)
+	0xDB7A4A84  (SIMP)  ARCH_03_SIMP_45                   (          92)
+	0xDB7A4A85  (SIMP)  ARCH_03_SIMP_46                   (          92)
+	0xDB7A4A86  (SIMP)  ARCH_03_SIMP_47                   (          92)
+	0xDB7A4A87  (SIMP)  ARCH_03_SIMP_48                   (          92)
+	0xDB7A4A88  (SIMP)  ARCH_03_SIMP_49                   (          92)
+	0xDB7A4B02  (SIMP)  ARCH_03_SIMP_50                   (          92)
+	0xDB7A4B03  (SIMP)  ARCH_03_SIMP_51                   (          92)
+	0xDB7A4B04  (SIMP)  ARCH_03_SIMP_52                   (          92)
+	0xDB7A4B05  (SIMP)  ARCH_03_SIMP_53                   (          92)
+	0xDB7A4B06  (SIMP)  ARCH_03_SIMP_54                   (          92)
+	0xDB7A4B07  (SIMP)  ARCH_03_SIMP_55                   (          92)
+	0xDB7A4B08  (SIMP)  ARCH_03_SIMP_56                   (          92)
+	0xDB7A4B09  (SIMP)  ARCH_03_SIMP_57                   (          92)
+	0xDB7A4B0A  (SIMP)  ARCH_03_SIMP_58                   (          92)
+	0xDB7A4B0B  (SIMP)  ARCH_03_SIMP_59                   (          92)
+	0xDB7A4B85  (SIMP)  ARCH_03_SIMP_60                   (          92)
+	0x3CB8571B  (SIMP)  FOV_085_SIMP_01                   (          92)
+	0x3CB8571C  (SIMP)  FOV_085_SIMP_02                   (          92)
+	0x93389C59  (SIMP)  FOV_090_SIMP_01                   (          92)
+	0x93389C5A  (SIMP)  FOV_090_SIMP_02                   (          92)
+	0x108EF87E  (SIMP)  FOV_095_SIMP_01                   (          92)
+	0x108EF87F  (SIMP)  FOV_095_SIMP_02                   (          92)
+	0x87818587  (SIMP)  FOV_100_SIMP_01                   (          92)
+	0x87818588  (SIMP)  FOV_100_SIMP_02                   (          92)
+	0x87818589  (SIMP)  FOV_100_SIMP_03                   (          92)
+	0x04D7E1AC  (SIMP)  FOV_105_SIMP_01                   (          92)
+	0x04D7E1AD  (SIMP)  FOV_105_SIMP_02                   (          92)
+	0x04D7E1AE  (SIMP)  FOV_105_SIMP_03                   (          92)
+	0x5B5826EA  (SIMP)  FOV_110_SIMP_01                   (          92)
+	0x5B5826EB  (SIMP)  FOV_110_SIMP_02                   (          92)
+	0x5B5826EC  (SIMP)  FOV_110_SIMP_03                   (          92)
+	0xD8AE830F  (SIMP)  FOV_115_SIMP_01                   (          92)
+	0xD8AE8310  (SIMP)  FOV_115_SIMP_02                   (          92)
+	0xD8AE8311  (SIMP)  FOV_115_SIMP_03                   (          92)
+	0x2F2EC84D  (SIMP)  FOV_120_SIMP_01                   (          92)
+	0x2F2EC84E  (SIMP)  FOV_120_SIMP_02                   (          92)
+	0x2F2EC84F  (SIMP)  FOV_120_SIMP_03                   (          92)
+	0xAC852472  (SIMP)  FOV_125_SIMP_01                   (          92)
+	0xAC852473  (SIMP)  FOV_125_SIMP_02                   (          92)
+	0xAC852474  (SIMP)  FOV_125_SIMP_03                   (          92)
+	0x030569B0  (SIMP)  FOV_130_SIMP_01                   (          92)
+	0x030569B1  (SIMP)  FOV_130_SIMP_02                   (          92)
+	0x030569B2  (SIMP)  FOV_130_SIMP_03                   (          92)
+	0x5FDF3DB3  (SIMP)  DRESSING_SIMP_01                  (          92)
+	0x5FDF3DB4  (SIMP)  DRESSING_SIMP_02                  (          92)
+	0x5FDF3DB5  (SIMP)  DRESSING_SIMP_03                  (          92)
+	0x5FDF3DB6  (SIMP)  DRESSING_SIMP_04                  (          92)
+	0x5FDF3DB7  (SIMP)  DRESSING_SIMP_05                  (          92)
+	0x5FDF3DB8  (SIMP)  DRESSING_SIMP_06                  (          92)
+	0x5FDF3DB9  (SIMP)  DRESSING_SIMP_07                  (          92)
+	0x5FDF3DBA  (SIMP)  DRESSING_SIMP_08                  (          92)
+	0x5FDF3DBB  (SIMP)  DRESSING_SIMP_09                  (          92)
+	0x5FDF3E35  (SIMP)  DRESSING_SIMP_10                  (          92)
+	0x5FDF3E36  (SIMP)  DRESSING_SIMP_11                  (          92)
+	0x5FDF3E37  (SIMP)  DRESSING_SIMP_12                  (          92)
+	0x5FDF3E38  (SIMP)  DRESSING_SIMP_13                  (          92)
+	0x5FDF3E39  (SIMP)  DRESSING_SIMP_14                  (          92)
+	0x5FDF3E3A  (SIMP)  DRESSING_SIMP_15                  (          92)
+	0x5FDF3E3B  (SIMP)  DRESSING_SIMP_16                  (          92)
+	0x5FDF3EB8  (SIMP)  DRESSING_SIMP_20                  (          92)
+	0x5FDF3EB9  (SIMP)  DRESSING_SIMP_21                  (          92)
+	0x5FDF3EBA  (SIMP)  DRESSING_SIMP_22                  (          92)
+	0x5FDF3EBB  (SIMP)  DRESSING_SIMP_23                  (          92)
+	0x5FDF3EBC  (SIMP)  DRESSING_SIMP_24                  (          92)
+	0x5FDF3EBD  (SIMP)  DRESSING_SIMP_25                  (          92)
+	0x1F3CAB9F  (DPAT)  SCENE_PREP_DISP_01                (         136)
+	0x09946CF3  (LKIT)  pl_lightkit                       (         500)
+	0xDC43A30B  (DYNA)  STAIRS_CAMERA_START_TRANSITION    (          44)
+	0x01E5A1D6  (DYNA)  STAIRS_CAMERA_END_TRANSITION      (          44)
+	0xFED791AD  (DYNA)  SPRINGBOARD                       (          52)
+	0xF6AE7D97  (DYNA)  DISTANCE_40_TEXT_TWEAK            (          40)
+	0x3752FB88  (DYNA)  DISTANCE_50_TEXT_TWEAK            (          40)
+	0x77F77979  (DYNA)  DISTANCE_60_TEXT_TWEAK            (          40)
+	0xB89BF76A  (DYNA)  DISTANCE_70_TEXT_TWEAK            (          40)
+	0xF940755B  (DYNA)  DISTANCE_80_TEXT_TWEAK            (          40)
+	0xDDFA87CB  (DYNA)  FOV_110_TEXT_TWEAK                (          40)
+	0xA8387276  (DYNA)  FOV_085_TEXT_TWEAK                (          40)
+	0xCEF20500  (DYNA)  FOV_090_TEXT_TWEAK                (          40)
+	0xE8DCF067  (DYNA)  FOV_095_TEXT_TWEAK                (          40)
+	0x9D5609DA  (DYNA)  FOV_100_TEXT_TWEAK                (          40)
+	0xB740F541  (DYNA)  FOV_105_TEXT_TWEAK                (          40)
+	0xF7E57332  (DYNA)  FOV_115_TEXT_TWEAK                (          40)
+	0x1E9F05BC  (DYNA)  FOV_120_TEXT_TWEAK                (          40)
+	0x3889F123  (DYNA)  FOV_125_TEXT_TWEAK                (          40)
+	0x5F4383AD  (DYNA)  FOV_130_TEXT_TWEAK                (          40)
+	0x2B1218C6  (DYNA)  HEIGHT_TEXT_TWEAK                 (          40)
+	0x4965AB79  (DYNA)  TUNNEL_TEXT_TWEAK                 (          40)
+	0x800756F1  (DYNA)  INTRO_CAMERA_ROOM_TEXTBOX         (         136)
+	0xC5B32335  (DYNA)  DISTANCE_INTRO_TEXTBOX            (         136)
+	0x93102CDD  (DYNA)  FOV_INTRO_TEXTBOX                 (         136)
+	0x61E56C1F  (DYNA)  HEIGHT_INTRO_TEXTBOX              (         136)
+	0x358BFD01  (DYNA)  DISTANCE_40_TEXTBOX               (         136)
+	0x09629E64  (DYNA)  DISTANCE_50_TEXTBOX               (         136)
+	0xDD393FC7  (DYNA)  DISTANCE_60_TEXTBOX               (         136)
+	0xB10FE12A  (DYNA)  DISTANCE_70_TEXTBOX               (         136)
+	0x84E6828D  (DYNA)  DISTANCE_80_TEXTBOX               (         136)
+	0xE39218DD  (DYNA)  FOV_110_TEXTBOX                   (         136)
+	0xC4F2490E  (DYNA)  FOV_085_TEXTBOX                   (         136)
+	0x1B728E4C  (DYNA)  FOV_090_TEXTBOX                   (         136)
+	0x98C8EA71  (DYNA)  FOV_095_TEXTBOX                   (         136)
+	0x0FBB777A  (DYNA)  FOV_100_TEXTBOX                   (         136)
+	0x8D11D39F  (DYNA)  FOV_105_TEXTBOX                   (         136)
+	0x60E87502  (DYNA)  FOV_115_TEXTBOX                   (         136)
+	0xB768BA40  (DYNA)  FOV_120_TEXTBOX                   (         136)
+	0x34BF1665  (DYNA)  FOV_125_TEXTBOX                   (         136)
+	0x8B3F5BA3  (DYNA)  FOV_130_TEXTBOX                   (         136)
+	0x4D3234A0  (MINF)  cylinder_1x1x1.MINF               (          76)
+	0x720BDA29  (MINF)  cube_1x1x1.MINF                   (          76)
+	0x09B2A61C  (MINF)  springboard_4x4_bind.MINF         (          76)
+	------------------------------------
+	Size (base/forLoad)...:        25100 / 25120
+	Size Expected (TOC)...:        26624
+	Amt Asset Data........:        24112
+	Amt Pad (total).......:          988
+	Amt Pad (used)........:          988
+	Amt Read Filler.......:           20
+	====================================
+
+Layer #26 is Type 9    (CUTSCENE)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #27 is Type 7    (SRAM)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #28 is Type 8    (SNDTOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Layer #29 is Type 10   (CUTSCENETOC)
+Referenced Assets:
+	------------------------------------
+	Size (base/forLoad)...:            0 / 0
+	Size Expected (TOC)...:            0
+	Amt Asset Data........:            0
+	Amt Pad (total).......:            0
+	Amt Pad (used)........:            0
+	Amt Read Filler.......:            0
+	====================================
+
+Asset Details
+-------------
+AID: 0x01E5A1D6  (STAIRS_CAMERA_END_TRANSITION)
+{
+	    Type:        DYNA
+	    Size:          44
+	  Offset:       38704
+	    Plus:           4
+	   Check:  0xE5B617FE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x030569B0  (FOV_130_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       35600
+	    Plus:           4
+	   Check:  0x6E42A8AF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x030569B1  (FOV_130_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       35696
+	    Plus:           4
+	   Check:  0x40C12D02
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x030569B2  (FOV_130_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       35792
+	    Plus:           4
+	   Check:  0x8B87AEF0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x04D7E1AC  (FOV_105_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       34160
+	    Plus:           4
+	   Check:  0x5B67589B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x04D7E1AD  (FOV_105_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       34256
+	    Plus:           4
+	   Check:  0xFA11180D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x04D7E1AE  (FOV_105_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       34352
+	    Plus:           4
+	   Check:  0x10A448AC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0819DE1D  (springboard_4x4_bind.ATBL)
+{
+	    Type:        ATBL
+	    Size:         292
+	  Offset:       17184
+	    Plus:           0
+	   Check:  0x62EF64EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; READ_TRANSFORM; 
+}
+
+AID: 0x09629E64  (DISTANCE_50_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       40352
+	    Plus:           8
+	   Check:  0x126D1F68
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x09946CF3  (pl_lightkit)
+{
+	    Type:        LKIT
+	    Size:         500
+	  Offset:       38144
+	    Plus:          12
+	   Check:  0xC9AAA01A
+	Filename:  \\Job\rats\CG\Levels\Test_Levels\plain_room\lights\pl_lightkit.lkt
+	   Flags:  SOURCE_FILE; WRITE_TRANSFORM; READ_TRANSFORM; 
+}
+
+AID: 0x09B2A61C  (springboard_4x4_bind.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       42528
+	    Plus:           0
+	   Check:  0x78B917E7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x0FBB777A  (FOV_100_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       41504
+	    Plus:           8
+	   Check:  0xC604308B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x108EF87E  (FOV_095_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       33680
+	    Plus:           4
+	   Check:  0x1D919399
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x108EF87F  (FOV_095_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       33776
+	    Plus:           4
+	   Check:  0xE1361432
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x14421101  (DISTANCE_TWEAKS_GROUP)
+{
+	    Type:        GRUP
+	    Size:          32
+	  Offset:       23504
+	    Plus:           0
+	   Check:  0x40094240
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1B728E4C  (FOV_090_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       41216
+	    Plus:           8
+	   Check:  0xD3A5231C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1E9F05BC  (FOV_120_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       39392
+	    Plus:           8
+	   Check:  0xAE453F82
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x1F3CAB9F  (SCENE_PREP_DISP_01)
+{
+	    Type:        DPAT
+	    Size:         136
+	  Offset:       38000
+	    Plus:           8
+	   Check:  0x376F1C3E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x21A37C24  (DISTANCE_50_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       18080
+	    Plus:           0
+	   Check:  0xE07F0755
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2324A3F6  (ROOM_INTRO_TEXT_TIMER)
+{
+	    Type:        TIMR
+	    Size:         112
+	  Offset:       23392
+	    Plus:           0
+	   Check:  0x921C6693
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x28BC3042  (DISTANCE_40_SIMP)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       27056
+	    Plus:           4
+	   Check:  0x360DA132
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2B1218C6  (HEIGHT_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       39536
+	    Plus:           8
+	   Check:  0x6952549B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2F2EC84D  (FOV_120_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       35024
+	    Plus:           4
+	   Check:  0x52703493
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2F2EC84E  (FOV_120_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       35120
+	    Plus:           4
+	   Check:  0xAC63E86E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x2F2EC84F  (FOV_120_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       35216
+	    Plus:           4
+	   Check:  0x5BC8F2D1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x34BF1665  (FOV_125_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       42080
+	    Plus:           8
+	   Check:  0xB5265A12
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3516498E  (HEIGHT_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       21888
+	    Plus:           0
+	   Check:  0x5311D192
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x358BFD01  (DISTANCE_40_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       40208
+	    Plus:           8
+	   Check:  0x56D44095
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3752FB88  (DISTANCE_50_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       38864
+	    Plus:           8
+	   Check:  0x48B4566E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3889F123  (FOV_125_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       39440
+	    Plus:           8
+	   Check:  0x9F0D5209
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3A5C7565  (FOV_110_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       19168
+	    Plus:           0
+	   Check:  0xE0B6C622
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3C8361B2  (FOV_115_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       20800
+	    Plus:           0
+	   Check:  0x1FC72D99
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3CB8571B  (FOV_085_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       33296
+	    Plus:           4
+	   Check:  0x466E1334
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x3CB8571C  (FOV_085_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       33392
+	    Plus:           4
+	   Check:  0xD61AC804
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x46D403CD  (DISTANCE_70_SIMP)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       27344
+	    Plus:           4
+	   Check:  0x8604BB91
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4965AB79  (TUNNEL_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       39584
+	    Plus:           8
+	   Check:  0xDEAA2922
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x4D3234A0  (cylinder_1x1x1.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       42368
+	    Plus:           4
+	   Check:  0xFF922FDF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x535AFA1E  (FOV_085_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       19440
+	    Plus:           0
+	   Check:  0x8F9ADE30
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5B5826EA  (FOV_110_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       34448
+	    Plus:           4
+	   Check:  0xC93491A0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5B5826EB  (FOV_110_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       34544
+	    Plus:           4
+	   Check:  0x029285AF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5B5826EC  (FOV_110_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       34640
+	    Plus:           4
+	   Check:  0xD3CB0DD6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5F34A71A  (DISTANCE_70_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       18624
+	    Plus:           0
+	   Check:  0x75C05210
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5F4383AD  (FOV_130_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       39488
+	    Plus:           8
+	   Check:  0xB5CA4DAC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3DB3  (DRESSING_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       35888
+	    Plus:           4
+	   Check:  0x8297BFCF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3DB4  (DRESSING_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       35984
+	    Plus:           4
+	   Check:  0xD7531F91
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3DB5  (DRESSING_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       36080
+	    Plus:           4
+	   Check:  0x196F2E80
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3DB6  (DRESSING_SIMP_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       36176
+	    Plus:           4
+	   Check:  0xCBE3F2B3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3DB7  (DRESSING_SIMP_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       36272
+	    Plus:           4
+	   Check:  0xB8D7B19B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3DB8  (DRESSING_SIMP_06)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       36368
+	    Plus:           4
+	   Check:  0x4678AB5B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3DB9  (DRESSING_SIMP_07)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       36464
+	    Plus:           4
+	   Check:  0xD11B4258
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3DBA  (DRESSING_SIMP_08)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       36560
+	    Plus:           4
+	   Check:  0x76EFC78F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3DBB  (DRESSING_SIMP_09)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       36656
+	    Plus:           4
+	   Check:  0xCDABAF7A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3E35  (DRESSING_SIMP_10)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       36752
+	    Plus:           4
+	   Check:  0xE7C31126
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3E36  (DRESSING_SIMP_11)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       36848
+	    Plus:           4
+	   Check:  0x691EACC5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3E37  (DRESSING_SIMP_12)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       36944
+	    Plus:           4
+	   Check:  0xC4EFBCFC
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3E38  (DRESSING_SIMP_13)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37040
+	    Plus:           4
+	   Check:  0x13699E08
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3E39  (DRESSING_SIMP_14)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37136
+	    Plus:           4
+	   Check:  0xA82DF6FD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3E3A  (DRESSING_SIMP_15)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37232
+	    Plus:           4
+	   Check:  0xB2D10113
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3E3B  (DRESSING_SIMP_16)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37328
+	    Plus:           4
+	   Check:  0x55C40836
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3EB8  (DRESSING_SIMP_20)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37424
+	    Plus:           4
+	   Check:  0xC4D194BE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3EB9  (DRESSING_SIMP_21)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37520
+	    Plus:           4
+	   Check:  0xEBB5015D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3EBA  (DRESSING_SIMP_22)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37616
+	    Plus:           4
+	   Check:  0xD872A40A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3EBB  (DRESSING_SIMP_23)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37712
+	    Plus:           4
+	   Check:  0x5A56F160
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3EBC  (DRESSING_SIMP_24)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37808
+	    Plus:           4
+	   Check:  0x900BB892
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x5FDF3EBD  (DRESSING_SIMP_25)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       37904
+	    Plus:           4
+	   Check:  0x35DAF238
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x60E87502  (FOV_115_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       41792
+	    Plus:           8
+	   Check:  0x9B0E1378
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x61E56C1F  (HEIGHT_INTRO_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       40064
+	    Plus:           8
+	   Check:  0x8F8FD7B6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x720BDA29  (cube_1x1x1.MINF)
+{
+	    Type:        MINF
+	    Size:          76
+	  Offset:       42448
+	    Plus:           4
+	   Check:  0x0AA2D0F1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x77EDA05B  (FOV_130_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       21616
+	    Plus:           0
+	   Check:  0x3C45D497
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x77F77979  (DISTANCE_60_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       38912
+	    Plus:           8
+	   Check:  0x8A8B6837
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x800756F1  (INTRO_CAMERA_ROOM_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       39632
+	    Plus:           8
+	   Check:  0x0E8F0F1C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x820A9C76  (STAIRS_CAMERA_START_TRIG_01)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       22160
+	    Plus:           0
+	   Check:  0x0E97A5C4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x82DAE6A9  (DISTANCE_40_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       17808
+	    Plus:           0
+	   Check:  0xD537F463
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x84E6828D  (DISTANCE_80_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       40784
+	    Plus:           8
+	   Check:  0x73113556
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x87818587  (FOV_100_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       33872
+	    Plus:           4
+	   Check:  0x0B162093
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x87818588  (FOV_100_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       33968
+	    Plus:           4
+	   Check:  0x7B420516
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x87818589  (FOV_100_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       34064
+	    Plus:           4
+	   Check:  0x49F0626A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x87E718B1  (STARTCAM)
+{
+	    Type:        CAM 
+	    Size:         136
+	  Offset:       22576
+	    Plus:           8
+	   Check:  0xBDFD4F91
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8B13E039  (FOV_TWEAKS_GROUP)
+{
+	    Type:        GRUP
+	    Size:          52
+	  Offset:       23536
+	    Plus:          12
+	   Check:  0x4A30F91B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8B3F5BA3  (FOV_130_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       42224
+	    Plus:           8
+	   Check:  0xA80000A7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x8D11D39F  (FOV_105_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       41648
+	    Plus:           8
+	   Check:  0x3ECD8C86
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x912A779F  (TUNNEL_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       22368
+	    Plus:           0
+	   Check:  0x42A01A3F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x922167F4  (DISTANCE_60_SIMP)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       27248
+	    Plus:           4
+	   Check:  0xD389FFF4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x93102CDD  (FOV_INTRO_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       39920
+	    Plus:           8
+	   Check:  0x149F89D1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x93389C59  (FOV_090_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       33488
+	    Plus:           4
+	   Check:  0xB3CA5C8D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x93389C5A  (FOV_090_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       33584
+	    Plus:           4
+	   Check:  0x6F47D17C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x98C8EA71  (FOV_095_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       41360
+	    Plus:           8
+	   Check:  0x15EC0A93
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9ACD3506  (STAIRS_CAMERA_CURVE_01)
+{
+	    Type:        CCRV
+	    Size:           0
+	  Offset:       22720
+	    Plus:           0
+	   Check:  0xFFFFFFFF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9ACD3507  (STAIRS_CAMERA_CURVE_02)
+{
+	    Type:        CCRV
+	    Size:         280
+	  Offset:       22720
+	    Plus:           8
+	   Check:  0xA5F2010A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9B93DFEA  (FOV_100_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       20256
+	    Plus:           0
+	   Check:  0x001185F6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9D5609DA  (FOV_100_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       39248
+	    Plus:           8
+	   Check:  0x9CA7D156
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0x9DBACC37  (FOV_105_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       20528
+	    Plus:           0
+	   Check:  0xB1DF0786
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA8387276  (FOV_085_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       39104
+	    Plus:           8
+	   Check:  0x6F94DE3D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA957BD32  (ARCH_01_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       23600
+	    Plus:           4
+	   Check:  0x0877CA77
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA957BD33  (ARCH_01_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       23696
+	    Plus:           4
+	   Check:  0xA88014CB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA957BD34  (ARCH_01_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       23792
+	    Plus:           4
+	   Check:  0x94A04DF9
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA957BD35  (ARCH_01_SIMP_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       23888
+	    Plus:           4
+	   Check:  0x62F314ED
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA957BD36  (ARCH_01_SIMP_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       23984
+	    Plus:           4
+	   Check:  0x20B97DE8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xA957BD37  (ARCH_01_SIMP_06)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       24080
+	    Plus:           4
+	   Check:  0x7A389382
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xAC852472  (FOV_125_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       35312
+	    Plus:           4
+	   Check:  0xE4E54D97
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xAC852473  (FOV_125_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       35408
+	    Plus:           4
+	   Check:  0xA282006A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xAC852474  (FOV_125_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       35504
+	    Plus:           4
+	   Check:  0x82893903
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB10FE12A  (DISTANCE_70_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       40640
+	    Plus:           8
+	   Check:  0x823AFC15
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB740F541  (FOV_105_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       39296
+	    Plus:           8
+	   Check:  0x2F80A3CF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB768BA40  (FOV_120_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       41936
+	    Plus:           8
+	   Check:  0x5484C953
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xB89BF76A  (DISTANCE_70_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       38960
+	    Plus:           8
+	   Check:  0x9B43A634
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC06C119F  (DISTANCE_60_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       18352
+	    Plus:           0
+	   Check:  0xC529AAB0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26902D3  (ARCH_02_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       24176
+	    Plus:           4
+	   Check:  0x9E51B39A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26902D4  (ARCH_02_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       24272
+	    Plus:           4
+	   Check:  0xEA345FC1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26902D5  (ARCH_02_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       24368
+	    Plus:           4
+	   Check:  0xF900EF45
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26902D6  (ARCH_02_SIMP_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       24464
+	    Plus:           4
+	   Check:  0x5EF46A92
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26902D7  (ARCH_02_SIMP_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       24560
+	    Plus:           4
+	   Check:  0x25F87C27
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26902D8  (ARCH_02_SIMP_06)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       24656
+	    Plus:           4
+	   Check:  0x46A76895
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26902D9  (ARCH_02_SIMP_07)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       24752
+	    Plus:           4
+	   Check:  0x8E908C5A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26902DA  (ARCH_02_SIMP_08)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       24848
+	    Plus:           4
+	   Check:  0x2964098D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26902DB  (ARCH_02_SIMP_09)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       24944
+	    Plus:           4
+	   Check:  0x0755FD13
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC2690355  (ARCH_02_SIMP_10)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       25040
+	    Plus:           4
+	   Check:  0xD6EDC1EE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC2690356  (ARCH_02_SIMP_11)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       25136
+	    Plus:           4
+	   Check:  0xA7BE1B79
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC2690357  (ARCH_02_SIMP_12)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       25232
+	    Plus:           4
+	   Check:  0xBADC1FD8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC2690358  (ARCH_02_SIMP_13)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       25328
+	    Plus:           4
+	   Check:  0x3BD7A4AF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC2690359  (ARCH_02_SIMP_14)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       25424
+	    Plus:           4
+	   Check:  0x1397FAB3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC269035A  (ARCH_02_SIMP_15)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       25520
+	    Plus:           4
+	   Check:  0xE59D9A73
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC269035B  (ARCH_02_SIMP_16)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       25616
+	    Plus:           4
+	   Check:  0x2BA1AB62
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC269035C  (ARCH_02_SIMP_17)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       25712
+	    Plus:           4
+	   Check:  0x2D25801C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC269035D  (ARCH_02_SIMP_18)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       25808
+	    Plus:           4
+	   Check:  0xE319B10D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC269035E  (ARCH_02_SIMP_19)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       25904
+	    Plus:           4
+	   Check:  0xFD5D87DE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26903D8  (ARCH_02_SIMP_20)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       26000
+	    Plus:           4
+	   Check:  0x929E6A4A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26903D9  (ARCH_02_SIMP_21)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       26096
+	    Plus:           4
+	   Check:  0xE51439F3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26903DA  (ARCH_02_SIMP_22)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       26192
+	    Plus:           4
+	   Check:  0xD5F5CCA2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26903DB  (ARCH_02_SIMP_23)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       26288
+	    Plus:           4
+	   Check:  0x1BC9FDB3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26903DC  (ARCH_02_SIMP_24)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       26384
+	    Plus:           4
+	   Check:  0x7FFB644C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26903DD  (ARCH_02_SIMP_25)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       26480
+	    Plus:           4
+	   Check:  0xCC1E255A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26903DE  (ARCH_02_SIMP_26)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       26576
+	    Plus:           4
+	   Check:  0x58C22486
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26903DF  (ARCH_02_SIMP_27)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       26672
+	    Plus:           4
+	   Check:  0x3D9449A8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26903E0  (ARCH_02_SIMP_28)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       26768
+	    Plus:           4
+	   Check:  0x450ABC3B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC26903E1  (ARCH_02_SIMP_29)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       26864
+	    Plus:           4
+	   Check:  0x8B368D2A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC269045B  (ARCH_02_SIMP_30)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       26960
+	    Plus:           4
+	   Check:  0x752CC6A0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC4F2490E  (FOV_085_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       41072
+	    Plus:           8
+	   Check:  0xD6620EAD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC5B32335  (DISTANCE_INTRO_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       39776
+	    Plus:           8
+	   Check:  0xD04A04F2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xC84AC490  (PLAYER_START)
+{
+	    Type:        PLYR
+	    Size:          84
+	  Offset:       17504
+	    Plus:          12
+	   Check:  0x7D3DF436
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCEF20500  (FOV_090_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       39152
+	    Plus:           8
+	   Check:  0x9DACAE1D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xCF0A1775  (STAIRS_CURVE_CAMERA_LOOKAT_01)
+{
+	    Type:        SPLN
+	    Size:         140
+	  Offset:       23152
+	    Plus:           4
+	   Check:  0xCD3B94DE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD324E1F0  (ENVIRONMENT_WIDGET)
+{
+	    Type:        ENV 
+	    Size:          92
+	  Offset:       23296
+	    Plus:           4
+	   Check:  0x1DDD0D24
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD33ADA7D  (DISTANCE_INTRO_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         208
+	  Offset:       17600
+	    Plus:           0
+	   Check:  0xC7D2D5AF
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD8AE830F  (FOV_115_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       34736
+	    Plus:           4
+	   Check:  0xFFA785AB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD8AE8310  (FOV_115_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       34832
+	    Plus:           4
+	   Check:  0xE13546B8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD8AE8311  (FOV_115_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       34928
+	    Plus:           4
+	   Check:  0xB3779EA1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xD9250AE0  (FOV_120_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       21072
+	    Plus:           0
+	   Check:  0xE00804EA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB4BF72D  (FOV_125_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       21344
+	    Plus:           0
+	   Check:  0x022495CA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4874  (ARCH_03_SIMP_01)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       27536
+	    Plus:           4
+	   Check:  0x67552816
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4875  (ARCH_03_SIMP_02)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       27632
+	    Plus:           4
+	   Check:  0x8C05975D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4876  (ARCH_03_SIMP_03)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       27728
+	    Plus:           4
+	   Check:  0x2BF1128A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4877  (ARCH_03_SIMP_04)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       27824
+	    Plus:           4
+	   Check:  0x5C2B7C6A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4878  (ARCH_03_SIMP_05)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       27920
+	    Plus:           4
+	   Check:  0x0C055711
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4879  (ARCH_03_SIMP_06)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       28016
+	    Plus:           4
+	   Check:  0x689ED343
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A487A  (ARCH_03_SIMP_07)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       28112
+	    Plus:           4
+	   Check:  0xED898AC5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A487B  (ARCH_03_SIMP_08)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       28208
+	    Plus:           4
+	   Check:  0x52BD2724
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A487C  (ARCH_03_SIMP_09)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       28304
+	    Plus:           4
+	   Check:  0x26D8CB7F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A48F6  (ARCH_03_SIMP_10)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       28400
+	    Plus:           4
+	   Check:  0x81887F8A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A48F7  (ARCH_03_SIMP_11)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       28496
+	    Plus:           4
+	   Check:  0xB92CA327
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A48F8  (ARCH_03_SIMP_12)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       28592
+	    Plus:           4
+	   Check:  0x315FE5E8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A48F9  (ARCH_03_SIMP_13)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       28688
+	    Plus:           4
+	   Check:  0x1BDD1FE6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A48FA  (ARCH_03_SIMP_14)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       28784
+	    Plus:           4
+	   Check:  0xD3BF522E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A48FB  (ARCH_03_SIMP_15)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       28880
+	    Plus:           4
+	   Check:  0x1D83633F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A48FC  (ARCH_03_SIMP_16)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       28976
+	    Plus:           4
+	   Check:  0x29614260
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A48FD  (ARCH_03_SIMP_17)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       29072
+	    Plus:           4
+	   Check:  0x38D9462D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A48FE  (ARCH_03_SIMP_18)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       29168
+	    Plus:           4
+	   Check:  0xF8B68A34
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A48FF  (ARCH_03_SIMP_19)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       29264
+	    Plus:           4
+	   Check:  0x8AC887FA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4979  (ARCH_03_SIMP_20)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       29360
+	    Plus:           4
+	   Check:  0x26472702
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A497A  (ARCH_03_SIMP_21)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       29456
+	    Plus:           4
+	   Check:  0x81B3A2D5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A497B  (ARCH_03_SIMP_22)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       29552
+	    Plus:           4
+	   Check:  0xD243F3B6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A497C  (ARCH_03_SIMP_23)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       29648
+	    Plus:           4
+	   Check:  0x81670BA1
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A497D  (ARCH_03_SIMP_24)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       29744
+	    Plus:           4
+	   Check:  0xBC0C65AD
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A497E  (ARCH_03_SIMP_25)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       29840
+	    Plus:           4
+	   Check:  0x41789022
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A497F  (ARCH_03_SIMP_26)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       29936
+	    Plus:           4
+	   Check:  0x553EC2B0
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4980  (ARCH_03_SIMP_27)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       30032
+	    Plus:           4
+	   Check:  0x5EDE434A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4981  (ARCH_03_SIMP_28)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       30128
+	    Plus:           4
+	   Check:  0x96E15CAB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4982  (ARCH_03_SIMP_29)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       30224
+	    Plus:           4
+	   Check:  0xD173E872
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A49FC  (ARCH_03_SIMP_30)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       30320
+	    Plus:           4
+	   Check:  0x48B7C7E7
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A49FD  (ARCH_03_SIMP_31)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       30416
+	    Plus:           4
+	   Check:  0x9529CF72
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A49FE  (ARCH_03_SIMP_32)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       30512
+	    Plus:           4
+	   Check:  0xCC4FDF90
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A49FF  (ARCH_03_SIMP_33)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       30608
+	    Plus:           4
+	   Check:  0x0273EE81
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4A00  (ARCH_03_SIMP_34)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       30704
+	    Plus:           4
+	   Check:  0x2D20B464
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4A01  (ARCH_03_SIMP_35)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       30800
+	    Plus:           4
+	   Check:  0x71C9BF25
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4A02  (ARCH_03_SIMP_36)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       30896
+	    Plus:           4
+	   Check:  0xE26E00C8
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4A03  (ARCH_03_SIMP_37)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       30992
+	    Plus:           4
+	   Check:  0xA253B24D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4A04  (ARCH_03_SIMP_38)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       31088
+	    Plus:           4
+	   Check:  0x84FACD61
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4A05  (ARCH_03_SIMP_39)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       31184
+	    Plus:           4
+	   Check:  0x4AC6FC70
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4A7F  (ARCH_03_SIMP_40)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       31280
+	    Plus:           4
+	   Check:  0x0151CFF2
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4A80  (ARCH_03_SIMP_41)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       31376
+	    Plus:           4
+	   Check:  0xEAFBCF1A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4A81  (ARCH_03_SIMP_42)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       31472
+	    Plus:           4
+	   Check:  0x21C7DF8D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4A82  (ARCH_03_SIMP_43)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       31568
+	    Plus:           4
+	   Check:  0x301CD349
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4A83  (ARCH_03_SIMP_44)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       31664
+	    Plus:           4
+	   Check:  0x51A9E665
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4A84  (ARCH_03_SIMP_45)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       31760
+	    Plus:           4
+	   Check:  0x25CC0A3E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4A85  (ARCH_03_SIMP_46)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       31856
+	    Plus:           4
+	   Check:  0x03AEEB28
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4A86  (ARCH_03_SIMP_47)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       31952
+	    Plus:           4
+	   Check:  0x2BBD232B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4A87  (ARCH_03_SIMP_48)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       32048
+	    Plus:           4
+	   Check:  0xC376E45E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4A88  (ARCH_03_SIMP_49)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       32144
+	    Plus:           4
+	   Check:  0xA379E5D6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4B02  (ARCH_03_SIMP_50)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       32240
+	    Plus:           4
+	   Check:  0xB6DF890A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4B03  (ARCH_03_SIMP_51)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       32336
+	    Plus:           4
+	   Check:  0x78E3B81B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4B04  (ARCH_03_SIMP_52)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       32432
+	    Plus:           4
+	   Check:  0xCB44758B
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4B05  (ARCH_03_SIMP_53)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       32528
+	    Plus:           4
+	   Check:  0x2EBCFE32
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4B06  (ARCH_03_SIMP_54)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       32624
+	    Plus:           4
+	   Check:  0x7DC0B196
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4B07  (ARCH_03_SIMP_55)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       32720
+	    Plus:           4
+	   Check:  0x905709C6
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4B08  (ARCH_03_SIMP_56)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       32816
+	    Plus:           4
+	   Check:  0x012FF69D
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4B09  (ARCH_03_SIMP_57)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       32912
+	    Plus:           4
+	   Check:  0xCF13C78C
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4B0A  (ARCH_03_SIMP_58)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       33008
+	    Plus:           4
+	   Check:  0x79EC6B98
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4B0B  (ARCH_03_SIMP_59)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       33104
+	    Plus:           4
+	   Check:  0xCC11298E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDB7A4B85  (ARCH_03_SIMP_60)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       33200
+	    Plus:           4
+	   Check:  0x4C8166EB
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDC43A30B  (STAIRS_CAMERA_START_TRANSITION)
+{
+	    Type:        DYNA
+	    Size:          44
+	  Offset:       38656
+	    Plus:           4
+	   Check:  0xC31C3579
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDD393FC7  (DISTANCE_60_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       40496
+	    Plus:           8
+	   Check:  0x829606F5
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDD6ECC1B  (DISTANCE_50_SIMP)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       27152
+	    Plus:           4
+	   Check:  0x8F39921F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xDDFA87CB  (FOV_110_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       39056
+	    Plus:           8
+	   Check:  0x6ADCC11F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE39218DD  (FOV_110_TEXTBOX)
+{
+	    Type:        DYNA
+	    Size:         136
+	  Offset:       40928
+	    Plus:           8
+	   Check:  0x70CE6893
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xE8DCF067  (FOV_095_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       39200
+	    Plus:           8
+	   Check:  0x5BB1BFCA
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEBB93B0A  (STAIRS_CURVE_PLAYER_01)
+{
+	    Type:        SPLN
+	    Size:         140
+	  Offset:       23008
+	    Plus:           4
+	   Check:  0x30F174AE
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xEFFCA34C  (FOV_090_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       19712
+	    Plus:           0
+	   Check:  0x0C8F1FF3
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF2238F99  (FOV_095_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       19984
+	    Plus:           0
+	   Check:  0x259E7B3F
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF6AE7D97  (DISTANCE_40_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       38816
+	    Plus:           8
+	   Check:  0xD4AED98A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF7E57332  (FOV_115_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       39344
+	    Plus:           8
+	   Check:  0x124FA232
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xF940755B  (DISTANCE_80_TEXT_TWEAK)
+{
+	    Type:        DYNA
+	    Size:          40
+	  Offset:       39008
+	    Plus:           8
+	   Check:  0x0E490A1E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFB869FA6  (DISTANCE_80_SIMP)
+{
+	    Type:        SIMP
+	    Size:          92
+	  Offset:       27440
+	    Plus:           4
+	   Check:  0x5EEB6C9A
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFDFD3C95  (DISTANCE_80_TEXT_TRIG)
+{
+	    Type:        TRIG
+	    Size:         272
+	  Offset:       18896
+	    Plus:           0
+	   Check:  0x08F6934E
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+AID: 0xFED791AD  (SPRINGBOARD)
+{
+	    Type:        DYNA
+	    Size:          52
+	  Offset:       38752
+	    Plus:          12
+	   Check:  0xC899A5D4
+	Filename:  N/A
+	   Flags:  SOURCE_VIRTUAL; 
+}
+
+
+Layer Alignment
+---------------
+Index   Type   SectorSize   Aligned?  HIPPosition
+-----   ----   ----------   --------  -----------
+0          1           32        N/A          N/A
+1          1           32        N/A          N/A
+2          1           32        N/A          N/A
+3          2           32        N/A          N/A
+4          3           32        N/A          N/A
+5          3           32        N/A          N/A
+6          3           32        N/A          N/A
+7         11           32        N/A          N/A
+8          3           32        N/A          N/A
+9          3           32        N/A          N/A
+10         3           32        N/A          N/A
+11        11           32        N/A          N/A
+12         3           32        N/A          N/A
+13         3           32        N/A          N/A
+14         3           32        N/A          N/A
+15        11           32        N/A          N/A
+16         3           32        N/A          N/A
+17         3           32        N/A          N/A
+18         3           32        N/A          N/A
+19        11           32        N/A          N/A
+20         4           32        N/A          N/A
+21         4           32        N/A          N/A
+22         4           32        N/A          N/A
+23         5           32        Yes        17184
+24         0           32        Yes        17504
+25         9           32        N/A          N/A
+26         7           32        N/A          N/A
+27         8           32        N/A          N/A
+28        10           32        N/A          N/A
+
+Asset Alignment
+---------------
+AssetID    Name                                Requested   Aligned?
+-------    ----                                ---------   --------
+0x01E5A1D6 STAIRS_CAMERA_END_TRANSITION               16        Yes
+0x030569B0 FOV_130_SIMP_01                            16        Yes
+0x030569B1 FOV_130_SIMP_02                            16        Yes
+0x030569B2 FOV_130_SIMP_03                            16        Yes
+0x04D7E1AC FOV_105_SIMP_01                            16        Yes
+0x04D7E1AD FOV_105_SIMP_02                            16        Yes
+0x04D7E1AE FOV_105_SIMP_03                            16        Yes
+0x0819DE1D springboard_4x4_bind.ATBL                  16        Yes
+0x09629E64 DISTANCE_50_TEXTBOX                        16        Yes
+0x09946CF3 pl_lightkit                                16        Yes
+0x09B2A61C springboard_4x4_bind.MINF                  16        Yes
+0x0FBB777A FOV_100_TEXTBOX                            16        Yes
+0x108EF87E FOV_095_SIMP_01                            16        Yes
+0x108EF87F FOV_095_SIMP_02                            16        Yes
+0x14421101 DISTANCE_TWEAKS_GROUP                      16        Yes
+0x1B728E4C FOV_090_TEXTBOX                            16        Yes
+0x1E9F05BC FOV_120_TEXT_TWEAK                         16        Yes
+0x1F3CAB9F SCENE_PREP_DISP_01                         16        Yes
+0x21A37C24 DISTANCE_50_TEXT_TRIG                      16        Yes
+0x2324A3F6 ROOM_INTRO_TEXT_TIMER                      16        Yes
+0x28BC3042 DISTANCE_40_SIMP                           16        Yes
+0x2B1218C6 HEIGHT_TEXT_TWEAK                          16        Yes
+0x2F2EC84D FOV_120_SIMP_01                            16        Yes
+0x2F2EC84E FOV_120_SIMP_02                            16        Yes
+0x2F2EC84F FOV_120_SIMP_03                            16        Yes
+0x34BF1665 FOV_125_TEXTBOX                            16        Yes
+0x3516498E HEIGHT_TEXT_TRIG                           16        Yes
+0x358BFD01 DISTANCE_40_TEXTBOX                        16        Yes
+0x3752FB88 DISTANCE_50_TEXT_TWEAK                     16        Yes
+0x3889F123 FOV_125_TEXT_TWEAK                         16        Yes
+0x3A5C7565 FOV_110_TEXT_TRIG                          16        Yes
+0x3C8361B2 FOV_115_TEXT_TRIG                          16        Yes
+0x3CB8571B FOV_085_SIMP_01                            16        Yes
+0x3CB8571C FOV_085_SIMP_02                            16        Yes
+0x46D403CD DISTANCE_70_SIMP                           16        Yes
+0x4965AB79 TUNNEL_TEXT_TWEAK                          16        Yes
+0x4D3234A0 cylinder_1x1x1.MINF                        16        Yes
+0x535AFA1E FOV_085_TEXT_TRIG                          16        Yes
+0x5B5826EA FOV_110_SIMP_01                            16        Yes
+0x5B5826EB FOV_110_SIMP_02                            16        Yes
+0x5B5826EC FOV_110_SIMP_03                            16        Yes
+0x5F34A71A DISTANCE_70_TEXT_TRIG                      16        Yes
+0x5F4383AD FOV_130_TEXT_TWEAK                         16        Yes
+0x5FDF3DB3 DRESSING_SIMP_01                           16        Yes
+0x5FDF3DB4 DRESSING_SIMP_02                           16        Yes
+0x5FDF3DB5 DRESSING_SIMP_03                           16        Yes
+0x5FDF3DB6 DRESSING_SIMP_04                           16        Yes
+0x5FDF3DB7 DRESSING_SIMP_05                           16        Yes
+0x5FDF3DB8 DRESSING_SIMP_06                           16        Yes
+0x5FDF3DB9 DRESSING_SIMP_07                           16        Yes
+0x5FDF3DBA DRESSING_SIMP_08                           16        Yes
+0x5FDF3DBB DRESSING_SIMP_09                           16        Yes
+0x5FDF3E35 DRESSING_SIMP_10                           16        Yes
+0x5FDF3E36 DRESSING_SIMP_11                           16        Yes
+0x5FDF3E37 DRESSING_SIMP_12                           16        Yes
+0x5FDF3E38 DRESSING_SIMP_13                           16        Yes
+0x5FDF3E39 DRESSING_SIMP_14                           16        Yes
+0x5FDF3E3A DRESSING_SIMP_15                           16        Yes
+0x5FDF3E3B DRESSING_SIMP_16                           16        Yes
+0x5FDF3EB8 DRESSING_SIMP_20                           16        Yes
+0x5FDF3EB9 DRESSING_SIMP_21                           16        Yes
+0x5FDF3EBA DRESSING_SIMP_22                           16        Yes
+0x5FDF3EBB DRESSING_SIMP_23                           16        Yes
+0x5FDF3EBC DRESSING_SIMP_24                           16        Yes
+0x5FDF3EBD DRESSING_SIMP_25                           16        Yes
+0x60E87502 FOV_115_TEXTBOX                            16        Yes
+0x61E56C1F HEIGHT_INTRO_TEXTBOX                       16        Yes
+0x720BDA29 cube_1x1x1.MINF                            16        Yes
+0x77EDA05B FOV_130_TEXT_TRIG                          16        Yes
+0x77F77979 DISTANCE_60_TEXT_TWEAK                     16        Yes
+0x800756F1 INTRO_CAMERA_ROOM_TEXTBOX                  16        Yes
+0x820A9C76 STAIRS_CAMERA_START_TRIG_01                16        Yes
+0x82DAE6A9 DISTANCE_40_TEXT_TRIG                      16        Yes
+0x84E6828D DISTANCE_80_TEXTBOX                        16        Yes
+0x87818587 FOV_100_SIMP_01                            16        Yes
+0x87818588 FOV_100_SIMP_02                            16        Yes
+0x87818589 FOV_100_SIMP_03                            16        Yes
+0x87E718B1 STARTCAM                                   16        Yes
+0x8B13E039 FOV_TWEAKS_GROUP                           16        Yes
+0x8B3F5BA3 FOV_130_TEXTBOX                            16        Yes
+0x8D11D39F FOV_105_TEXTBOX                            16        Yes
+0x912A779F TUNNEL_TEXT_TRIG                           16        Yes
+0x922167F4 DISTANCE_60_SIMP                           16        Yes
+0x93102CDD FOV_INTRO_TEXTBOX                          16        Yes
+0x93389C59 FOV_090_SIMP_01                            16        Yes
+0x93389C5A FOV_090_SIMP_02                            16        Yes
+0x98C8EA71 FOV_095_TEXTBOX                            16        Yes
+0x9ACD3506 STAIRS_CAMERA_CURVE_01                     16        Yes
+0x9ACD3507 STAIRS_CAMERA_CURVE_02                     16        Yes
+0x9B93DFEA FOV_100_TEXT_TRIG                          16        Yes
+0x9D5609DA FOV_100_TEXT_TWEAK                         16        Yes
+0x9DBACC37 FOV_105_TEXT_TRIG                          16        Yes
+0xA8387276 FOV_085_TEXT_TWEAK                         16        Yes
+0xA957BD32 ARCH_01_SIMP_01                            16        Yes
+0xA957BD33 ARCH_01_SIMP_02                            16        Yes
+0xA957BD34 ARCH_01_SIMP_03                            16        Yes
+0xA957BD35 ARCH_01_SIMP_04                            16        Yes
+0xA957BD36 ARCH_01_SIMP_05                            16        Yes
+0xA957BD37 ARCH_01_SIMP_06                            16        Yes
+0xAC852472 FOV_125_SIMP_01                            16        Yes
+0xAC852473 FOV_125_SIMP_02                            16        Yes
+0xAC852474 FOV_125_SIMP_03                            16        Yes
+0xB10FE12A DISTANCE_70_TEXTBOX                        16        Yes
+0xB740F541 FOV_105_TEXT_TWEAK                         16        Yes
+0xB768BA40 FOV_120_TEXTBOX                            16        Yes
+0xB89BF76A DISTANCE_70_TEXT_TWEAK                     16        Yes
+0xC06C119F DISTANCE_60_TEXT_TRIG                      16        Yes
+0xC26902D3 ARCH_02_SIMP_01                            16        Yes
+0xC26902D4 ARCH_02_SIMP_02                            16        Yes
+0xC26902D5 ARCH_02_SIMP_03                            16        Yes
+0xC26902D6 ARCH_02_SIMP_04                            16        Yes
+0xC26902D7 ARCH_02_SIMP_05                            16        Yes
+0xC26902D8 ARCH_02_SIMP_06                            16        Yes
+0xC26902D9 ARCH_02_SIMP_07                            16        Yes
+0xC26902DA ARCH_02_SIMP_08                            16        Yes
+0xC26902DB ARCH_02_SIMP_09                            16        Yes
+0xC2690355 ARCH_02_SIMP_10                            16        Yes
+0xC2690356 ARCH_02_SIMP_11                            16        Yes
+0xC2690357 ARCH_02_SIMP_12                            16        Yes
+0xC2690358 ARCH_02_SIMP_13                            16        Yes
+0xC2690359 ARCH_02_SIMP_14                            16        Yes
+0xC269035A ARCH_02_SIMP_15                            16        Yes
+0xC269035B ARCH_02_SIMP_16                            16        Yes
+0xC269035C ARCH_02_SIMP_17                            16        Yes
+0xC269035D ARCH_02_SIMP_18                            16        Yes
+0xC269035E ARCH_02_SIMP_19                            16        Yes
+0xC26903D8 ARCH_02_SIMP_20                            16        Yes
+0xC26903D9 ARCH_02_SIMP_21                            16        Yes
+0xC26903DA ARCH_02_SIMP_22                            16        Yes
+0xC26903DB ARCH_02_SIMP_23                            16        Yes
+0xC26903DC ARCH_02_SIMP_24                            16        Yes
+0xC26903DD ARCH_02_SIMP_25                            16        Yes
+0xC26903DE ARCH_02_SIMP_26                            16        Yes
+0xC26903DF ARCH_02_SIMP_27                            16        Yes
+0xC26903E0 ARCH_02_SIMP_28                            16        Yes
+0xC26903E1 ARCH_02_SIMP_29                            16        Yes
+0xC269045B ARCH_02_SIMP_30                            16        Yes
+0xC4F2490E FOV_085_TEXTBOX                            16        Yes
+0xC5B32335 DISTANCE_INTRO_TEXTBOX                     16        Yes
+0xC84AC490 PLAYER_START                               16        Yes
+0xCEF20500 FOV_090_TEXT_TWEAK                         16        Yes
+0xCF0A1775 STAIRS_CURVE_CAMERA_LOOKAT_01              16        Yes
+0xD324E1F0 ENVIRONMENT_WIDGET                         16        Yes
+0xD33ADA7D DISTANCE_INTRO_TEXT_TRIG                   16        Yes
+0xD8AE830F FOV_115_SIMP_01                            16        Yes
+0xD8AE8310 FOV_115_SIMP_02                            16        Yes
+0xD8AE8311 FOV_115_SIMP_03                            16        Yes
+0xD9250AE0 FOV_120_TEXT_TRIG                          16        Yes
+0xDB4BF72D FOV_125_TEXT_TRIG                          16        Yes
+0xDB7A4874 ARCH_03_SIMP_01                            16        Yes
+0xDB7A4875 ARCH_03_SIMP_02                            16        Yes
+0xDB7A4876 ARCH_03_SIMP_03                            16        Yes
+0xDB7A4877 ARCH_03_SIMP_04                            16        Yes
+0xDB7A4878 ARCH_03_SIMP_05                            16        Yes
+0xDB7A4879 ARCH_03_SIMP_06                            16        Yes
+0xDB7A487A ARCH_03_SIMP_07                            16        Yes
+0xDB7A487B ARCH_03_SIMP_08                            16        Yes
+0xDB7A487C ARCH_03_SIMP_09                            16        Yes
+0xDB7A48F6 ARCH_03_SIMP_10                            16        Yes
+0xDB7A48F7 ARCH_03_SIMP_11                            16        Yes
+0xDB7A48F8 ARCH_03_SIMP_12                            16        Yes
+0xDB7A48F9 ARCH_03_SIMP_13                            16        Yes
+0xDB7A48FA ARCH_03_SIMP_14                            16        Yes
+0xDB7A48FB ARCH_03_SIMP_15                            16        Yes
+0xDB7A48FC ARCH_03_SIMP_16                            16        Yes
+0xDB7A48FD ARCH_03_SIMP_17                            16        Yes
+0xDB7A48FE ARCH_03_SIMP_18                            16        Yes
+0xDB7A48FF ARCH_03_SIMP_19                            16        Yes
+0xDB7A4979 ARCH_03_SIMP_20                            16        Yes
+0xDB7A497A ARCH_03_SIMP_21                            16        Yes
+0xDB7A497B ARCH_03_SIMP_22                            16        Yes
+0xDB7A497C ARCH_03_SIMP_23                            16        Yes
+0xDB7A497D ARCH_03_SIMP_24                            16        Yes
+0xDB7A497E ARCH_03_SIMP_25                            16        Yes
+0xDB7A497F ARCH_03_SIMP_26                            16        Yes
+0xDB7A4980 ARCH_03_SIMP_27                            16        Yes
+0xDB7A4981 ARCH_03_SIMP_28                            16        Yes
+0xDB7A4982 ARCH_03_SIMP_29                            16        Yes
+0xDB7A49FC ARCH_03_SIMP_30                            16        Yes
+0xDB7A49FD ARCH_03_SIMP_31                            16        Yes
+0xDB7A49FE ARCH_03_SIMP_32                            16        Yes
+0xDB7A49FF ARCH_03_SIMP_33                            16        Yes
+0xDB7A4A00 ARCH_03_SIMP_34                            16        Yes
+0xDB7A4A01 ARCH_03_SIMP_35                            16        Yes
+0xDB7A4A02 ARCH_03_SIMP_36                            16        Yes
+0xDB7A4A03 ARCH_03_SIMP_37                            16        Yes
+0xDB7A4A04 ARCH_03_SIMP_38                            16        Yes
+0xDB7A4A05 ARCH_03_SIMP_39                            16        Yes
+0xDB7A4A7F ARCH_03_SIMP_40                            16        Yes
+0xDB7A4A80 ARCH_03_SIMP_41                            16        Yes
+0xDB7A4A81 ARCH_03_SIMP_42                            16        Yes
+0xDB7A4A82 ARCH_03_SIMP_43                            16        Yes
+0xDB7A4A83 ARCH_03_SIMP_44                            16        Yes
+0xDB7A4A84 ARCH_03_SIMP_45                            16        Yes
+0xDB7A4A85 ARCH_03_SIMP_46                            16        Yes
+0xDB7A4A86 ARCH_03_SIMP_47                            16        Yes
+0xDB7A4A87 ARCH_03_SIMP_48                            16        Yes
+0xDB7A4A88 ARCH_03_SIMP_49                            16        Yes
+0xDB7A4B02 ARCH_03_SIMP_50                            16        Yes
+0xDB7A4B03 ARCH_03_SIMP_51                            16        Yes
+0xDB7A4B04 ARCH_03_SIMP_52                            16        Yes
+0xDB7A4B05 ARCH_03_SIMP_53                            16        Yes
+0xDB7A4B06 ARCH_03_SIMP_54                            16        Yes
+0xDB7A4B07 ARCH_03_SIMP_55                            16        Yes
+0xDB7A4B08 ARCH_03_SIMP_56                            16        Yes
+0xDB7A4B09 ARCH_03_SIMP_57                            16        Yes
+0xDB7A4B0A ARCH_03_SIMP_58                            16        Yes
+0xDB7A4B0B ARCH_03_SIMP_59                            16        Yes
+0xDB7A4B85 ARCH_03_SIMP_60                            16        Yes
+0xDC43A30B STAIRS_CAMERA_START_TRANSITION             16        Yes
+0xDD393FC7 DISTANCE_60_TEXTBOX                        16        Yes
+0xDD6ECC1B DISTANCE_50_SIMP                           16        Yes
+0xDDFA87CB FOV_110_TEXT_TWEAK                         16        Yes
+0xE39218DD FOV_110_TEXTBOX                            16        Yes
+0xE8DCF067 FOV_095_TEXT_TWEAK                         16        Yes
+0xEBB93B0A STAIRS_CURVE_PLAYER_01                     16        Yes
+0xEFFCA34C FOV_090_TEXT_TRIG                          16        Yes
+0xF2238F99 FOV_095_TEXT_TRIG                          16        Yes
+0xF6AE7D97 DISTANCE_40_TEXT_TWEAK                     16        Yes
+0xF7E57332 FOV_115_TEXT_TWEAK                         16        Yes
+0xF940755B DISTANCE_80_TEXT_TWEAK                     16        Yes
+0xFB869FA6 DISTANCE_80_SIMP                           16        Yes
+0xFDFD3C95 DISTANCE_80_TEXT_TRIG                      16        Yes
+0xFED791AD SPRINGBOARD                                16        Yes
+
+Checksum Validation
+-------------------
+AssetID     Name                             Packed      UnPacked    Status  
+-------     ----                             ------      --------    ------  
+0x01E5A1D6  STAIRS_CAMERA_END_TRANSITION     0xE5B617FE  0xE5B617FE  ok      
+0x030569B0  FOV_130_SIMP_01                  0x6E42A8AF  0x6E42A8AF  ok      
+0x030569B1  FOV_130_SIMP_02                  0x40C12D02  0x40C12D02  ok      
+0x030569B2  FOV_130_SIMP_03                  0x8B87AEF0  0x8B87AEF0  ok      
+0x04D7E1AC  FOV_105_SIMP_01                  0x5B67589B  0x5B67589B  ok      
+0x04D7E1AD  FOV_105_SIMP_02                  0xFA11180D  0xFA11180D  ok      
+0x04D7E1AE  FOV_105_SIMP_03                  0x10A448AC  0x10A448AC  ok      
+0x0819DE1D  springboard_4x4_bind.ATBL        0x62EF64EB  0x62EF64EB  ok      
+0x09629E64  DISTANCE_50_TEXTBOX              0x126D1F68  0x126D1F68  ok      
+0x09946CF3  pl_lightkit                      0xC9AAA01A  0xC9AAA01A  ok      
+0x09B2A61C  springboard_4x4_bind.MINF        0x78B917E7  0x78B917E7  ok      
+0x0FBB777A  FOV_100_TEXTBOX                  0xC604308B  0xC604308B  ok      
+0x108EF87E  FOV_095_SIMP_01                  0x1D919399  0x1D919399  ok      
+0x108EF87F  FOV_095_SIMP_02                  0xE1361432  0xE1361432  ok      
+0x14421101  DISTANCE_TWEAKS_GROUP            0x40094240  0x40094240  ok      
+0x1B728E4C  FOV_090_TEXTBOX                  0xD3A5231C  0xD3A5231C  ok      
+0x1E9F05BC  FOV_120_TEXT_TWEAK               0xAE453F82  0xAE453F82  ok      
+0x1F3CAB9F  SCENE_PREP_DISP_01               0x376F1C3E  0x376F1C3E  ok      
+0x21A37C24  DISTANCE_50_TEXT_TRIG            0xE07F0755  0xE07F0755  ok      
+0x2324A3F6  ROOM_INTRO_TEXT_TIMER            0x921C6693  0x921C6693  ok      
+0x28BC3042  DISTANCE_40_SIMP                 0x360DA132  0x360DA132  ok      
+0x2B1218C6  HEIGHT_TEXT_TWEAK                0x6952549B  0x6952549B  ok      
+0x2F2EC84D  FOV_120_SIMP_01                  0x52703493  0x52703493  ok      
+0x2F2EC84E  FOV_120_SIMP_02                  0xAC63E86E  0xAC63E86E  ok      
+0x2F2EC84F  FOV_120_SIMP_03                  0x5BC8F2D1  0x5BC8F2D1  ok      
+0x34BF1665  FOV_125_TEXTBOX                  0xB5265A12  0xB5265A12  ok      
+0x3516498E  HEIGHT_TEXT_TRIG                 0x5311D192  0x5311D192  ok      
+0x358BFD01  DISTANCE_40_TEXTBOX              0x56D44095  0x56D44095  ok      
+0x3752FB88  DISTANCE_50_TEXT_TWEAK           0x48B4566E  0x48B4566E  ok      
+0x3889F123  FOV_125_TEXT_TWEAK               0x9F0D5209  0x9F0D5209  ok      
+0x3A5C7565  FOV_110_TEXT_TRIG                0xE0B6C622  0xE0B6C622  ok      
+0x3C8361B2  FOV_115_TEXT_TRIG                0x1FC72D99  0x1FC72D99  ok      
+0x3CB8571B  FOV_085_SIMP_01                  0x466E1334  0x466E1334  ok      
+0x3CB8571C  FOV_085_SIMP_02                  0xD61AC804  0xD61AC804  ok      
+0x46D403CD  DISTANCE_70_SIMP                 0x8604BB91  0x8604BB91  ok      
+0x4965AB79  TUNNEL_TEXT_TWEAK                0xDEAA2922  0xDEAA2922  ok      
+0x4D3234A0  cylinder_1x1x1.MINF              0xFF922FDF  0xFF922FDF  ok      
+0x535AFA1E  FOV_085_TEXT_TRIG                0x8F9ADE30  0x8F9ADE30  ok      
+0x5B5826EA  FOV_110_SIMP_01                  0xC93491A0  0xC93491A0  ok      
+0x5B5826EB  FOV_110_SIMP_02                  0x029285AF  0x029285AF  ok      
+0x5B5826EC  FOV_110_SIMP_03                  0xD3CB0DD6  0xD3CB0DD6  ok      
+0x5F34A71A  DISTANCE_70_TEXT_TRIG            0x75C05210  0x75C05210  ok      
+0x5F4383AD  FOV_130_TEXT_TWEAK               0xB5CA4DAC  0xB5CA4DAC  ok      
+0x5FDF3DB3  DRESSING_SIMP_01                 0x8297BFCF  0x8297BFCF  ok      
+0x5FDF3DB4  DRESSING_SIMP_02                 0xD7531F91  0xD7531F91  ok      
+0x5FDF3DB5  DRESSING_SIMP_03                 0x196F2E80  0x196F2E80  ok      
+0x5FDF3DB6  DRESSING_SIMP_04                 0xCBE3F2B3  0xCBE3F2B3  ok      
+0x5FDF3DB7  DRESSING_SIMP_05                 0xB8D7B19B  0xB8D7B19B  ok      
+0x5FDF3DB8  DRESSING_SIMP_06                 0x4678AB5B  0x4678AB5B  ok      
+0x5FDF3DB9  DRESSING_SIMP_07                 0xD11B4258  0xD11B4258  ok      
+0x5FDF3DBA  DRESSING_SIMP_08                 0x76EFC78F  0x76EFC78F  ok      
+0x5FDF3DBB  DRESSING_SIMP_09                 0xCDABAF7A  0xCDABAF7A  ok      
+0x5FDF3E35  DRESSING_SIMP_10                 0xE7C31126  0xE7C31126  ok      
+0x5FDF3E36  DRESSING_SIMP_11                 0x691EACC5  0x691EACC5  ok      
+0x5FDF3E37  DRESSING_SIMP_12                 0xC4EFBCFC  0xC4EFBCFC  ok      
+0x5FDF3E38  DRESSING_SIMP_13                 0x13699E08  0x13699E08  ok      
+0x5FDF3E39  DRESSING_SIMP_14                 0xA82DF6FD  0xA82DF6FD  ok      
+0x5FDF3E3A  DRESSING_SIMP_15                 0xB2D10113  0xB2D10113  ok      
+0x5FDF3E3B  DRESSING_SIMP_16                 0x55C40836  0x55C40836  ok      
+0x5FDF3EB8  DRESSING_SIMP_20                 0xC4D194BE  0xC4D194BE  ok      
+0x5FDF3EB9  DRESSING_SIMP_21                 0xEBB5015D  0xEBB5015D  ok      
+0x5FDF3EBA  DRESSING_SIMP_22                 0xD872A40A  0xD872A40A  ok      
+0x5FDF3EBB  DRESSING_SIMP_23                 0x5A56F160  0x5A56F160  ok      
+0x5FDF3EBC  DRESSING_SIMP_24                 0x900BB892  0x900BB892  ok      
+0x5FDF3EBD  DRESSING_SIMP_25                 0x35DAF238  0x35DAF238  ok      
+0x60E87502  FOV_115_TEXTBOX                  0x9B0E1378  0x9B0E1378  ok      
+0x61E56C1F  HEIGHT_INTRO_TEXTBOX             0x8F8FD7B6  0x8F8FD7B6  ok      
+0x720BDA29  cube_1x1x1.MINF                  0x0AA2D0F1  0x0AA2D0F1  ok      
+0x77EDA05B  FOV_130_TEXT_TRIG                0x3C45D497  0x3C45D497  ok      
+0x77F77979  DISTANCE_60_TEXT_TWEAK           0x8A8B6837  0x8A8B6837  ok      
+0x800756F1  INTRO_CAMERA_ROOM_TEXTBOX        0x0E8F0F1C  0x0E8F0F1C  ok      
+0x820A9C76  STAIRS_CAMERA_START_TRIG_01      0x0E97A5C4  0x0E97A5C4  ok      
+0x82DAE6A9  DISTANCE_40_TEXT_TRIG            0xD537F463  0xD537F463  ok      
+0x84E6828D  DISTANCE_80_TEXTBOX              0x73113556  0x73113556  ok      
+0x87818587  FOV_100_SIMP_01                  0x0B162093  0x0B162093  ok      
+0x87818588  FOV_100_SIMP_02                  0x7B420516  0x7B420516  ok      
+0x87818589  FOV_100_SIMP_03                  0x49F0626A  0x49F0626A  ok      
+0x87E718B1  STARTCAM                         0xBDFD4F91  0xBDFD4F91  ok      
+0x8B13E039  FOV_TWEAKS_GROUP                 0x4A30F91B  0x4A30F91B  ok      
+0x8B3F5BA3  FOV_130_TEXTBOX                  0xA80000A7  0xA80000A7  ok      
+0x8D11D39F  FOV_105_TEXTBOX                  0x3ECD8C86  0x3ECD8C86  ok      
+0x912A779F  TUNNEL_TEXT_TRIG                 0x42A01A3F  0x42A01A3F  ok      
+0x922167F4  DISTANCE_60_SIMP                 0xD389FFF4  0xD389FFF4  ok      
+0x93102CDD  FOV_INTRO_TEXTBOX                0x149F89D1  0x149F89D1  ok      
+0x93389C59  FOV_090_SIMP_01                  0xB3CA5C8D  0xB3CA5C8D  ok      
+0x93389C5A  FOV_090_SIMP_02                  0x6F47D17C  0x6F47D17C  ok      
+0x98C8EA71  FOV_095_TEXTBOX                  0x15EC0A93  0x15EC0A93  ok      
+0x9ACD3507  STAIRS_CAMERA_CURVE_02           0xA5F2010A  0xA5F2010A  ok      
+0x9B93DFEA  FOV_100_TEXT_TRIG                0x001185F6  0x001185F6  ok      
+0x9D5609DA  FOV_100_TEXT_TWEAK               0x9CA7D156  0x9CA7D156  ok      
+0x9DBACC37  FOV_105_TEXT_TRIG                0xB1DF0786  0xB1DF0786  ok      
+0xA8387276  FOV_085_TEXT_TWEAK               0x6F94DE3D  0x6F94DE3D  ok      
+0xA957BD32  ARCH_01_SIMP_01                  0x0877CA77  0x0877CA77  ok      
+0xA957BD33  ARCH_01_SIMP_02                  0xA88014CB  0xA88014CB  ok      
+0xA957BD34  ARCH_01_SIMP_03                  0x94A04DF9  0x94A04DF9  ok      
+0xA957BD35  ARCH_01_SIMP_04                  0x62F314ED  0x62F314ED  ok      
+0xA957BD36  ARCH_01_SIMP_05                  0x20B97DE8  0x20B97DE8  ok      
+0xA957BD37  ARCH_01_SIMP_06                  0x7A389382  0x7A389382  ok      
+0xAC852472  FOV_125_SIMP_01                  0xE4E54D97  0xE4E54D97  ok      
+0xAC852473  FOV_125_SIMP_02                  0xA282006A  0xA282006A  ok      
+0xAC852474  FOV_125_SIMP_03                  0x82893903  0x82893903  ok      
+0xB10FE12A  DISTANCE_70_TEXTBOX              0x823AFC15  0x823AFC15  ok      
+0xB740F541  FOV_105_TEXT_TWEAK               0x2F80A3CF  0x2F80A3CF  ok      
+0xB768BA40  FOV_120_TEXTBOX                  0x5484C953  0x5484C953  ok      
+0xB89BF76A  DISTANCE_70_TEXT_TWEAK           0x9B43A634  0x9B43A634  ok      
+0xC06C119F  DISTANCE_60_TEXT_TRIG            0xC529AAB0  0xC529AAB0  ok      
+0xC26902D3  ARCH_02_SIMP_01                  0x9E51B39A  0x9E51B39A  ok      
+0xC26902D4  ARCH_02_SIMP_02                  0xEA345FC1  0xEA345FC1  ok      
+0xC26902D5  ARCH_02_SIMP_03                  0xF900EF45  0xF900EF45  ok      
+0xC26902D6  ARCH_02_SIMP_04                  0x5EF46A92  0x5EF46A92  ok      
+0xC26902D7  ARCH_02_SIMP_05                  0x25F87C27  0x25F87C27  ok      
+0xC26902D8  ARCH_02_SIMP_06                  0x46A76895  0x46A76895  ok      
+0xC26902D9  ARCH_02_SIMP_07                  0x8E908C5A  0x8E908C5A  ok      
+0xC26902DA  ARCH_02_SIMP_08                  0x2964098D  0x2964098D  ok      
+0xC26902DB  ARCH_02_SIMP_09                  0x0755FD13  0x0755FD13  ok      
+0xC2690355  ARCH_02_SIMP_10                  0xD6EDC1EE  0xD6EDC1EE  ok      
+0xC2690356  ARCH_02_SIMP_11                  0xA7BE1B79  0xA7BE1B79  ok      
+0xC2690357  ARCH_02_SIMP_12                  0xBADC1FD8  0xBADC1FD8  ok      
+0xC2690358  ARCH_02_SIMP_13                  0x3BD7A4AF  0x3BD7A4AF  ok      
+0xC2690359  ARCH_02_SIMP_14                  0x1397FAB3  0x1397FAB3  ok      
+0xC269035A  ARCH_02_SIMP_15                  0xE59D9A73  0xE59D9A73  ok      
+0xC269035B  ARCH_02_SIMP_16                  0x2BA1AB62  0x2BA1AB62  ok      
+0xC269035C  ARCH_02_SIMP_17                  0x2D25801C  0x2D25801C  ok      
+0xC269035D  ARCH_02_SIMP_18                  0xE319B10D  0xE319B10D  ok      
+0xC269035E  ARCH_02_SIMP_19                  0xFD5D87DE  0xFD5D87DE  ok      
+0xC26903D8  ARCH_02_SIMP_20                  0x929E6A4A  0x929E6A4A  ok      
+0xC26903D9  ARCH_02_SIMP_21                  0xE51439F3  0xE51439F3  ok      
+0xC26903DA  ARCH_02_SIMP_22                  0xD5F5CCA2  0xD5F5CCA2  ok      
+0xC26903DB  ARCH_02_SIMP_23                  0x1BC9FDB3  0x1BC9FDB3  ok      
+0xC26903DC  ARCH_02_SIMP_24                  0x7FFB644C  0x7FFB644C  ok      
+0xC26903DD  ARCH_02_SIMP_25                  0xCC1E255A  0xCC1E255A  ok      
+0xC26903DE  ARCH_02_SIMP_26                  0x58C22486  0x58C22486  ok      
+0xC26903DF  ARCH_02_SIMP_27                  0x3D9449A8  0x3D9449A8  ok      
+0xC26903E0  ARCH_02_SIMP_28                  0x450ABC3B  0x450ABC3B  ok      
+0xC26903E1  ARCH_02_SIMP_29                  0x8B368D2A  0x8B368D2A  ok      
+0xC269045B  ARCH_02_SIMP_30                  0x752CC6A0  0x752CC6A0  ok      
+0xC4F2490E  FOV_085_TEXTBOX                  0xD6620EAD  0xD6620EAD  ok      
+0xC5B32335  DISTANCE_INTRO_TEXTBOX           0xD04A04F2  0xD04A04F2  ok      
+0xC84AC490  PLAYER_START                     0x7D3DF436  0x7D3DF436  ok      
+0xCEF20500  FOV_090_TEXT_TWEAK               0x9DACAE1D  0x9DACAE1D  ok      
+0xCF0A1775  STAIRS_CURVE_CAMERA_LOOKAT_01    0xCD3B94DE  0xCD3B94DE  ok      
+0xD324E1F0  ENVIRONMENT_WIDGET               0x1DDD0D24  0x1DDD0D24  ok      
+0xD33ADA7D  DISTANCE_INTRO_TEXT_TRIG         0xC7D2D5AF  0xC7D2D5AF  ok      
+0xD8AE830F  FOV_115_SIMP_01                  0xFFA785AB  0xFFA785AB  ok      
+0xD8AE8310  FOV_115_SIMP_02                  0xE13546B8  0xE13546B8  ok      
+0xD8AE8311  FOV_115_SIMP_03                  0xB3779EA1  0xB3779EA1  ok      
+0xD9250AE0  FOV_120_TEXT_TRIG                0xE00804EA  0xE00804EA  ok      
+0xDB4BF72D  FOV_125_TEXT_TRIG                0x022495CA  0x022495CA  ok      
+0xDB7A4874  ARCH_03_SIMP_01                  0x67552816  0x67552816  ok      
+0xDB7A4875  ARCH_03_SIMP_02                  0x8C05975D  0x8C05975D  ok      
+0xDB7A4876  ARCH_03_SIMP_03                  0x2BF1128A  0x2BF1128A  ok      
+0xDB7A4877  ARCH_03_SIMP_04                  0x5C2B7C6A  0x5C2B7C6A  ok      
+0xDB7A4878  ARCH_03_SIMP_05                  0x0C055711  0x0C055711  ok      
+0xDB7A4879  ARCH_03_SIMP_06                  0x689ED343  0x689ED343  ok      
+0xDB7A487A  ARCH_03_SIMP_07                  0xED898AC5  0xED898AC5  ok      
+0xDB7A487B  ARCH_03_SIMP_08                  0x52BD2724  0x52BD2724  ok      
+0xDB7A487C  ARCH_03_SIMP_09                  0x26D8CB7F  0x26D8CB7F  ok      
+0xDB7A48F6  ARCH_03_SIMP_10                  0x81887F8A  0x81887F8A  ok      
+0xDB7A48F7  ARCH_03_SIMP_11                  0xB92CA327  0xB92CA327  ok      
+0xDB7A48F8  ARCH_03_SIMP_12                  0x315FE5E8  0x315FE5E8  ok      
+0xDB7A48F9  ARCH_03_SIMP_13                  0x1BDD1FE6  0x1BDD1FE6  ok      
+0xDB7A48FA  ARCH_03_SIMP_14                  0xD3BF522E  0xD3BF522E  ok      
+0xDB7A48FB  ARCH_03_SIMP_15                  0x1D83633F  0x1D83633F  ok      
+0xDB7A48FC  ARCH_03_SIMP_16                  0x29614260  0x29614260  ok      
+0xDB7A48FD  ARCH_03_SIMP_17                  0x38D9462D  0x38D9462D  ok      
+0xDB7A48FE  ARCH_03_SIMP_18                  0xF8B68A34  0xF8B68A34  ok      
+0xDB7A48FF  ARCH_03_SIMP_19                  0x8AC887FA  0x8AC887FA  ok      
+0xDB7A4979  ARCH_03_SIMP_20                  0x26472702  0x26472702  ok      
+0xDB7A497A  ARCH_03_SIMP_21                  0x81B3A2D5  0x81B3A2D5  ok      
+0xDB7A497B  ARCH_03_SIMP_22                  0xD243F3B6  0xD243F3B6  ok      
+0xDB7A497C  ARCH_03_SIMP_23                  0x81670BA1  0x81670BA1  ok      
+0xDB7A497D  ARCH_03_SIMP_24                  0xBC0C65AD  0xBC0C65AD  ok      
+0xDB7A497E  ARCH_03_SIMP_25                  0x41789022  0x41789022  ok      
+0xDB7A497F  ARCH_03_SIMP_26                  0x553EC2B0  0x553EC2B0  ok      
+0xDB7A4980  ARCH_03_SIMP_27                  0x5EDE434A  0x5EDE434A  ok      
+0xDB7A4981  ARCH_03_SIMP_28                  0x96E15CAB  0x96E15CAB  ok      
+0xDB7A4982  ARCH_03_SIMP_29                  0xD173E872  0xD173E872  ok      
+0xDB7A49FC  ARCH_03_SIMP_30                  0x48B7C7E7  0x48B7C7E7  ok      
+0xDB7A49FD  ARCH_03_SIMP_31                  0x9529CF72  0x9529CF72  ok      
+0xDB7A49FE  ARCH_03_SIMP_32                  0xCC4FDF90  0xCC4FDF90  ok      
+0xDB7A49FF  ARCH_03_SIMP_33                  0x0273EE81  0x0273EE81  ok      
+0xDB7A4A00  ARCH_03_SIMP_34                  0x2D20B464  0x2D20B464  ok      
+0xDB7A4A01  ARCH_03_SIMP_35                  0x71C9BF25  0x71C9BF25  ok      
+0xDB7A4A02  ARCH_03_SIMP_36                  0xE26E00C8  0xE26E00C8  ok      
+0xDB7A4A03  ARCH_03_SIMP_37                  0xA253B24D  0xA253B24D  ok      
+0xDB7A4A04  ARCH_03_SIMP_38                  0x84FACD61  0x84FACD61  ok      
+0xDB7A4A05  ARCH_03_SIMP_39                  0x4AC6FC70  0x4AC6FC70  ok      
+0xDB7A4A7F  ARCH_03_SIMP_40                  0x0151CFF2  0x0151CFF2  ok      
+0xDB7A4A80  ARCH_03_SIMP_41                  0xEAFBCF1A  0xEAFBCF1A  ok      
+0xDB7A4A81  ARCH_03_SIMP_42                  0x21C7DF8D  0x21C7DF8D  ok      
+0xDB7A4A82  ARCH_03_SIMP_43                  0x301CD349  0x301CD349  ok      
+0xDB7A4A83  ARCH_03_SIMP_44                  0x51A9E665  0x51A9E665  ok      
+0xDB7A4A84  ARCH_03_SIMP_45                  0x25CC0A3E  0x25CC0A3E  ok      
+0xDB7A4A85  ARCH_03_SIMP_46                  0x03AEEB28  0x03AEEB28  ok      
+0xDB7A4A86  ARCH_03_SIMP_47                  0x2BBD232B  0x2BBD232B  ok      
+0xDB7A4A87  ARCH_03_SIMP_48                  0xC376E45E  0xC376E45E  ok      
+0xDB7A4A88  ARCH_03_SIMP_49                  0xA379E5D6  0xA379E5D6  ok      
+0xDB7A4B02  ARCH_03_SIMP_50                  0xB6DF890A  0xB6DF890A  ok      
+0xDB7A4B03  ARCH_03_SIMP_51                  0x78E3B81B  0x78E3B81B  ok      
+0xDB7A4B04  ARCH_03_SIMP_52                  0xCB44758B  0xCB44758B  ok      
+0xDB7A4B05  ARCH_03_SIMP_53                  0x2EBCFE32  0x2EBCFE32  ok      
+0xDB7A4B06  ARCH_03_SIMP_54                  0x7DC0B196  0x7DC0B196  ok      
+0xDB7A4B07  ARCH_03_SIMP_55                  0x905709C6  0x905709C6  ok      
+0xDB7A4B08  ARCH_03_SIMP_56                  0x012FF69D  0x012FF69D  ok      
+0xDB7A4B09  ARCH_03_SIMP_57                  0xCF13C78C  0xCF13C78C  ok      
+0xDB7A4B0A  ARCH_03_SIMP_58                  0x79EC6B98  0x79EC6B98  ok      
+0xDB7A4B0B  ARCH_03_SIMP_59                  0xCC11298E  0xCC11298E  ok      
+0xDB7A4B85  ARCH_03_SIMP_60                  0x4C8166EB  0x4C8166EB  ok      
+0xDC43A30B  STAIRS_CAMERA_START_TRANSITION   0xC31C3579  0xC31C3579  ok      
+0xDD393FC7  DISTANCE_60_TEXTBOX              0x829606F5  0x829606F5  ok      
+0xDD6ECC1B  DISTANCE_50_SIMP                 0x8F39921F  0x8F39921F  ok      
+0xDDFA87CB  FOV_110_TEXT_TWEAK               0x6ADCC11F  0x6ADCC11F  ok      
+0xE39218DD  FOV_110_TEXTBOX                  0x70CE6893  0x70CE6893  ok      
+0xE8DCF067  FOV_095_TEXT_TWEAK               0x5BB1BFCA  0x5BB1BFCA  ok      
+0xEBB93B0A  STAIRS_CURVE_PLAYER_01           0x30F174AE  0x30F174AE  ok      
+0xEFFCA34C  FOV_090_TEXT_TRIG                0x0C8F1FF3  0x0C8F1FF3  ok      
+0xF2238F99  FOV_095_TEXT_TRIG                0x259E7B3F  0x259E7B3F  ok      
+0xF6AE7D97  DISTANCE_40_TEXT_TWEAK           0xD4AED98A  0xD4AED98A  ok      
+0xF7E57332  FOV_115_TEXT_TWEAK               0x124FA232  0x124FA232  ok      
+0xF940755B  DISTANCE_80_TEXT_TWEAK           0x0E490A1E  0x0E490A1E  ok      
+0xFB869FA6  DISTANCE_80_SIMP                 0x5EEB6C9A  0x5EEB6C9A  ok      
+0xFDFD3C95  DISTANCE_80_TEXT_TRIG            0x08F6934E  0x08F6934E  ok      
+0xFED791AD  SPRINGBOARD                      0xC899A5D4  0xC899A5D4  ok      
+
+
+------MISSING FROM LODSPEC------
+
+
+------MISSING FROM PIPESPEC------
+cube_5x5x5
+cube_6x6x6
+cube_8x8x8
+cylinder_1x1x1
+cylinder_1x1x2
+cylinder_2x2x2
+cylinder_2x2x4
+cylinder_3x3x3
+cylinder_4x4x4
+cylinder_8x8x8
+cylinder_20x20x20
+cube_1x1x1
+cube_2x2x2
+cube_3x3x3
+cube_4x4x4
+number_4
+number_5
+number_6
+number_7
+number_8
+number_9
+number_0
+number_1
+number_2
+number_3
+springboard_4x4_bind
+
+
+------UNUSED MODELS------
+cube_5x5x5
+cube_6x6x6
+cylinder_1x1x1
+cylinder_2x2x2
+cylinder_2x2x4
+cylinder_3x3x3
+cylinder_4x4x4
+cylinder_8x8x8
+cube_1x1x1
+cube_3x3x3
+cube_4x4x4
+springboard_4x4_bind
+
+
+------PERSISTENT DATA------
+
+
+#### End of HIP Log Report ####

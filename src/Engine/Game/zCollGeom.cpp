@@ -26,7 +26,7 @@ struct zCollisionGeomTableEntry
     zCollGeomTable* sTableList;
 };
 
-#define MAX_COLLISION_TABLES 20
+#define MAX_COLLISION_TABLES 20 // GUESSED NAME
 
 static zCollisionGeomTableEntry sCollisionGeomTable[MAX_COLLISION_TABLES];
 static U32 sCollisionGeomTableCount;
@@ -34,9 +34,12 @@ static U32 sCollisionGeomTableCount;
 U32 zCollGeom_EntSetup(xEnt* ent)
 {
     xASSERT_L(39, ent);
-
     U32 i, j;
+#if IN_JUL19
+    S32 auto_cam_coll = (ent->baseType == eBaseTypeStatic);
+#else
     bool auto_cam_coll = (ent->baseType == eBaseTypeStatic);
+#endif
 
     ent->collModel = NULL;
     ent->camcollModel = NULL;
@@ -120,11 +123,14 @@ void zCollGeom_Init()
             sCollisionGeomTable[k].sTableList = NULL;
             continue;
         }
-
         sCollisionGeomTable[k].sTableList = (zCollGeomTable*)((U32*)data + 1);
 
         for (i = 0; i < sCollisionGeomTable[k].sTableCount; i++) {
             if (sCollisionGeomTable[k].sTableList[i].baseModel) {
+#if IN_JUL19
+                sCollisionGeomTable[k].sTableList[i].baseModel =
+                    (RpAtomic*)xSTFindAsset((U32)sCollisionGeomTable[k].sTableList[i].baseModel);
+#else
                 U32 hash = (U32)sCollisionGeomTable[k].sTableList[i].baseModel;
                 sCollisionGeomTable[k].sTableList[i].baseModel = (RpAtomic*)xSTFindAsset(hash);
 
@@ -132,15 +138,14 @@ void zCollGeom_Init()
                     hash = xStrHashCat(hash, ".dff");
                     sCollisionGeomTable[k].sTableList[i].baseModel = (RpAtomic*)xSTFindAsset(hash);
                 }
+#endif
             }
 
             for (j = 0; j < 1; j++) {
                 if (sCollisionGeomTable[k].sTableList[i].colModel[j]) {
-                    sCollisionGeomTable[k].sTableList[i].colModel[j] =
-                        (RpAtomic*)xSTFindAsset((U32)sCollisionGeomTable[k].sTableList[i].colModel[j]);
+                    sCollisionGeomTable[k].sTableList[i].colModel[j] = (RpAtomic*)xSTFindAsset((U32)sCollisionGeomTable[k].sTableList[i].colModel[j]);
                 }
             }
-
             if (!sCollisionGeomTable[k].sTableList[i].colModel[0]) {
                 if (sCollisionGeomTable[k].sTableList[i].camcolModel) {
                     U32 aid = (U32)sCollisionGeomTable[k].sTableList[i].camcolModel;
